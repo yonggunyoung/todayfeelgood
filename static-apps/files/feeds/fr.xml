@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>DDUkkit × VaultFile Global Feed (Français)</title>
+  <subtitle>Zero-upload 48 browser file tools and global YouTube documentaries &amp; focus playlists (Français)</subtitle>
+  <link rel="self" href="https://ddukkit.com/files/feeds/fr.xml" type="application/atom+xml" />
+  <link rel="hub" href="https://pubsubhubbub.appspot.com/" />
+  <link rel="alternate" href="https://ddukkit.com/files/fr/" />
+  <id>https://ddukkit.com/files/feeds/fr.xml</id>
+  <updated>2026-12-25T11:31:42.869Z</updated>
+  <entry>
+    <id>tag:ddukkit.com,2026:yt:iyjnKAai00c</id>
+    <title>Pourquoi vous vous réveillez chaque nuit à 2h du matin ?</title>
+    <link rel="alternate" href="https://youtube.com/shorts/iyjnKAai00c" />
+    <updated>2026-12-23T17:55:36.536Z</updated>
+    <author><name>Esprit Curieux</name></author>
+    <summary>Pourquoi vous réveillez-vous chaque nuit à 2 heures du matin ? Les réponses d’Isabelle Poirot, présidente de l’Institut national du sommeil — https://ddukkit.com/files/fr/</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:fr:workflow-pipeline</id>
+    <title>1-Click File Workflow Pipeline — VaultFile (Français)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/fr/workflow-pipeline/" />
+    <updated>2026-12-25T11:31:42.869Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Chain Convert → Resize → Exact KB Limit → Watermark → Strip EXIF → Auto-Rename → ZIP in one local pass.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:fr:merge-pdf</id>
+    <title>Merge PDF Files — VaultFile (Français)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/fr/merge-pdf/" />
+    <updated>2026-12-25T11:31:42.869Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Combine multiple PDF contracts, statements, or scans into one clean PDF locally without uploading.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:fr:compress-pdf</id>
+    <title>Compress PDF to Target Size — VaultFile (Français)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/fr/compress-pdf/" />
+    <updated>2026-12-25T11:31:42.869Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Shrink heavy PDFs to fit strict government, visa, or university upload limits (100KB–2MB) locally.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:fr:pdf-to-jpg</id>
+    <title>PDF to High-DPI JPG / PNG / WebP — VaultFile (Français)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/fr/pdf-to-jpg/" />
+    <updated>2026-12-25T11:31:42.869Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Render every PDF page into crisp 150 or 300 DPI images and download instantly as a single image or ZIP.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:fr:invoice-pdf-generator</id>
+    <title>Instant Freelance PDF Invoice Generator — VaultFile (Français)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/fr/invoice-pdf-generator/" />
+    <updated>2026-12-25T11:31:42.869Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Create boardroom-ready USD, EUR, GBP, or JPY PDF invoices with tax/VAT calculation — 100% locally, zero signup.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:fr:remove-exif-metadata</id>
+    <title>EXIF &amp; GPS Location Metadata Scrubber — VaultFile (Français)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/fr/remove-exif-metadata/" />
+    <updated>2026-12-25T11:31:42.869Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Inspect leaked GPS coordinates, iPhone model, and timestamps inside your photos, then scrub them losslessly.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:fr:heic-to-jpg</id>
+    <title>HEIC to JPG / WebP Batch Converter — VaultFile (Français)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/fr/heic-to-jpg/" />
+    <updated>2026-12-25T11:31:42.869Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Convert Apple iPhone HEIC photos and modern images to universally compatible JPG or WebP files locally.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:fr:compress-image</id>
+    <title>Smart Image Compressor (Exact KB Lock) — VaultFile (Français)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/fr/compress-image/" />
+    <updated>2026-12-25T11:31:42.869Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Binary-search quality engine compresses any photo strictly below your exact KB limit while keeping peak clarity.</summary>
+  </entry>
+</feed>

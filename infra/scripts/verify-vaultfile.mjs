@@ -43,11 +43,11 @@ assert.deepEqual(parsePageRanges("4-2", 6), [1, 2, 3], "Reversed range clamped/m
 assert.deepEqual(parsePageRanges("", 4), [0, 1, 2, 3], "None/empty range defaults to all pages");
 assert.deepEqual(parsePageRanges("999, -5, abc", 3), [0, 1, 2], "Tampered/out-of-bounds input falls back safely");
 
-// 3. SSG SEO Parity Audit across all 322 HTML pages (48 tools x 6 locales + 6 hubs + 26 guides + mcp + licenses)
+// 3. SSG SEO Parity Audit across all 421 HTML pages (48 tools x 8 locales + 8 hubs + 26 guides + mcp + licenses + global-hub)
 assert.equal(TOOLS.length, 48, "Expected exactly 48 tools in catalog");
 assert.equal(EDITORIAL_GUIDES.length, 12, "Expected 12 bilingual editorial SEO guides");
 const localeKeys = Object.keys(LOCALES);
-assert.equal(localeKeys.length, 6, "Expected 6 global locales");
+assert.equal(localeKeys.length, 8, "Expected 8 global locales (en, ko, ja, es, de, pt, it, fr)");
 
 let checkedPages = 0;
 for (const lc of localeKeys) {
@@ -57,9 +57,9 @@ for (const lc of localeKeys) {
   const hubHtml = readFileSync(hubFile, "utf8");
   assert.ok(hubHtml.includes('google-adsense-account" content="ca-pub-9828999554814217"'), `Hub ${lc} missing AdSense meta`);
 
-  // Verify 7 hreflang links (6 locales + x-default)
+  // Verify 9 hreflang links (8 locales + x-default)
   const hreflangMatches = hubHtml.match(/rel="alternate" hreflang="/g) || [];
-  assert.equal(hreflangMatches.length, 7, `Hub ${lc} must have 7 hreflang alternates`);
+  assert.equal(hreflangMatches.length, 9, `Hub ${lc} must have 9 hreflang alternates`);
 
   // Verify JSON-LD validity & exact ItemList parity (fixing ezpzfile's 52-vs-60 bug)
   const ldMatch = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(hubHtml);
@@ -82,10 +82,16 @@ for (const lc of localeKeys) {
   }
 }
 
-// 4. Verify Editorial SEO Guides (26 pages), MCP page, and live stdio MCP Server handshake
-for (const extra of ["guides/index.html", "ko/guides/index.html", "mcp/index.html", "licenses/index.html"]) {
+// 4. Verify Editorial SEO Guides (26 pages), MCP page, Global Hub, Atom RSS Feeds, and live stdio MCP Server handshake
+for (const extra of ["guides/index.html", "ko/guides/index.html", "mcp/index.html", "licenses/index.html", "global-hub/index.html"]) {
   assert.equal(existsSync(resolve(filesRoot, extra)), true, `Missing page: ${extra}`);
   checkedPages++;
+}
+for (const fl of ["en", "ja", "it", "fr", "de", "ko"]) {
+  const fp = resolve(filesRoot, "feeds", `${fl}.xml`);
+  assert.equal(existsSync(fp), true, `Missing Atom RSS feed: ${fp}`);
+  const xml = readFileSync(fp, "utf8");
+  assert.ok(xml.includes("pubsubhubbub.appspot.com"), `Feed ${fl}.xml must include WebSub hub`);
 }
 for (const g of EDITORIAL_GUIDES) {
   for (const p of [`guides/${g.slug}/index.html`, `ko/guides/${g.slug}/index.html`]) {
@@ -124,4 +130,4 @@ for (const asset of ["og.png", "icon-180.png", "icon-512.png", "sitemap.xml", "l
 const nginxConf = readFileSync(resolve(repoRoot, "infra", "nginx", "apps.generated.conf"), "utf8");
 assert.ok(nginxConf.includes("location /files/"), "apps.generated.conf must contain /files/ nginx route");
 
-console.log(`[PASS] Verified 4-class boundary tests, ${checkedPages} SSG SEO pages, AdSense meta, 5-tool MCP server handshake, 4x JSON-LD schemas, 7x hreflang parity, PNG magic bytes, and nginx routing. Sample test Pro key: ${validKey}`);
+console.log(`[PASS] Verified 4-class boundary tests, ${checkedPages} SSG SEO pages (8 locales), 6 Atom/WebSub feeds, AdSense meta, 5-tool MCP server handshake, 4x JSON-LD schemas, 9x hreflang parity, PNG magic bytes, and nginx routing. Sample test Pro key: ${validKey}`);

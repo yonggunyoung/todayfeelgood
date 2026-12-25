@@ -201,6 +201,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         en: `${base}/files/${s}`,
         ko: `${base}/files/ko/${s}`,
         ja: `${base}/files/ja/${s}`,
+        it: `${base}/files/it/${s}`,
+        fr: `${base}/files/fr/${s}`,
         es: `${base}/files/es/${s}`,
         de: `${base}/files/de/${s}`,
         pt: `${base}/files/pt/${s}`,
@@ -221,6 +223,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
           priority: slug ? 0.8 : 0.9,
           alternates: { languages: langs },
         },
+        ...(!slug
+          ? ["ja", "it", "fr", "de"].map((lc) => ({
+              url: `${base}/files/${lc}/`,
+              lastModified: now,
+              changeFrequency: "weekly" as const,
+              priority: 0.9,
+              alternates: { languages: langs },
+            }))
+          : []),
       ];
     }),
   ];

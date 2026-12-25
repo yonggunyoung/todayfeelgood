@@ -185,6 +185,66 @@ export const LOCALES = {
     downloadAllZip: "Baixar Tudo (.ZIP)",
     chainNextBtn: "Enviar para Pipeline →",
   },
+  it: {
+    code: "it",
+    hreflang: "it",
+    ogLocale: "it_IT",
+    label: "Italiano",
+    flag: "🇮🇹",
+    prefix: "/it",
+    brandSub: "Studio File Zero-Upload",
+    heroBadge: "100% nel Browser · 0 Byte Caricati · Conforme GDPR · Gratis",
+    heroTitle: "Strumenti PDF, immagini e file che non lasciano mai il tuo dispositivo.",
+    heroSub:
+      "Unisci e comprimi PDF a KB esatti (100KB/200KB), rimuovi GPS EXIF, converti HEIC, oscura dati sensibili prima di ChatGPT, crea fatture PDF e trasforma MP4 in GIF — 100% locale senza server.",
+    searchPlaceholder: "Cerca 48 strumenti (es. PDF 100KB, PII, HEIC, EXIF, GIF, CSV)…",
+    zeroUploadLive: "0 B Inviati · RAM Locale",
+    trySample: "⚡ Prova File Demo",
+    dropTitle: "Trascina i file qui, clicca o premi Ctrl+V",
+    dropSub: "Elaborazione 100% locale nel browser — nessun file viene mai inviato online.",
+    chooseFiles: "Scegli File",
+    runAction: "Elabora Localmente →",
+    generateNow: "Genera Localmente →",
+    proBadge: "PRO",
+    backToHub: "ddukkit Hub",
+    allTools: "Tutti i 48 Strumenti",
+    howItWorks: "Come Funziona in Locale (Zero Upload)",
+    faqHeading: "Domande Frequenti (FAQ)",
+    relatedHeading: "Strumenti Correlati Senza Upload",
+    downloadBtn: "Scarica",
+    downloadAllZip: "Scarica Tutto (.ZIP)",
+    chainNextBtn: "Invia a Pipeline →",
+  },
+  fr: {
+    code: "fr",
+    hreflang: "fr",
+    ogLocale: "fr_FR",
+    label: "Français",
+    flag: "🇫🇷",
+    prefix: "/fr",
+    brandSub: "Studio Fichiers Zéro Upload",
+    heroBadge: "100% dans le Navigateur · 0 Octet Envoyé · Conforme RGPD",
+    heroTitle: "Outils PDF, images et fichiers privés qui ne quittent jamais votre appareil.",
+    heroSub:
+      "Fusionnez et compressez des PDF au Ko près (100Ko/200Ko), supprimez le GPS EXIF, convertissez HEIC, masquez les données personnelles avant ChatGPT et convertissez MP4 en GIF — 100% local sans inscription.",
+    searchPlaceholder: "Rechercher 48 outils (PDF 100Ko, PII, HEIC, EXIF, GIF, CSV)…",
+    zeroUploadLive: "0 o Envoyé · Local RGPD",
+    trySample: "⚡ Tester un Fichier Démo",
+    dropTitle: "Déposez vos fichiers ici, cliquez ou faites Ctrl+V",
+    dropSub: "Traitement 100% local conforme RGPD — aucun fichier n'est envoyé sur un serveur.",
+    chooseFiles: "Choisir des Fichiers",
+    runAction: "Traiter Localement →",
+    generateNow: "Générer Localement →",
+    proBadge: "PRO",
+    backToHub: "Accueil ddukkit",
+    allTools: "Les 48 Outils",
+    howItWorks: "Fonctionnement Local Sans Upload",
+    faqHeading: "Questions Fréquentes (FAQ)",
+    relatedHeading: "Outils Similaires Sans Upload",
+    downloadBtn: "Télécharger",
+    downloadAllZip: "Tout Télécharger (.ZIP)",
+    chainNextBtn: "Envoyer au Pipeline →",
+  },
 };
 
 export const CATEGORIES = [
@@ -1164,11 +1224,70 @@ export const TOOLS = [
   },
 ];
 
-/** Builds rich SEO How-To & 4 FAQ items dynamically tailored to every tool & locale */
+/** Builds rich SEO How-To & 4 FAQ items dynamically tailored to every tool & locale (8-language native SEO) */
 export function buildToolSeoContent(tool, localeCode = "en") {
   const isKo = localeCode === "ko";
   const name = isKo ? tool.nameKo : tool.nameEn;
   const desc = isKo ? tool.descKo : tool.descEn;
+
+  const localizedMap = {
+    ja: {
+      steps: [
+        `上部の設定バーで出力形式・目標容量(KB)・解像度を確認または調整します（ファイルを入れる前に全設定を確認できます）。`,
+        `点線エリアへファイルをドラッグ＆ドロップするか「ファイルを選択」を押してください。まずは「⚡ サンプルで即体験」で0.2秒のローカル変換を試せます。`,
+        `ブラウザ内メモリで変換完了後、容量削減率を確認し、個別保存・一括ZIP保存・ワークフロー連携をワンクリックで実行できます。`,
+      ],
+      faqs: [
+        { q: `${name}を使うとファイルが外部サーバーに送信されますか？`, a: `いいえ、一切送信されません。VaultFileはブラウザ内のローカルメモリのみで処理するため、通信量は0バイトです。契約書・身分証・社内資料でも安心して利用できます。` },
+        { q: `会員登録や透かし（ウォーターマーク）、回数制限はありますか？`, a: `登録不要・透かしなしで無料利用できます。無料版でも最大25ファイルの一括処理に対応しています。` },
+        { q: `オフライン（機内モード）やiPhone・Androidでも動きますか？`, a: `はい。ページを読み込んだ後はオフライン環境でも動作し、iPhone Safari・Android Chrome・PCブラウザすべてに対応しています。` },
+        { q: `一般的な無料オンライン変換サイトと何が違いますか？`, a: `アップロード待ち時間がゼロで圧倒的に速く、サーバーに一時ファイルが残らないため情報漏洩リスクがありません。` },
+      ],
+    },
+    it: {
+      steps: [
+        `Imposta formato di uscita, limite esatto in KB o risoluzione direttamente nella barra superiore prima ancora di selezionare i file.`,
+        `Trascina uno o più file nell'area tratteggiata, incolla con Ctrl+V oppure clicca "⚡ Prova File Demo" per verificare l'elaborazione istantanea.`,
+        `Controlla il risparmio di spazio e scarica subito i file singolarmente, in un archivio .ZIP o collegali alla Pipeline multi-step.`,
+      ],
+      faqs: [
+        { q: `${name} carica i miei file su un server esterno?`, a: `Mai. VaultFile elabora tutto localmente nella memoria RAM del tuo browser (0 byte inviati in rete), garantendo conformità GDPR per documenti d'identità, contratti e fatture.` },
+        { q: `È gratuito senza registrazione e senza filigrana?`, a: `Sì, tutti i 48 strumenti sono gratuiti senza account né filigrane, fino a 25 file per lotto.` },
+        { q: `Funziona anche su smartphone (iPhone/Android) e offline?`, a: `Sì. Una volta caricata la pagina, l'elaborazione locale funziona su PC, Mac, iPhone e Android anche in modalità aereo.` },
+        { q: `Perché è più veloce dei siti tradizionali di conversione online?`, a: `Eliminando completamente upload e download verso server remoti, la maggior parte delle conversioni termina in meno di 200 millisecondi.` },
+      ],
+    },
+    fr: {
+      steps: [
+        `Choisissez le format de sortie, la taille cible en Ko ou la résolution directement dans la barre d'options avant même d'importer vos fichiers.`,
+        `Déposez vos fichiers (jusqu'à 25 gratuits), collez avec Ctrl+V ou cliquez sur « ⚡ Tester un Fichier Démo » pour constater la vitesse locale.`,
+        `Vérifiez le gain de poids et téléchargez vos résultats à l'unité, en archive .ZIP ou enchaînez dans le Pipeline multi-étapes.`,
+      ],
+      faqs: [
+        { q: `${name} envoie-t-il mes fichiers vers un serveur cloud ?`, a: `Jamais. VaultFile exécute 100% du traitement dans la mémoire locale de votre navigateur (0 octet transféré), idéal pour les documents confidentiels soumis au RGPD.` },
+        { q: `L'outil est-il gratuit sans compte ni filigrane ?`, a: `Oui. Les 48 outils fonctionnent gratuitement sans inscription et sans filigrane forcé.` },
+        { q: `Cela fonctionne-t-il sur mobile (iPhone/Android) et hors ligne ?`, a: `Oui. Après chargement de la page, le moteur fonctionne sur Windows, macOS, iOS Safari et Android Chrome, même hors connexion.` },
+        { q: `Pourquoi VaultFile est-il plus rapide et sûr que les convertisseurs classiques ?`, a: `Sans transfert réseau ni file d'attente serveur, vos fichiers restent sur votre appareil et sont traités en quelques millisecondes.` },
+      ],
+    },
+    de: {
+      steps: [
+        `Wählen Sie Ausgabeformat, exaktes KB-Limit oder Auflösung direkt in der Optionsleiste, bevor Sie Dateien ablegen.`,
+        `Ziehen Sie Ihre Dateien in das Feld, nutzen Sie Strg+V oder klicken Sie auf „⚡ Mit Beispieldatei testen“ für einen sofortigen lokalen Test.`,
+        `Prüfen Sie die Größenersparnis und laden Sie das Ergebnis einzeln, als .ZIP oder direkt weiter in der Pipeline herunter.`,
+      ],
+      faqs: [
+        { q: `Lädt ${name} meine Dateien auf einen fremden Server hoch?`, a: `Niemals. VaultFile verarbeitet alle Dateien zu 100% lokal im Arbeitsspeicher Ihres Browsers (0 Bytes Upload) — vollständig DSGVO-konform für Verträge, Ausweise und Steuerunterlagen.` },
+        { q: `Ist das Tool kostenlos ohne Anmeldung und Wasserzeichen?`, a: `Ja, alle 48 Werkzeuge sind kostenlos ohne Konto und ohne Wasserzeichen nutzbar (bis zu 25 Dateien pro Durchgang).` },
+        { q: `Funktioniert die Verarbeitung auch offline und auf dem Smartphone?`, a: `Ja. Nach dem Laden der Seite laufen alle Engines lokal auf Windows, macOS, Linux, iOS und Android — sogar im Flugmodus.` },
+        { q: `Warum ist VaultFile schneller als klassische Online-Konverter?`, a: `Da keinerlei Dateien hoch- oder heruntergeladen werden müssen, entfallen Wartezeiten und Datenlecks vollständig.` },
+      ],
+    },
+  };
+
+  if (localizedMap[localeCode]) {
+    return { name, desc, ...localizedMap[localeCode] };
+  }
 
   const steps = isKo
     ? [

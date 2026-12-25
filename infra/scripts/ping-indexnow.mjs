@@ -48,6 +48,13 @@ const ROOT_URLS = [
 const urls = [
   ...ROOT_URLS,
   ...Object.values(LOCALES).map((l) => `https://${HOST}/files${l.prefix}/`),
+  `https://${HOST}/files/global-hub/`,
+  `https://${HOST}/files/feeds/en.xml`,
+  `https://${HOST}/files/feeds/ja.xml`,
+  `https://${HOST}/files/feeds/it.xml`,
+  `https://${HOST}/files/feeds/fr.xml`,
+  `https://${HOST}/files/feeds/de.xml`,
+  `https://${HOST}/files/feeds/ko.xml`,
   `https://${HOST}/files/guides/`,
   `https://${HOST}/files/ko/guides/`,
   `https://${HOST}/files/mcp/`,
@@ -59,6 +66,12 @@ const urls = [
   ...TOOLS.flatMap((t) => [
     `https://${HOST}/files/${t.slug}/`,
     `https://${HOST}/files/ko/${t.slug}/`,
+    ...(t.featured ? [
+      `https://${HOST}/files/ja/${t.slug}/`,
+      `https://${HOST}/files/it/${t.slug}/`,
+      `https://${HOST}/files/fr/${t.slug}/`,
+      `https://${HOST}/files/de/${t.slug}/`,
+    ] : []),
   ]),
 ];
 

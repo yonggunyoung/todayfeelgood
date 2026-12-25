@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>DDUkkit × VaultFile Global Feed (Italiano)</title>
+  <subtitle>Zero-upload 48 browser file tools and global YouTube documentaries &amp; focus playlists (Italiano)</subtitle>
+  <link rel="self" href="https://ddukkit.com/files/feeds/it.xml" type="application/atom+xml" />
+  <link rel="hub" href="https://pubsubhubbub.appspot.com/" />
+  <link rel="alternate" href="https://ddukkit.com/files/it/" />
+  <id>https://ddukkit.com/files/feeds/it.xml</id>
+  <updated>2026-12-25T11:31:42.868Z</updated>
+  <entry>
+    <id>tag:ddukkit.com,2026:yt:0cG6verrEjE</id>
+    <title>Brindisi delle feste: le 4 aree per proteggere cuore e glicemia</title>
+    <link rel="alternate" href="https://youtube.com/shorts/0cG6verrEjE" />
+    <updated>2026-12-24T18:54:28.113Z</updated>
+    <author><name>Italia Curiosa</name></author>
+    <summary>Diabete, pressione alta e anticoagulanti al brindisi delle feste: le 4 aree da gestire per proteggere cuore, glicemia e salute mentale — https://ddukkit.com/files/it/</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:yt:EkCdDEsDtdQ</id>
+    <title>Stellantis rimbalza del 14% in Borsa, ma le fabbriche si fermano</title>
+    <link rel="alternate" href="https://youtube.com/shorts/EkCdDEsDtdQ" />
+    <updated>2026-12-23T12:56:22.815Z</updated>
+    <author><name>Italia Curiosa</name></author>
+    <summary>Borsa: Stellantis (+3,2%) porta a 14% rimbalzo dopo tonfo, ma restano dubbi — https://ddukkit.com/files/it/</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:it:workflow-pipeline</id>
+    <title>1-Click File Workflow Pipeline — VaultFile (Italiano)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/it/workflow-pipeline/" />
+    <updated>2026-12-25T11:31:42.868Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Chain Convert → Resize → Exact KB Limit → Watermark → Strip EXIF → Auto-Rename → ZIP in one local pass.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:it:merge-pdf</id>
+    <title>Merge PDF Files — VaultFile (Italiano)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/it/merge-pdf/" />
+    <updated>2026-12-25T11:31:42.868Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Combine multiple PDF contracts, statements, or scans into one clean PDF locally without uploading.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:it:compress-pdf</id>
+    <title>Compress PDF to Target Size — VaultFile (Italiano)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/it/compress-pdf/" />
+    <updated>2026-12-25T11:31:42.868Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Shrink heavy PDFs to fit strict government, visa, or university upload limits (100KB–2MB) locally.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:it:pdf-to-jpg</id>
+    <title>PDF to High-DPI JPG / PNG / WebP — VaultFile (Italiano)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/it/pdf-to-jpg/" />
+    <updated>2026-12-25T11:31:42.868Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Render every PDF page into crisp 150 or 300 DPI images and download instantly as a single image or ZIP.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:it:invoice-pdf-generator</id>
+    <title>Instant Freelance PDF Invoice Generator — VaultFile (Italiano)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/it/invoice-pdf-generator/" />
+    <updated>2026-12-25T11:31:42.868Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Create boardroom-ready USD, EUR, GBP, or JPY PDF invoices with tax/VAT calculation — 100% locally, zero signup.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:it:remove-exif-metadata</id>
+    <title>EXIF &amp; GPS Location Metadata Scrubber — VaultFile (Italiano)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/it/remove-exif-metadata/" />
+    <updated>2026-12-25T11:31:42.868Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Inspect leaked GPS coordinates, iPhone model, and timestamps inside your photos, then scrub them losslessly.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:it:heic-to-jpg</id>
+    <title>HEIC to JPG / WebP Batch Converter — VaultFile (Italiano)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/it/heic-to-jpg/" />
+    <updated>2026-12-25T11:31:42.868Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Convert Apple iPhone HEIC photos and modern images to universally compatible JPG or WebP files locally.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:it:compress-image</id>
+    <title>Smart Image Compressor (Exact KB Lock) — VaultFile (Italiano)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/it/compress-image/" />
+    <updated>2026-12-25T11:31:42.868Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Binary-search quality engine compresses any photo strictly below your exact KB limit while keeping peak clarity.</summary>
+  </entry>
+</feed>

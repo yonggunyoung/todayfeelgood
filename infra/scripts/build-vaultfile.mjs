@@ -11,7 +11,7 @@
  *  - /files/icon.svg, /files/manifest.webmanifest, /files/og.png (1200x630), /files/icon-180.png, /files/icon-512.png
  */
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { deflateSync } from "node:zlib";
@@ -90,6 +90,7 @@ function renderSharedFooter(loc) {
     <div class="vf-footer-links">
       <a href="${pagePath(loc.code)}">${esc(loc.allTools)}</a>
       <a href="${guidesHref}">${loc.code === "ko" ? "실전 가이드" : "Guides"}</a>
+      <a href="${APP_BASE}/global-hub/">Global Hub</a>
       <a href="${APP_BASE}/mcp/">AI MCP Server</a>
       <a href="${APP_BASE}/licenses/">Open Source & Security</a>
       <a href="${APP_BASE}/llms.txt">LLMs.txt</a>
@@ -786,6 +787,12 @@ ${xDef}
   </url>`);
   }
   entries.push(`  <url>
+    <loc>${SITE_ORIGIN}${APP_BASE}/global-hub/</loc>
+    <lastmod>${nowIso}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>`);
+  entries.push(`  <url>
     <loc>${SITE_ORIGIN}${APP_BASE}/mcp/</loc>
     <lastmod>${nowIso}</lastmod>
     <changefreq>monthly</changefreq>
@@ -817,7 +824,8 @@ function buildLlmsTxt() {
     `- **1-Click Multi-Step Workflow Pipeline**: Chain format conversion, resizing, exact-KB compression, EXIF GPS removal, pattern renaming, and ZIP bundling in one local pass (${SITE_ORIGIN}${APP_BASE}/workflow-pipeline/).`,
     `- **Exact Target-KB Compression**: Binary-search quality fitting for strict 20KB, 50KB, 100KB, 200KB, and 500KB government/visa/portal upload limits.`,
     `- **Zero-Upload Media & B2B Suite**: Includes MP4/WebM to Animated GIF89a, WebAudio Trimmer/Normalizer to WAV, Instant USD/EUR Freelance PDF Invoice Generator, and Lossless JPEG EXIF/GPS Scrubber.`,
-    `- **Supported Languages (6)**: English (/files/), Korean (/files/ko/), Japanese (/files/ja/), Spanish (/files/es/), German (/files/de/), Portuguese (/files/pt/).`,
+    `- **Supported Languages (8)**: English (/files/), Korean (/files/ko/), Japanese (/files/ja/), Italian (/files/it/), French (/files/fr/), German (/files/de/), Spanish (/files/es/), Portuguese (/files/pt/).`,
+    `- **Global Creator & Tool Syndication Hub**: ${SITE_ORIGIN}${APP_BASE}/global-hub/ (Atom/WebSub RSS feeds at /files/feeds/{en,ja,it,fr,de,ko}.xml).`,
     ``,
     `## AI Agent MCP Server`,
     `- [VaultFile MCP Server](${SITE_ORIGIN}${APP_BASE}/mcp/): Zero-dependency Node.js stdio MCP server for Claude Code, Cursor, Antigravity & Windsurf.`,
@@ -954,6 +962,149 @@ function writeFileEnsureDir(filePath, content) {
   writeFileSync(filePath, content, "utf8");
 }
 
+function loadSyndicationItems() {
+  const p = resolve(outRoot, "data", "youtube-syndication.json");
+  if (!existsSync(p)) return [];
+  try {
+    const j = JSON.parse(readFileSync(p, "utf8"));
+    return Array.isArray(j.items) ? j.items : [];
+  } catch {
+    return [];
+  }
+}
+
+function buildAtomFeedXml(langCode, items) {
+  const loc = LOCALES[langCode] || LOCALES.en;
+  const nowIso = new Date().toISOString();
+  const feedUrl = `${SITE_ORIGIN}${APP_BASE}/feeds/${langCode}.xml`;
+  const hubUrl = pageUrl(langCode);
+  const matchedVideos = items.filter((it) => it.lang === langCode || (langCode === "en" && it.countryCode === "US_GLOBAL"));
+  const feedVideos = (matchedVideos.length ? matchedVideos : items).slice(0, 15);
+  const featuredTools = TOOLS.filter((t) => t.featured).slice(0, 8);
+
+  const entries = [
+    ...feedVideos.map((v) => `  <entry>
+    <id>tag:ddukkit.com,2026:yt:${esc(v.videoId || v.id)}</id>
+    <title>${esc(v.title)}</title>
+    <link rel="alternate" href="${esc(v.url)}" />
+    <updated>${esc(v.publishedAt || nowIso)}</updated>
+    <author><name>${esc(v.channelName || "DDUkkit Studio")}</name></author>
+    <summary>${esc(v.summary || v.title)} — ${esc(v.ddukkitUrl || hubUrl)}</summary>
+  </entry>`),
+    ...featuredTools.map((t) => `  <entry>
+    <id>tag:ddukkit.com,2026:vf:${langCode}:${t.slug}</id>
+    <title>${esc(langCode === "ko" ? t.nameKo : t.nameEn)} — VaultFile (${loc.label})</title>
+    <link rel="alternate" href="${pageUrl(langCode, t.slug)}" />
+    <updated>${nowIso}</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>${esc(langCode === "ko" ? t.descKo : t.descEn)}</summary>
+  </entry>`),
+  ];
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>DDUkkit × VaultFile Global Feed (${esc(loc.label)})</title>
+  <subtitle>Zero-upload 48 browser file tools and global YouTube documentaries &amp; focus playlists (${esc(loc.label)})</subtitle>
+  <link rel="self" href="${feedUrl}" type="application/atom+xml" />
+  <link rel="hub" href="https://pubsubhubbub.appspot.com/" />
+  <link rel="alternate" href="${hubUrl}" />
+  <id>${feedUrl}</id>
+  <updated>${nowIso}</updated>
+${entries.join("\n")}
+</feed>\n`;
+}
+
+function renderGlobalHubPage(items) {
+  const loc = LOCALES.en;
+  const canonical = `${SITE_ORIGIN}${APP_BASE}/global-hub/`;
+  const regions = [
+    { cc: "JP", flag: "🇯🇵", name: "Japan (日本語)", ai: "2.0% AI Adoption (#1 Blue Ocean)", toolUrl: "/files/ja/", feedUrl: "/files/feeds/ja.xml", desc: "Google.co.jp · Yahoo! JAPAN · note.com · Hatena Bookmark · PIXEL 02:00" },
+    { cc: "IT", flag: "🇮🇹", name: "Italy (Italiano)", ai: "4.0% AI Adoption (#2 Blue Ocean)", toolUrl: "/files/it/", feedUrl: "/files/feeds/it.xml", desc: "Google.it · Italia Curiosa · Reddit Italia · GDPR 100% Local Tools" },
+    { cc: "FR", flag: "🇫🇷", name: "France (Français)", ai: "4.4% AI Adoption (#3 Blue Ocean)", toolUrl: "/files/fr/", feedUrl: "/files/feeds/fr.xml", desc: "Google.fr · Qwant · Esprit Curieux · Mastodon FR · RGPD Local Tools" },
+    { cc: "DE", flag: "🇩🇪", name: "Germany / DACH (Deutsch)", ai: "4.8% AI Adoption (#4 Blue Ocean)", toolUrl: "/files/de/", feedUrl: "/files/feeds/de.xml", desc: "Google.de · Ecosia · Fakten Fokus · DSGVO Zero-Upload Tools" },
+    { cc: "US", flag: "🇺🇸", name: "US & International (English)", ai: "Global Tier-1 Authority Hub", toolUrl: "/files/", feedUrl: "/files/feeds/en.xml", desc: "Google.com · Bing · Perplexity GEO · Sunset Park Pavilion · tHEcAT · VaultFile MCP" },
+    { cc: "KR", flag: "🇰🇷", name: "Korea (한국어)", ai: "DDUkkit × SummonPet Studio HQ", toolUrl: "/files/ko/", feedUrl: "/files/feeds/ko.xml", desc: "Naver · Google KR · 뚝딱 폰트·카오모지·파일금고·유료 도트 게임" },
+  ];
+
+  const videoLd = items.slice(0, 12).filter((v) => v.videoId).map((v) => ({
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: v.title,
+    description: v.summary || v.title,
+    thumbnailUrl: `https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg`,
+    uploadDate: v.publishedAt || new Date().toISOString(),
+    contentUrl: v.url,
+    embedUrl: `https://www.youtube.com/embed/${v.videoId}`,
+    inLanguage: v.lang || "en",
+  }));
+
+  const ld = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "DDUkkit × VaultFile Global Discovery Hub (8 Languages & YouTube Syndication)",
+      url: canonical,
+      description: "Multi-country zero-upload browser tools and verified YouTube channels across Japan, Italy, France, Germany, US/Global, and Korea.",
+    },
+    ...videoLd,
+  ];
+
+  return `<!DOCTYPE html>
+<html lang="en" data-vf-locale="en" data-vf-root="${APP_BASE}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Global Blue-Ocean Hub — 8 Languages, Atom RSS Feeds &amp; YouTube Channels | VaultFile by ddukkit</title>
+  <meta name="description" content="Explore VaultFile's 48 zero-upload browser tools in 8 languages (English, Japanese, Italian, French, German, Korean, Spanish, Portuguese) alongside our verified international YouTube channels and Atom/WebSub feeds." />
+  <link rel="canonical" href="${canonical}" />
+  <link rel="alternate" type="application/atom+xml" title="English Feed" href="${SITE_ORIGIN}${APP_BASE}/feeds/en.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Japanese Feed" href="${SITE_ORIGIN}${APP_BASE}/feeds/ja.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Italian Feed" href="${SITE_ORIGIN}${APP_BASE}/feeds/it.xml" />
+  <link rel="alternate" type="application/atom+xml" title="French Feed" href="${SITE_ORIGIN}${APP_BASE}/feeds/fr.xml" />
+  <link rel="alternate" type="application/atom+xml" title="German Feed" href="${SITE_ORIGIN}${APP_BASE}/feeds/de.xml" />
+  <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  ${renderGaScript()}
+  <script type="application/ld+json">${JSON.stringify(ld)}</script>
+</head>
+<body>
+${renderSharedNav(loc, "..")}
+  <main class="vf-shell">
+    <section class="vf-hero">
+      <div class="vf-badge">🌍 8-LANGUAGE SEO &amp; WEBSUB SYNDICATION HUB · JP · IT · FR · DE · US · KR</div>
+      <h1>Global Blue-Ocean Tools &amp; YouTube Syndication Hub</h1>
+      <p>Direct regional hubs, Atom/WebSub discovery feeds, and localized 48-tool zero-upload studios built for Japan, Italy, France, Germany, US/Global, and Korea.</p>
+    </section>
+
+    <section class="vf-grid" style="margin-top:20px;">
+      ${regions.map((r) => `<article class="vf-card">
+        <div class="vf-card-top"><span class="vf-card-ico">${r.flag}</span><span class="vf-pill">${esc(r.ai)}</span></div>
+        <h3>${esc(r.name)}</h3>
+        <p>${esc(r.desc)}</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+          <a href="${r.toolUrl}" style="font-weight:700;color:var(--vf-accent);">48 Local Tools →</a>
+          <a href="${r.feedUrl}" style="opacity:.85;">Atom RSS Feed</a>
+        </div>
+      </article>`).join("\n      ")}
+    </section>
+
+    <section class="vf-seo-panel" style="margin-top:28px;">
+      <h2>🎬 Latest Published YouTube Episodes (${items.length} Synced)</h2>
+      <div class="vf-grid" style="margin-top:14px;">
+        ${items.slice(0, 18).map((v) => `<a class="vf-card" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">
+          <div class="vf-card-top"><span class="vf-pill">${esc(v.countryCode || "GLOBAL")} · ${esc((v.lang || "en").toUpperCase())}</span><span style="font-size:12px;opacity:.7;">${esc(v.channelName || "")}</span></div>
+          <h3 style="font-size:15px;">${esc(v.title)}</h3>
+          <p style="font-size:13px;">${esc((v.summary || "").slice(0, 130))}</p>
+        </a>`).join("\n        ")}
+      </div>
+    </section>
+  </main>
+${renderSharedFooter(loc)}
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>\n`;
+}
+
 function buildAll() {
   mkdirSync(outRoot, { recursive: true });
 
@@ -1019,6 +1170,14 @@ function buildAll() {
 
   writeFileEnsureDir(resolve(outRoot, "licenses", "index.html"), renderLicensesPage());
   htmlCount++;
+
+  // 3b. Global Blue-Ocean YouTube + Tool Hub & 6-Language WebSub Atom RSS Feeds
+  const syndicationItems = loadSyndicationItems();
+  writeFileEnsureDir(resolve(outRoot, "global-hub", "index.html"), renderGlobalHubPage(syndicationItems));
+  htmlCount++;
+  for (const feedLang of ["en", "ja", "it", "fr", "de", "ko"]) {
+    writeFileEnsureDir(resolve(outRoot, "feeds", `${feedLang}.xml`), buildAtomFeedXml(feedLang, syndicationItems));
+  }
 
   // 4. Sitemap & LLMs.txt
   writeFileEnsureDir(resolve(outRoot, "sitemap.xml"), buildSitemapXml());

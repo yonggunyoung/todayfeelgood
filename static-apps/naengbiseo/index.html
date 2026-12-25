@@ -5,7 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>냉비서 — 내 냉장고 비서</title>
   <meta name="description" content="영수증 한 장으로 냉장고를 등록하고, 내 목표에 맞는 오늘의 요리를 추천받으세요. 요리 완료 한 번이면 재고가 알아서 줄어듭니다." />
+  <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
   <meta name="theme-color" content="#f5f3ec" />
+  <link rel="canonical" href="https://ddukkit.com/naengbiseo/" />
+  <script>
+    (function(){
+      var isToss = window.__TOSS__ === true || /TossApp|AppsInToss/i.test(navigator.userAgent||"") || location.search.indexOf("toss=1")>-1;
+      if (isToss) return;
+      var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id=G-PL3FR4TCB9";document.head.appendChild(g);
+      window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments);};window.gtag("js",new Date());window.gtag("config","G-PL3FR4TCB9");
+      var a=document.createElement("script");a.async=true;a.crossOrigin="anonymous";a.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9828999554814217";document.head.appendChild(a);
+    })();
+  </script>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
@@ -52,6 +63,21 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
     }
+    if (window.__TOSS__ === true || /TossApp|AppsInToss/i.test(navigator.userAgent || '') || location.search.indexOf('toss=1') > -1) {
+      const d = document.getElementById('ddukkit-hub-drawer');
+      if (d) d.style.display = 'none';
+    }
   </script>
+  <details id="ddukkit-hub-drawer" style="position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 68px);z-index:35;font-family:Pretendard,sans-serif;font-size:12px;">
+    <summary style="list-style:none;cursor:pointer;padding:6px 11px;border-radius:999px;background:rgba(23,59,40,.9);color:#f0fdf4;border:1px solid rgba(14,142,78,.35);box-shadow:0 4px 14px rgba(0,0,0,.16);user-select:none;">🧰 뚝딱 도구</summary>
+    <nav aria-label="뚝딱 다른 도구" style="margin-top:6px;padding:10px 12px;border-radius:12px;background:#ffffff;border:1px solid #d1e7dd;display:flex;flex-direction:column;gap:7px;min-width:195px;box-shadow:0 10px 28px rgba(0,0,0,.18);">
+      <a href="/files/ko/" style="color:#059669;text-decoration:none;font-weight:700;">🔒 무업로드 파일금고 48종</a>
+      <a href="/files/ko/vs/ilovepdf/" style="color:#2563eb;text-decoration:none;">⚡ iLovePDF vs 파일금고 비교</a>
+      <a href="/k/insta-font" style="color:#0f172a;text-decoration:none;">✨ 인스타 폰트·멋글씨 변환기</a>
+      <a href="/k/kaomoji" style="color:#0f172a;text-decoration:none;">(•̀ᴗ•́)و 카오모지·특수기호</a>
+      <a href="https://yonggunyoung.github.io/startrawl/" target="_blank" rel="noopener" style="color:#b45309;text-decoration:none;">🐱 별그물 고양이단 (유료게임)</a>
+      <a href="/" style="color:#475569;text-decoration:none;border-top:1px solid #e2e8f0;padding-top:6px;">🏠 뚝딱 전체 서비스 홈 →</a>
+    </nav>
+  </details>
 </body>
 </html>

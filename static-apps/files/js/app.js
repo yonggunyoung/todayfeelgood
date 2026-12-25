@@ -55,6 +55,7 @@ import {
 const state = {
   locale: document.documentElement.dataset.vfLocale || "en",
   activeSlug: document.documentElement.dataset.vfTool || "",
+  subPath: document.documentElement.dataset.vfSubpath || "",
   baseRoot: document.documentElement.dataset.vfRoot || "/files",
   categoryFilter: "all",
   searchQuery: "",
@@ -91,7 +92,9 @@ function formatBytes(bytes) {
 function localeHref(targetLocale, toolSlug = "") {
   const loc = LOCALES[targetLocale] || LOCALES.en;
   const base = `${state.baseRoot}${loc.prefix}`;
-  return toolSlug ? `${base}/${toolSlug}/` : `${base}/`;
+  if (toolSlug) return `${base}/${toolSlug}/`;
+  if (state.subPath) return `${base}/${state.subPath.replace(/^\/+|\/+$/g, "")}/`;
+  return `${base}/`;
 }
 
 function initControlDefaults(tool) {
@@ -417,6 +420,8 @@ function renderDynamicMount() {
 
   const partner = MONETIZE_CONFIG.partners[tool.affiliateVertical || "pdf"] || MONETIZE_CONFIG.partners.pdf;
   const showPartner = !isTossEnvironment() && !getProStatus().active;
+  const nextStepTools = TOOLS.filter((t) => t.slug !== tool.slug && t.category === tool.category).slice(0, 3);
+  const partnerIsExternal = /^https?:\/\//.test(partner.href);
 
   const resultsHtml =
     state.results.length > 0
@@ -453,6 +458,25 @@ function renderDynamicMount() {
              })
              .join("")}
 
+           <div class="vf-growth-strip">
+             <div class="vf-growth-row">
+               <div class="vf-next-pills">
+                 <span style="font-size:11.5px;font-weight:800;color:var(--vf-ink-faint);">${isKo ? "다음 추천 작업:" : "Next step:"}</span>
+                 ${nextStepTools
+                   .map(
+                     (nt) =>
+                       `<a class="vf-next-pill" href="${localeHref(state.locale, nt.slug)}">${nt.icon} ${esc(isKo ? nt.nameKo : nt.nameEn)}</a>`
+                   )
+                   .join("")}
+               </div>
+               <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                 <button type="button" class="vf-share-btn" id="vf-copy-share-btn">🔗 ${isKo ? "공유 링크 복사" : "Share Tool"}</button>
+                 <button type="button" class="vf-share-btn" id="vf-copy-badge-btn">🏷️ ${isKo ? "보안 배지(MD)" : "Zero-Upload Badge"}</button>
+               </div>
+             </div>
+             <div id="vf-share-feedback" style="font-size:11.5px;color:var(--vf-emerald);display:none;"></div>
+           </div>
+
            ${
              showPartner
                ? `<div class="vf-partner-card">
@@ -461,7 +485,7 @@ function renderDynamicMount() {
                       <h4>${esc(isKo ? partner.titleKo : partner.titleEn)}</h4>
                       <p>${esc(isKo ? partner.descKo : partner.descEn)}</p>
                     </div>
-                    <a class="vf-partner-cta" href="${esc(partner.href)}" data-partner-cta="${esc(tool.affiliateVertical || "pdf")}">
+                    <a class="vf-partner-cta" href="${esc(partner.href)}" ${partnerIsExternal ? 'target="_blank" rel="noopener"' : ""} data-partner-cta="${esc(tool.affiliateVertical || "pdf")}">
                       ${esc(isKo ? partner.ctaKo : partner.ctaEn)}
                     </a>
                   </div>`
@@ -528,6 +552,39 @@ function renderDynamicMount() {
       }
     });
   });
+
+  const shareFb = document.getElementById("vf-share-feedback");
+  const showShareMsg = (msg) => {
+    if (!shareFb) return;
+    shareFb.textContent = msg;
+    shareFb.style.display = "block";
+    setTimeout(() => {
+      shareFb.style.display = "none";
+    }, 3000);
+  };
+  document.getElementById("vf-copy-share-btn")?.addEventListener("click", async () => {
+    const shareUrl = `${window.location.origin}${window.location.pathname}`;
+    const txt = isKo
+      ? `🔒 서버 전송 0바이트 무료 파일도구 VaultFile (${tool.nameKo}): ${shareUrl}`
+      : `🔒 Processed locally with 0 bytes uploaded via VaultFile (${tool.nameEn}): ${shareUrl}`;
+    try {
+      await navigator.clipboard.writeText(txt);
+      trackEvent("viral_share_copy", { tool_slug: tool.slug, type: "link" });
+      showShareMsg(isKo ? "✅ 공유 문구와 링크가 복사되었습니다!" : "✅ Share text & URL copied to clipboard!");
+    } catch {
+      showShareMsg(shareUrl);
+    }
+  });
+  document.getElementById("vf-copy-badge-btn")?.addEventListener("click", async () => {
+    const md = `[![Zero-Upload VaultFile 48 Tools](https://img.shields.io/badge/Zero--Upload-VaultFile_48_Tools-10b981)](https://ddukkit.com/files/)`;
+    try {
+      await navigator.clipboard.writeText(md);
+      trackEvent("viral_share_copy", { tool_slug: tool.slug, type: "md_badge" });
+      showShareMsg(isKo ? "✅ GitHub·블로그용 마크다운 배지가 복사되었습니다!" : "✅ Markdown backlink badge copied for GitHub / Notion / Blogs!");
+    } catch {
+      showShareMsg(md);
+    }
+  });
 }
 
 /** Client-side search & category filter on the Catalog Home page */
@@ -592,15 +649,120 @@ function renderFullPageClientSwitch() {
   runCurrentConversion();
 }
 
-/** VaultFile Pro Pass Modal (Revenue Engine #2 — Stripe/LemonSqueezy Ready + Offline License Key Unlock) */
+const PRO_MODAL_COPY = {
+  en: {
+    h2: "Unlock 500-File Bulk Pipelines & Ad-Free Studio",
+    sub: "All 48 zero-upload tools stay free forever (up to 25 files/batch). Upgrade once for 500-file bulk automation, saved recipes, and an ad-free studio.",
+    monthlyBtn: "Start Monthly ($5)",
+    lifetimeBtn: "Get Lifetime ($29)",
+    keyLabel: "Already have a License Key?",
+    activate: "Activate",
+    reset: "Reset",
+    studioHeading: "⚡ Ready-to-Buy SummonPet × DDUkkit Studio Apps (Live Now)",
+  },
+  ko: {
+    h2: "500개 대량 자동화 & 무광고 프로 워크벤치",
+    sub: "기본 48종 무업로드 로컬 도구는 가입 없이 평생 무료(배치 25개)입니다. 대량 작업·팀 업무를 위해 500개 일괄 파이프라인과 무광고 모드를 잠금 해제하세요.",
+    monthlyBtn: "월간 패스 ($5)",
+    lifetimeBtn: "평생 패스 구매 ($29)",
+    keyLabel: "보유한 프로 라이선스 키 등록",
+    activate: "인증",
+    reset: "해제",
+    studioHeading: "⚡ 지금 바로 구매·다운로드 가능한 뚝딱 스튜디오 유료 앱",
+  },
+  ja: {
+    h2: "500件一括処理＆広告なしプロ版ワークベンチ",
+    sub: "全48種のローカルツールは登録不要で永久無料（1回25件まで）。500件一括パイプラインと広告非表示を買い切りで解除できます。",
+    monthlyBtn: "月額パス ($5)",
+    lifetimeBtn: "買い切り永久パス ($29)",
+    keyLabel: "ライセンスキーをお持ちの方",
+    activate: "認証",
+    reset: "解除",
+    studioHeading: "⚡ 今すぐ購入できる DDUkkit スタジオ製品",
+  },
+  "zh-tw": {
+    h2: "解鎖 500 檔批次流程與無廣告專業版",
+    sub: "全部 48 款免上傳本機工具永久免費（單次 25 檔）。一次買斷即可解鎖 500 檔批次自動化與純淨無廣告介面。",
+    monthlyBtn: "月付方案 ($5)",
+    lifetimeBtn: "終身買斷 ($29)",
+    keyLabel: "已有專業版授權金鑰？",
+    activate: "啟用",
+    reset: "重設",
+    studioHeading: "⚡ 立即購買 DDUkkit 工作室正式上架產品",
+  },
+  de: {
+    h2: "500-Dateien-Stapelverarbeitung & Werbefreies Studio",
+    sub: "Alle 48 lokalen DSGVO-Tools bleiben dauerhaft kostenlos (bis 25 Dateien/Stapel). Einmalig upgraden für 500 Dateien & werbefreies Arbeiten.",
+    monthlyBtn: "Monatlich ($5)",
+    lifetimeBtn: "Lifetime-Pass ($29)",
+    keyLabel: "Lizenzschlüssel bereits vorhanden?",
+    activate: "Aktivieren",
+    reset: "Zurücksetzen",
+    studioHeading: "⚡ Sofort verfügbare DDUkkit Studio Pro-Apps",
+  },
+  fr: {
+    h2: "Débloquez 500 fichiers par lot et le mode sans publicité",
+    sub: "Les 48 outils locaux RGPD restent gratuits à vie (25 fichiers/lot). Passez au pass à vie pour 500 fichiers par lot et zéro pub.",
+    monthlyBtn: "Mensuel ($5)",
+    lifetimeBtn: "Pass à vie ($29)",
+    keyLabel: "Vous avez déjà une clé de licence ?",
+    activate: "Activer",
+    reset: "Réinitialiser",
+    studioHeading: "⚡ Applications payantes DDUkkit Studio déjà en ligne",
+  },
+  it: {
+    h2: "Sblocca 500 file in blocco e modalità senza pubblicità",
+    sub: "Tutti i 48 strumenti locali restano gratuiti per sempre (25 file/lotto). Passa a Pro per lotti da 500 file senza pubblicità.",
+    monthlyBtn: "Mensile ($5)",
+    lifetimeBtn: "Pass a Vita ($29)",
+    keyLabel: "Hai già una chiave di licenza?",
+    activate: "Attiva",
+    reset: "Reimposta",
+    studioHeading: "⚡ App ufficiali DDUkkit Studio disponibili subito",
+  },
+  pl: {
+    h2: "Odblokuj partie 500 plików i tryb bez reklam",
+    sub: "Wszystkie 48 lokalnych narzędzi RODO jest darmowych na zawsze (do 25 plików). Wykup raz i przetwarzaj 500 plików bez reklam.",
+    monthlyBtn: "Miesięczny ($5)",
+    lifetimeBtn: "Licencja Dożywotnia ($29)",
+    keyLabel: "Masz już klucz licencyjny?",
+    activate: "Aktywuj",
+    reset: "Resetuj",
+    studioHeading: "⚡ Oficjalne płatne aplikacje DDUkkit Studio",
+  },
+  es: {
+    h2: "Desbloquea lotes de 500 archivos y estudio sin anuncios",
+    sub: "Las 48 herramientas locales son gratis para siempre (hasta 25 archivos). Actualiza una vez para 500 archivos por lote sin anuncios.",
+    monthlyBtn: "Mensual ($5)",
+    lifetimeBtn: "Pase Vitalicio ($29)",
+    keyLabel: "¿Ya tienes una clave de licencia?",
+    activate: "Activar",
+    reset: "Restablecer",
+    studioHeading: "⚡ Apps oficiales de DDUkkit Studio disponibles hoy",
+  },
+  pt: {
+    h2: "Desbloqueie lotes de 500 arquivos e modo sem anúncios",
+    sub: "Todas as 48 ferramentas locais são grátis para sempre (até 25 arquivos). Pague uma vez para 500 arquivos por lote sem anúncios.",
+    monthlyBtn: "Mensal ($5)",
+    lifetimeBtn: "Passe Vitalício ($29)",
+    keyLabel: "Já possui uma chave de licença?",
+    activate: "Ativar",
+    reset: "Redefinir",
+    studioHeading: "⚡ Apps oficiais do DDUkkit Studio disponíveis agora",
+  },
+};
+
+/** VaultFile Pro Pass Modal (Revenue Engine #2 — 10-Locale + Gumroad/Stripe + Live Studio Products) */
 function openProModal() {
-  trackEvent("pro_modal_open", { active_tool: state.activeSlug || "home" });
+  trackEvent("pro_modal_open", { active_tool: state.activeSlug || "home", locale: state.locale });
   const existing = document.getElementById("vf-pro-modal");
   if (existing) existing.remove();
 
   const pro = getProStatus();
   const isKo = state.locale === "ko";
+  const copy = PRO_MODAL_COPY[state.locale] || PRO_MODAL_COPY.en;
   const { monthlyUsd, lifetimeUsd, checkoutUrlMonthly, checkoutUrlLifetime } = MONETIZE_CONFIG.pricing;
+  const studioApps = MONETIZE_CONFIG.studioProducts || [];
 
   const modal = document.createElement("div");
   modal.id = "vf-pro-modal";
@@ -608,19 +770,11 @@ function openProModal() {
   modal.innerHTML = `
     <div class="vf-modal" role="dialog" aria-modal="true" aria-labelledby="vf-pro-title">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span class="vf-card-badge">⚡ VAULTFILE PRO WORKBENCH</span>
+        <span class="vf-card-badge">⚡ VAULTFILE PRO WORKBENCH · 48 TOOLS</span>
         <button type="button" class="vf-icon-btn" id="vf-close-pro" aria-label="Close">✕</button>
       </div>
-      <h2 id="vf-pro-title" style="margin-top:10px;">
-        ${isKo ? "대량 자동화 & 무광고 프로 워크벤치" : "Unlock 500-File Bulk Pipelines & Ad-Free Mode"}
-      </h2>
-      <p style="margin:0;font-size:13.5px;color:var(--vf-ink-soft);">
-        ${
-          isKo
-            ? "기본 36종 로컬 도구는 가입 없이 평생 무료(배치 25개)입니다. 에이전시·쇼핑몰·팀 대량 작업을 위해 500개 일괄 파이프라인과 무광고 모드를 잠금 해제하세요."
-            : "All 36 zero-upload tools stay free forever (up to 25 files/batch). Upgrade once for 500-file bulk automation, saved recipes, and a clean ad-free studio."
-        }
-      </p>
+      <h2 id="vf-pro-title" style="margin-top:10px;">${esc(copy.h2)}</h2>
+      <p style="margin:0;font-size:13.5px;color:var(--vf-ink-soft);">${esc(copy.sub)}</p>
 
       <div class="vf-pricing-cards">
         <div class="vf-tier-box">
@@ -628,7 +782,7 @@ function openProModal() {
           <div class="vf-price-big">$${monthlyUsd}<span style="font-size:13px;font-weight:600;">/mo</span></div>
           <div style="font-size:12px;color:var(--vf-ink-soft);margin-bottom:12px;">500 files/batch · Ad-free · Priority formats</div>
           <button type="button" class="vf-secondary-btn" style="width:100%;" data-checkout="monthly">
-            ${isKo ? "월간 패스 시작" : "Start Monthly"}
+            ${esc(copy.monthlyBtn)}
           </button>
         </div>
         <div class="vf-tier-box is-featured">
@@ -636,23 +790,42 @@ function openProModal() {
           <div class="vf-price-big">$${lifetimeUsd}<span style="font-size:13px;font-weight:600;"> once</span></div>
           <div style="font-size:12px;color:var(--vf-ink-soft);margin-bottom:12px;">Pay once, own forever · Offline License Key</div>
           <button type="button" class="vf-primary-btn" style="width:100%;padding:9px 12px;" data-checkout="lifetime">
-            ${isKo ? "평생 패스 구매 ($29)" : "Get Lifetime ($29)"}
+            ${esc(copy.lifetimeBtn)}
           </button>
         </div>
       </div>
 
       <div style="padding-top:12px;border-top:1px solid var(--vf-border);">
         <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px;">
-          ${pro.active ? `✅ Active License: ${esc(pro.key)}` : isKo ? "보유한 프로 라이선스 키 등록" : "Already have a License Key?"}
+          ${pro.active ? `✅ Active License: ${esc(pro.key)}` : esc(copy.keyLabel)}
         </label>
         <div style="display:flex;gap:8px;">
           <input type="text" id="vf-license-input" placeholder="VFPRO-XXXX-XXXX-XXXX"
             style="flex:1;padding:9px 11px;border-radius:9px;border:1px solid var(--vf-border-strong);background:var(--vf-bg);color:var(--vf-ink);font-family:var(--vf-mono);" />
-          <button type="button" class="vf-dl-btn" id="vf-activate-key-btn">${isKo ? "인증" : "Activate"}</button>
-          ${pro.active ? `<button type="button" class="vf-secondary-btn" id="vf-deactivate-key-btn">${isKo ? "해제" : "Reset"}</button>` : ""}
+          <button type="button" class="vf-dl-btn" id="vf-activate-key-btn">${esc(copy.activate)}</button>
+          ${pro.active ? `<button type="button" class="vf-secondary-btn" id="vf-deactivate-key-btn">${esc(copy.reset)}</button>` : ""}
         </div>
         <div id="vf-key-feedback" style="font-size:12px;margin-top:6px;color:var(--vf-ink-faint);"></div>
       </div>
+
+      ${
+        !isTossEnvironment() && studioApps.length
+          ? `<div class="vf-studio-bundle">
+               <div style="font-size:11.5px;font-weight:800;color:var(--vf-ink-faint);">${esc(copy.studioHeading)}</div>
+               <div class="vf-studio-grid">
+                 ${studioApps
+                   .map(
+                     (sp) => `<a class="vf-studio-mini" href="${esc(sp.href)}" target="_blank" rel="noopener">
+                       <div style="font-size:10px;font-weight:800;color:var(--vf-emerald);">${esc(sp.badge)}</div>
+                       <div style="font-weight:800;margin-top:2px;">${esc(isKo ? sp.nameKo : sp.nameEn)}</div>
+                       <div style="color:var(--vf-ink-faint);font-size:11px;margin-top:2px;">${esc(sp.price)} ↗</div>
+                     </a>`
+                   )
+                   .join("")}
+               </div>
+             </div>`
+          : ""
+      }
     </div>
   `;
   document.body.appendChild(modal);

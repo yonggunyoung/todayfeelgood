@@ -10,6 +10,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LOCALES, TOOLS } from "../../static-apps/files/js/catalog.js";
+import { COMPETITORS } from "../../static-apps/files/js/comparisons-data.js";
 import { EDITORIAL_GUIDES } from "../../static-apps/files/js/guides-data.js";
 import { verifyLicenseChecksum } from "../../static-apps/files/js/monetize-config.js";
 import { parsePageRanges } from "../../static-apps/files/js/engines/pdf-studio.js";
@@ -78,6 +79,26 @@ for (const lc of localeKeys) {
     assert.ok(toolLd, `Tool ${t.slug} (${lc}) missing JSON-LD`);
     const blocks = JSON.parse(toolLd[1]);
     assert.equal(blocks.length, 4, `Tool ${t.slug} must have 4 JSON-LD schemas (WebApplication, HowTo, FAQPage, BreadcrumbList)`);
+    checkedPages++;
+  }
+
+  // Verify 7 Competitor Comparison ("VS") pages per locale (1 index + 6 competitors = 70 total)
+  const vsIndexFile = prefix ? resolve(filesRoot, prefix, "vs", "index.html") : resolve(filesRoot, "vs", "index.html");
+  assert.equal(existsSync(vsIndexFile), true, `Missing vs index HTML: ${vsIndexFile}`);
+  const vsIndexHtml = readFileSync(vsIndexFile, "utf8");
+  assert.equal((vsIndexHtml.match(/rel="alternate" hreflang="/g) || []).length, 11, `VS index ${lc} must have 11 hreflang alternates`);
+  checkedPages++;
+
+  for (const comp of COMPETITORS) {
+    const vsFile = prefix
+      ? resolve(filesRoot, prefix, "vs", comp.slug, "index.html")
+      : resolve(filesRoot, "vs", comp.slug, "index.html");
+    assert.equal(existsSync(vsFile), true, `Missing vs page HTML: ${vsFile}`);
+    const vsHtml = readFileSync(vsFile, "utf8");
+    assert.ok(vsHtml.includes('google-adsense-account" content="ca-pub-9828999554814217"'), `VS ${comp.slug} (${lc}) missing AdSense meta`);
+    const vsLd = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(vsHtml);
+    assert.ok(vsLd, `VS ${comp.slug} (${lc}) missing JSON-LD`);
+    assert.equal(JSON.parse(vsLd[1]).length, 3, `VS ${comp.slug} (${lc}) must have 3 JSON-LD blocks (WebPage, FAQPage, BreadcrumbList)`);
     checkedPages++;
   }
 }

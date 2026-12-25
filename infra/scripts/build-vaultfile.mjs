@@ -16,6 +16,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { deflateSync } from "node:zlib";
 import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "../../static-apps/files/js/catalog.js";
+import { COMPETITORS, VS_INDEX_LOCALE, localizeComparison } from "../../static-apps/files/js/comparisons-data.js";
 import { EDITORIAL_GUIDES } from "../../static-apps/files/js/guides-data.js";
 import { MONETIZE_CONFIG } from "../../static-apps/files/js/monetize-config.js";
 
@@ -85,10 +86,13 @@ function renderSharedFooter(loc) {
   const privacyHref = loc.code === "ko" ? "/privacy" : "/en/privacy";
   const termsHref = loc.code === "ko" ? "/terms" : "/en/terms";
   const guidesHref = loc.code === "ko" ? `${APP_BASE}/ko/guides/` : `${APP_BASE}/guides/`;
+  const vsHref = pagePath(loc.code, "vs");
+  const vsLabel = (VS_INDEX_LOCALE[loc.code] || VS_INDEX_LOCALE.en).navLabel;
   return `  <footer class="vf-footer">
     <div>© 2026 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (${TOOLS.length} Tools).</div>
     <div class="vf-footer-links">
       <a href="${pagePath(loc.code)}">${esc(loc.allTools)}</a>
+      <a href="${vsHref}">${esc(vsLabel)}</a>
       <a href="${guidesHref}">${loc.code === "ko" ? "실전 가이드" : "Guides"}</a>
       <a href="${APP_BASE}/global-hub/">Global Hub</a>
       <a href="${APP_BASE}/mcp/">AI MCP Server</a>
@@ -247,6 +251,15 @@ ${renderSharedNav(loc, rel)}
 
     <main>
 ${categorySections}
+
+      <section class="vf-vs-banner" aria-label="Competitor Comparisons">
+        <div>
+          <span class="vf-card-badge">⚖️ ${esc((VS_INDEX_LOCALE[localeCode] || VS_INDEX_LOCALE.en).navLabel)}</span>
+          <h2 style="margin:6px 0 4px;font-size:18px;">${esc((VS_INDEX_LOCALE[localeCode] || VS_INDEX_LOCALE.en).h1)}</h2>
+          <p style="margin:0;font-size:13.5px;color:var(--vf-ink-soft);">${COMPETITORS.map((c) => `<a href="${pagePath(localeCode, `vs/${c.slug}`)}" style="color:var(--vf-indigo);font-weight:700;margin-right:10px;">vs ${esc(c.name)}</a>`).join("")}</p>
+        </div>
+        <a class="vf-secondary-btn" href="${pagePath(localeCode, "vs")}">${esc((VS_INDEX_LOCALE[localeCode] || VS_INDEX_LOCALE.en).vsLabel)}</a>
+      </section>
     </main>
 
 ${renderSharedFooter(loc)}
@@ -756,6 +769,10 @@ ${xDef}
   for (const tool of TOOLS) {
     pushLocalizedSet(tool.slug, tool.featured ? "0.9" : "0.85");
   }
+  pushLocalizedSet("vs", "0.85");
+  for (const comp of COMPETITORS) {
+    pushLocalizedSet(`vs/${comp.slug}`, "0.9");
+  }
   entries.push(`  <url>
     <loc>${SITE_ORIGIN}${APP_BASE}/guides/</loc>
     <lastmod>${nowIso}</lastmod>
@@ -832,6 +849,9 @@ function buildLlmsTxt() {
     ``,
     `## Practical Zero-Upload Guides (${EDITORIAL_GUIDES.length} Articles)`,
     ...EDITORIAL_GUIDES.map((g) => `- [${g.titleEn}](${SITE_ORIGIN}${APP_BASE}/guides/${g.slug}/): ${g.descEn}`),
+    ``,
+    `## Side-by-Side Zero-Upload Competitor Comparisons (${COMPETITORS.length} × 10 Languages)`,
+    ...COMPETITORS.map((c) => `- [VaultFile vs ${c.name}](${pageUrl("en", `vs/${c.slug}`)}): ${c.verdictEn}`),
     ``,
     `## Complete Tool Directory (${TOOLS.length} Tools)`,
     ...TOOLS.map((t) => `- [${t.nameEn}](${pageUrl("en", t.slug)}): ${t.descEn}`),
@@ -986,6 +1006,17 @@ function buildAtomFeedXml(langCode) {
     <author><name>VaultFile by ddukkit</name></author>
     <summary>${esc(langCode === "ko" ? g.descKo : g.descEn)}</summary>
   </entry>`),
+    ...COMPETITORS.slice(0, 4).map((c) => {
+      const lcComp = localizeComparison(c, langCode);
+      return `  <entry>
+    <id>tag:ddukkit.com,2026:vs:${langCode}:${c.slug}</id>
+    <title>${esc(lcComp.title)}</title>
+    <link rel="alternate" href="${pageUrl(langCode, `vs/${c.slug}`)}" />
+    <updated>${nowIso}</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>${esc(lcComp.desc)}</summary>
+  </entry>`;
+    }),
   ];
 
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -999,6 +1030,249 @@ function buildAtomFeedXml(langCode) {
   <updated>${nowIso}</updated>
 ${entries.join("\n")}
 </feed>\n`;
+}
+
+function renderVsIndexPage(localeCode) {
+  const loc = LOCALES[localeCode];
+  const idx = VS_INDEX_LOCALE[localeCode] || VS_INDEX_LOCALE.en;
+  const rel = localeCode === "en" ? ".." : "../..";
+  const canonical = pageUrl(localeCode, "vs");
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: idx.title,
+      url: canonical,
+      inLanguage: loc.hreflang,
+      description: idx.desc,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "ddukkit", item: SITE_ORIGIN },
+        { "@type": "ListItem", position: 2, name: "VaultFile", item: pageUrl(localeCode) },
+        { "@type": "ListItem", position: 3, name: idx.navLabel, item: canonical },
+      ],
+    },
+  ];
+  return `<!DOCTYPE html>
+<html lang="${loc.hreflang}" data-vf-locale="${loc.code}" data-vf-tool="" data-vf-subpath="vs" data-vf-root="${APP_BASE}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${esc(idx.title)} | VaultFile</title>
+  <meta name="description" content="${esc(idx.desc)}" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="canonical" href="${canonical}" />
+${buildHreflangTags("vs")}
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="${esc(idx.title)}" />
+  <meta property="og:description" content="${esc(idx.desc)}" />
+  <meta property="og:url" content="${canonical}" />
+  <meta property="og:image" content="${SITE_ORIGIN}${APP_BASE}/og.png" />
+  <link rel="icon" href="${rel}/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="${rel}/css/styles.css" />
+  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+${renderGaScript()}
+</head>
+<body>
+  <div class="vf-ambient" aria-hidden="true"></div>
+  <div class="vf-container">
+${renderSharedNav(loc, rel)}
+    <main class="vf-workbench">
+      <section class="vf-hero" style="padding-bottom:24px;">
+        <div class="vf-hero-badge">⚖️ ${esc(idx.badge)}</div>
+        <h1>${esc(idx.h1)}</h1>
+        <p>${esc(idx.sub)}</p>
+      </section>
+      <section class="vf-grid">
+        ${COMPETITORS.map((comp) => {
+          const c = localizeComparison(comp, localeCode);
+          return `<a class="vf-card" href="${pagePath(localeCode, `vs/${comp.slug}`)}">
+          <div>
+            <div class="vf-card-top">
+              <span class="vf-card-icon">${comp.icon}</span>
+              <span class="vf-card-badge">VS ${esc(comp.name.toUpperCase())}</span>
+            </div>
+            <h3>VaultFile vs ${esc(comp.name)}</h3>
+            <p>${esc(c.painPoint)}</p>
+            <div style="margin-top:10px;font-size:13px;font-weight:700;color:var(--vf-indigo);">${esc(idx.vsLabel)}</div>
+          </div>
+        </a>`;
+        }).join("\n        ")}
+      </section>
+    </main>
+${renderSharedFooter(loc)}
+  </div>
+  <script type="module" src="${rel}/js/app.js"></script>
+</body>
+</html>`;
+}
+
+function renderVsCompetitorPage(localeCode, comp) {
+  const loc = LOCALES[localeCode];
+  const isKo = localeCode === "ko";
+  const c = localizeComparison(comp, localeCode);
+  const rel = localeCode === "en" ? "../.." : "../../..";
+  const slugPath = `vs/${comp.slug}`;
+  const canonical = pageUrl(localeCode, slugPath);
+  const replacementTools = comp.tools
+    .map((s) => TOOLS.find((t) => t.slug === s))
+    .filter(Boolean);
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: c.title,
+      url: canonical,
+      inLanguage: loc.hreflang,
+      description: c.desc,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: c.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "ddukkit", item: SITE_ORIGIN },
+        { "@type": "ListItem", position: 2, name: "VaultFile", item: pageUrl(localeCode) },
+        { "@type": "ListItem", position: 3, name: c.idx.navLabel, item: pageUrl(localeCode, "vs") },
+        { "@type": "ListItem", position: 4, name: `VaultFile vs ${comp.name}`, item: canonical },
+      ],
+    },
+  ];
+
+  return `<!DOCTYPE html>
+<html lang="${loc.hreflang}" data-vf-locale="${loc.code}" data-vf-tool="" data-vf-subpath="${slugPath}" data-vf-root="${APP_BASE}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${esc(c.title)} | VaultFile</title>
+  <meta name="description" content="${esc(c.desc)}" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="canonical" href="${canonical}" />
+${buildHreflangTags(slugPath)}
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="${esc(c.title)}" />
+  <meta property="og:description" content="${esc(c.desc)}" />
+  <meta property="og:url" content="${canonical}" />
+  <meta property="og:image" content="${SITE_ORIGIN}${APP_BASE}/og.png" />
+  <link rel="icon" href="${rel}/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="${rel}/css/styles.css" />
+  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+${renderGaScript()}
+</head>
+<body>
+  <div class="vf-ambient" aria-hidden="true"></div>
+  <div class="vf-container">
+${renderSharedNav(loc, rel)}
+    <main class="vf-workbench">
+      <div class="vf-breadcrumb">
+        <div>
+          <a href="${pagePath(localeCode)}">VaultFile</a>
+          <span> / </span>
+          <a href="${pagePath(localeCode, "vs")}">${esc(c.idx.navLabel)}</a>
+          <span> / </span>
+          <strong>VaultFile vs ${esc(comp.name)}</strong>
+        </div>
+        <span>🔒 0 Bytes Uploaded · Verified</span>
+      </div>
+
+      <article class="vf-tool-shell">
+        <span class="vf-card-badge">⚖️ ${esc(comp.icon)} ${esc(comp.category.toUpperCase())}</span>
+        <h1 style="margin:10px 0 8px;">${esc(c.h1)}</h1>
+        <p style="color:var(--vf-ink-soft);margin:0;">${esc(c.desc)}</p>
+
+        <div class="vf-vs-table-wrap">
+          <table class="vf-vs-table">
+            <thead>
+              <tr>
+                <th>${esc(c.idx.tableHeaders[0])}</th>
+                <th>🛡️ ${esc(c.idx.tableHeaders[1])}</th>
+                <th>${esc(comp.name)}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${c.rows
+                .map(
+                  (r) => `<tr>
+                <td><strong>${esc(r.label)}</strong></td>
+                <td class="is-vf">✅ ${esc(r.vf)}</td>
+                <td>${esc(r.comp)}</td>
+              </tr>`
+                )
+                .join("\n              ")}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="vf-vs-verdict">
+          <strong>🏆 Verdict:</strong> ${esc(c.verdict)}
+        </div>
+      </article>
+
+      <section class="vf-section-block" style="margin-top:28px;">
+        <div class="vf-section-head">
+          <h2>🚀 ${esc(c.idx.tryToolsLabel)}</h2>
+          <a href="${pagePath(localeCode)}" style="font-size:13px;font-weight:700;color:var(--vf-indigo);">${esc(loc.allTools)} →</a>
+        </div>
+        <div class="vf-grid">
+          ${replacementTools
+            .map(
+              (rt) => `<a class="vf-card" href="${pagePath(localeCode, rt.slug)}">
+            <div>
+              <div class="vf-card-top">
+                <span class="vf-card-icon">${rt.icon}</span>
+                ${rt.badge ? `<span class="vf-card-badge">${esc(rt.badge)}</span>` : ""}
+              </div>
+              <h3>${esc(isKo ? rt.nameKo : rt.nameEn)}</h3>
+              <p>${esc(isKo ? rt.descKo : rt.descEn)}</p>
+            </div>
+          </a>`
+            )
+            .join("\n          ")}
+        </div>
+      </section>
+
+      <div class="vf-seo-grid">
+        <article class="vf-info-card">
+          <h2>❓ ${esc(c.idx.faqHeading)}</h2>
+          ${c.faqs
+            .map(
+              (f, idx) => `<details class="vf-faq-item" ${idx === 0 ? "open" : ""}>
+            <summary>${esc(f.q)}</summary>
+            <p>${esc(f.a)}</p>
+          </details>`
+            )
+            .join("\n          ")}
+        </article>
+        <article class="vf-info-card">
+          <h2>⚖️ ${esc(c.idx.navLabel)}</h2>
+          <ul class="vf-steps-list">
+            ${COMPETITORS.filter((other) => other.slug !== comp.slug)
+              .map(
+                (other) =>
+                  `<li><a href="${pagePath(localeCode, `vs/${other.slug}`)}" style="color:var(--vf-indigo);font-weight:700;">VaultFile vs ${esc(other.name)} →</a></li>`
+              )
+              .join("\n            ")}
+          </ul>
+        </article>
+      </div>
+    </main>
+${renderSharedFooter(loc)}
+  </div>
+  <script type="module" src="${rel}/js/app.js"></script>
+</body>
+</html>`;
 }
 
 function renderGlobalHubPage() {
@@ -1054,7 +1328,7 @@ function renderGlobalHubPage() {
 ${renderSharedNav(loc, "..")}
   <main class="vf-shell">
     <section class="vf-hero">
-      <div class="vf-badge">🌍 10 LANGUAGES · 519 SSG PAGES · PRESS &amp; REVIEWER KIT</div>
+      <div class="vf-badge">🌍 10 LANGUAGES · 589 SSG PAGES · PRESS &amp; REVIEWER KIT</div>
       <h1>VaultFile Global Hub &amp; Reviewer Press Kit</h1>
       <p>48 browser-local file tools where <strong>0 bytes ever leave the user's device</strong> — verifiable in Chrome DevTools Offline Mode. Explore all 10 native language editions, Atom/WebSub feeds, and reviewer assets below.</p>
     </section>
@@ -1109,7 +1383,7 @@ function buildAll() {
   const manifest = {
     name: "VaultFile — Zero-Upload File Studio",
     short_name: "VaultFile",
-    description: "36 private browser-based PDF, Image, EXIF, Audio, GIF & Data tools that never upload your files.",
+    description: "48 private browser-based PDF, Image, EXIF, Audio, GIF & Data tools that never upload your files.",
     start_url: "/files/",
     scope: "/files/",
     display: "standalone",
@@ -1123,7 +1397,7 @@ function buildAll() {
   };
   writeFileEnsureDir(resolve(outRoot, "manifest.webmanifest"), JSON.stringify(manifest, null, 2) + "\n");
 
-  // 2. Generate 6 Localized Catalog Hubs + 216 Tool Pages
+  // 2. Generate 10 Localized Catalog Hubs + 480 Tool Pages + 70 Competitor Comparison ("VS") Pages
   let htmlCount = 0;
   for (const lc of LOCALE_KEYS) {
     const locPrefix = LOCALES[lc].prefix.replace(/^\//, ""); // "" or "ko", "ja"...
@@ -1134,6 +1408,13 @@ function buildAll() {
 
     for (const tool of TOOLS) {
       writeFileEnsureDir(resolve(baseDir, tool.slug, "index.html"), renderToolPage(lc, tool));
+      htmlCount++;
+    }
+
+    writeFileEnsureDir(resolve(baseDir, "vs", "index.html"), renderVsIndexPage(lc));
+    htmlCount++;
+    for (const comp of COMPETITORS) {
+      writeFileEnsureDir(resolve(baseDir, "vs", comp.slug, "index.html"), renderVsCompetitorPage(lc, comp));
       htmlCount++;
     }
   }

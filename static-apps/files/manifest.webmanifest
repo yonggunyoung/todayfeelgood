@@ -1,7 +1,7 @@
 {
   "name": "VaultFile — Zero-Upload File Studio",
   "short_name": "VaultFile",
-  "description": "36 private browser-based PDF, Image, EXIF, Audio, GIF & Data tools that never upload your files.",
+  "description": "48 private browser-based PDF, Image, EXIF, Audio, GIF & Data tools that never upload your files.",
   "start_url": "/files/",
   "scope": "/files/",
   "display": "standalone",

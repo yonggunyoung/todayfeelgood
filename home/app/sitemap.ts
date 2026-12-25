@@ -195,6 +195,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "vcard-contact-qr",
       "html-svg-og-card-maker",
       "unit-batch-file-renamer",
+      "vs",
+      "vs/ilovepdf",
+      "vs/smallpdf",
+      "vs/adobe-acrobat",
+      "vs/ezpzfile",
+      "vs/tinypng",
+      "vs/cloudconvert",
     ].flatMap((slug) => {
       const s = slug ? `${slug}/` : "";
       const langs = {

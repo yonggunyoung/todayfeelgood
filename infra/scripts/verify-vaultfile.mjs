@@ -5,10 +5,12 @@
  */
 
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LOCALES, TOOLS } from "../../static-apps/files/js/catalog.js";
+import { EDITORIAL_GUIDES } from "../../static-apps/files/js/guides-data.js";
 import { verifyLicenseChecksum } from "../../static-apps/files/js/monetize-config.js";
 import { parsePageRanges } from "../../static-apps/files/js/engines/pdf-studio.js";
 
@@ -41,8 +43,9 @@ assert.deepEqual(parsePageRanges("4-2", 6), [1, 2, 3], "Reversed range clamped/m
 assert.deepEqual(parsePageRanges("", 4), [0, 1, 2, 3], "None/empty range defaults to all pages");
 assert.deepEqual(parsePageRanges("999, -5, abc", 3), [0, 1, 2], "Tampered/out-of-bounds input falls back safely");
 
-// 3. SSG SEO Parity Audit across all 223 HTML pages
-assert.equal(TOOLS.length, 36, "Expected exactly 36 tools in catalog");
+// 3. SSG SEO Parity Audit across all 322 HTML pages (48 tools x 6 locales + 6 hubs + 26 guides + mcp + licenses)
+assert.equal(TOOLS.length, 48, "Expected exactly 48 tools in catalog");
+assert.equal(EDITORIAL_GUIDES.length, 12, "Expected 12 bilingual editorial SEO guides");
 const localeKeys = Object.keys(LOCALES);
 assert.equal(localeKeys.length, 6, "Expected 6 global locales");
 
@@ -52,6 +55,7 @@ for (const lc of localeKeys) {
   const hubFile = prefix ? resolve(filesRoot, prefix, "index.html") : resolve(filesRoot, "index.html");
   assert.equal(existsSync(hubFile), true, `Missing hub HTML: ${hubFile}`);
   const hubHtml = readFileSync(hubFile, "utf8");
+  assert.ok(hubHtml.includes('google-adsense-account" content="ca-pub-9828999554814217"'), `Hub ${lc} missing AdSense meta`);
 
   // Verify 7 hreflang links (6 locales + x-default)
   const hreflangMatches = hubHtml.match(/rel="alternate" hreflang="/g) || [];
@@ -78,7 +82,36 @@ for (const lc of localeKeys) {
   }
 }
 
-// 4. Verify PNG signatures, sitemap.xml, llms.txt, and nginx generated routing
+// 4. Verify Editorial SEO Guides (26 pages), MCP page, and live stdio MCP Server handshake
+for (const extra of ["guides/index.html", "ko/guides/index.html", "mcp/index.html", "licenses/index.html"]) {
+  assert.equal(existsSync(resolve(filesRoot, extra)), true, `Missing page: ${extra}`);
+  checkedPages++;
+}
+for (const g of EDITORIAL_GUIDES) {
+  for (const p of [`guides/${g.slug}/index.html`, `ko/guides/${g.slug}/index.html`]) {
+    assert.equal(existsSync(resolve(filesRoot, p)), true, `Missing guide page: ${p}`);
+    checkedPages++;
+  }
+}
+
+const mcpOut = execFileSync(process.execPath, [resolve(repoRoot, "packages", "vaultfile-mcp", "index.mjs")], {
+  input:
+    JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }) +
+    "\n" +
+    JSON.stringify({
+      jsonrpc: "2.0",
+      id: 2,
+      method: "tools/call",
+      params: { name: "redact_pii", arguments: { text: "Email test@acme.io SSN 123-45-6789" } },
+    }) +
+    "\n",
+  encoding: "utf8",
+});
+const mcpLines = mcpOut.trim().split(/\r?\n/).map((l) => JSON.parse(l));
+assert.equal(mcpLines[0].result.tools.length, 5, "vaultfile-mcp must expose 5 tools");
+assert.ok(mcpLines[1].result.content[0].text.includes("[EMAIL_1]") && mcpLines[1].result.content[0].text.includes("[SSN_1]"), "vaultfile-mcp redact_pii must scrub email and SSN");
+
+// 5. Verify PNG signatures, sitemap.xml, llms.txt, and nginx generated routing
 for (const asset of ["og.png", "icon-180.png", "icon-512.png", "sitemap.xml", "llms.txt"]) {
   const p = resolve(filesRoot, asset);
   assert.equal(existsSync(p), true, `Missing required asset: ${asset}`);
@@ -91,4 +124,4 @@ for (const asset of ["og.png", "icon-180.png", "icon-512.png", "sitemap.xml", "l
 const nginxConf = readFileSync(resolve(repoRoot, "infra", "nginx", "apps.generated.conf"), "utf8");
 assert.ok(nginxConf.includes("location /files/"), "apps.generated.conf must contain /files/ nginx route");
 
-console.log(`[PASS] Verified 4-class boundary tests, ${checkedPages + 1} SSG SEO pages, 4x JSON-LD schemas, 7x hreflang parity, PNG magic bytes, and nginx routing. Sample test Pro key: ${validKey}`);
+console.log(`[PASS] Verified 4-class boundary tests, ${checkedPages} SSG SEO pages, AdSense meta, 5-tool MCP server handshake, 4x JSON-LD schemas, 7x hreflang parity, PNG magic bytes, and nginx routing. Sample test Pro key: ${validKey}`);

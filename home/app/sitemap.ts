@@ -158,6 +158,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "compress-image-to-100kb",
       "passport-photo-resizer",
       "heic-to-png",
+      "pii-text-redactor",
+      "pdf-compare-diff",
+      "pdf-editor-annotate",
+      "bank-statement-csv-cleaner",
+      "bg-remover-chroma",
+      "color-palette-brand-extractor",
+      "subtitle-srt-vtt-converter",
+      "audio-silence-remover-speed",
+      "ics-calendar-generator",
+      "vcard-contact-qr",
+      "html-svg-og-card-maker",
+      "unit-batch-file-renamer",
     ].flatMap((slug) => {
       const s = slug ? `${slug}/` : "";
       const langs = {

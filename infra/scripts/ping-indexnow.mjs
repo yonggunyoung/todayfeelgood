@@ -8,6 +8,7 @@
  */
 
 import { TOOLS, LOCALES } from "../../static-apps/files/js/catalog.js";
+import { EDITORIAL_GUIDES } from "../../static-apps/files/js/guides-data.js";
 
 const HOST = "ddukkit.com";
 const KEY = "d4f8e2a91c6b40739e5a12c8b0f74e31";
@@ -17,6 +18,14 @@ const urls = [
   `https://${HOST}/`,
   `https://${HOST}/en`,
   ...Object.values(LOCALES).map((l) => `https://${HOST}/files${l.prefix}/`),
+  `https://${HOST}/files/guides/`,
+  `https://${HOST}/files/ko/guides/`,
+  `https://${HOST}/files/mcp/`,
+  `https://${HOST}/files/licenses/`,
+  ...EDITORIAL_GUIDES.flatMap((g) => [
+    `https://${HOST}/files/guides/${g.slug}/`,
+    `https://${HOST}/files/ko/guides/${g.slug}/`,
+  ]),
   ...TOOLS.flatMap((t) => [
     `https://${HOST}/files/${t.slug}/`,
     `https://${HOST}/files/ko/${t.slug}/`,

@@ -37,6 +37,20 @@ import {
 } from "./engines/data-dev.js";
 import { runWorkflowPipeline } from "./engines/pipeline.js";
 import { createSampleFilesForTool } from "./engines/samples.js";
+import {
+  bulkRenameAndZipFiles,
+  compareTwoPdfsVisual,
+  convertSubtitlesSrtVtt,
+  extractBrandColorPalette,
+  generateIcsCalendarEvent,
+  generateSocialOgCard,
+  generateVcardContactAndQr,
+  parseBankStatementToCsv,
+  redactFlattenPdfVisual,
+  redactPiiText,
+  removeBackgroundChroma,
+  trimAudioSilenceAndSpeed,
+} from "./engines/global-pro.js";
 
 const state = {
   locale: document.documentElement.dataset.vfLocale || "en",
@@ -54,7 +68,7 @@ const state = {
 };
 
 function initTheme() {
-  const saved = localStorage.getItem("vf_theme") || localStorage.getItem("theme");
+  const saved = localStorage.getItem("ddukkit-theme") || localStorage.getItem("vf_theme") || localStorage.getItem("theme");
   const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
   const mode = saved || (prefersDark ? "dark" : "light");
   document.documentElement.setAttribute("data-theme", mode);
@@ -64,6 +78,7 @@ function toggleTheme() {
   const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
   document.documentElement.setAttribute("data-theme", cur);
   localStorage.setItem("vf_theme", cur);
+  localStorage.setItem("ddukkit-theme", cur);
 }
 
 function formatBytes(bytes) {
@@ -170,6 +185,30 @@ async function executeToolEngine(tool, files, opts) {
       return processBase64File(files[0], opts);
     case "markdown-export":
       return convertMarkdownDocument(files[0], opts);
+    case "pii-redactor":
+      return redactPiiText(files, opts);
+    case "pdf-compare":
+      return compareTwoPdfsVisual(files, opts);
+    case "pdf-redact-visual":
+      return redactFlattenPdfVisual(files[0], opts);
+    case "bank-ofx":
+      return parseBankStatementToCsv(files[0], opts);
+    case "bg-remover":
+      return removeBackgroundChroma(files, opts);
+    case "color-palette":
+      return extractBrandColorPalette(files[0]);
+    case "subtitle-sync":
+      return convertSubtitlesSrtVtt(files[0], opts);
+    case "audio-silence":
+      return trimAudioSilenceAndSpeed(files[0], opts);
+    case "ics-calendar":
+      return generateIcsCalendarEvent(opts);
+    case "vcard-qr":
+      return generateVcardContactAndQr(opts);
+    case "social-og-card":
+      return generateSocialOgCard(opts);
+    case "bulk-rename":
+      return bulkRenameAndZipFiles(files, opts);
     default:
       throw new Error(`Unknown engine: ${tool.engine}`);
   }

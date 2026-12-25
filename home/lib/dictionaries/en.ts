@@ -49,7 +49,12 @@ export const en: typeof ko = {
       web: "Web",
       webGo: "Search on Google…",
       tools: [
-        { name: "VaultFile — 36 Zero-Upload File Tools", href: "/files/", keywords: ["file", "pdf", "convert", "compress", "vaultfile"] },
+        { name: "VaultFile — 48 Zero-Upload File Tools", href: "/files/", keywords: ["file", "pdf", "convert", "compress", "vaultfile"] },
+        { name: "AI & ChatGPT Prompt Privacy Scrubber (PII)", href: "/files/pii-text-redactor/", keywords: ["pii", "chatgpt", "redact", "ssn", "api key", "privacy"] },
+        { name: "Visual PDF Contract Comparator (Diff)", href: "/files/pdf-compare-diff/", keywords: ["compare pdf", "pdf diff", "contract", "redline"] },
+        { name: "Bank Statement OFX / QBO to QuickBooks CSV", href: "/files/bank-statement-csv-cleaner/", keywords: ["ofx", "qbo", "qfx", "quickbooks", "xero", "bank"] },
+        { name: "Instant Background Remover & White Backdrop", href: "/files/bg-remover-chroma/", keywords: ["remove background", "transparent png", "white background", "shopify"] },
+        { name: "SRT ↔ VTT Subtitle Converter & Time-Shifter", href: "/files/subtitle-srt-vtt-converter/", keywords: ["srt", "vtt", "subtitle", "shift", "transcript"] },
         { name: "1-Click File Workflow Pipeline", href: "/files/workflow-pipeline/", keywords: ["pipeline", "batch", "chain", "resize", "zip"] },
         { name: "Merge PDF Files (Zero Upload)", href: "/files/merge-pdf/", keywords: ["merge pdf", "combine pdf", "pdf"] },
         { name: "Compress PDF to 100KB / 200KB", href: "/files/compress-pdf-to-100kb/", keywords: ["compress pdf", "100kb", "200kb", "500kb", "shrink"] },
@@ -63,7 +68,7 @@ export const en: typeof ko = {
         { name: "Emoticon Workshop", href: "/textmoji", keywords: ["emoji", "emoticon", "kaomoji", "text", "이모티콘"] },
       ],
     },
-    rank: { head: "Trending", comingSoon: "Soon", vaultName: "VaultFile · 36 Private Tools", geulName: "Geulkkumi" },
+    rank: { head: "Trending", comingSoon: "Soon", vaultName: "VaultFile · 48 Private Tools", geulName: "Geulkkumi" },
     apps: {
       sectionTitle: "Browse web apps",
       sectionSub: "Drag or use the arrows",

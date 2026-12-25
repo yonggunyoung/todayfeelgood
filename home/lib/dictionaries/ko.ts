@@ -38,7 +38,11 @@ export const ko = {
       web: "웹 검색",
       webGo: "구글에서 검색…",
       tools: [
-        { name: "파일금고 — 36종 무업로드 파일 스튜디오", href: "/files/ko/", keywords: ["파일", "변환", "압축", "pdf", "heic", "vaultfile"] },
+        { name: "파일금고 — 48종 무업로드 파일 스튜디오", href: "/files/ko/", keywords: ["파일", "변환", "압축", "pdf", "heic", "vaultfile"] },
+        { name: "AI · ChatGPT 개인정보·API키 마스킹 보안기", href: "/files/ko/pii-text-redactor/", keywords: ["chatgpt", "개인정보", "마스킹", "pii", "api키", "ssn"] },
+        { name: "계약서 PDF 수정본 2개 시각적 Diff 비교기", href: "/files/ko/pdf-compare-diff/", keywords: ["pdf 비교", "계약서 diff", "compare pdf"] },
+        { name: "이미지 배경 투명 제거(누끼) · 흰배경 교체", href: "/files/ko/bg-remover-chroma/", keywords: ["배경제거", "누끼", "투명 png", "흰배경"] },
+        { name: "은행 OFX · QBO → 엑셀/회계 CSV 변환", href: "/files/ko/bank-statement-csv-cleaner/", keywords: ["ofx", "qbo", "은행", "거래내역", "quickbooks"] },
         { name: "PDF 합치기 (무업로드 병합)", href: "/files/ko/merge-pdf/", keywords: ["pdf 합치기", "pdf 병합", "merge pdf"] },
         { name: "PDF 100KB 이하 정밀 맞춤 압축", href: "/files/ko/compress-pdf-to-100kb/", keywords: ["pdf 압축", "100kb", "200kb", "500kb", "용량 줄이기"] },
         { name: "아이폰 HEIC → JPG · PNG 일괄 변환", href: "/files/ko/heic-to-jpg/", keywords: ["heic", "아이폰 사진", "jpg 변환"] },
@@ -50,7 +54,7 @@ export const ko = {
         { name: "이모티콘공방", href: "/textmoji", keywords: ["이모티콘", "이모지", "카오모지", "텍스트", "emoji"] },
       ],
     },
-    rank: { head: "지금 인기", comingSoon: "준비중", vaultName: "파일금고 · 무업로드 36종", geulName: "글꾸미" },
+    rank: { head: "지금 인기", comingSoon: "준비중", vaultName: "파일금고 · 무업로드 48종", geulName: "글꾸미" },
     apps: {
       sectionTitle: "웹앱 둘러보기",
       sectionSub: "끌거나 화살표로 넘겨보세요",

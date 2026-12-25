@@ -16,6 +16,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { deflateSync } from "node:zlib";
 import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "../../static-apps/files/js/catalog.js";
+import { EDITORIAL_GUIDES } from "../../static-apps/files/js/guides-data.js";
 import { MONETIZE_CONFIG } from "../../static-apps/files/js/monetize-config.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -83,10 +84,13 @@ function renderSharedNav(loc, relPrefix, slug = "") {
 function renderSharedFooter(loc) {
   const privacyHref = loc.code === "ko" ? "/privacy" : "/en/privacy";
   const termsHref = loc.code === "ko" ? "/terms" : "/en/terms";
+  const guidesHref = loc.code === "ko" ? `${APP_BASE}/ko/guides/` : `${APP_BASE}/guides/`;
   return `  <footer class="vf-footer">
-    <div>© 2026 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio.</div>
+    <div>© 2026 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (${TOOLS.length} Tools).</div>
     <div class="vf-footer-links">
       <a href="${pagePath(loc.code)}">${esc(loc.allTools)}</a>
+      <a href="${guidesHref}">${loc.code === "ko" ? "실전 가이드" : "Guides"}</a>
+      <a href="${APP_BASE}/mcp/">AI MCP Server</a>
       <a href="${APP_BASE}/licenses/">Open Source & Security</a>
       <a href="${APP_BASE}/llms.txt">LLMs.txt</a>
       <a href="${APP_BASE}/sitemap.xml">Sitemap</a>
@@ -98,17 +102,25 @@ function renderSharedFooter(loc) {
 }
 
 function renderGaScript() {
-  const id = MONETIZE_CONFIG.gaMeasurementId;
-  if (!id) return "";
-  return `  <script>
-    if (!/TossApp|AppsInToss/i.test(navigator.userAgent||"")) {
-      var s=document.createElement("script");s.async=true;
-      s.src="https://www.googletagmanager.com/gtag/js?id=${id}";
-      document.head.appendChild(s);
-      window.dataLayer=window.dataLayer||[];
-      window.gtag=function(){dataLayer.push(arguments);};
-      gtag("js",new Date());gtag("config","${id}");
-    }
+  const gaId = MONETIZE_CONFIG.gaMeasurementId;
+  const adsClient = MONETIZE_CONFIG.adsenseClient;
+  const adsMeta = adsClient ? `  <meta name="google-adsense-account" content="${adsClient}" />\n` : "";
+  return `${adsMeta}  <script>
+    (function(){
+      var isToss=/TossApp|AppsInToss/i.test(navigator.userAgent||"")||location.search.indexOf("toss=1")>-1;
+      if (isToss) return;
+      ${
+        gaId
+          ? `var gs=document.createElement("script");gs.async=true;gs.src="https://www.googletagmanager.com/gtag/js?id=${gaId}";document.head.appendChild(gs);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config","${gaId}");`
+          : ""
+      }
+      ${
+        adsClient
+          ? `var proRaw=null;try{proRaw=localStorage.getItem("vf_pro_license_v1");}catch(e){}
+      if(!proRaw){var as=document.createElement("script");as.async=true;as.crossOrigin="anonymous";as.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsClient}";document.head.appendChild(as);}`
+          : ""
+      }
+    })();
   </script>`;
 }
 
@@ -119,8 +131,8 @@ function renderCatalogPage(localeCode) {
   const rel = localeCode === "en" ? "." : "..";
   const canonical = pageUrl(localeCode);
   const title = isKo
-    ? `VaultFile (뚝딱 파일금고) — 서버 업로드 없는 36종 무료 PDF·이미지·동영상·데이터 변환기`
-    : `VaultFile (${loc.label}) — 36 Private Zero-Upload PDF, Image, Audio, GIF & Data Tools`;
+    ? `VaultFile (뚝딱 파일금고) — 서버 업로드 없는 ${TOOLS.length}종 무료 PDF·이미지·AI보안·동영상·데이터 변환기`
+    : `VaultFile (${loc.label}) — ${TOOLS.length} Private Zero-Upload PDF, PII, Image, Audio, GIF & Data Tools`;
   const description = loc.heroSub;
 
   const jsonLd = [
@@ -301,7 +313,7 @@ function renderToolPage(localeCode, tool) {
   ];
 
   const related = TOOLS.filter((t) => t.slug !== tool.slug && (t.category === tool.category || t.featured)).slice(0, 6);
-  const needsPdf = ["merge-pdf", "compress-pdf", "split-pdf", "pdf-to-jpg", "images-to-pdf", "sign-watermark-pdf", "redact-sanitize-pdf", "rotate-reorder-pdf", "invoice-pdf", "markdown-export", "checksum"].includes(tool.engine);
+  const needsPdf = ["merge-pdf", "compress-pdf", "split-pdf", "pdf-to-jpg", "images-to-pdf", "sign-watermark-pdf", "redact-sanitize-pdf", "rotate-reorder-pdf", "invoice-pdf", "markdown-export", "checksum", "pdf-compare", "pdf-redact-visual"].includes(tool.engine);
 
   return `<!DOCTYPE html>
 <html lang="${loc.hreflang}" data-vf-locale="${loc.code}" data-vf-tool="${tool.slug}" data-vf-root="${APP_BASE}">
@@ -430,6 +442,238 @@ ${renderSharedFooter(loc)}
 </html>`;
 }
 
+function renderGuidesIndexPage(localeCode) {
+  const isKo = localeCode === "ko";
+  const loc = LOCALES[isKo ? "ko" : "en"];
+  const rel = isKo ? "../.." : "..";
+  const baseGuides = isKo ? `${APP_BASE}/ko/guides` : `${APP_BASE}/guides`;
+  const canonical = `${SITE_ORIGIN}${baseGuides}/`;
+  const title = isKo
+    ? "VaultFile 실전 가이드 — 무업로드 PDF·개인정보·이미지·회계 파일 처리 완벽 정리"
+    : "VaultFile Practical Guides — Zero-Upload PDF, AI Privacy, EXIF, Bank OFX & Web Speed";
+  const desc = isKo
+    ? "외부 서버 업로드 없이 브라우저에서 안전하게 PDF 압축, ChatGPT 개인정보 마스킹, 아이폰 GPS 삭제, 은행 QBO CSV 변환을 처리하는 12편의 실무 가이드."
+    : "12 deep practical guides on compressing PDFs under 100KB, scrubbing PII before ChatGPT, permanent PDF redaction, bank QBO/OFX conversion, and WebP/AVIF speed.";
+
+  return `<!DOCTYPE html>
+<html lang="${loc.hreflang}" data-vf-locale="${loc.code}" data-vf-tool="" data-vf-root="${APP_BASE}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(desc)}" />
+  <link rel="canonical" href="${canonical}" />
+  <link rel="alternate" hreflang="en" href="${SITE_ORIGIN}${APP_BASE}/guides/" />
+  <link rel="alternate" hreflang="ko" href="${SITE_ORIGIN}${APP_BASE}/ko/guides/" />
+  <link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${APP_BASE}/guides/" />
+  <link rel="icon" href="${rel}/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="${rel}/css/styles.css" />
+${renderGaScript()}
+</head>
+<body>
+  <div class="vf-ambient" aria-hidden="true"></div>
+  <div class="vf-container">
+${renderSharedNav(loc, rel)}
+    <header class="vf-hero">
+      <div class="vf-hero-badge">📚 ${isKo ? "실무 보안·최적화 가이드" : "ZERO-UPLOAD PLAYBOOKS"}</div>
+      <h1>${esc(isKo ? "안전한 파일 처리 실전 가이드" : "Practical Zero-Upload File Guides")}</h1>
+      <p>${esc(desc)}</p>
+    </header>
+    <main class="vf-grid">
+      ${EDITORIAL_GUIDES.map(
+        (g) => `<a class="vf-card" href="${baseGuides}/${g.slug}/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">${esc(g.category)}</span>
+            <span class="vf-count-pill">${g.readMin} min</span>
+          </div>
+          <h3>${esc(isKo ? g.titleKo : g.titleEn)}</h3>
+          <p>${esc(isKo ? g.descKo : g.descEn)}</p>
+        </div>
+      </a>`
+      ).join("\n      ")}
+    </main>
+${renderSharedFooter(loc)}
+  </div>
+  <script type="module" src="${rel}/js/app.js"></script>
+</body>
+</html>`;
+}
+
+function renderSingleGuidePage(localeCode, guide) {
+  const isKo = localeCode === "ko";
+  const loc = LOCALES[isKo ? "ko" : "en"];
+  const rel = isKo ? "../../.." : "../..";
+  const canonical = isKo
+    ? `${SITE_ORIGIN}${APP_BASE}/ko/guides/${guide.slug}/`
+    : `${SITE_ORIGIN}${APP_BASE}/guides/${guide.slug}/`;
+  const title = isKo ? guide.titleKo : guide.titleEn;
+  const desc = isKo ? guide.descKo : guide.descEn;
+  const sections = isKo ? guide.sectionsKo : guide.sectionsEn;
+  const tool = TOOLS.find((t) => t.slug === guide.toolSlug) || TOOLS[0];
+  const toolHref = pagePath(isKo ? "ko" : "en", tool.slug);
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: title,
+      description: desc,
+      inLanguage: loc.hreflang,
+      author: { "@type": "Organization", name: "VaultFile by ddukkit", url: SITE_ORIGIN },
+      publisher: { "@type": "Organization", name: "ddukkit", url: SITE_ORIGIN },
+      mainEntityOfPage: canonical,
+      datePublished: "2026-12-25",
+      dateModified: "2026-12-25",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "VaultFile", item: pageUrl(isKo ? "ko" : "en") },
+        { "@type": "ListItem", position: 2, name: isKo ? "가이드" : "Guides", item: isKo ? `${SITE_ORIGIN}${APP_BASE}/ko/guides/` : `${SITE_ORIGIN}${APP_BASE}/guides/` },
+        { "@type": "ListItem", position: 3, name: title, item: canonical },
+      ],
+    },
+  ];
+
+  return `<!DOCTYPE html>
+<html lang="${loc.hreflang}" data-vf-locale="${loc.code}" data-vf-tool="" data-vf-root="${APP_BASE}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${esc(title)} | VaultFile Guide</title>
+  <meta name="description" content="${esc(desc)}" />
+  <link rel="canonical" href="${canonical}" />
+  <link rel="alternate" hreflang="en" href="${SITE_ORIGIN}${APP_BASE}/guides/${guide.slug}/" />
+  <link rel="alternate" hreflang="ko" href="${SITE_ORIGIN}${APP_BASE}/ko/guides/${guide.slug}/" />
+  <link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${APP_BASE}/guides/${guide.slug}/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(desc)}" />
+  <meta property="og:url" content="${canonical}" />
+  <meta property="og:image" content="${SITE_ORIGIN}${APP_BASE}/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="${rel}/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="${rel}/css/styles.css" />
+  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+${renderGaScript()}
+</head>
+<body>
+  <div class="vf-ambient" aria-hidden="true"></div>
+  <div class="vf-container">
+${renderSharedNav(loc, rel)}
+    <main class="vf-workbench" style="max-width:860px;margin:24px auto 0;">
+      <div class="vf-breadcrumb">
+        <div>
+          <a href="${pagePath(isKo ? "ko" : "en")}">VaultFile</a> /
+          <a href="${isKo ? `${APP_BASE}/ko/guides/` : `${APP_BASE}/guides/`}">${isKo ? "가이드" : "Guides"}</a> /
+          <strong>${esc(guide.category)}</strong>
+        </div>
+        <span>⏱️ ${guide.readMin} min read</span>
+      </div>
+      <article class="vf-tool-shell">
+        <span class="vf-card-badge">${esc(guide.category)}</span>
+        <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">${esc(title)}</h1>
+        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">${esc(desc)}</p>
+
+        <div class="vf-partner-card" style="margin-bottom:26px;background:var(--vf-emerald-bg);border-color:rgba(16,185,129,0.4);">
+          <div>
+            <span class="vf-partner-tag" style="color:var(--vf-emerald);">⚡ ${isKo ? "추천 무료 로컬 도구" : "TRY THIS ZERO-UPLOAD TOOL NOW"}</span>
+            <h4>${tool.icon} ${esc(isKo ? tool.nameKo : tool.nameEn)}</h4>
+            <p>${esc(isKo ? tool.descKo : tool.descEn)}</p>
+          </div>
+          <a class="vf-dl-btn" href="${toolHref}">${isKo ? "도구 바로 실행 →" : "Open Tool Free →"}</a>
+        </div>
+
+        ${sections
+          .map(
+            ([h2, body]) => `<section style="margin-bottom:22px;">
+          <h2 style="font-size:20px;margin:0 0 8px;">${esc(h2)}</h2>
+          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">${esc(body)}</p>
+        </section>`
+          )
+          .join("\n        ")}
+      </article>
+    </main>
+${renderSharedFooter(loc)}
+  </div>
+  <script type="module" src="${rel}/js/app.js"></script>
+</body>
+</html>`;
+}
+
+function renderMcpPage() {
+  const loc = LOCALES.en;
+  return `<!DOCTYPE html>
+<html lang="en" data-vf-locale="en" data-vf-tool="" data-vf-root="${APP_BASE}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VaultFile MCP Server — Zero-Upload Local File Tools for Claude Code, Cursor & Antigravity</title>
+  <meta name="description" content="Connect VaultFile's zero-dependency local MCP server to Claude Code, Cursor, Antigravity, or Windsurf for private PII redaction, SHA-256 verification, OFX bank CSV parsing, SRT shifting, and ICS invites." />
+  <link rel="canonical" href="${SITE_ORIGIN}${APP_BASE}/mcp/" />
+  <meta property="og:title" content="VaultFile MCP Server for AI Coding Agents" />
+  <meta property="og:image" content="${SITE_ORIGIN}${APP_BASE}/og.png" />
+  <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/styles.css" />
+${renderGaScript()}
+</head>
+<body>
+  <div class="vf-ambient" aria-hidden="true"></div>
+  <div class="vf-container">
+${renderSharedNav(loc, "..")}
+    <main class="vf-workbench">
+      <div class="vf-tool-shell">
+        <span class="vf-card-badge">🤖 MODEL CONTEXT PROTOCOL (MCP)</span>
+        <h1 style="margin:12px 0 10px;">VaultFile MCP — Local Privacy & File Utilities for AI Agents</h1>
+        <p style="color:var(--vf-ink-soft);max-width:760px;">
+          Give <strong>Claude Code</strong>, <strong>Cursor</strong>, <strong>Google Antigravity</strong>, and <strong>Windsurf</strong>
+          instant access to zero-upload local file & privacy primitives — zero npm dependencies, MIT open source, 100% local Node.js 20+.
+        </p>
+
+        <pre class="vf-code-preview" style="margin:18px 0;">// Add to Claude Desktop / Cursor / Antigravity mcp_config.json
+{
+  "mcpServers": {
+    "vaultfile": {
+      "command": "node",
+      "args": ["packages/vaultfile-mcp/index.mjs"]
+    }
+  }
+}</pre>
+
+        <div class="vf-seo-grid">
+          <div class="vf-info-card">
+            <h2>5 Built-In Local Agent Tools</h2>
+            <ul class="vf-steps-list">
+              <li><code>redact_pii</code> — Scrub emails, SSNs, Luhn credit cards & API keys locally before sending prompts.</li>
+              <li><code>hash_file_checksum</code> — Instant SHA-256, SHA-512 & MD5 verification on local binaries.</li>
+              <li><code>parse_ofx_to_csv</code> — Convert bank OFX/QFX/QBO statements to QuickBooks/Xero CSV.</li>
+              <li><code>shift_subtitles</code> — Convert SRT ↔ VTT ↔ TXT and shift timestamps by ±ms.</li>
+              <li><code>create_ics_invite</code> — Generate RFC 5545 calendar invite payloads.</li>
+            </ul>
+          </div>
+          <div class="vf-info-card">
+            <h2>Open Source & Browser Companion</h2>
+            <p style="color:var(--vf-ink-soft);font-size:14px;">
+              Source code lives in our public GitHub repository (<code>yonggunyoung/todayfeelgood</code> → <code>packages/vaultfile-mcp</code>).
+              Need visual PDF diffing, EXIF inspection, MP4-to-GIF, or 1-click batch pipelines? Use our 48 browser tools directly.
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+              <a class="vf-primary-btn" href="${APP_BASE}/">Explore All ${TOOLS.length} Web Tools →</a>
+              <a class="vf-secondary-btn" href="https://github.com/yonggunyoung/todayfeelgood/tree/claude/great-darwin-1FmUy/packages/vaultfile-mcp" target="_blank" rel="noopener">View Source on GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+${renderSharedFooter(loc)}
+  </div>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>`;
+}
+
 function renderLicensesPage() {
   const loc = LOCALES.en;
   return `<!DOCTYPE html>
@@ -509,6 +753,42 @@ ${xDef}
     pushLocalizedSet(tool.slug, tool.featured ? "0.9" : "0.85");
   }
   entries.push(`  <url>
+    <loc>${SITE_ORIGIN}${APP_BASE}/guides/</loc>
+    <lastmod>${nowIso}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>`);
+  entries.push(`  <url>
+    <loc>${SITE_ORIGIN}${APP_BASE}/ko/guides/</loc>
+    <lastmod>${nowIso}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>`);
+  for (const g of EDITORIAL_GUIDES) {
+    entries.push(`  <url>
+    <loc>${SITE_ORIGIN}${APP_BASE}/guides/${g.slug}/</loc>
+    <lastmod>${nowIso}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE_ORIGIN}${APP_BASE}/guides/${g.slug}/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="${SITE_ORIGIN}${APP_BASE}/ko/guides/${g.slug}/"/>
+  </url>`);
+    entries.push(`  <url>
+    <loc>${SITE_ORIGIN}${APP_BASE}/ko/guides/${g.slug}/</loc>
+    <lastmod>${nowIso}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE_ORIGIN}${APP_BASE}/guides/${g.slug}/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="${SITE_ORIGIN}${APP_BASE}/ko/guides/${g.slug}/"/>
+  </url>`);
+  }
+  entries.push(`  <url>
+    <loc>${SITE_ORIGIN}${APP_BASE}/mcp/</loc>
+    <lastmod>${nowIso}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>`);
+  entries.push(`  <url>
     <loc>${SITE_ORIGIN}${APP_BASE}/licenses/</loc>
     <lastmod>${nowIso}</lastmod>
     <changefreq>monthly</changefreq>
@@ -535,6 +815,12 @@ function buildLlmsTxt() {
     `- **Exact Target-KB Compression**: Binary-search quality fitting for strict 20KB, 50KB, 100KB, 200KB, and 500KB government/visa/portal upload limits.`,
     `- **Zero-Upload Media & B2B Suite**: Includes MP4/WebM to Animated GIF89a, WebAudio Trimmer/Normalizer to WAV, Instant USD/EUR Freelance PDF Invoice Generator, and Lossless JPEG EXIF/GPS Scrubber.`,
     `- **Supported Languages (6)**: English (/files/), Korean (/files/ko/), Japanese (/files/ja/), Spanish (/files/es/), German (/files/de/), Portuguese (/files/pt/).`,
+    ``,
+    `## AI Agent MCP Server`,
+    `- [VaultFile MCP Server](${SITE_ORIGIN}${APP_BASE}/mcp/): Zero-dependency Node.js stdio MCP server for Claude Code, Cursor, Antigravity & Windsurf.`,
+    ``,
+    `## Practical Zero-Upload Guides (${EDITORIAL_GUIDES.length} Articles)`,
+    ...EDITORIAL_GUIDES.map((g) => `- [${g.titleEn}](${SITE_ORIGIN}${APP_BASE}/guides/${g.slug}/): ${g.descEn}`),
     ``,
     `## Complete Tool Directory (${TOOLS.length} Tools)`,
     ...TOOLS.map((t) => `- [${t.nameEn}](${pageUrl("en", t.slug)}): ${t.descEn}`),
@@ -715,7 +1001,19 @@ function buildAll() {
     }
   }
 
-  // 3. Licenses & Security Page
+  // 3. Editorial SEO Guides (EN + KO = 26 pages), AI MCP Page, & Licenses Page
+  writeFileEnsureDir(resolve(outRoot, "guides", "index.html"), renderGuidesIndexPage("en"));
+  writeFileEnsureDir(resolve(outRoot, "ko", "guides", "index.html"), renderGuidesIndexPage("ko"));
+  htmlCount += 2;
+  for (const g of EDITORIAL_GUIDES) {
+    writeFileEnsureDir(resolve(outRoot, "guides", g.slug, "index.html"), renderSingleGuidePage("en", g));
+    writeFileEnsureDir(resolve(outRoot, "ko", "guides", g.slug, "index.html"), renderSingleGuidePage("ko", g));
+    htmlCount += 2;
+  }
+
+  writeFileEnsureDir(resolve(outRoot, "mcp", "index.html"), renderMcpPage());
+  htmlCount++;
+
   writeFileEnsureDir(resolve(outRoot, "licenses", "index.html"), renderLicensesPage());
   htmlCount++;
 

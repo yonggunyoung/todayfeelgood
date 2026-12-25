@@ -43,8 +43,11 @@ export function rootMetadata(locale: Locale): Metadata {
     metadataBase: new URL(siteUrl()),
     title: { default: t.seo.title, template },
     description: t.seo.description,
-    // 검색엔진 소유확인 메타(환경변수 있을 때만 출력). 메인 도메인=홈이 대표로 싣는다.
+    // 검색엔진 소유확인 메타(환경변수 있을 때만 출력) + AdSense 게시자 메타 선언.
     verification: siteVerification(),
+    other: {
+      "google-adsense-account": "ca-pub-9828999554814217",
+    },
   };
 }
 
@@ -81,13 +84,16 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
             aria-label="footer"
             style={{ display: "flex", gap: 16, flexWrap: "wrap", justifyContent: "center", marginBottom: 10 }}
           >
-            <a href="/">홈</a>
-            <a href="/about">소개</a>
-            <a href="/guide">가이드</a>
-            <a href="/faq">자주 묻는 질문</a>
-            <a href="/stories">읽을거리</a>
-            <a href="/privacy">개인정보처리방침</a>
-            <a href="/terms">이용약관</a>
+            <a href={locale === "ko" ? "/" : "/en"}>{locale === "ko" ? "홈" : "Home"}</a>
+            <a href={locale === "ko" ? "/files/ko/" : "/files/"}>{locale === "ko" ? "파일금고 (48종)" : "VaultFile (48 Tools)"}</a>
+            <a href={locale === "ko" ? "/files/ko/guides/" : "/files/guides/"}>{locale === "ko" ? "파일 가이드" : "Guides"}</a>
+            <a href="/files/mcp/">AI MCP</a>
+            <a href="/about">{locale === "ko" ? "소개" : "About"}</a>
+            <a href="/guide">{locale === "ko" ? "가이드" : "Guide"}</a>
+            <a href="/faq">FAQ</a>
+            <a href="/stories">{locale === "ko" ? "읽을거리" : "Stories"}</a>
+            <a href={locale === "ko" ? "/privacy" : "/en/privacy"}>{locale === "ko" ? "개인정보처리방침" : "Privacy"}</a>
+            <a href={locale === "ko" ? "/terms" : "/en/terms"}>{locale === "ko" ? "이용약관" : "Terms"}</a>
           </nav>
           <div style={{ opacity: 0.65 }}>© ddukkit · 문의 yonggunyoung@gmail.com</div>
         </footer>

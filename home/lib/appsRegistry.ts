@@ -74,8 +74,8 @@ export const APPS: AppEntry[] = [
     "color": "#059669",
     "nameKo": "파일금고 (VaultFile)",
     "nameEn": "VaultFile Studio",
-    "descKo": "업로드 0% · PDF·HEIC·GPS삭제·GIF·인보이스 36종",
-    "descEn": "Zero-Upload 36+ PDF, HEIC, EXIF, GIF & Invoice Tools",
+    "descKo": "업로드 0% · PDF·AI마스킹·누끼·OFX·GIF 48종",
+    "descEn": "Zero-Upload 48+ PDF, AI PII, QBO, EXIF & GIF Tools",
     "keywords": [
       "pdf",
       "pdf 합치기",

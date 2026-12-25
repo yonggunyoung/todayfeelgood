@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-vf-locale="en" data-vf-tool="" data-vf-root="/files">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VaultFile MCP Server — Zero-Upload Local File Tools for Claude Code, Cursor & Antigravity</title>
+  <meta name="description" content="Connect VaultFile's zero-dependency local MCP server to Claude Code, Cursor, Antigravity, or Windsurf for private PII redaction, SHA-256 verification, OFX bank CSV parsing, SRT shifting, and ICS invites." />
+  <link rel="canonical" href="https://ddukkit.com/files/mcp/" />
+  <meta property="og:title" content="VaultFile MCP Server for AI Coding Agents" />
+  <meta property="og:image" content="https://ddukkit.com/files/og.png" />
+  <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
+  <script>
+    (function(){
+      var isToss=/TossApp|AppsInToss/i.test(navigator.userAgent||"")||location.search.indexOf("toss=1")>-1;
+      if (isToss) return;
+      var gs=document.createElement("script");gs.async=true;gs.src="https://www.googletagmanager.com/gtag/js?id=G-PL3FR4TCB9";document.head.appendChild(gs);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config","G-PL3FR4TCB9");
+      var proRaw=null;try{proRaw=localStorage.getItem("vf_pro_license_v1");}catch(e){}
+      if(!proRaw){var as=document.createElement("script");as.async=true;as.crossOrigin="anonymous";as.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9828999554814217";document.head.appendChild(as);}
+    })();
+  </script>
+</head>
+<body>
+  <div class="vf-ambient" aria-hidden="true"></div>
+  <div class="vf-container">
+  <nav class="vf-nav" aria-label="VaultFile Navigation">
+    <div class="vf-brand-group">
+      <a class="vf-hub-pill" href="/en">← ddukkit Hub</a>
+      <a class="vf-brand" href="/files/">
+        <span class="vf-logo-shield" aria-hidden="true">🛡️</span>
+        <span>VaultFile</span>
+        <span class="vf-brand-sub">· Zero-Upload File Studio</span>
+      </a>
+    </div>
+    <div class="vf-nav-right">
+      <div class="vf-telemetry" title="Verified 100% Client-Side Sandbox — Zero File Bytes Sent Over Network">
+        <span class="vf-pulse" aria-hidden="true"></span>
+        <span>0 B Uploaded · Local RAM</span>
+      </div>
+      <select id="vf-lang-select" class="vf-select-lang" aria-label="Language">
+        <option value="en" selected>🇺🇸 English</option><option value="ko" >🇰🇷 한국어</option><option value="ja" >🇯🇵 日本語</option><option value="es" >🇪🇸 Español</option><option value="de" >🇩🇪 Deutsch</option><option value="pt" >🇧🇷 Português</option>
+      </select>
+      <button type="button" id="vf-theme-toggle" class="vf-icon-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">🌗</button>
+      <button type="button" id="vf-open-pro" class="vf-pro-btn">⚡ PRO PASS</button>
+    </div>
+  </nav>
+    <main class="vf-workbench">
+      <div class="vf-tool-shell">
+        <span class="vf-card-badge">🤖 MODEL CONTEXT PROTOCOL (MCP)</span>
+        <h1 style="margin:12px 0 10px;">VaultFile MCP — Local Privacy & File Utilities for AI Agents</h1>
+        <p style="color:var(--vf-ink-soft);max-width:760px;">
+          Give <strong>Claude Code</strong>, <strong>Cursor</strong>, <strong>Google Antigravity</strong>, and <strong>Windsurf</strong>
+          instant access to zero-upload local file & privacy primitives — zero npm dependencies, MIT open source, 100% local Node.js 20+.
+        </p>
+
+        <pre class="vf-code-preview" style="margin:18px 0;">// Add to Claude Desktop / Cursor / Antigravity mcp_config.json
+{
+  "mcpServers": {
+    "vaultfile": {
+      "command": "node",
+      "args": ["packages/vaultfile-mcp/index.mjs"]
+    }
+  }
+}</pre>
+
+        <div class="vf-seo-grid">
+          <div class="vf-info-card">
+            <h2>5 Built-In Local Agent Tools</h2>
+            <ul class="vf-steps-list">
+              <li><code>redact_pii</code> — Scrub emails, SSNs, Luhn credit cards & API keys locally before sending prompts.</li>
+              <li><code>hash_file_checksum</code> — Instant SHA-256, SHA-512 & MD5 verification on local binaries.</li>
+              <li><code>parse_ofx_to_csv</code> — Convert bank OFX/QFX/QBO statements to QuickBooks/Xero CSV.</li>
+              <li><code>shift_subtitles</code> — Convert SRT ↔ VTT ↔ TXT and shift timestamps by ±ms.</li>
+              <li><code>create_ics_invite</code> — Generate RFC 5545 calendar invite payloads.</li>
+            </ul>
+          </div>
+          <div class="vf-info-card">
+            <h2>Open Source & Browser Companion</h2>
+            <p style="color:var(--vf-ink-soft);font-size:14px;">
+              Source code lives in our public GitHub repository (<code>yonggunyoung/todayfeelgood</code> → <code>packages/vaultfile-mcp</code>).
+              Need visual PDF diffing, EXIF inspection, MP4-to-GIF, or 1-click batch pipelines? Use our 48 browser tools directly.
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+              <a class="vf-primary-btn" href="/files/">Explore All 48 Web Tools →</a>
+              <a class="vf-secondary-btn" href="https://github.com/yonggunyoung/todayfeelgood/tree/claude/great-darwin-1FmUy/packages/vaultfile-mcp" target="_blank" rel="noopener">View Source on GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  <footer class="vf-footer">
+    <div>© 2026 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (48 Tools).</div>
+    <div class="vf-footer-links">
+      <a href="/files/">All 48 Tools</a>
+      <a href="/files/guides/">Guides</a>
+      <a href="/files/mcp/">AI MCP Server</a>
+      <a href="/files/licenses/">Open Source & Security</a>
+      <a href="/files/llms.txt">LLMs.txt</a>
+      <a href="/files/sitemap.xml">Sitemap</a>
+      <a href="/en/privacy">Privacy</a>
+      <a href="/en/terms">Terms</a>
+      <a href="mailto:contact@ddukkit.com">Enterprise & Partner</a>
+    </div>
+  </footer>
+  </div>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

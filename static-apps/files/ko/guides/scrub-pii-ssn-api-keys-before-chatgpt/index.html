@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko" data-vf-locale="ko" data-vf-tool="" data-vf-root="/files">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChatGPT·Claude에 문서 붙여넣기 전 이메일·주민/SSN·카드번호·API 키 자동 마스킹 가이드 | VaultFile Guide</title>
+  <meta name="description" content="업무 계약서·로그·고객 엑셀을 AI에 넣기 전 1초 만에 민감 개인정보와 AWS/OpenAI API 키를 로컬에서 안전한 토큰([EMAIL_1])으로 치환하는 방법을 소개합니다." />
+  <link rel="canonical" href="https://ddukkit.com/files/ko/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
+  <link rel="alternate" hreflang="en" href="https://ddukkit.com/files/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
+  <link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
+  <link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="ChatGPT·Claude에 문서 붙여넣기 전 이메일·주민/SSN·카드번호·API 키 자동 마스킹 가이드" />
+  <meta property="og:description" content="업무 계약서·로그·고객 엑셀을 AI에 넣기 전 1초 만에 민감 개인정보와 AWS/OpenAI API 키를 로컬에서 안전한 토큰([EMAIL_1])으로 치환하는 방법을 소개합니다." />
+  <meta property="og:url" content="https://ddukkit.com/files/ko/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
+  <meta property="og:image" content="https://ddukkit.com/files/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../../css/styles.css" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"ChatGPT·Claude에 문서 붙여넣기 전 이메일·주민/SSN·카드번호·API 키 자동 마스킹 가이드","description":"업무 계약서·로그·고객 엑셀을 AI에 넣기 전 1초 만에 민감 개인정보와 AWS/OpenAI API 키를 로컬에서 안전한 토큰([EMAIL_1])으로 치환하는 방법을 소개합니다.","inLanguage":"ko","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/ko/guides/scrub-pii-ssn-api-keys-before-chatgpt/","datePublished":"2026-12-25","dateModified":"2026-12-25"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/ko/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://ddukkit.com/files/ko/guides/"},{"@type":"ListItem","position":3,"name":"ChatGPT·Claude에 문서 붙여넣기 전 이메일·주민/SSN·카드번호·API 키 자동 마스킹 가이드","item":"https://ddukkit.com/files/ko/guides/scrub-pii-ssn-api-keys-before-chatgpt/"}]}]</script>
+  <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
+  <script>
+    (function(){
+      var isToss=/TossApp|AppsInToss/i.test(navigator.userAgent||"")||location.search.indexOf("toss=1")>-1;
+      if (isToss) return;
+      var gs=document.createElement("script");gs.async=true;gs.src="https://www.googletagmanager.com/gtag/js?id=G-PL3FR4TCB9";document.head.appendChild(gs);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config","G-PL3FR4TCB9");
+      var proRaw=null;try{proRaw=localStorage.getItem("vf_pro_license_v1");}catch(e){}
+      if(!proRaw){var as=document.createElement("script");as.async=true;as.crossOrigin="anonymous";as.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9828999554814217";document.head.appendChild(as);}
+    })();
+  </script>
+</head>
+<body>
+  <div class="vf-ambient" aria-hidden="true"></div>
+  <div class="vf-container">
+  <nav class="vf-nav" aria-label="VaultFile Navigation">
+    <div class="vf-brand-group">
+      <a class="vf-hub-pill" href="/">← 뚝딱 홈</a>
+      <a class="vf-brand" href="/files/ko/">
+        <span class="vf-logo-shield" aria-hidden="true">🛡️</span>
+        <span>VaultFile</span>
+        <span class="vf-brand-sub">· 무업로드 로컬 파일금고</span>
+      </a>
+    </div>
+    <div class="vf-nav-right">
+      <div class="vf-telemetry" title="Verified 100% Client-Side Sandbox — Zero File Bytes Sent Over Network">
+        <span class="vf-pulse" aria-hidden="true"></span>
+        <span>서버 업로드 0 B · 로컬 메모리</span>
+      </div>
+      <select id="vf-lang-select" class="vf-select-lang" aria-label="Language">
+        <option value="en" >🇺🇸 English</option><option value="ko" selected>🇰🇷 한국어</option><option value="ja" >🇯🇵 日本語</option><option value="es" >🇪🇸 Español</option><option value="de" >🇩🇪 Deutsch</option><option value="pt" >🇧🇷 Português</option>
+      </select>
+      <button type="button" id="vf-theme-toggle" class="vf-icon-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">🌗</button>
+      <button type="button" id="vf-open-pro" class="vf-pro-btn">⚡ 프로 패스</button>
+    </div>
+  </nav>
+    <main class="vf-workbench" style="max-width:860px;margin:24px auto 0;">
+      <div class="vf-breadcrumb">
+        <div>
+          <a href="/files/ko/">VaultFile</a> /
+          <a href="/files/ko/guides/">가이드</a> /
+          <strong>AI Privacy &amp; Security</strong>
+        </div>
+        <span>⏱️ 5 min read</span>
+      </div>
+      <article class="vf-tool-shell">
+        <span class="vf-card-badge">AI Privacy &amp; Security</span>
+        <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">ChatGPT·Claude에 문서 붙여넣기 전 이메일·주민/SSN·카드번호·API 키 자동 마스킹 가이드</h1>
+        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">업무 계약서·로그·고객 엑셀을 AI에 넣기 전 1초 만에 민감 개인정보와 AWS/OpenAI API 키를 로컬에서 안전한 토큰([EMAIL_1])으로 치환하는 방법을 소개합니다.</p>
+
+        <div class="vf-partner-card" style="margin-bottom:26px;background:var(--vf-emerald-bg);border-color:rgba(16,185,129,0.4);">
+          <div>
+            <span class="vf-partner-tag" style="color:var(--vf-emerald);">⚡ 추천 무료 로컬 도구</span>
+            <h4>🔒 AI · ChatGPT 프롬프트 개인정보·API키 자동 마스킹 보안기</h4>
+            <p>ChatGPT·Claude에 문서나 로그를 붙여넣기 전 이메일·신용카드·SSN·IBAN·전화번호·AWS/OpenAI API 키를 100% 로컬에서 안전한 토큰으로 자동 치환합니다.</p>
+          </div>
+          <a class="vf-dl-btn" href="/files/ko/pii-text-redactor/">도구 바로 실행 →</a>
+        </div>
+
+        <section style="margin-bottom:22px;">
+          <h2 style="font-size:20px;margin:0 0 8px;">AI 업무 활용 시 가장 흔한 사내 보안 사고</h2>
+          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">개발 로그 속 AWS·Stripe·OpenAI API 키나 고객 명단의 이메일·전화번호·계좌번호를 그대로 복사해 AI 채팅창에 넣는 실수가 빈번합니다.</p>
+        </section>
+        <section style="margin-bottom:22px;">
+          <h2 style="font-size:20px;margin:0 0 8px;">문맥은 살리고 개인정보만 가리는 [EMAIL_1] 치환 방식</h2>
+          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">단순 별표(****) 대신 동일 인물을 [EMAIL_1], [PHONE_1], [API_KEY_1]로 일관 치환하면 AI의 분석 정확도는 100% 유지되면서도 실제 민감 데이터는 단 1글자도 외부로 나가지 않습니다.</p>
+        </section>
+        <section style="margin-bottom:22px;">
+          <h2 style="font-size:20px;margin:0 0 8px;">개발자도구 네트워크 탭으로 검증 가능한 로컬 실행</h2>
+          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">VaultFile의 AI 개인정보 마스킹 도구는 Luhn 카드번호 검증과 패턴 탐지를 100% 브라우저 내부에서만 실행합니다.</p>
+        </section>
+      </article>
+    </main>
+  <footer class="vf-footer">
+    <div>© 2026 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (48 Tools).</div>
+    <div class="vf-footer-links">
+      <a href="/files/ko/">전체 48종 도구</a>
+      <a href="/files/ko/guides/">실전 가이드</a>
+      <a href="/files/mcp/">AI MCP Server</a>
+      <a href="/files/licenses/">Open Source & Security</a>
+      <a href="/files/llms.txt">LLMs.txt</a>
+      <a href="/files/sitemap.xml">Sitemap</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="mailto:contact@ddukkit.com">Enterprise & Partner</a>
+    </div>
+  </footer>
+  </div>
+  <script type="module" src="../../../js/app.js"></script>
+</body>
+</html>

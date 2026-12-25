@@ -69,6 +69,88 @@ export async function createSampleFilesForTool(tool) {
     return [await makeDoc("Sample Business Report", 3)];
   }
 
+  if (kind === "pdf-diff") {
+    const PDFLib = window.PDFLib;
+    if (!PDFLib) throw new Error("PDF engine initializing.");
+    const buildRev = async (label, fee, term) => {
+      const d = await PDFLib.PDFDocument.create();
+      const bold = await d.embedFont(PDFLib.StandardFonts.HelveticaBold);
+      const reg = await d.embedFont(PDFLib.StandardFonts.Helvetica);
+      const p = d.addPage([595.28, 841.89]);
+      p.drawText(`MASTER SERVICES AGREEMENT — ${label}`, { x: 48, y: 770, size: 17, font: bold });
+      p.drawText("1. Scope: Client engages Studio for Q1 Web Platform Architecture.", { x: 48, y: 720, size: 12, font: reg });
+      p.drawText(`2. Total Retainer Fee: ${fee} payable within ${term}.`, { x: 48, y: 690, size: 12, font: bold });
+      p.drawText("3. Confidentiality: All local files remain strictly zero-upload.", { x: 48, y: 660, size: 12, font: reg });
+      return new File([await d.save()], `${label.toLowerCase().replace(/\s+/g, "-")}.pdf`, { type: "application/pdf" });
+    };
+    return [
+      await buildRev("Contract Rev A", "$12,500 USD", "14 days"),
+      await buildRev("Contract Rev B", "$18,900 USD", "45 days"),
+    ];
+  }
+
+  if (kind === "ofx") {
+    const ofx = `OFXHEADER:100\nDATA:OFXSGML\n<OFX><BANKMSGSRSV1><STMTTRNRS><STMTRS><BANKTRANLIST>\n<STMTTRN><TRNTYPE>CREDIT<DTPOSTED>20261202<TRNAMT>4250.00<FITID>101<NAME>STRIPE PAYOUT<MEMO>VaultFile Pro Revenue</STMTTRN>\n<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20261205<TRNAMT>-84.50<FITID>102<NAME>CLOUDFLARE INC<MEMO>Domain & Pro Plan</STMTTRN>\n<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20261212<TRNAMT>-195.00<FITID>103<NAME>FIGMA SOFTWARE<MEMO>Design Seat</STMTTRN>\n<STMTTRN><TRNTYPE>CREDIT<DTPOSTED>20261219<TRNAMT>1840.25<FITID>104<NAME>GOOGLE ADSENSE<MEMO>Monthly Publisher Wire</STMTTRN>\n</BANKTRANLIST></STMTRS></STMTTRNRS></BANKMSGSRSV1></OFX>\n`;
+    return [new File([ofx], "business-checking-dec2026.qbo", { type: "text/plain" })];
+  }
+
+  if (kind === "srt") {
+    const srt = `1\n00:00:01,200 --> 00:00:04,500\n<i>Welcome to VaultFile</i> — zero-upload browser tools.\n\n2\n00:00:04,800 --> 00:00:08,600\nEvery subtitle sync and PDF edit stays <b>100% on your device</b>.\n\n3\n00:00:09,000 --> 00:00:12,400\nTry shifting timing by -500ms or exporting to clean plain text.\n`;
+    return [new File([srt], "launch-demo-captions.srt", { type: "text/plain" })];
+  }
+
+  if (kind === "chroma-photo") {
+    const c = document.createElement("canvas");
+    c.width = 720;
+    c.height = 720;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#dcfce7"; // Clean mint studio backdrop
+    ctx.fillRect(0, 0, 720, 720);
+    // Crisp centered subject badge
+    ctx.fillStyle = "#0f172a";
+    ctx.beginPath();
+    ctx.roundRect(150, 150, 420, 420, 96);
+    ctx.fill();
+    ctx.fillStyle = "#10b981";
+    ctx.beginPath();
+    ctx.arc(360, 320, 96, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "850 48px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("PRODUCT", 360, 495);
+    const blob = await new Promise((r) => c.toBlob(r, "image/png"));
+    return [new File([blob], "product-studio-shot.png", { type: "image/png" })];
+  }
+
+  if (kind === "audio-pauses") {
+    // 4.5s WAV with 1.5s deliberate dead-air silence in middle so silence trimmer demonstrates real cut!
+    const sr = 22050;
+    const total = Math.floor(sr * 4.2);
+    const buf = new ArrayBuffer(44 + total * 2);
+    const v = new DataView(buf);
+    const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    ws(0, "RIFF"); v.setUint32(4, 36 + total * 2, true); ws(8, "WAVE"); ws(12, "fmt ");
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    ws(36, "data"); v.setUint32(40, total * 2, true);
+    for (let i = 0; i < total; i++) {
+      const t = i / sr;
+      const speaking = (t >= 0.3 && t <= 1.2) || (t >= 2.7 && t <= 3.7);
+      const val = speaking ? Math.sin(2 * Math.PI * 340 * t) * 0.55 : 0;
+      v.setInt16(44 + i * 2, Math.round(val * 28000), true);
+    }
+    return [new File([buf], "podcast-take-with-pauses.wav", { type: "audio/wav" })];
+  }
+
+  if (kind === "rename-batch") {
+    return [
+      new File(["Alpha spec notes"], "Copy of Final Spec (1).txt", { type: "text/plain" }),
+      new File(["Beta draft"], "Copy of Q4 Budget FINAL v2.txt", { type: "text/plain" }),
+      new File(["Gamma notes"], "Meeting Notes 2026!.txt", { type: "text/plain" }),
+    ];
+  }
+
   if (kind === "exif-jpeg") {
     const blob = await renderRichSampleCanvas("image/jpeg", 0.95);
     const exifBytes = buildSyntheticExifApp1();

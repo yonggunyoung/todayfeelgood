@@ -10,7 +10,8 @@
     "apps:sync": "node infra/scripts/sync-apps.mjs",
     "apps:new": "node infra/scripts/new-app.mjs",
     "files:build": "node infra/scripts/build-vaultfile.mjs",
-    "files:indexnow": "node infra/scripts/ping-indexnow.mjs"
+    "files:indexnow": "node infra/scripts/ping-indexnow.mjs",
+    "files:monitor": "node infra/scripts/monitor-vaultfile-ops.mjs"
   },
   "engines": {
     "node": ">=20"

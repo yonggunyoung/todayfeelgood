@@ -54,12 +54,15 @@
           instant access to zero-upload local file & privacy primitives — zero npm dependencies, MIT open source, 100% local Node.js 20+.
         </p>
 
-        <pre class="vf-code-preview" style="margin:18px 0;">// Add to Claude Desktop / Cursor / Antigravity mcp_config.json
+        <pre class="vf-code-preview" style="margin:18px 0;"># 1-Command Claude Code Install (Zero npm dependencies)
+claude mcp add vaultfile -- npx -y github:yonggunyoung/vaultfile-mcp
+
+// Cursor / Google Antigravity / Windsurf mcp_config.json
 {
   "mcpServers": {
     "vaultfile": {
-      "command": "node",
-      "args": ["packages/vaultfile-mcp/index.mjs"]
+      "command": "npx",
+      "args": ["-y", "github:yonggunyoung/vaultfile-mcp"]
     }
   }
 }</pre>
@@ -78,12 +81,12 @@
           <div class="vf-info-card">
             <h2>Open Source & Browser Companion</h2>
             <p style="color:var(--vf-ink-soft);font-size:14px;">
-              Source code lives in our public GitHub repository (<code>yonggunyoung/todayfeelgood</code> → <code>packages/vaultfile-mcp</code>).
+              Standalone MIT open-source repo: <code>github.com/yonggunyoung/vaultfile-mcp</code>.
               Need visual PDF diffing, EXIF inspection, MP4-to-GIF, or 1-click batch pipelines? Use our 48 browser tools directly.
             </p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
               <a class="vf-primary-btn" href="/files/">Explore All 48 Web Tools →</a>
-              <a class="vf-secondary-btn" href="https://github.com/yonggunyoung/todayfeelgood/tree/claude/great-darwin-1FmUy/packages/vaultfile-mcp" target="_blank" rel="noopener">View Source on GitHub ↗</a>
+              <a class="vf-secondary-btn" href="https://github.com/yonggunyoung/vaultfile-mcp" target="_blank" rel="noopener">View vaultfile-mcp on GitHub ↗</a>
             </div>
           </div>
         </div>

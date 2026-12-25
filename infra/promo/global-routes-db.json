@@ -1,0 +1,175 @@
+{
+  "schema": "ddukkit.website-global-promo-routes/1",
+  "targetSite": "https://ddukkit.com/files/",
+  "pressKitUrl": "https://ddukkit.com/files/global-hub/",
+  "mcpRepoUrl": "https://github.com/yonggunyoung/vaultfile-mcp",
+  "reverseEngineeredBenchmarks": [
+    {
+      "site": "ezpzfile.com",
+      "observedWinningTactics": [
+        "Note.com multi-article Japanese content series (separate native JP how-to articles for PDF editor, OCR, EXIF removal, file sharing)",
+        "Indie launch directory seeding (Fazier, Twelve Tools, Startup Fame) for fast DR 45-54 backlinks",
+        "Client-side zero-upload trust positioning + local regional format/workflow hooks",
+        "Korean tech blogs (e.g. basapal.kr) & short visual product demos (standalone, NOT mixed into unrelated YouTube channels)"
+      ]
+    },
+    {
+      "site": "vert.sh / bentopdf / localpdf",
+      "observedWinningTactics": [
+        "40-50% referral traffic now comes from ChatGPT / Perplexity / Claude AI recommendations (GEO/AEO)",
+        "LLM entity seeding via Show HN, AlternativeTo, SaaSHub, OpenAlternative, GitHub awesome-* PRs, Reddit r/selfhosted & r/privacy, and llms.txt",
+        "Explicit WebAssembly/Client-side stack transparency + Chrome DevTools Offline proof"
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "code": "US_GLOBAL",
+      "name": "US & International Global (English)",
+      "lang": "en",
+      "ddukkitUrl": "https://ddukkit.com/files/",
+      "feedUrl": "https://ddukkit.com/files/feeds/en.xml",
+      "routes": [
+        { "id": "us_ph", "name": "Product Hunt", "tier": "P0", "type": "launch", "dr": 91, "url": "https://www.producthunt.com/posts/new", "angle": "48 Zero-Upload Browser File Tools + 1-Click Pipelines + Open-Source MCP" },
+        { "id": "us_hn", "name": "Hacker News (Show HN)", "tier": "P0", "type": "community_aeo", "dr": 90, "url": "https://news.ycombinator.com/submit", "angle": "Technical Show HN: 0-byte upload architecture, pure-JS GIF89a, AI PII redactor, PDF visual diff, MIT stdio MCP" },
+        { "id": "us_alt", "name": "AlternativeTo", "tier": "P0", "type": "directory_aeo", "dr": 81, "url": "https://alternativeto.net/", "angle": "List as free zero-upload alternative to iLovePDF, Smallpdf, Adobe Acrobat, TinyPNG, CloudConvert, EZPZ File" },
+        { "id": "us_saashub", "name": "SaaSHub", "tier": "P0", "type": "directory_aeo", "dr": 74, "url": "https://www.saashub.com/services/submit", "angle": "Privacy-first PDF & file utility suite" },
+        { "id": "us_openalt", "name": "OpenAlternative.co", "tier": "P0", "type": "directory_aeo", "dr": 62, "url": "https://openalternative.co/submit", "angle": "Open-source vaultfile-mcp + MIT client-side engines" },
+        { "id": "us_mcp_cursor", "name": "cursor.directory (MCP)", "tier": "P0", "type": "mcp_aeo", "dr": 68, "url": "https://cursor.directory/mcp", "angle": "Submit yonggunyoung/vaultfile-mcp (5 local privacy/file tools)" },
+        { "id": "us_mcp_smithery", "name": "Smithery.ai / PulseMCP / Glama", "tier": "P0", "type": "mcp_aeo", "dr": 65, "url": "https://www.pulsemcp.com/submit", "angle": "AI agent MCP directory seeding (Claude Code / Cursor / Windsurf)" },
+        { "id": "us_gh_awesome", "name": "GitHub Awesome PRs (awesome-mcp-servers / awesome-privacy / free-for-dev)", "tier": "P0", "type": "github_pr", "dr": 96, "url": "https://github.com/punkpeye/awesome-mcp-servers", "angle": "High-authority GitHub PRs that directly feed ChatGPT/Perplexity/Claude training & search" },
+        { "id": "us_ghacks", "name": "Ghacks.net (News Tip)", "tier": "P0", "type": "press_tip", "dr": 82, "url": "https://www.ghacks.net/contact/", "angle": "Ghacks loves offline/privacy browser tools that work in Airplane Mode" },
+        { "id": "us_densediscovery", "name": "Dense Discovery Newsletter", "tier": "P1", "type": "newsletter_tip", "dr": 68, "url": "https://www.densediscovery.com/", "angle": "Free indie web tool submission to 35k+ designers & tech builders" },
+        { "id": "us_consoledev", "name": "Console.dev (Devtools Newsletter)", "tier": "P1", "type": "newsletter_tip", "dr": 64, "url": "https://console.dev/submissions/", "angle": "Submit vaultfile-mcp zero-dependency local MCP server" },
+        { "id": "us_tldr", "name": "TLDR / Bytes.dev / Changelog News", "tier": "P1", "type": "newsletter_tip", "dr": 78, "url": "https://changelog.com/news/submit", "angle": "Submit zero-upload WASM/JS browser suite & pure-JS GIF89a story" },
+        { "id": "us_lifehacker", "name": "Lifehacker / MakeUseOf / How-To Geek Tip", "tier": "P1", "type": "press_tip", "dr": 90, "url": "https://lifehacker.com/about", "angle": "Pitch 'Stop uploading passports & contracts to cloud PDF sites'" },
+        { "id": "us_fazier", "name": "Fazier (ezpzfile verified channel)", "tier": "P0", "type": "directory", "dr": 54, "url": "https://fazier.com/", "angle": "Direct reverse-traced ezpzfile.com launch channel" },
+        { "id": "us_twelve", "name": "Twelve Tools (ezpzfile verified channel)", "tier": "P1", "type": "directory", "dr": 45, "url": "https://twelve.tools/", "angle": "Direct reverse-traced ezpzfile.com directory" },
+        { "id": "us_startupfame", "name": "Startup Fame (ezpzfile verified channel)", "tier": "P1", "type": "directory", "dr": 48, "url": "https://startupfa.me/", "angle": "Direct reverse-traced ezpzfile.com directory" },
+        { "id": "us_uneed", "name": "Uneed.best / MicroLaunch / Peerlist / DevHunt", "tier": "P1", "type": "directory", "dr": 58, "url": "https://www.uneed.best/submit-a-tool", "angle": "Indie maker discovery wave" },
+        { "id": "us_betalist", "name": "BetaList / G2 / Capterra", "tier": "P2", "type": "directory_aeo", "dr": 90, "url": "https://betalist.com/submit", "angle": "Long-term high-DR brand entity profiles" },
+        { "id": "us_reddit", "name": "Reddit (r/InternetIsBeautiful · r/privacy · r/selfhosted · r/SideProject · r/degoogle)", "tier": "P0", "type": "community", "dr": 91, "url": "https://www.reddit.com/r/InternetIsBeautiful/submit", "angle": "1 subreddit per day max, authentic builder post with DevTools offline proof" },
+        { "id": "us_lemmy", "name": "Lemmy (lemmy.world/c/privacy & c/selfhosted)", "tier": "P1", "type": "community", "dr": 66, "url": "https://lemmy.world/c/privacy", "angle": "Hardcore open-source/privacy audience that aggressively shares zero-upload tools" },
+        { "id": "us_indiehackers", "name": "Indie Hackers / Dev.to / Hashnode / Medium", "tier": "P1", "type": "article_canonical", "dr": 85, "url": "https://dev.to/new", "angle": "Technical deep-dive with rel=canonical -> ddukkit.com/files/guides/..." }
+      ]
+    },
+    {
+      "code": "JP",
+      "name": "Japan (日本語 — AI 보급률 2.0% · 세계 최저 1위 · ezpzfile 주력 시장)",
+      "lang": "ja",
+      "ddukkitUrl": "https://ddukkit.com/files/ja/",
+      "feedUrl": "https://ddukkit.com/files/feeds/ja.xml",
+      "routes": [
+        { "id": "jp_note", "name": "note.com 4편 연속 실전 시리즈 (ezpzfile 핵심 루트)", "tier": "P0", "type": "article_series", "dr": 90, "url": "https://note.com/notes/new", "angle": "4 separate JP problem-solving articles: ①PDF 100KB圧縮 ②ChatGPT個人情報マスク ③iPhone GPS(EXIF)削除 ④契約書PDF差分比較" },
+        { "id": "jp_gigazine", "name": "GIGAZINE ニュースタレコミ (제보 1건 = 초대형 폭발)", "tier": "P0", "type": "press_tip", "dr": 88, "url": "https://gigazine.net/news/about/", "angle": "GIGAZINE loves unique free browser utilities with verifiable offline privacy" },
+        { "id": "jp_forest", "name": "窓の杜 (Impress Forest) 掲載申請", "tier": "P0", "type": "press_tip", "dr": 86, "url": "https://forest.watch.impress.co.jp/", "angle": "Japan's #1 utility/software review portal — pitch 48 zero-upload tools + PDF/EXIF/PII" },
+        { "id": "jp_qiita", "name": "Qiita (일본 1위 개발자 블로그)", "tier": "P0", "type": "dev_article", "dr": 88, "url": "https://qiita.com/drafts/new", "angle": "Technical article on browser-only WASM/JS zero-upload architecture + Claude Code vaultfile-mcp" },
+        { "id": "jp_zenn", "name": "Zenn.dev (일본 최신 엔지니어 플랫폼)", "tier": "P1", "type": "dev_article", "dr": 82, "url": "https://zenn.dev/", "angle": "Zero-dependency MCP server + client-side PII redaction before ChatGPT/Claude" },
+        { "id": "jp_hatena", "name": "はてなブックマーク (Hatena Bookmark) + はてなブログ", "tier": "P0", "type": "social_bookmark", "dr": 92, "url": "https://b.hatena.ne.jp/", "angle": "Hot-entry trigger for Japanese office workers & developers" },
+        { "id": "jp_moongift", "name": "MOONGIFT / SoftAntenna (ソフトアンテナ)", "tier": "P1", "type": "press_tip", "dr": 72, "url": "https://www.moongift.jp/", "angle": "Open-source & free web utility curation blogs in Japan" }
+      ]
+    },
+    {
+      "code": "TW",
+      "name": "Taiwan / Hong Kong (繁體中文 — 무료 웹도구 리뷰 바이럴 세계 최강 생태계)",
+      "lang": "zh-tw",
+      "ddukkitUrl": "https://ddukkit.com/files/zh-tw/",
+      "feedUrl": "https://ddukkit.com/files/feeds/zh-tw.xml",
+      "routes": [
+        { "id": "tw_free", "name": "免費資源網路社群 (free.com.tw — 대만 무료도구 1위 제보)", "tier": "P0", "type": "press_tip", "dr": 78, "url": "https://free.com.tw/contact/", "angle": "Literally THE #1 free web-tool review site in Taiwan/HK; 1 review brings 10k-50k clicks!" },
+        { "id": "tw_playpcesor", "name": "電腦玩物 (playpcesor.com — Esor Huang 생산성 블로그)", "tier": "P0", "type": "press_tip", "dr": 74, "url": "https://www.playpcesor.com/", "angle": "Productivity & zero-signup workflow pipeline angle" },
+        { "id": "tw_briian", "name": "重灌狂人 (briian.com) · 阿榮福利味 (azofreeware)", "tier": "P1", "type": "press_tip", "dr": 72, "url": "https://briian.com/", "angle": "Classic Taiwanese freeware/web-utility portals" },
+        { "id": "tw_ptt", "name": "PTT (EZsoft / Freeware) & Mobile01 & Dcard", "tier": "P1", "type": "community", "dr": 86, "url": "https://www.mobile01.com/", "angle": "Native Traditional Chinese community sharing with /files/zh-tw/ link" },
+        { "id": "tw_inside", "name": "INSIDE 硬塞的 / 數位時代 (Bnext)", "tier": "P2", "type": "press_tip", "dr": 78, "url": "https://www.inside.com.tw/", "angle": "AI privacy (PII scrubber) & local-first web utility pitch" }
+      ]
+    },
+    {
+      "code": "DE",
+      "name": "Germany / DACH (Deutsch — AI 4.8% · DSGVO 프라이버시 최강 수요)",
+      "lang": "de",
+      "ddukkitUrl": "https://ddukkit.com/files/de/",
+      "feedUrl": "https://ddukkit.com/files/feeds/de.xml",
+      "routes": [
+        { "id": "de_caschy", "name": "Caschys Blog (stadt-bremerhaven.de — 독일 1위 테크블로그 제보)", "tier": "P0", "type": "press_tip", "dr": 82, "url": "https://stadt-bremerhaven.de/kontakt/", "angle": "100% lokal, DSGVO-konform, 0 Bytes Upload — Caschys readers love privacy utilities" },
+        { "id": "de_heise", "name": "Heise Download / c't Tipp", "tier": "P0", "type": "directory_press", "dr": 91, "url": "https://www.heise.de/download/vorschlagen", "angle": "Submit VaultFile web app directly to Heise Download catalog (massive DACH authority!)" },
+        { "id": "de_deskmodder", "name": "Deskmodder.de (독일 파워유저 툴 블로그)", "tier": "P0", "type": "press_tip", "dr": 74, "url": "https://www.deskmodder.de/blog/kontakt/", "angle": "Offline-capable 48 browser tools without signup or watermarks" },
+        { "id": "de_kuketz", "name": "Kuketz-Blog / Tarnkappe (독일 프라이버시 전문 매체)", "tier": "P1", "type": "press_tip", "dr": 72, "url": "https://www.kuketz-blog.de/", "angle": "Zero-upload verifiable in DevTools Offline mode + EXIF/PII scrubbing" },
+        { "id": "de_t3n", "name": "t3n.de / mydealz Freebies / Reddit r/de & r/EDV", "tier": "P1", "type": "community", "dr": 84, "url": "https://www.reddit.com/r/de/submit", "angle": "DSGVO-safe free PDF 100KB & EXIF tool" }
+      ]
+    },
+    {
+      "code": "FR",
+      "name": "France (Français — AI 4.4% · RGPD/오픈소스 킹메이커 블로그)",
+      "lang": "fr",
+      "ddukkitUrl": "https://ddukkit.com/files/fr/",
+      "feedUrl": "https://ddukkit.com/files/feeds/fr.xml",
+      "routes": [
+        { "id": "fr_korben", "name": "Korben.info (프랑스 1위 기크·툴 블로거 제보 — 1건 = 초대형 트래픽)", "tier": "P0", "type": "press_tip", "dr": 79, "url": "https://korben.info/contact", "angle": "Korben actively features zero-upload privacy tools, WASM utilities & open-source MCP servers!" },
+        { "id": "fr_framalibre", "name": "Framalibre (Framasoft 오픈소스·프라이버시 디렉터리)", "tier": "P0", "type": "directory_aeo", "dr": 76, "url": "https://framalibre.org/", "angle": "Submit MIT vaultfile-mcp + zero-upload web suite" },
+        { "id": "fr_linuxfr", "name": "LinuxFr.org (프랑스 개발자·오픈소스 커뮤니티)", "tier": "P1", "type": "community", "dr": 76, "url": "https://linuxfr.org/", "angle": "Technical journal post on 0-byte upload & MIT MCP server" },
+        { "id": "fr_siecledigital", "name": "Siècle Digital / Clubic / Journal du Net", "tier": "P1", "type": "press_tip", "dr": 84, "url": "https://siecledigital.fr/contact/", "angle": "RGPD-compliant free AI PII scrubber & PDF studio" },
+        { "id": "fr_mastodon", "name": "Mastodon FR (piaille.fr) & Reddit r/france", "tier": "P1", "type": "community", "dr": 70, "url": "https://piaille.fr/", "angle": "French privacy & indie web community" }
+      ]
+    },
+    {
+      "code": "IT",
+      "name": "Italy (Italiano — AI 4.0% · 세계 최저 2위)",
+      "lang": "it",
+      "ddukkitUrl": "https://ddukkit.com/files/it/",
+      "feedUrl": "https://ddukkit.com/files/feeds/it.xml",
+      "routes": [
+        { "id": "it_navigaweb", "name": "Navigaweb.net (이탈리아 대표 무료 웹도구 리뷰 블로그)", "tier": "P0", "type": "press_tip", "dr": 68, "url": "https://www.navigaweb.net/", "angle": "Top Italian blog dedicated to free browser tools & PDF/photo utilities" },
+        { "id": "it_ilsoftware", "name": "IlSoftware.it / Punto Informatico / HTML.it", "tier": "P0", "type": "press_tip", "dr": 78, "url": "https://www.ilsoftware.it/", "angle": "GDPR-compliant zero-upload PDF 100KB & EXIF remover review tip" },
+        { "id": "it_reddit", "name": "Reddit r/ItalyInformatica & Tom's Hardware IT Forum", "tier": "P1", "type": "community", "dr": 78, "url": "https://www.reddit.com/r/ItalyInformatica/submit", "angle": "Dev/privacy post with /files/it/ native Italian UI" }
+      ]
+    },
+    {
+      "code": "PL",
+      "name": "Poland (Polski — EU 저AI + 동유럽 최대 소프트웨어 포털)",
+      "lang": "pl",
+      "ddukkitUrl": "https://ddukkit.com/files/pl/",
+      "feedUrl": "https://ddukkit.com/files/feeds/pl.xml",
+      "routes": [
+        { "id": "pl_dobreprogramy", "name": "Dobreprogramy.pl (폴란드 1위 소프트웨어·웹앱 카탈로그)", "tier": "P0", "type": "directory_press", "dr": 80, "url": "https://www.dobreprogramy.pl/", "angle": "Submit VaultFile (/files/pl/) as RODO-safe zero-upload PDF/Image suite" },
+        { "id": "pl_wykop", "name": "Wykop.pl (#technologia #internet #programowanie #prywatnosc)", "tier": "P0", "type": "community", "dr": 82, "url": "https://wykop.pl/", "angle": "Poland's Reddit/HN equivalent — massive organic spike for free privacy utilities" },
+        { "id": "pl_spidersweb", "name": "SpidersWeb.pl / AntyWeb.pl / Instalki.pl / Niebezpiecznik", "tier": "P1", "type": "press_tip", "dr": 79, "url": "https://spidersweb.pl/kontakt", "angle": "Privacy/RODO angle: zero-upload PDF & ChatGPT PII scrubber" }
+      ]
+    },
+    {
+      "code": "ES_LATAM",
+      "name": "Spain & Latin America (Español — 초대형 무료도구 검색량)",
+      "lang": "es",
+      "ddukkitUrl": "https://ddukkit.com/files/es/",
+      "feedUrl": "https://ddukkit.com/files/feeds/es.xml",
+      "routes": [
+        { "id": "es_wwwhatsnew", "name": "WWWhatsnew.com (스페인어 무료 웹도구 전문 미디어)", "tier": "P0", "type": "press_tip", "dr": 78, "url": "https://wwwhatsnew.com/contacto/", "angle": "Dedicated exclusively to discovering free web apps & productivity tools" },
+        { "id": "es_genbeta", "name": "Genbeta.com / Xataka Basics / SoftZone", "tier": "P0", "type": "press_tip", "dr": 86, "url": "https://www.genbeta.com/contacto", "angle": "Spain & LATAM mega-portal for free browser tools without registration" },
+        { "id": "es_meneame", "name": "Menéame.net (스페인판 Hacker News/Reddit)", "tier": "P1", "type": "community", "dr": 80, "url": "https://www.meneame.net/submit.php", "angle": "Open-source / privacy browser tools community" }
+      ]
+    },
+    {
+      "code": "BR",
+      "name": "Brazil (Português — 세계 최상위 웹 트래픽 + 저경쟁 로컬 프라이버시 툴)",
+      "lang": "pt",
+      "ddukkitUrl": "https://ddukkit.com/files/pt/",
+      "feedUrl": "https://ddukkit.com/files/feeds/pt.xml",
+      "routes": [
+        { "id": "br_tabnews", "name": "TabNews.com.br (브라질판 Hacker News — 무료 직등록 폭발 채널!)", "tier": "P0", "type": "community", "dr": 65, "url": "https://www.tabnews.com.br/publicar", "angle": "Brazil's highest-signal tech community; loves Show-HN style zero-upload web tools & MCP" },
+        { "id": "br_diolinux", "name": "Diolinux Plus / Tecnoblog / Canaltech", "tier": "P1", "type": "press_tip", "dr": 84, "url": "https://plus.diolinux.com.br/", "angle": "Open-source & local browser tool community in Brazil" }
+      ]
+    },
+    {
+      "code": "KR_SEA",
+      "name": "Korea & Southeast Asia (한국 · 베트남 · 인도네시아 커뮤니티)",
+      "lang": "ko",
+      "ddukkitUrl": "https://ddukkit.com/files/ko/",
+      "feedUrl": "https://ddukkit.com/files/feeds/ko.xml",
+      "routes": [
+        { "id": "kr_geeknews", "name": "GeekNews (news.hada.io — 한국판 Hacker News 1순위!)", "tier": "P0", "type": "community_aeo", "dr": 72, "url": "https://news.hada.io/write", "angle": "Show GN: 서버 전송 0바이트 48종 파일 스튜디오 + 오픈소스 vaultfile-mcp + 12종 폰트/카오모지 허브" },
+        { "id": "kr_disquiet", "name": "Disquiet (디스콰이엇) · 캐릿 · 블로터", "tier": "P0", "type": "launch", "dr": 68, "url": "https://disquiet.io/", "angle": "국내 프로덕트 메이커 런칭 로그" },
+        { "id": "kr_clien", "name": "클리앙(유용한 사이트) · 뽐뿌 · 퀘이사존 · 네이버 카페", "tier": "P1", "type": "community", "dr": 80, "url": "https://www.clien.net/service/board/useful", "angle": "여권 PDF 100KB·아이폰 GPS 삭제·ChatGPT 개인정보 마스킹 무료 공유" },
+        { "id": "sea_tinhte", "name": "Tinh tế (tinhte.vn — 베트남 1위 IT 커뮤니티) · Kaskus (ID)", "tier": "P1", "type": "community", "dr": 79, "url": "https://tinhte.vn/", "angle": "Zero-upload mobile-friendly PDF/image converter sharing" }
+      ]
+    }
+  ]
+}

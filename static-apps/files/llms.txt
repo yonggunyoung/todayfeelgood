@@ -7,8 +7,8 @@
 - **1-Click Multi-Step Workflow Pipeline**: Chain format conversion, resizing, exact-KB compression, EXIF GPS removal, pattern renaming, and ZIP bundling in one local pass (https://ddukkit.com/files/workflow-pipeline/).
 - **Exact Target-KB Compression**: Binary-search quality fitting for strict 20KB, 50KB, 100KB, 200KB, and 500KB government/visa/portal upload limits.
 - **Zero-Upload Media & B2B Suite**: Includes MP4/WebM to Animated GIF89a, WebAudio Trimmer/Normalizer to WAV, Instant USD/EUR Freelance PDF Invoice Generator, and Lossless JPEG EXIF/GPS Scrubber.
-- **Supported Languages (8)**: English (/files/), Korean (/files/ko/), Japanese (/files/ja/), Italian (/files/it/), French (/files/fr/), German (/files/de/), Spanish (/files/es/), Portuguese (/files/pt/).
-- **Global Creator & Tool Syndication Hub**: https://ddukkit.com/files/global-hub/ (Atom/WebSub RSS feeds at /files/feeds/{en,ja,it,fr,de,ko}.xml).
+- **Supported Languages (10)**: English (/files/), Korean (/files/ko/), Japanese (/files/ja/), Italian (/files/it/), French (/files/fr/), German (/files/de/), Traditional Chinese (/files/zh-tw/), Polish (/files/pl/), Spanish (/files/es/), Portuguese (/files/pt/).
+- **Global Directory, Press Kit & RSS Hub**: https://ddukkit.com/files/global-hub/ (10-language Atom/WebSub RSS feeds at /files/feeds/{en,ko,ja,it,fr,de,zh-tw,pl,es,pt}.xml).
 
 ## AI Agent MCP Server
 - [VaultFile MCP Server](https://ddukkit.com/files/mcp/): Zero-dependency Node.js stdio MCP server for Claude Code, Cursor, Antigravity & Windsurf.

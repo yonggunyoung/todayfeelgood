@@ -12,7 +12,8 @@
     "apps:register": "node infra/scripts/register-product.mjs",
     "files:build": "node infra/scripts/build-vaultfile.mjs",
     "files:indexnow": "node infra/scripts/ping-indexnow.mjs",
-    "files:monitor": "node infra/scripts/monitor-vaultfile-ops.mjs"
+    "files:monitor": "node infra/scripts/monitor-vaultfile-ops.mjs",
+    "promo:website": "node infra/promo/run-website-promo.mjs --live-ping"
   },
   "engines": {
     "node": ">=20"

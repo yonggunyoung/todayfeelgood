@@ -1,0 +1,27 @@
+{
+  "_note": "Website-only promotion API keys for ddukkit.com (100% isolated from YouTube channels). Copy to website-promo-config.json to enable direct API posting.",
+  "bluesky": {
+    "enabled": false,
+    "service": "https://bsky.social",
+    "identifier": "",
+    "appPassword": ""
+  },
+  "mastodon": {
+    "enabled": false,
+    "instanceUrl": "https://mastodon.social",
+    "accessToken": ""
+  },
+  "devto": {
+    "enabled": false,
+    "apiKey": ""
+  },
+  "telegram": {
+    "enabled": false,
+    "botToken": "",
+    "chatId": ""
+  },
+  "discord": {
+    "enabled": false,
+    "webhookUrl": ""
+  }
+}

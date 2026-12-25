@@ -1,81 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>DDUkkit × VaultFile Global Feed (日本語)</title>
-  <subtitle>Zero-upload 48 browser file tools and global YouTube documentaries &amp; focus playlists (日本語)</subtitle>
+  <title>VaultFile by ddukkit — Zero-Upload Web Tools (日本語)</title>
+  <subtitle>PDF結合・指定KB圧縮・請求書PDF作成・HEIC変換・EXIF位置情報削除・音声トリミング・動画GIF変換・一括ワークフローまで、すべて端末内で完結します。</subtitle>
   <link rel="self" href="https://ddukkit.com/files/feeds/ja.xml" type="application/atom+xml" />
   <link rel="hub" href="https://pubsubhubbub.appspot.com/" />
   <link rel="alternate" href="https://ddukkit.com/files/ja/" />
   <id>https://ddukkit.com/files/feeds/ja.xml</id>
-  <updated>2026-12-25T11:31:42.867Z</updated>
-  <entry>
-    <id>tag:ddukkit.com,2026:yt:otOO9_W11pA</id>
-    <title>Foggy 2AM Prague Charles Bridge Pixel Lofi (NO ADS) | 가스등 켜진 프라하 심야 재즈</title>
-    <link rel="alternate" href="https://youtu.be/otOO9_W11pA" />
-    <updated>2026-12-23T02:18:36.620Z</updated>
-    <author><name>PIXEL 02:00</name></author>
-    <summary>途中広告なし。雨降る深夜2時の世界の街角を緻密なドット絵と穏やかなローファイジャズでお届けします。作業・勉強・読書・眠れない夜のお供に。 — https://ddukkit.com/files/ja/</summary>
-  </entry>
-  <entry>
-    <id>tag:ddukkit.com,2026:yt:KM6P5oETXTg</id>
-    <title>Rainy 2AM Seoul Namsan Tower Pixel Lofi (NO ADS) | 비 오는 을지로 옥상 심야 재즈</title>
-    <link rel="alternate" href="https://youtu.be/KM6P5oETXTg" />
-    <updated>2026-12-22T02:10:17.646Z</updated>
-    <author><name>PIXEL 02:00</name></author>
-    <summary>途中広告なし。雨降る深夜2時の世界の街角を緻密なドット絵と穏やかなローファイジャズでお届けします。作業・勉強・読書・眠れない夜のお供に。 — https://ddukkit.com/files/ja/</summary>
-  </entry>
-  <entry>
-    <id>tag:ddukkit.com,2026:yt:VwvG-ce9u1Q</id>
-    <title>low cortisol Rainy 2AM New York Brooklyn Bridge Pixel Lofi (NO ADS) | (가사X) 비 오는 뉴욕 덤보 재즈</title>
-    <link rel="alternate" href="https://youtu.be/VwvG-ce9u1Q" />
-    <updated>2026-12-21T01:36:11.487Z</updated>
-    <author><name>PIXEL 02:00</name></author>
-    <summary>途中広告なし。雨降る深夜2時の世界の街角を緻密なドット絵と穏やかなローファイジャズでお届けします。作業・勉強・読書・眠れない夜のお供に。 — https://ddukkit.com/files/ja/</summary>
-  </entry>
-  <entry>
-    <id>tag:ddukkit.com,2026:yt:4BOvEev0JpI</id>
-    <title>Snowy 2AM Swiss Matterhorn Train Pixel Lofi (NO ADS) | (가사X) 눈 내리는 스위스 알프스 심야 재즈</title>
-    <link rel="alternate" href="https://youtu.be/4BOvEev0JpI" />
-    <updated>2026-12-20T01:36:01.318Z</updated>
-    <author><name>PIXEL 02:00</name></author>
-    <summary>途中広告なし。雨降る深夜2時の世界の街角を緻密なドット絵と穏やかなローファイジャズでお届けします。作業・勉強・読書・眠れない夜のお供に。 — https://ddukkit.com/files/ja/</summary>
-  </entry>
-  <entry>
-    <id>tag:ddukkit.com,2026:yt:ZxDKRsV5RUQ</id>
-    <title>low cortisol Misty 2AM Venice Grand Canal Pixel Lofi (NO ADS) | (가사X) 안개 낀 베네치아 대운하 재즈</title>
-    <link rel="alternate" href="https://youtu.be/ZxDKRsV5RUQ" />
-    <updated>2026-12-19T01:36:52.841Z</updated>
-    <author><name>PIXEL 02:00</name></author>
-    <summary>途中広告なし。雨降る深夜2時の世界の街角を緻密なドット絵と穏やかなローファイジャズでお届けします。作業・勉強・読書・眠れない夜のお供に。 — https://ddukkit.com/files/ja/</summary>
-  </entry>
-  <entry>
-    <id>tag:ddukkit.com,2026:yt:b5xr7CcUNEM</id>
-    <title>Rainy 2AM Kyoto Yasaka Pagoda Pixel Lofi (NO ADS) | (가사X) 비 오는 교토 산넨자카 심야 재즈</title>
-    <link rel="alternate" href="https://youtu.be/b5xr7CcUNEM" />
-    <updated>2026-12-18T01:37:15.737Z</updated>
-    <author><name>PIXEL 02:00</name></author>
-    <summary>途中広告なし。雨降る深夜2時の世界の街角を緻密なドット絵と穏やかなローファイジャズでお届けします。作業・勉強・読書・眠れない夜のお供に。 — https://ddukkit.com/files/ja/</summary>
-  </entry>
-  <entry>
-    <id>tag:ddukkit.com,2026:yt:Bk3E7u5FTYk</id>
-    <title>Rainy 2AM Paris Eiffel Tower Pixel Lofi (NO ADS) | (가사X) 비 오는 새벽 파리 몽마르트르 재즈</title>
-    <link rel="alternate" href="https://youtu.be/Bk3E7u5FTYk" />
-    <updated>2026-12-17T07:26:16.371Z</updated>
-    <author><name>PIXEL 02:00</name></author>
-    <summary>途中広告なし。雨降る深夜2時の世界の街角を緻密なドット絵と穏やかなローファイジャズでお届けします。作業・勉強・読書・眠れない夜のお供に。 — https://ddukkit.com/files/ja/</summary>
-  </entry>
-  <entry>
-    <id>tag:ddukkit.com,2026:yt:R6Rk-0HVPjE</id>
-    <title>low cortisol Midnight Convenience Store (NO ADS) | (가사X) 야근 후 새벽 2시 불안 잠재우는 심야 재즈</title>
-    <link rel="alternate" href="https://youtu.be/R6Rk-0HVPjE" />
-    <updated>2026-12-16T01:35:02.360Z</updated>
-    <author><name>PIXEL 02:00</name></author>
-    <summary>途中広告なし。雨降る深夜2時の世界の街角を緻密なドット絵と穏やかなローファイジャズでお届けします。作業・勉強・読書・眠れない夜のお供に。 — https://ddukkit.com/files/ja/</summary>
-  </entry>
+  <updated>2026-12-25T12:15:06.552Z</updated>
   <entry>
     <id>tag:ddukkit.com,2026:vf:ja:workflow-pipeline</id>
     <title>1-Click File Workflow Pipeline — VaultFile (日本語)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/workflow-pipeline/" />
-    <updated>2026-12-25T11:31:42.867Z</updated>
+    <updated>2026-12-25T12:15:06.552Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Chain Convert → Resize → Exact KB Limit → Watermark → Strip EXIF → Auto-Rename → ZIP in one local pass.</summary>
   </entry>
@@ -83,7 +19,7 @@
     <id>tag:ddukkit.com,2026:vf:ja:merge-pdf</id>
     <title>Merge PDF Files — VaultFile (日本語)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/merge-pdf/" />
-    <updated>2026-12-25T11:31:42.867Z</updated>
+    <updated>2026-12-25T12:15:06.552Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Combine multiple PDF contracts, statements, or scans into one clean PDF locally without uploading.</summary>
   </entry>
@@ -91,7 +27,7 @@
     <id>tag:ddukkit.com,2026:vf:ja:compress-pdf</id>
     <title>Compress PDF to Target Size — VaultFile (日本語)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/compress-pdf/" />
-    <updated>2026-12-25T11:31:42.867Z</updated>
+    <updated>2026-12-25T12:15:06.552Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Shrink heavy PDFs to fit strict government, visa, or university upload limits (100KB–2MB) locally.</summary>
   </entry>
@@ -99,7 +35,7 @@
     <id>tag:ddukkit.com,2026:vf:ja:pdf-to-jpg</id>
     <title>PDF to High-DPI JPG / PNG / WebP — VaultFile (日本語)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/pdf-to-jpg/" />
-    <updated>2026-12-25T11:31:42.867Z</updated>
+    <updated>2026-12-25T12:15:06.552Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Render every PDF page into crisp 150 or 300 DPI images and download instantly as a single image or ZIP.</summary>
   </entry>
@@ -107,7 +43,7 @@
     <id>tag:ddukkit.com,2026:vf:ja:invoice-pdf-generator</id>
     <title>Instant Freelance PDF Invoice Generator — VaultFile (日本語)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/invoice-pdf-generator/" />
-    <updated>2026-12-25T11:31:42.867Z</updated>
+    <updated>2026-12-25T12:15:06.552Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Create boardroom-ready USD, EUR, GBP, or JPY PDF invoices with tax/VAT calculation — 100% locally, zero signup.</summary>
   </entry>
@@ -115,7 +51,7 @@
     <id>tag:ddukkit.com,2026:vf:ja:remove-exif-metadata</id>
     <title>EXIF &amp; GPS Location Metadata Scrubber — VaultFile (日本語)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/remove-exif-metadata/" />
-    <updated>2026-12-25T11:31:42.867Z</updated>
+    <updated>2026-12-25T12:15:06.552Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Inspect leaked GPS coordinates, iPhone model, and timestamps inside your photos, then scrub them losslessly.</summary>
   </entry>
@@ -123,7 +59,7 @@
     <id>tag:ddukkit.com,2026:vf:ja:heic-to-jpg</id>
     <title>HEIC to JPG / WebP Batch Converter — VaultFile (日本語)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/heic-to-jpg/" />
-    <updated>2026-12-25T11:31:42.867Z</updated>
+    <updated>2026-12-25T12:15:06.552Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Convert Apple iPhone HEIC photos and modern images to universally compatible JPG or WebP files locally.</summary>
   </entry>
@@ -131,8 +67,88 @@
     <id>tag:ddukkit.com,2026:vf:ja:compress-image</id>
     <title>Smart Image Compressor (Exact KB Lock) — VaultFile (日本語)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/compress-image/" />
-    <updated>2026-12-25T11:31:42.867Z</updated>
+    <updated>2026-12-25T12:15:06.552Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Binary-search quality engine compresses any photo strictly below your exact KB limit while keeping peak clarity.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:ja:video-to-gif-webp</id>
+    <title>Video (MP4 / WebM) to Animated GIF Maker — VaultFile (日本語)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/ja/video-to-gif-webp/" />
+    <updated>2026-12-25T12:15:06.552Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Convert screen recordings and product demos into crisp looping GIF89a animations locally — zero 30MB WASM wait.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:ja:audio-trimmer-converter</id>
+    <title>Audio Trimmer, Loudness Normalizer &amp; WAV Converter — VaultFile (日本語)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/ja/audio-trimmer-converter/" />
+    <updated>2026-12-25T12:15:06.552Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Trim MP3/WAV/M4A/Video audio tracks, apply broadcast peak normalization + smooth fades, and export 16-bit PCM WAV.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:ja:zip-extractor-maker</id>
+    <title>Instant ZIP Extractor &amp; Multi-File ZIP Creator — VaultFile (日本語)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/ja/zip-extractor-maker/" />
+    <updated>2026-12-25T12:15:06.552Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Unzip archives directly in your browser without installing WinRAR/7-Zip, or bundle multiple files into a clean .ZIP.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:ja:pii-text-redactor</id>
+    <title>AI &amp; ChatGPT Prompt Privacy Scrubber (PII / SSN / API Keys) — VaultFile (日本語)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/ja/pii-text-redactor/" />
+    <updated>2026-12-25T12:15:06.552Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Scrub emails, US SSNs, Luhn-validated credit cards, EU IBANs, phones &amp; OpenAI/AWS keys into [EMAIL_1] tokens locally before pasting into AI chats.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:guide:ja:compress-pdf-under-100kb-without-uploading</id>
+    <title>How to Compress a PDF Under 100KB Without Uploading Sensitive Documents</title>
+    <link rel="alternate" href="https://ddukkit.com/files/guides/compress-pdf-under-100kb-without-uploading/" />
+    <updated>2026-12-25T12:15:06.552Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Government visa portals, university admissions, and HR systems enforce strict 100KB–200KB ceilings. Learn how browser-local DPI distillation hits exact limits safely.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:guide:ja:scrub-pii-ssn-api-keys-before-chatgpt</id>
+    <title>How to Scrub SSNs, Credit Cards &amp; API Keys Before Pasting Into ChatGPT or Claude</title>
+    <link rel="alternate" href="https://ddukkit.com/files/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
+    <updated>2026-12-25T12:15:06.552Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Prevent accidental corporate data leaks in AI prompts. Automatically detect and replace emails, Luhn-valid credit cards, SSNs, IBANs, and API keys locally before prompting.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:guide:ja:permanent-pdf-redaction-flatten-security</id>
+    <title>Why Drawing a Black Box Over a PDF Leaks Data (And How Permanent Flatten Redaction Works)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/guides/permanent-pdf-redaction-flatten-security/" />
+    <updated>2026-12-25T12:15:06.552Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Simply placing a dark rectangle over sensitive contract clauses leaves selectable text underneath. Learn how pixel flattening permanently destroys hidden PDF layers.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:guide:ja:strip-iphone-gps-exif-metadata-photos</id>
+    <title>Your iPhone Photos Reveal Your Home GPS Coordinates: How to Inspect &amp; Strip EXIF Losslessly</title>
+    <link rel="alternate" href="https://ddukkit.com/files/guides/strip-iphone-gps-exif-metadata-photos/" />
+    <updated>2026-12-25T12:15:06.552Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Photos shared via email, Slack, Craigslist, or forums often embed exact latitude/longitude and camera serial metadata. Inspect and scrub APP1 segments in 1 millisecond.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:guide:ja:convert-qbo-ofx-bank-statements-to-csv</id>
+    <title>Convert QuickBooks QBO, OFX &amp; QFX Bank Statements to Clean Excel / Xero CSV Offline</title>
+    <link rel="alternate" href="https://ddukkit.com/files/guides/convert-qbo-ofx-bank-statements-to-csv/" />
+    <updated>2026-12-25T12:15:06.552Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Never upload corporate bank statements to third-party web converters. Parse SGML/XML &lt;STMTTRN&gt; transaction blocks locally for QuickBooks, Xero, or Excel bookkeeping.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:guide:ja:visual-compare-two-pdf-contracts-free</id>
+    <title>How to Visually Compare Two PDF Contracts Without Paying for Adobe Acrobat Pro</title>
+    <link rel="alternate" href="https://ddukkit.com/files/guides/visual-compare-two-pdf-contracts-free/" />
+    <updated>2026-12-25T12:15:06.552Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Spot sneaky number edits, changed dates, or altered clauses between Contract v1 and Contract v2 using local pixel-diff red highlights.</summary>
   </entry>
 </feed>

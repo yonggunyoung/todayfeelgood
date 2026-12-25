@@ -1,25 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>DDUkkit × VaultFile Global Feed (Deutsch)</title>
-  <subtitle>Zero-upload 48 browser file tools and global YouTube documentaries &amp; focus playlists (Deutsch)</subtitle>
+  <title>VaultFile by ddukkit — Zero-Upload Web Tools (Deutsch)</title>
+  <subtitle>PDFs zusammenfügen, exakt auf KB komprimieren, Rechnungen erstellen, EXIF-GPS löschen, HEIC konvertieren, Audio schneiden &amp; Videos in GIFs umwandeln — 100% lokal im Browser.</subtitle>
   <link rel="self" href="https://ddukkit.com/files/feeds/de.xml" type="application/atom+xml" />
   <link rel="hub" href="https://pubsubhubbub.appspot.com/" />
   <link rel="alternate" href="https://ddukkit.com/files/de/" />
   <id>https://ddukkit.com/files/feeds/de.xml</id>
-  <updated>2026-12-25T11:31:42.870Z</updated>
-  <entry>
-    <id>tag:ddukkit.com,2026:yt:rWxwL0u-nTw</id>
-    <title>Elternunterhalt: Die 100.000-Euro-Grenze einfach erklärt</title>
-    <link rel="alternate" href="https://youtube.com/shorts/rWxwL0u-nTw" />
-    <updated>2026-12-23T10:55:28.607Z</updated>
-    <author><name>Fakten Fokus</name></author>
-    <summary>Die 100.000-Euro-Grenze beim Elternunterhalt: Was Familien in Deutschland wirklich wissen müssen — https://ddukkit.com/files/de/</summary>
-  </entry>
+  <updated>2026-12-25T12:15:06.555Z</updated>
   <entry>
     <id>tag:ddukkit.com,2026:vf:de:workflow-pipeline</id>
     <title>1-Click File Workflow Pipeline — VaultFile (Deutsch)</title>
     <link rel="alternate" href="https://ddukkit.com/files/de/workflow-pipeline/" />
-    <updated>2026-12-25T11:31:42.870Z</updated>
+    <updated>2026-12-25T12:15:06.555Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Chain Convert → Resize → Exact KB Limit → Watermark → Strip EXIF → Auto-Rename → ZIP in one local pass.</summary>
   </entry>
@@ -27,7 +19,7 @@
     <id>tag:ddukkit.com,2026:vf:de:merge-pdf</id>
     <title>Merge PDF Files — VaultFile (Deutsch)</title>
     <link rel="alternate" href="https://ddukkit.com/files/de/merge-pdf/" />
-    <updated>2026-12-25T11:31:42.870Z</updated>
+    <updated>2026-12-25T12:15:06.555Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Combine multiple PDF contracts, statements, or scans into one clean PDF locally without uploading.</summary>
   </entry>
@@ -35,7 +27,7 @@
     <id>tag:ddukkit.com,2026:vf:de:compress-pdf</id>
     <title>Compress PDF to Target Size — VaultFile (Deutsch)</title>
     <link rel="alternate" href="https://ddukkit.com/files/de/compress-pdf/" />
-    <updated>2026-12-25T11:31:42.870Z</updated>
+    <updated>2026-12-25T12:15:06.555Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Shrink heavy PDFs to fit strict government, visa, or university upload limits (100KB–2MB) locally.</summary>
   </entry>
@@ -43,7 +35,7 @@
     <id>tag:ddukkit.com,2026:vf:de:pdf-to-jpg</id>
     <title>PDF to High-DPI JPG / PNG / WebP — VaultFile (Deutsch)</title>
     <link rel="alternate" href="https://ddukkit.com/files/de/pdf-to-jpg/" />
-    <updated>2026-12-25T11:31:42.870Z</updated>
+    <updated>2026-12-25T12:15:06.555Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Render every PDF page into crisp 150 or 300 DPI images and download instantly as a single image or ZIP.</summary>
   </entry>
@@ -51,7 +43,7 @@
     <id>tag:ddukkit.com,2026:vf:de:invoice-pdf-generator</id>
     <title>Instant Freelance PDF Invoice Generator — VaultFile (Deutsch)</title>
     <link rel="alternate" href="https://ddukkit.com/files/de/invoice-pdf-generator/" />
-    <updated>2026-12-25T11:31:42.870Z</updated>
+    <updated>2026-12-25T12:15:06.555Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Create boardroom-ready USD, EUR, GBP, or JPY PDF invoices with tax/VAT calculation — 100% locally, zero signup.</summary>
   </entry>
@@ -59,7 +51,7 @@
     <id>tag:ddukkit.com,2026:vf:de:remove-exif-metadata</id>
     <title>EXIF &amp; GPS Location Metadata Scrubber — VaultFile (Deutsch)</title>
     <link rel="alternate" href="https://ddukkit.com/files/de/remove-exif-metadata/" />
-    <updated>2026-12-25T11:31:42.870Z</updated>
+    <updated>2026-12-25T12:15:06.555Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Inspect leaked GPS coordinates, iPhone model, and timestamps inside your photos, then scrub them losslessly.</summary>
   </entry>
@@ -67,7 +59,7 @@
     <id>tag:ddukkit.com,2026:vf:de:heic-to-jpg</id>
     <title>HEIC to JPG / WebP Batch Converter — VaultFile (Deutsch)</title>
     <link rel="alternate" href="https://ddukkit.com/files/de/heic-to-jpg/" />
-    <updated>2026-12-25T11:31:42.870Z</updated>
+    <updated>2026-12-25T12:15:06.555Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Convert Apple iPhone HEIC photos and modern images to universally compatible JPG or WebP files locally.</summary>
   </entry>
@@ -75,8 +67,88 @@
     <id>tag:ddukkit.com,2026:vf:de:compress-image</id>
     <title>Smart Image Compressor (Exact KB Lock) — VaultFile (Deutsch)</title>
     <link rel="alternate" href="https://ddukkit.com/files/de/compress-image/" />
-    <updated>2026-12-25T11:31:42.870Z</updated>
+    <updated>2026-12-25T12:15:06.555Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Binary-search quality engine compresses any photo strictly below your exact KB limit while keeping peak clarity.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:de:video-to-gif-webp</id>
+    <title>Video (MP4 / WebM) to Animated GIF Maker — VaultFile (Deutsch)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/de/video-to-gif-webp/" />
+    <updated>2026-12-25T12:15:06.555Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Convert screen recordings and product demos into crisp looping GIF89a animations locally — zero 30MB WASM wait.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:de:audio-trimmer-converter</id>
+    <title>Audio Trimmer, Loudness Normalizer &amp; WAV Converter — VaultFile (Deutsch)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/de/audio-trimmer-converter/" />
+    <updated>2026-12-25T12:15:06.555Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Trim MP3/WAV/M4A/Video audio tracks, apply broadcast peak normalization + smooth fades, and export 16-bit PCM WAV.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:de:zip-extractor-maker</id>
+    <title>Instant ZIP Extractor &amp; Multi-File ZIP Creator — VaultFile (Deutsch)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/de/zip-extractor-maker/" />
+    <updated>2026-12-25T12:15:06.555Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Unzip archives directly in your browser without installing WinRAR/7-Zip, or bundle multiple files into a clean .ZIP.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:vf:de:pii-text-redactor</id>
+    <title>AI &amp; ChatGPT Prompt Privacy Scrubber (PII / SSN / API Keys) — VaultFile (Deutsch)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/de/pii-text-redactor/" />
+    <updated>2026-12-25T12:15:06.555Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Scrub emails, US SSNs, Luhn-validated credit cards, EU IBANs, phones &amp; OpenAI/AWS keys into [EMAIL_1] tokens locally before pasting into AI chats.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:guide:de:compress-pdf-under-100kb-without-uploading</id>
+    <title>How to Compress a PDF Under 100KB Without Uploading Sensitive Documents</title>
+    <link rel="alternate" href="https://ddukkit.com/files/guides/compress-pdf-under-100kb-without-uploading/" />
+    <updated>2026-12-25T12:15:06.555Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Government visa portals, university admissions, and HR systems enforce strict 100KB–200KB ceilings. Learn how browser-local DPI distillation hits exact limits safely.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:guide:de:scrub-pii-ssn-api-keys-before-chatgpt</id>
+    <title>How to Scrub SSNs, Credit Cards &amp; API Keys Before Pasting Into ChatGPT or Claude</title>
+    <link rel="alternate" href="https://ddukkit.com/files/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
+    <updated>2026-12-25T12:15:06.555Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Prevent accidental corporate data leaks in AI prompts. Automatically detect and replace emails, Luhn-valid credit cards, SSNs, IBANs, and API keys locally before prompting.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:guide:de:permanent-pdf-redaction-flatten-security</id>
+    <title>Why Drawing a Black Box Over a PDF Leaks Data (And How Permanent Flatten Redaction Works)</title>
+    <link rel="alternate" href="https://ddukkit.com/files/guides/permanent-pdf-redaction-flatten-security/" />
+    <updated>2026-12-25T12:15:06.555Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Simply placing a dark rectangle over sensitive contract clauses leaves selectable text underneath. Learn how pixel flattening permanently destroys hidden PDF layers.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:guide:de:strip-iphone-gps-exif-metadata-photos</id>
+    <title>Your iPhone Photos Reveal Your Home GPS Coordinates: How to Inspect &amp; Strip EXIF Losslessly</title>
+    <link rel="alternate" href="https://ddukkit.com/files/guides/strip-iphone-gps-exif-metadata-photos/" />
+    <updated>2026-12-25T12:15:06.555Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Photos shared via email, Slack, Craigslist, or forums often embed exact latitude/longitude and camera serial metadata. Inspect and scrub APP1 segments in 1 millisecond.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:guide:de:convert-qbo-ofx-bank-statements-to-csv</id>
+    <title>Convert QuickBooks QBO, OFX &amp; QFX Bank Statements to Clean Excel / Xero CSV Offline</title>
+    <link rel="alternate" href="https://ddukkit.com/files/guides/convert-qbo-ofx-bank-statements-to-csv/" />
+    <updated>2026-12-25T12:15:06.555Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Never upload corporate bank statements to third-party web converters. Parse SGML/XML &lt;STMTTRN&gt; transaction blocks locally for QuickBooks, Xero, or Excel bookkeeping.</summary>
+  </entry>
+  <entry>
+    <id>tag:ddukkit.com,2026:guide:de:visual-compare-two-pdf-contracts-free</id>
+    <title>How to Visually Compare Two PDF Contracts Without Paying for Adobe Acrobat Pro</title>
+    <link rel="alternate" href="https://ddukkit.com/files/guides/visual-compare-two-pdf-contracts-free/" />
+    <updated>2026-12-25T12:15:06.555Z</updated>
+    <author><name>VaultFile by ddukkit</name></author>
+    <summary>Spot sneaky number edits, changed dates, or altered clauses between Contract v1 and Contract v2 using local pixel-diff red highlights.</summary>
   </entry>
 </feed>

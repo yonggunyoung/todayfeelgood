@@ -15,8 +15,6 @@ const KEY = "d4f8e2a91c6b40739e5a12c8b0f74e31";
 const KEY_LOCATION = `https://${HOST}/files/${KEY}.txt`;
 
 const urls = [
-  `https://${HOST}/`,
-  `https://${HOST}/en`,
   ...Object.values(LOCALES).map((l) => `https://${HOST}/files${l.prefix}/`),
   `https://${HOST}/files/guides/`,
   `https://${HOST}/files/ko/guides/`,

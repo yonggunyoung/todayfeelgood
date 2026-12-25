@@ -25,7 +25,8 @@ const repoRoot = resolve(__dirname, "..", "..");
 const outRoot = resolve(repoRoot, "static-apps", "files");
 const SITE_ORIGIN = "https://ddukkit.com";
 const APP_BASE = "/files";
-const LOCALE_KEYS = Object.keys(LOCALES); // ['en','ko','ja','es','de','pt']
+const ASSET_VER = "20261225v2";
+const LOCALE_KEYS = Object.keys(LOCALES); // 10 locales
 
 function esc(s) {
   return String(s ?? "")
@@ -222,7 +223,7 @@ ${buildHreflangTags("")}
   <link rel="icon" href="${rel}/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="${rel}/icon-180.png" />
   <link rel="manifest" href="${rel}/manifest.webmanifest" />
-  <link rel="stylesheet" href="${rel}/css/styles.css" />
+  <link rel="stylesheet" href="${rel}/css/styles.css?v=${ASSET_VER}" />
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 ${renderGaScript()}
 </head>
@@ -265,7 +266,7 @@ ${categorySections}
 ${renderSharedFooter(loc)}
   </div>
   <script defer src="${rel}/vendor/fflate.min.js"></script>
-  <script type="module" src="${rel}/js/app.js"></script>
+  <script type="module" src="${rel}/js/app.js?v=${ASSET_VER}"></script>
 </body>
 </html>`;
 }
@@ -356,7 +357,7 @@ ${buildHreflangTags(tool.slug)}
   <link rel="icon" href="${rel}/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="${rel}/icon-180.png" />
   <link rel="manifest" href="${rel}/manifest.webmanifest" />
-  <link rel="stylesheet" href="${rel}/css/styles.css" />
+  <link rel="stylesheet" href="${rel}/css/styles.css?v=${ASSET_VER}" />
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 ${renderGaScript()}
 </head>
@@ -451,7 +452,7 @@ ${renderSharedFooter(loc)}
       ? `<script defer src="${rel}/vendor/pdf-lib.min.js"></script>\n  <script defer data-vf-pdfjs src="${rel}/vendor/pdf.min.js"></script>`
       : ""
   }
-  <script type="module" src="${rel}/js/app.js"></script>
+  <script type="module" src="${rel}/js/app.js?v=${ASSET_VER}"></script>
 </body>
 </html>`;
 }
@@ -481,7 +482,7 @@ function renderGuidesIndexPage(localeCode) {
   <link rel="alternate" hreflang="ko" href="${SITE_ORIGIN}${APP_BASE}/ko/guides/" />
   <link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${APP_BASE}/guides/" />
   <link rel="icon" href="${rel}/icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="${rel}/css/styles.css" />
+  <link rel="stylesheet" href="${rel}/css/styles.css?v=${ASSET_VER}" />
 ${renderGaScript()}
 </head>
 <body>
@@ -509,7 +510,7 @@ ${renderSharedNav(loc, rel)}
     </main>
 ${renderSharedFooter(loc)}
   </div>
-  <script type="module" src="${rel}/js/app.js"></script>
+  <script type="module" src="${rel}/js/app.js?v=${ASSET_VER}"></script>
 </body>
 </html>`;
 }
@@ -569,7 +570,7 @@ function renderSingleGuidePage(localeCode, guide) {
   <meta property="og:image" content="${SITE_ORIGIN}${APP_BASE}/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="${rel}/icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="${rel}/css/styles.css" />
+  <link rel="stylesheet" href="${rel}/css/styles.css?v=${ASSET_VER}" />
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 ${renderGaScript()}
 </head>
@@ -612,7 +613,7 @@ ${renderSharedNav(loc, rel)}
     </main>
 ${renderSharedFooter(loc)}
   </div>
-  <script type="module" src="${rel}/js/app.js"></script>
+  <script type="module" src="${rel}/js/app.js?v=${ASSET_VER}"></script>
 </body>
 </html>`;
 }
@@ -630,7 +631,7 @@ function renderMcpPage() {
   <meta property="og:title" content="VaultFile MCP Server for AI Coding Agents" />
   <meta property="og:image" content="${SITE_ORIGIN}${APP_BASE}/og.png" />
   <link rel="icon" href="../icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/styles.css?v=${ASSET_VER}" />
 ${renderGaScript()}
 </head>
 <body>
@@ -686,7 +687,7 @@ claude mcp add vaultfile -- npx -y github:yonggunyoung/vaultfile-mcp
     </main>
 ${renderSharedFooter(loc)}
   </div>
-  <script type="module" src="../js/app.js"></script>
+  <script type="module" src="../js/app.js?v=${ASSET_VER}"></script>
 </body>
 </html>`;
 }
@@ -702,7 +703,7 @@ function renderLicensesPage() {
   <meta name="description" content="How VaultFile processes PDF, Image, Audio, Video/GIF, and Data files 100% locally in your browser with self-hosted open-source engines." />
   <link rel="canonical" href="${SITE_ORIGIN}${APP_BASE}/licenses/" />
   <link rel="icon" href="../icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/styles.css?v=${ASSET_VER}" />
 </head>
 <body>
   <div class="vf-container">
@@ -737,7 +738,7 @@ ${renderSharedNav(loc, "..")}
     </main>
 ${renderSharedFooter(loc)}
   </div>
-  <script type="module" src="../js/app.js"></script>
+  <script type="module" src="../js/app.js?v=${ASSET_VER}"></script>
 </body>
 </html>`;
 }
@@ -1072,7 +1073,7 @@ ${buildHreflangTags("vs")}
   <meta property="og:url" content="${canonical}" />
   <meta property="og:image" content="${SITE_ORIGIN}${APP_BASE}/og.png" />
   <link rel="icon" href="${rel}/icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="${rel}/css/styles.css" />
+  <link rel="stylesheet" href="${rel}/css/styles.css?v=${ASSET_VER}" />
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 ${renderGaScript()}
 </head>
@@ -1105,7 +1106,7 @@ ${renderSharedNav(loc, rel)}
     </main>
 ${renderSharedFooter(loc)}
   </div>
-  <script type="module" src="${rel}/js/app.js"></script>
+  <script type="module" src="${rel}/js/app.js?v=${ASSET_VER}"></script>
 </body>
 </html>`;
 }
@@ -1167,7 +1168,7 @@ ${buildHreflangTags(slugPath)}
   <meta property="og:url" content="${canonical}" />
   <meta property="og:image" content="${SITE_ORIGIN}${APP_BASE}/og.png" />
   <link rel="icon" href="${rel}/icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="${rel}/css/styles.css" />
+  <link rel="stylesheet" href="${rel}/css/styles.css?v=${ASSET_VER}" />
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 ${renderGaScript()}
 </head>
@@ -1270,7 +1271,7 @@ ${renderSharedNav(loc, rel)}
     </main>
 ${renderSharedFooter(loc)}
   </div>
-  <script type="module" src="${rel}/js/app.js"></script>
+  <script type="module" src="${rel}/js/app.js?v=${ASSET_VER}"></script>
 </body>
 </html>`;
 }
@@ -1320,7 +1321,7 @@ function renderGlobalHubPage() {
   <link rel="canonical" href="${canonical}" />
   ${LOCALE_KEYS.map((lc) => `<link rel="alternate" type="application/atom+xml" title="${esc(LOCALES[lc].label)} Feed" href="${SITE_ORIGIN}${APP_BASE}/feeds/${lc}.xml" />`).join("\n  ")}
   <link rel="icon" href="../icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/styles.css?v=${ASSET_VER}" />
   ${renderGaScript()}
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
@@ -1357,7 +1358,7 @@ ${renderSharedNav(loc, "..")}
     </section>
   </main>
 ${renderSharedFooter(loc)}
-  <script type="module" src="../js/app.js"></script>
+  <script type="module" src="../js/app.js?v=${ASSET_VER}"></script>
 </body>
 </html>\n`;
 }

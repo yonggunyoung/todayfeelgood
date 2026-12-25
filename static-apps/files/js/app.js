@@ -4,7 +4,7 @@
  * live 0-Byte Upload telemetry verification, Command-K search, and 3-engine monetization.
  */
 
-import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js";
+import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20261225v2";
 import {
   MONETIZE_CONFIG,
   activateProLicense,
@@ -12,7 +12,7 @@ import {
   getProStatus,
   isTossEnvironment,
   trackEvent,
-} from "./monetize-config.js";
+} from "./monetize-config.js?v=20261225v2";
 import { compressImageToTargetKB, inspectImageExif, stripJpegSegmentsLossless, transformImage } from "./engines/image-exif.js";
 import {
   compressPdfToTarget,

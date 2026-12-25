@@ -29,6 +29,8 @@
 .github
 .agents
 docs
+static-apps
+infra
 
 # 생성 폰트 산출물
 **/*.woff

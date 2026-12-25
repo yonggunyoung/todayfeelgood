@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-vf-locale="en" data-vf-tool="" data-vf-root="/files">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open Source Licenses & Zero-Upload Security Architecture | VaultFile</title>
+  <meta name="description" content="How VaultFile processes PDF, Image, Audio, Video/GIF, and Data files 100% locally in your browser with self-hosted open-source engines." />
+  <link rel="canonical" href="https://ddukkit.com/files/licenses/" />
+  <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <div class="vf-container">
+  <nav class="vf-nav" aria-label="VaultFile Navigation">
+    <div class="vf-brand-group">
+      <a class="vf-hub-pill" href="/en">← ddukkit Hub</a>
+      <a class="vf-brand" href="/files/">
+        <span class="vf-logo-shield" aria-hidden="true">🛡️</span>
+        <span>VaultFile</span>
+        <span class="vf-brand-sub">· Zero-Upload File Studio</span>
+      </a>
+    </div>
+    <div class="vf-nav-right">
+      <div class="vf-telemetry" title="Verified 100% Client-Side Sandbox — Zero File Bytes Sent Over Network">
+        <span class="vf-pulse" aria-hidden="true"></span>
+        <span>0 B Uploaded · Local RAM</span>
+      </div>
+      <select id="vf-lang-select" class="vf-select-lang" aria-label="Language">
+        <option value="en" selected>🇺🇸 English</option><option value="ko" >🇰🇷 한국어</option><option value="ja" >🇯🇵 日本語</option><option value="es" >🇪🇸 Español</option><option value="de" >🇩🇪 Deutsch</option><option value="pt" >🇧🇷 Português</option>
+      </select>
+      <button type="button" id="vf-theme-toggle" class="vf-icon-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">🌗</button>
+      <button type="button" id="vf-open-pro" class="vf-pro-btn">⚡ PRO PASS</button>
+    </div>
+  </nav>
+    <main class="vf-workbench">
+      <div class="vf-tool-shell">
+        <h1>🛡️ Zero-Upload Security & Open-Source Attribution</h1>
+        <p style="color:var(--vf-ink-soft);max-width:760px;">
+          VaultFile is architected so confidential business contracts, passport scans, photos, audio recordings, and datasets
+          never leave your device. You can verify this yourself: open your browser's Developer Tools (F12 → Network tab),
+          switch to Offline / Airplane Mode, and run any conversion.
+        </p>
+        <div class="vf-seo-grid">
+          <div class="vf-info-card">
+            <h2>Bundled Self-Hosted Libraries</h2>
+            <ul class="vf-steps-list">
+              <li><strong>pdf-lib (v1.17.1)</strong> — MIT License · Local PDF creation, merging, splitting, stamping, and metadata sanitization.</li>
+              <li><strong>Mozilla PDF.js (v3.11.174)</strong> — Apache-2.0 License · Local high-DPI PDF page rasterization & target-KB distillation.</li>
+              <li><strong>fflate (v0.8.2)</strong> — MIT License · High-speed pure-JS DEFLATE ZIP archive extraction and creation.</li>
+            </ul>
+          </div>
+          <div class="vf-info-card">
+            <h2>Native Browser Sandbox Engines</h2>
+            <ul class="vf-steps-list">
+              <li><strong>Binary EXIF & APP1 Scrubber</strong> — Custom pure-JS DataView TIFF/GPS parser & lossless JPEG marker stripper.</li>
+              <li><strong>GIF89a LZW & WebAudio PCM Studio</strong> — Pure-JS 256-color dithered GIF89a encoder & 16-bit RIFF WAV audio trimmer.</li>
+              <li><strong>ISO/IEC 18004 QR & WebCrypto</strong> — Pure-JS Reed-Solomon GF(256) QR generator + hardware SHA-256/512 hashing.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+  <footer class="vf-footer">
+    <div>© 2026 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio.</div>
+    <div class="vf-footer-links">
+      <a href="/files/">All 36 Tools</a>
+      <a href="/files/licenses/">Open Source & Security</a>
+      <a href="/files/llms.txt">LLMs.txt</a>
+      <a href="/files/sitemap.xml">Sitemap</a>
+      <a href="/en/privacy">Privacy</a>
+      <a href="/en/terms">Terms</a>
+      <a href="mailto:contact@ddukkit.com">Enterprise & Partner</a>
+    </div>
+  </footer>
+  </div>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

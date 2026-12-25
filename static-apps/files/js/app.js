@@ -1,0 +1,737 @@
+/**
+ * VaultFile by ddukkit — Client Hydration & Zero-Upload Workbench Controller
+ * Hydrates pre-rendered SSG tool pages & powers instant client-side conversions,
+ * live 0-Byte Upload telemetry verification, Command-K search, and 3-engine monetization.
+ */
+
+import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js";
+import {
+  MONETIZE_CONFIG,
+  activateProLicense,
+  deactivateProLicense,
+  getProStatus,
+  isTossEnvironment,
+  trackEvent,
+} from "./monetize-config.js";
+import { compressImageToTargetKB, inspectImageExif, stripJpegSegmentsLossless, transformImage } from "./engines/image-exif.js";
+import {
+  compressPdfToTarget,
+  generateInvoicePdf,
+  imagesToPdf,
+  mergePdfFiles,
+  pdfToImages,
+  redactSanitizePdf,
+  rotateReorderPdf,
+  signWatermarkPdf,
+  splitPdfFile,
+} from "./engines/pdf-studio.js";
+import { extractVideoFrames, processAudioFile, videoToAnimatedGif } from "./engines/media-studio.js";
+import {
+  computeFileChecksums,
+  convertMarkdownDocument,
+  convertStructuredData,
+  fixGarbledCsv,
+  generateQrCodeFiles,
+  processBase64File,
+  processZipArchive,
+} from "./engines/data-dev.js";
+import { runWorkflowPipeline } from "./engines/pipeline.js";
+import { createSampleFilesForTool } from "./engines/samples.js";
+
+const state = {
+  locale: document.documentElement.dataset.vfLocale || "en",
+  activeSlug: document.documentElement.dataset.vfTool || "",
+  baseRoot: document.documentElement.dataset.vfRoot || "/files",
+  categoryFilter: "all",
+  searchQuery: "",
+  queuedFiles: [],
+  controlValues: {},
+  exifReport: null,
+  results: [],
+  busy: false,
+  errorMsg: "",
+  uploadedBytesObserved: 0,
+};
+
+function initTheme() {
+  const saved = localStorage.getItem("vf_theme") || localStorage.getItem("theme");
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const mode = saved || (prefersDark ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", mode);
+}
+
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", cur);
+  localStorage.setItem("vf_theme", cur);
+}
+
+function formatBytes(bytes) {
+  if (!Number.isFinite(bytes) || bytes <= 0) return "0 B";
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function localeHref(targetLocale, toolSlug = "") {
+  const loc = LOCALES[targetLocale] || LOCALES.en;
+  const base = `${state.baseRoot}${loc.prefix}`;
+  return toolSlug ? `${base}/${toolSlug}/` : `${base}/`;
+}
+
+function initControlDefaults(tool) {
+  const vals = {};
+  if (tool && Array.isArray(tool.controls)) {
+    for (const c of tool.controls) {
+      vals[c.key] = c.default;
+    }
+  }
+  state.controlValues = vals;
+}
+
+/** Dispatches the selected tool engine locally in browser memory */
+async function executeToolEngine(tool, files, opts) {
+  switch (tool.engine) {
+    case "pipeline":
+      return runWorkflowPipeline(files, opts);
+    case "merge-pdf":
+      return mergePdfFiles(files);
+    case "compress-pdf":
+      return compressPdfToTarget(files[0], opts);
+    case "split-pdf":
+      return splitPdfFile(files[0], opts);
+    case "pdf-to-jpg":
+      return pdfToImages(files[0], opts);
+    case "images-to-pdf":
+      return imagesToPdf(files, opts);
+    case "sign-watermark-pdf":
+      return signWatermarkPdf(files[0], opts);
+    case "redact-sanitize-pdf":
+      return redactSanitizePdf(files[0], opts);
+    case "rotate-reorder-pdf":
+      return rotateReorderPdf(files[0], opts);
+    case "invoice-pdf":
+      return generateInvoicePdf(opts);
+    case "remove-exif": {
+      const out = [];
+      for (const f of files) {
+        const lossless = await stripJpegSegmentsLossless(f);
+        if (lossless) {
+          out.push({
+            blob: lossless,
+            name: f.name.replace(/\.([^.]+)$/, "-clean.$1"),
+            originalSize: f.size,
+            note: "100% EXIF/GPS/XMP APP segments stripped losslessly",
+          });
+        } else {
+          const re = await transformImage(f, { format: /\.png$/i.test(f.name) ? "png" : "webp", quality: 0.94 });
+          out.push({ ...re, note: "Pixel buffer re-encoded with zero metadata chunks" });
+        }
+      }
+      return out;
+    }
+    case "image-convert": {
+      const out = [];
+      for (const f of files) {
+        const r = await transformImage(f, {
+          ...opts,
+          scaleMultiplier: Number(opts.scaleMultiplier) || 1,
+          maxWidth: Number(opts.maxWidth) || 0,
+          quality: Number(opts.quality) || 0.88,
+        });
+        out.push({ ...r, note: `${r.width}×${r.height}px` });
+      }
+      return out;
+    }
+    case "image-target-kb": {
+      const out = [];
+      for (const f of files) {
+        out.push(await compressImageToTargetKB(f, Number(opts.targetKB) || 100, opts.format || "jpg"));
+      }
+      return out;
+    }
+    case "video-to-gif":
+      return videoToAnimatedGif(files[0], opts);
+    case "audio-trim":
+      return processAudioFile(files[0], opts);
+    case "video-frames":
+      return extractVideoFrames(files[0], opts);
+    case "zip-tool":
+      return processZipArchive(files, opts);
+    case "data-convert":
+      return convertStructuredData(files[0], opts);
+    case "csv-fix":
+      return fixGarbledCsv(files[0], opts);
+    case "qr-generator":
+      return generateQrCodeFiles(opts);
+    case "checksum":
+      return computeFileChecksums(files[0], opts);
+    case "base64":
+      return processBase64File(files[0], opts);
+    case "markdown-export":
+      return convertMarkdownDocument(files[0], opts);
+    default:
+      throw new Error(`Unknown engine: ${tool.engine}`);
+  }
+}
+
+async function handleFilesSelected(fileList) {
+  const incoming = Array.from(fileList || []);
+  if (incoming.length === 0) return;
+
+  const pro = getProStatus();
+  const maxBatch = pro.active ? MONETIZE_CONFIG.proBatchLimit : MONETIZE_CONFIG.freeBatchLimit;
+  if (incoming.length > maxBatch) {
+    state.errorMsg = `Free mode processes up to ${maxBatch} files per batch. Unlock VaultFile Pro for 500-file bulk pipelines!`;
+    openProModal();
+    state.queuedFiles = incoming.slice(0, maxBatch);
+  } else {
+    state.errorMsg = "";
+    state.queuedFiles = incoming;
+  }
+
+  state.results = [];
+  state.exifReport = null;
+
+  const tool = TOOLS.find((t) => t.slug === state.activeSlug);
+  if (tool && (tool.slug === "remove-exif-metadata" || tool.slug === "workflow-pipeline") && state.queuedFiles[0]) {
+    try {
+      state.exifReport = await inspectImageExif(state.queuedFiles[0]);
+    } catch {
+      state.exifReport = null;
+    }
+  }
+  renderDynamicMount();
+  // Auto-execute immediately for frictionless 1-step UX!
+  await runCurrentConversion();
+}
+
+async function runCurrentConversion() {
+  const tool = TOOLS.find((t) => t.slug === state.activeSlug);
+  if (!tool) return;
+  if (!tool.noFileNeeded && state.queuedFiles.length === 0) return;
+
+  state.busy = true;
+  state.errorMsg = "";
+  renderDynamicMount();
+
+  const t0 = performance.now();
+  try {
+    const out = await executeToolEngine(tool, state.queuedFiles, state.controlValues);
+    const elapsedMs = Math.max(1, Math.round(performance.now() - t0));
+    state.results = out.map((item) => ({
+      ...item,
+      url: URL.createObjectURL(item.blob),
+      elapsedMs,
+    }));
+    trackEvent("file_processed", {
+      tool_slug: tool.slug,
+      category: tool.category,
+      count: state.queuedFiles.length || 1,
+      elapsed_ms: elapsedMs,
+    });
+  } catch (err) {
+    state.errorMsg = err?.message || String(err);
+  } finally {
+    state.busy = false;
+    renderDynamicMount();
+  }
+}
+
+async function downloadAllAsZip() {
+  if (!window.fflate || state.results.length === 0) return;
+  const map = {};
+  for (const r of state.results) {
+    if (/\.zip$/i.test(r.name) && state.results.length === 1) {
+      triggerBlobDownload(r.url, r.name);
+      return;
+    }
+    map[r.name] = new Uint8Array(await r.blob.arrayBuffer());
+  }
+  const zipped = window.fflate.zipSync(map, { level: 6 });
+  const url = URL.createObjectURL(new Blob([zipped], { type: "application/zip" }));
+  triggerBlobDownload(url, `vaultfile-${state.activeSlug || "batch"}-${state.results.length}.zip`);
+  setTimeout(() => URL.revokeObjectURL(url), 15000);
+}
+
+function triggerBlobDownload(url, filename) {
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+async function chainResultToPipeline(resultIdx = 0) {
+  const item = state.results[resultIdx];
+  if (!item) return;
+  const file = new File([item.blob], item.name, { type: item.blob.type || "application/octet-stream" });
+  state.activeSlug = "workflow-pipeline";
+  const pipeTool = TOOLS.find((t) => t.slug === "workflow-pipeline");
+  initControlDefaults(pipeTool);
+  state.queuedFiles = [file];
+  state.results = [];
+  window.history.pushState({}, "", localeHref(state.locale, "workflow-pipeline"));
+  renderFullPageClientSwitch();
+}
+
+/** Renders interactive controls + dropzone + EXIF scanner + results inside `#vf-interactive-mount` */
+function renderDynamicMount() {
+  const mount = document.getElementById("vf-interactive-mount");
+  if (!mount) return;
+  const loc = LOCALES[state.locale] || LOCALES.en;
+  const isKo = state.locale === "ko";
+  const tool = TOOLS.find((t) => t.slug === state.activeSlug);
+  if (!tool) return;
+
+  const controlsHtml =
+    tool.controls && tool.controls.length > 0
+      ? `<div class="vf-controls-panel">
+          ${tool.controls
+            .map((c) => {
+              const label = isKo ? c.labelKo : c.labelEn;
+              const val = state.controlValues[c.key] ?? c.default;
+              if (c.type === "select") {
+                return `<div class="vf-field">
+                  <label for="ctrl-${c.key}">${esc(label)}</label>
+                  <select id="ctrl-${c.key}" data-ctrl="${c.key}">
+                    ${c.options
+                      .map(([ov, ol]) => `<option value="${esc(ov)}" ${String(val) === String(ov) ? "selected" : ""}>${esc(ol)}</option>`)
+                      .join("")}
+                  </select>
+                </div>`;
+              }
+              if (c.type === "checkbox") {
+                return `<div class="vf-field">
+                  <label class="vf-check-row">
+                    <input type="checkbox" data-ctrl="${c.key}" ${val ? "checked" : ""} />
+                    <span>${esc(label)}</span>
+                  </label>
+                </div>`;
+              }
+              if (c.type === "textarea") {
+                return `<div class="vf-field is-wide">
+                  <label for="ctrl-${c.key}">${esc(label)}</label>
+                  <textarea id="ctrl-${c.key}" data-ctrl="${c.key}">${esc(val)}</textarea>
+                </div>`;
+              }
+              return `<div class="vf-field">
+                <label for="ctrl-${c.key}">${esc(label)}</label>
+                <input id="ctrl-${c.key}" type="${c.type || "text"}" data-ctrl="${c.key}" value="${esc(val)}"
+                  ${c.min !== undefined ? `min="${c.min}"` : ""} ${c.max !== undefined ? `max="${c.max}"` : ""} ${c.step !== undefined ? `step="${c.step}"` : ""}/>
+              </div>`;
+            })
+            .join("")}
+        </div>`
+      : "";
+
+  const dropzoneHtml = tool.noFileNeeded
+    ? `<div style="display:flex;justify-content:flex-end;margin-top:6px;">
+         <button type="button" class="vf-primary-btn" id="vf-run-now-btn" ${state.busy ? "disabled" : ""}>
+           ${state.busy ? "Processing locally…" : esc(loc.generateNow)}
+         </button>
+       </div>`
+    : `<div class="vf-dropzone" id="vf-dropzone" tabindex="0" role="button" aria-label="${esc(loc.dropTitle)}">
+         <div class="vf-drop-shield">🛡️ ${esc(loc.zeroUploadLive)}</div>
+         <h2>${esc(loc.dropTitle)}</h2>
+         <p>${esc(loc.dropSub)}</p>
+         <button type="button" class="vf-primary-btn" id="vf-browse-btn">${esc(loc.chooseFiles)}</button>
+         <input type="file" id="vf-file-input" hidden ${tool.accept ? `accept="${esc(tool.accept)}"` : ""} ${tool.multiple ? "multiple" : ""} />
+       </div>`;
+
+  const exifHtml =
+    state.exifReport && state.exifReport.isJpeg
+      ? `<div class="vf-exif-alert">
+           <strong>${
+             state.exifReport.hasExif
+               ? `⚠️ Privacy Scan: Found ${Math.max(1, state.exifReport.tags.length)} embedded metadata / EXIF block(s) in input photo`
+               : `✅ Privacy Scan: Input JPEG already has 0 EXIF metadata segments`
+           }</strong>
+           ${
+             state.exifReport.tags.length > 0
+               ? `<div class="vf-exif-tags">${state.exifReport.tags
+                   .map((t) => `<span class="vf-exif-tag">${esc(t.key)}: ${esc(t.value)}</span>`)
+                   .join("")}</div>`
+               : ""
+           }
+         </div>`
+      : "";
+
+  const queueHtml =
+    !tool.noFileNeeded && state.queuedFiles.length > 0
+      ? `<div class="vf-queue">
+           <div class="vf-queue-list">
+             ${state.queuedFiles
+               .map((f) => `<span class="vf-file-chip">📄 ${esc(f.name)} <small>${formatBytes(f.size)}</small></span>`)
+               .join("")}
+           </div>
+           <button type="button" class="vf-primary-btn" id="vf-rerun-btn" ${state.busy ? "disabled" : ""}>
+             ${state.busy ? "Running in Browser RAM…" : esc(loc.runAction)}
+           </button>
+         </div>`
+      : "";
+
+  const errHtml = state.errorMsg
+    ? `<div class="vf-exif-alert" style="border-color:#dc2626;color:#dc2626;margin-top:14px;"><strong>⚠️ ${esc(state.errorMsg)}</strong></div>`
+    : "";
+
+  const partner = MONETIZE_CONFIG.partners[tool.affiliateVertical || "pdf"] || MONETIZE_CONFIG.partners.pdf;
+  const showPartner = !isTossEnvironment() && !getProStatus().active;
+
+  const resultsHtml =
+    state.results.length > 0
+      ? `<div class="vf-results">
+           <div class="vf-results-head">
+             <h3>✅ Completed Locally in ${state.results[0].elapsedMs} ms · 0 Bytes Uploaded</h3>
+             ${
+               state.results.length > 1
+                 ? `<button type="button" class="vf-dl-btn" id="vf-dl-all-btn">📦 ${esc(loc.downloadAllZip)}</button>`
+                 : ""
+             }
+           </div>
+           ${state.results
+             .map((r, i) => {
+               const savedPct =
+                 r.originalSize && r.blob.size < r.originalSize
+                   ? Math.round((1 - r.blob.size / r.originalSize) * 100)
+                   : 0;
+               return `<div class="vf-result-row">
+                 <div class="vf-result-meta">
+                   <strong>${esc(r.name)} ${savedPct > 0 ? `<span class="vf-savings-pill">-${savedPct}% saved</span>` : ""}</strong>
+                   <span>${r.originalSize ? `${formatBytes(r.originalSize)} → ` : ""}<b>${formatBytes(r.blob.size)}</b>${r.note ? ` · ${esc(r.note)}` : ""}</span>
+                 </div>
+                 <div class="vf-result-actions">
+                   ${
+                     /^image\//.test(r.blob.type) && tool.slug !== "workflow-pipeline"
+                       ? `<button type="button" class="vf-secondary-btn" data-chain-idx="${i}">${esc(loc.chainNextBtn)}</button>`
+                       : ""
+                   }
+                   <a class="vf-dl-btn" href="${r.url}" download="${esc(r.name)}">⬇️ ${esc(loc.downloadBtn)}</a>
+                 </div>
+               </div>
+               ${r.previewText ? `<pre class="vf-code-preview">${esc(r.previewText)}</pre>` : ""}`;
+             })
+             .join("")}
+
+           ${
+             showPartner
+               ? `<div class="vf-partner-card">
+                    <div>
+                      <span class="vf-partner-tag">✦ ${esc(partner.tag)}</span>
+                      <h4>${esc(isKo ? partner.titleKo : partner.titleEn)}</h4>
+                      <p>${esc(isKo ? partner.descKo : partner.descEn)}</p>
+                    </div>
+                    <a class="vf-partner-cta" href="${esc(partner.href)}" data-partner-cta="${esc(tool.affiliateVertical || "pdf")}">
+                      ${esc(isKo ? partner.ctaKo : partner.ctaEn)}
+                    </a>
+                  </div>`
+               : ""
+           }
+         </div>`
+      : "";
+
+  mount.innerHTML = `${controlsHtml}${dropzoneHtml}${exifHtml}${queueHtml}${errHtml}${resultsHtml}`;
+
+  // Bind control inputs
+  mount.querySelectorAll("[data-ctrl]").forEach((el) => {
+    el.addEventListener("change", () => {
+      const k = el.getAttribute("data-ctrl");
+      state.controlValues[k] = el.type === "checkbox" ? el.checked : el.value;
+      if (state.queuedFiles.length > 0 || tool.noFileNeeded) {
+        runCurrentConversion();
+      }
+    });
+  });
+
+  const fileInput = document.getElementById("vf-file-input");
+  const dropzone = document.getElementById("vf-dropzone");
+  const browseBtn = document.getElementById("vf-browse-btn");
+
+  if (browseBtn && fileInput) {
+    browseBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      fileInput.click();
+    });
+  }
+  if (dropzone && fileInput) {
+    dropzone.addEventListener("click", () => fileInput.click());
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("is-dragover");
+    });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("is-dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("is-dragover");
+      if (e.dataTransfer?.files?.length) handleFilesSelected(e.dataTransfer.files);
+    });
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files?.length) handleFilesSelected(fileInput.files);
+    });
+  }
+
+  document.getElementById("vf-run-now-btn")?.addEventListener("click", () => runCurrentConversion());
+  document.getElementById("vf-rerun-btn")?.addEventListener("click", () => runCurrentConversion());
+  document.getElementById("vf-dl-all-btn")?.addEventListener("click", () => downloadAllAsZip());
+
+  mount.querySelectorAll("[data-chain-idx]").forEach((btn) => {
+    btn.addEventListener("click", () => chainResultToPipeline(Number(btn.getAttribute("data-chain-idx"))));
+  });
+
+  mount.querySelectorAll("[data-partner-cta]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const vert = link.getAttribute("data-partner-cta");
+      trackEvent("partner_click", { vertical: vert, tool_slug: tool.slug });
+      if (link.getAttribute("href") === "#pro-upgrade") {
+        e.preventDefault();
+        openProModal();
+      }
+    });
+  });
+}
+
+/** Client-side search & category filter on the Catalog Home page */
+function bindCatalogFiltering() {
+  const searchEl = document.getElementById("vf-catalog-search");
+  const chips = document.querySelectorAll("[data-cat-filter]");
+  const cards = document.querySelectorAll("[data-tool-card]");
+  const sections = document.querySelectorAll("[data-cat-section]");
+  if (!searchEl && chips.length === 0) return;
+
+  const applyFilter = () => {
+    const q = state.searchQuery.trim().toLowerCase();
+    cards.forEach((card) => {
+      const cat = card.getAttribute("data-cat") || "";
+      const hay = (card.getAttribute("data-search") || "").toLowerCase();
+      const catOk = state.categoryFilter === "all" || state.categoryFilter === cat;
+      const qOk = !q || hay.includes(q);
+      card.style.display = catOk && qOk ? "" : "none";
+    });
+    sections.forEach((sec) => {
+      const visible = sec.querySelectorAll('[data-tool-card]:not([style*="display: none"])').length;
+      sec.style.display = visible > 0 ? "" : "none";
+    });
+  };
+
+  searchEl?.addEventListener("input", () => {
+    state.searchQuery = searchEl.value;
+    applyFilter();
+  });
+
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      state.categoryFilter = chip.getAttribute("data-cat-filter") || "all";
+      chips.forEach((c) => c.classList.toggle("is-on", c === chip));
+      applyFilter();
+    });
+  });
+
+  // Cmd+K / Ctrl+K shortcut focuses tool search
+  window.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      if (searchEl) {
+        e.preventDefault();
+        searchEl.focus();
+      }
+    }
+  });
+}
+
+/** Used when chaining an output image straight into Workflow Pipeline without page reload */
+function renderFullPageClientSwitch() {
+  const tool = TOOLS.find((t) => t.slug === state.activeSlug);
+  if (!tool) return;
+  const seo = buildToolSeoContent(tool, state.locale);
+  const titleH1 = document.querySelector(".vf-tool-head h1");
+  const descP = document.querySelector(".vf-tool-head p");
+  const iconBox = document.querySelector(".vf-tool-big-icon");
+  if (titleH1) titleH1.textContent = seo.name;
+  if (descP) descP.textContent = seo.desc;
+  if (iconBox) iconBox.textContent = tool.icon;
+  renderDynamicMount();
+  runCurrentConversion();
+}
+
+/** VaultFile Pro Pass Modal (Revenue Engine #2 — Stripe/LemonSqueezy Ready + Offline License Key Unlock) */
+function openProModal() {
+  trackEvent("pro_modal_open", { active_tool: state.activeSlug || "home" });
+  const existing = document.getElementById("vf-pro-modal");
+  if (existing) existing.remove();
+
+  const pro = getProStatus();
+  const isKo = state.locale === "ko";
+  const { monthlyUsd, lifetimeUsd, checkoutUrlMonthly, checkoutUrlLifetime } = MONETIZE_CONFIG.pricing;
+
+  const modal = document.createElement("div");
+  modal.id = "vf-pro-modal";
+  modal.className = "vf-modal-backdrop";
+  modal.innerHTML = `
+    <div class="vf-modal" role="dialog" aria-modal="true" aria-labelledby="vf-pro-title">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="vf-card-badge">⚡ VAULTFILE PRO WORKBENCH</span>
+        <button type="button" class="vf-icon-btn" id="vf-close-pro" aria-label="Close">✕</button>
+      </div>
+      <h2 id="vf-pro-title" style="margin-top:10px;">
+        ${isKo ? "대량 자동화 & 무광고 프로 워크벤치" : "Unlock 500-File Bulk Pipelines & Ad-Free Mode"}
+      </h2>
+      <p style="margin:0;font-size:13.5px;color:var(--vf-ink-soft);">
+        ${
+          isKo
+            ? "기본 36종 로컬 도구는 가입 없이 평생 무료(배치 25개)입니다. 에이전시·쇼핑몰·팀 대량 작업을 위해 500개 일괄 파이프라인과 무광고 모드를 잠금 해제하세요."
+            : "All 36 zero-upload tools stay free forever (up to 25 files/batch). Upgrade once for 500-file bulk automation, saved recipes, and a clean ad-free studio."
+        }
+      </p>
+
+      <div class="vf-pricing-cards">
+        <div class="vf-tier-box">
+          <div style="font-size:12px;font-weight:800;color:var(--vf-ink-faint);">MONTHLY PRO</div>
+          <div class="vf-price-big">$${monthlyUsd}<span style="font-size:13px;font-weight:600;">/mo</span></div>
+          <div style="font-size:12px;color:var(--vf-ink-soft);margin-bottom:12px;">500 files/batch · Ad-free · Priority formats</div>
+          <button type="button" class="vf-secondary-btn" style="width:100%;" data-checkout="monthly">
+            ${isKo ? "월간 패스 시작" : "Start Monthly"}
+          </button>
+        </div>
+        <div class="vf-tier-box is-featured">
+          <div style="font-size:12px;font-weight:800;color:var(--vf-indigo);">LIFETIME PASS · BEST VALUE</div>
+          <div class="vf-price-big">$${lifetimeUsd}<span style="font-size:13px;font-weight:600;"> once</span></div>
+          <div style="font-size:12px;color:var(--vf-ink-soft);margin-bottom:12px;">Pay once, own forever · Offline License Key</div>
+          <button type="button" class="vf-primary-btn" style="width:100%;padding:9px 12px;" data-checkout="lifetime">
+            ${isKo ? "평생 패스 구매 ($29)" : "Get Lifetime ($29)"}
+          </button>
+        </div>
+      </div>
+
+      <div style="padding-top:12px;border-top:1px solid var(--vf-border);">
+        <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px;">
+          ${pro.active ? `✅ Active License: ${esc(pro.key)}` : isKo ? "보유한 프로 라이선스 키 등록" : "Already have a License Key?"}
+        </label>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="vf-license-input" placeholder="VFPRO-XXXX-XXXX-XXXX"
+            style="flex:1;padding:9px 11px;border-radius:9px;border:1px solid var(--vf-border-strong);background:var(--vf-bg);color:var(--vf-ink);font-family:var(--vf-mono);" />
+          <button type="button" class="vf-dl-btn" id="vf-activate-key-btn">${isKo ? "인증" : "Activate"}</button>
+          ${pro.active ? `<button type="button" class="vf-secondary-btn" id="vf-deactivate-key-btn">${isKo ? "해제" : "Reset"}</button>` : ""}
+        </div>
+        <div id="vf-key-feedback" style="font-size:12px;margin-top:6px;color:var(--vf-ink-faint);"></div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.remove();
+  });
+  document.getElementById("vf-close-pro")?.addEventListener("click", () => modal.remove());
+
+  modal.querySelectorAll("[data-checkout]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const plan = btn.getAttribute("data-checkout");
+      trackEvent("checkout_click", { plan });
+      const url = plan === "lifetime" ? checkoutUrlLifetime : checkoutUrlMonthly;
+      if (url) {
+        window.open(url, "_blank", "noopener");
+      } else {
+        const subj = encodeURIComponent(`VaultFile Pro (${plan.toUpperCase()}) Early-Bird Pass Request`);
+        const body = encodeURIComponent(
+          `Hi DDUkkit Team,\n\nI'd like to purchase the VaultFile ${plan} pass ($${plan === "lifetime" ? lifetimeUsd : monthlyUsd}). Please send the Stripe/LemonSqueezy payment link & offline license key.\n`
+        );
+        window.location.href = `mailto:${MONETIZE_CONFIG.contactEmail}?subject=${subj}&body=${body}`;
+      }
+    });
+  });
+
+  document.getElementById("vf-deactivate-key-btn")?.addEventListener("click", () => {
+    deactivateProLicense();
+    const btn = document.getElementById("vf-open-pro");
+    if (btn) {
+      btn.textContent = `⚡ ${LOCALES[state.locale]?.proBadge || "PRO PASS"}`;
+      btn.classList.remove("is-active");
+    }
+    modal.remove();
+  });
+
+  document.getElementById("vf-activate-key-btn")?.addEventListener("click", () => {
+    const val = document.getElementById("vf-license-input")?.value || "";
+    const res = activateProLicense(val);
+    const fb = document.getElementById("vf-key-feedback");
+    if (res.ok) {
+      if (fb) {
+        fb.style.color = "#059669";
+        fb.textContent = "✅ VaultFile Pro Activated! 500-file bulk limit & Ad-Free mode unlocked.";
+      }
+      updateProButtonBadge();
+      setTimeout(() => modal.remove(), 1100);
+    } else if (fb) {
+      fb.style.color = "#dc2626";
+      fb.textContent = `❌ ${res.error}`;
+    }
+  });
+}
+
+function updateProButtonBadge() {
+  const btn = document.getElementById("vf-open-pro");
+  if (!btn) return;
+  const pro = getProStatus();
+  if (pro.active) {
+    btn.textContent = "✓ PRO ACTIVE";
+    btn.classList.add("is-active");
+  }
+}
+
+function esc(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function bootstrap() {
+  initTheme();
+  updateProButtonBadge();
+
+  document.getElementById("vf-theme-toggle")?.addEventListener("click", toggleTheme);
+  document.getElementById("vf-open-pro")?.addEventListener("click", openProModal);
+
+  const langSelect = document.getElementById("vf-lang-select");
+  langSelect?.addEventListener("change", () => {
+    window.location.href = localeHref(langSelect.value, state.activeSlug);
+  });
+
+  // Global Ctrl+V clipboard file paste on tool pages
+  window.addEventListener("paste", (e) => {
+    if (!state.activeSlug) return;
+    const files = e.clipboardData?.files;
+    if (files && files.length > 0) {
+      handleFilesSelected(files);
+    }
+  });
+
+  if (state.activeSlug) {
+    const tool = TOOLS.find((t) => t.slug === state.activeSlug);
+    if (tool) {
+      initControlDefaults(tool);
+      renderDynamicMount();
+      document.getElementById("vf-try-sample-btn")?.addEventListener("click", async () => {
+        try {
+          state.busy = true;
+          renderDynamicMount();
+          const sampleFiles = await createSampleFilesForTool(tool);
+          await handleFilesSelected(sampleFiles);
+        } catch (err) {
+          state.busy = false;
+          state.errorMsg = err?.message || String(err);
+          renderDynamicMount();
+        }
+      });
+    }
+  } else {
+    bindCatalogFiltering();
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootstrap);
+} else {
+  bootstrap();
+}

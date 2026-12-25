@@ -1,0 +1,51 @@
+#!/usr/bin/env node
+/**
+ * IndexNow Instant Search Indexing Submitter for ddukkit.com & VaultFile (/files/)
+ * Pings Bing, Yandex, Seznam, Naver, and IndexNow partner engines immediately after deploy.
+ *
+ * Usage:
+ *   node infra/scripts/ping-indexnow.mjs [--dry-run]
+ */
+
+import { TOOLS, LOCALES } from "../../static-apps/files/js/catalog.js";
+
+const HOST = "ddukkit.com";
+const KEY = "d4f8e2a91c6b40739e5a12c8b0f74e31";
+const KEY_LOCATION = `https://${HOST}/files/${KEY}.txt`;
+
+const urls = [
+  `https://${HOST}/`,
+  `https://${HOST}/en`,
+  ...Object.values(LOCALES).map((l) => `https://${HOST}/files${l.prefix}/`),
+  ...TOOLS.flatMap((t) => [
+    `https://${HOST}/files/${t.slug}/`,
+    `https://${HOST}/files/ko/${t.slug}/`,
+  ]),
+];
+
+async function main() {
+  const dryRun = process.argv.includes("--dry-run");
+  console.log(`[IndexNow] Prepared ${urls.length} canonical URLs for ${HOST} (keyLocation: ${KEY_LOCATION})`);
+  if (dryRun) {
+    console.log("[IndexNow] --dry-run enabled; skipping live HTTP POST. Sample URLs:");
+    urls.slice(0, 8).forEach((u) => console.log("  -", u));
+    return;
+  }
+
+  const res = await fetch("https://api.indexnow.org/IndexNow", {
+    method: "POST",
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+    body: JSON.stringify({
+      host: HOST,
+      key: KEY,
+      keyLocation: KEY_LOCATION,
+      urlList: urls,
+    }),
+  });
+  console.log(`[IndexNow] Response HTTP ${res.status} ${res.statusText}`);
+}
+
+main().catch((err) => {
+  console.error("[IndexNow] Error:", err.message);
+  process.exitCode = 1;
+});

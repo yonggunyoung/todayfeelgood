@@ -32,6 +32,7 @@ export function HubView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const h = t.hub;
   const neogul = neogulPath(locale);
+  const filesHref = locale === "ko" ? "/files/ko/" : "/files/";
   const jsonLd = webApplicationJsonLd({
     name: h.jsonLd.name,
     description: h.jsonLd.description,
@@ -107,16 +108,20 @@ export function HubView({ locale }: { locale: Locale }) {
                 </span>
                 <b>{h.apps.neogul.name}</b>
               </a>
-              <span className={`${styles.rcard} ${styles.rcardOff}`}>
+              <a className={styles.rcard} href={filesHref}>
                 <span className={styles.rn}>2</span>
-                <span className={`${styles.rt} ${styles.rtSoon}`} />
-                <b>{h.rank.comingSoon}</b>
-              </span>
-              <span className={`${styles.rcard} ${styles.rcardOff}`}>
+                <span className={`${styles.rt} ${styles.rtVault}`} style={{ color: "#059669" }}>
+                  <AppMark id="files" size={22} />
+                </span>
+                <b>{h.rank.vaultName}</b>
+              </a>
+              <a className={styles.rcard} href="/geulkkumi">
                 <span className={styles.rn}>3</span>
-                <span className={`${styles.rt} ${styles.rtSoon}`} />
-                <b>{h.rank.comingSoon}</b>
-              </span>
+                <span className={`${styles.rt} ${styles.rtGeul}`} style={{ color: "#ff5fa2" }}>
+                  <AppMark id="geulkkumi" size={22} />
+                </span>
+                <b>{h.rank.geulName}</b>
+              </a>
             </div>
           </header>
 
@@ -158,7 +163,12 @@ export function HubView({ locale }: { locale: Locale }) {
               {/* 등록 미니앱 — apps.json 레지스트리에서 자동. 메인 홈에서 바로 클릭 진입.
                  새 앱은 apps.json 한 줄이면 여기 홈 카드가 자동으로 생긴다. */}
               {APPS.filter((a) => !a.featured && a.status === "live").map((a) => (
-                <a className={`${styles.card} ${styles.cardLive}`} href={a.path} key={a.id} data-card>
+                <a
+                  className={`${styles.card} ${styles.cardLive}`}
+                  href={a.id === "files" ? filesHref : a.path}
+                  key={a.id}
+                  data-card
+                >
                   <AppThumb app={a} locale={locale} liveLabel={h.apps.live} />
                   <div className={styles.foot}>
                     <span

@@ -1,0 +1,335 @@
+/**
+ * VaultFile — 1-Click Synthetic Sample Generator
+ * Allows Product Hunt / Hacker News / first-time visitors to test ANY of the 36 tools
+ * instantaneously without searching their disk for a test file.
+ */
+
+export async function createSampleFilesForTool(tool) {
+  const kind = tool.sampleType || "image";
+
+  if (kind === "pdf" || kind === "pdf-multi") {
+    const PDFLib = window.PDFLib;
+    if (!PDFLib) throw new Error("PDF engine still loading — try again in a second.");
+
+    const makeDoc = async (title, pages = 3) => {
+      const pdfDoc = await PDFLib.PDFDocument.create();
+      pdfDoc.setTitle(title);
+      pdfDoc.setAuthor("Ashton Doe (Confidential Metadata Demo)");
+      pdfDoc.setProducer("Enterprise Scanner v4.2 — GPS Office NYC");
+      const font = await pdfDoc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+      const bodyFont = await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+
+      for (let i = 1; i <= pages; i++) {
+        const page = pdfDoc.addPage([595.28, 841.89]);
+        page.drawRectangle({ x: 40, y: 740, width: 515, height: 64, color: PDFLib.rgb(0.06, 0.09, 0.16) });
+        page.drawText(`${title} — Page ${i} of ${pages}`, {
+          x: 58,
+          y: 765,
+          size: 18,
+          font,
+          color: PDFLib.rgb(1, 1, 1),
+        });
+        page.drawText("100% Zero-Upload Browser Processing Sample Document", {
+          x: 44,
+          y: 700,
+          size: 13,
+          font,
+          color: PDFLib.rgb(0.06, 0.62, 0.45),
+        });
+        for (let line = 0; line < 14; line++) {
+          page.drawText(
+            `Line ${line + 1}: Quarterly financial summary, contract clauses, and high-DPI layout metrics (#${i * 100 + line}).`,
+            { x: 44, y: 660 - line * 28, size: 10.5, font: bodyFont, color: PDFLib.rgb(0.2, 0.24, 0.3) }
+          );
+        }
+        page.drawRectangle({
+          x: 44,
+          y: 120,
+          width: 507,
+          height: 110,
+          color: PDFLib.rgb(0.93, 0.96, 0.99),
+          borderColor: PDFLib.rgb(0.31, 0.27, 0.9),
+          borderWidth: 1.5,
+        });
+        page.drawText("VaultFile Local Sandbox Verification Block — No Server Upload", {
+          x: 64,
+          y: 170,
+          size: 12,
+          font,
+          color: PDFLib.rgb(0.18, 0.2, 0.55),
+        });
+      }
+      const bytes = await pdfDoc.save();
+      return new File([bytes], `${title.toLowerCase().replace(/\s+/g, "-")}.pdf`, { type: "application/pdf" });
+    };
+
+    if (kind === "pdf-multi") {
+      return [await makeDoc("Q4 Contract Part A", 2), await makeDoc("Q4 Appendix Part B", 2)];
+    }
+    return [await makeDoc("Sample Business Report", 3)];
+  }
+
+  if (kind === "exif-jpeg") {
+    const blob = await renderRichSampleCanvas("image/jpeg", 0.95);
+    const exifBytes = buildSyntheticExifApp1();
+    const raw = new Uint8Array(await blob.arrayBuffer());
+    // Splice APP1 EXIF block immediately after SOI (0xFFD8)
+    const combined = new Uint8Array(2 + exifBytes.length + raw.length - 2);
+    combined[0] = 0xff;
+    combined[1] = 0xd8;
+    combined.set(exifBytes, 2);
+    combined.set(raw.subarray(2), 2 + exifBytes.length);
+    return [new File([combined], "iphone-photo-with-gps-exif.jpg", { type: "image/jpeg" })];
+  }
+
+  if (kind === "svg") {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0f172a"/>
+          <stop offset="100%" stop-color="#1e1b4b"/>
+        </linearGradient>
+      </defs>
+      <rect width="640" height="400" rx="32" fill="url(#g)"/>
+      <circle cx="510" cy="95" r="110" fill="#10b981" opacity="0.22"/>
+      <rect x="48" y="56" width="84" height="84" rx="22" fill="#10b981"/>
+      <path d="M76 98 l16 16 l28 -32" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="48" y="210" fill="#ffffff" font-family="system-ui,sans-serif" font-size="42" font-weight="800">VaultFile Vector SVG</text>
+      <text x="48" y="256" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="22">Crisp @1x / @2x / @4x Retina Rasterizer Demo</text>
+    </svg>`;
+    return [new File([svg], "vaultfile-brand-badge.svg", { type: "image/svg+xml" })];
+  }
+
+  if (kind === "audio") {
+    const wavBytes = generateMelodyWav(3.6, 44100);
+    return [new File([wavBytes], "podcast-intro-chime.wav", { type: "audio/wav" })];
+  }
+
+  if (kind === "video") {
+    const webmFile = await generateSyntheticVideoClip();
+    return [webmFile];
+  }
+
+  if (kind === "json") {
+    const data = [
+      { id: "INV-2026-01", client: "Acme Global Ltd", country: "US", plan: "Pro Lifetime", amountUsd: 29.0, paid: true },
+      { id: "INV-2026-02", client: "Nordic Studio AB", country: "SE", plan: "Team Annual", amountUsd: 149.0, paid: true },
+      { id: "INV-2026-03", client: "Kento Design GK", country: "JP", plan: "Pro Lifetime", amountUsd: 29.0, paid: false },
+      { id: "INV-2026-04", client: "Berlin Cloud GmbH", country: "DE", plan: "Enterprise", amountUsd: 490.0, paid: true },
+    ];
+    return [new File([JSON.stringify(data, null, 2)], "saas-customers-q4.json", { type: "application/json" })];
+  }
+
+  if (kind === "csv") {
+    const csv = `order_id,customer_name,region,revenue_usd,status\n1001," Emma Watson ",US-East,129.50,completed\n1002," Sato Kenji ",APAC-Tokyo,89.00,completed\n1002," Sato Kenji ",APAC-Tokyo,89.00,completed\n1003," Müller Hans ",EU-Berlin,240.00,pending\n`;
+    return [new File([csv], "ecommerce-orders-export.csv", { type: "text/csv" })];
+  }
+
+  if (kind === "markdown") {
+    const md = `# Q4 Product Launch Brief — VaultFile Global\n\n> **Zero-Upload Guarantee:** All transformations execute 100% inside the client browser sandbox.\n\n## Key Metrics\n\n- **Latency:** Sub-150ms local turnaround\n- **Server Bandwidth Cost:** $0.00 / TB processed\n- **Supported Workflows:** PDF, Image, Audio, Video/GIF, Developer Data\n\n## Action Items\n\n1. Publish static multi-locale SEO routes\n2. Submit sitemap & IndexNow ping\n3. Launch on Product Hunt & Hacker News\n`;
+    return [new File([md], "product-launch-brief.md", { type: "text/markdown" })];
+  }
+
+  if (kind === "zip") {
+    if (!window.fflate) throw new Error("Archive engine loading — retry in 1s.");
+    const enc = (s) => new TextEncoder().encode(s);
+    const zipped = window.fflate.zipSync({
+      "README.txt": enc("VaultFile Zero-Upload ZIP Extraction Demo\nFiles never leave your device."),
+      "data/metrics.json": enc(JSON.stringify({ zeroUpload: true, tools: 36, locales: 6 }, null, 2)),
+      "notes/checklist.md": enc("# Launch Checklist\n- [x] Offline WASM/JS engines\n- [x] 36 SEO pages\n"),
+    });
+    return [new File([zipped], "sample-project-bundle.zip", { type: "application/zip" })];
+  }
+
+  // Default rich high-resolution sample image
+  const imgBlob = await renderRichSampleCanvas("image/png", 0.95);
+  return [new File([imgBlob], "studio-product-shot-2400px.png", { type: "image/png" })];
+}
+
+async function renderRichSampleCanvas(mime = "image/png", quality = 0.95) {
+  const c = document.createElement("canvas");
+  c.width = 1400;
+  c.height = 960;
+  const ctx = c.getContext("2d");
+
+  const grad = ctx.createLinearGradient(0, 0, 1400, 960);
+  grad.addColorStop(0, "#0f172a");
+  grad.addColorStop(0.55, "#1e293b");
+  grad.addColorStop(1, "#064e3b");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1400, 960);
+
+  // Decorative geometric cards & texture so compression ratios are realistic
+  for (let i = 0; i < 28; i++) {
+    ctx.fillStyle = i % 2 === 0 ? "rgba(16,185,129,0.14)" : "rgba(99,102,241,0.15)";
+    ctx.beginPath();
+    ctx.arc(140 + (i * 193) % 1180, 120 + (i * 137) % 740, 42 + (i % 5) * 24, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.fillStyle = "rgba(255,255,255,0.96)";
+  ctx.beginPath();
+  ctx.roundRect(140, 180, 1120, 600, 36);
+  ctx.fill();
+
+  ctx.fillStyle = "#0f172a";
+  ctx.font = "800 58px system-ui, -apple-system, sans-serif";
+  ctx.fillText("VaultFile High-Res Studio Sample", 210, 320);
+
+  ctx.fillStyle = "#059669";
+  ctx.font = "700 32px system-ui, -apple-system, sans-serif";
+  ctx.fillText("100% Client-Side Processing · Zero Bytes Uploaded", 210, 385);
+
+  ctx.fillStyle = "#475569";
+  ctx.font = "500 26px system-ui, -apple-system, sans-serif";
+  ctx.fillText("Resolution: 1400 × 960 px  |  Test Format, Target-KB, Resize & EXIF Scrubbing", 210, 460);
+
+  // Color calibration swatches
+  const swatches = ["#10b981", "#4f46e5", "#f59e0b", "#ef4444", "#06b6d4", "#8b5cf6"];
+  swatches.forEach((col, idx) => {
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.roundRect(210 + idx * 165, 535, 140, 150, 22);
+    ctx.fill();
+  });
+
+  return new Promise((resolve) => c.toBlob((b) => resolve(b), mime, quality));
+}
+
+/** Builds a valid minimal JPEG APP1 EXIF segment containing Camera Make/Model + Fake NYC GPS coordinates */
+function buildSyntheticExifApp1() {
+  const makeStr = "Apple\0"; // 6 bytes
+  const modelStr = "iPhone 16 Pro (Demo Sample)\0"; // 28 bytes
+  // Minimal Little-Endian TIFF header + 3 IFD0 entries (Make, Model, GPSInfoIFD) + GPS IFD
+  const buf = new ArrayBuffer(164);
+  const v = new DataView(buf);
+  const u8 = new Uint8Array(buf);
+
+  // Marker 0xFFE1 + Length (162) + "Exif\0\0"
+  v.setUint16(0, 0xffe1, false);
+  v.setUint16(2, 162, false);
+  u8.set([0x45, 0x78, 0x69, 0x66, 0x00, 0x00], 4);
+
+  const t = 10; // TIFF start
+  v.setUint16(t, 0x4949, false); // Little endian "II"
+  v.setUint16(t + 2, 0x002a, true);
+  v.setUint32(t + 4, 8, true); // IFD0 at t+8
+
+  const ifd0 = t + 8;
+  v.setUint16(ifd0, 3, true); // 3 entries
+  // Entry 0: Make (0x010F), ASCII(2), count 6, offset 50
+  v.setUint16(ifd0 + 2, 0x010f, true);
+  v.setUint16(ifd0 + 4, 2, true);
+  v.setUint32(ifd0 + 6, makeStr.length, true);
+  v.setUint32(ifd0 + 10, 50, true);
+  // Entry 1: Model (0x0110), ASCII(2), count 28, offset 56
+  v.setUint16(ifd0 + 14, 0x0110, true);
+  v.setUint16(ifd0 + 16, 2, true);
+  v.setUint32(ifd0 + 18, modelStr.length, true);
+  v.setUint32(ifd0 + 22, 56, true);
+  // Entry 2: GPSInfoIFD (0x8825), LONG(4), count 1, offset 86
+  v.setUint16(ifd0 + 26, 0x8825, true);
+  v.setUint16(ifd0 + 28, 4, true);
+  v.setUint32(ifd0 + 30, 1, true);
+  v.setUint32(ifd0 + 34, 86, true);
+  v.setUint32(ifd0 + 38, 0, true); // Next IFD = 0
+
+  for (let i = 0; i < makeStr.length; i++) u8[t + 50 + i] = makeStr.charCodeAt(i);
+  for (let i = 0; i < modelStr.length; i++) u8[t + 56 + i] = modelStr.charCodeAt(i);
+
+  // GPS IFD at t + 86 with 1 entry: GPSLatitude (0x0002), RATIONAL(5), count 3, offset 104
+  const gps = t + 86;
+  v.setUint16(gps, 1, true);
+  v.setUint16(gps + 2, 0x0002, true);
+  v.setUint16(gps + 4, 5, true);
+  v.setUint32(gps + 6, 3, true);
+  v.setUint32(gps + 10, 104, true);
+  v.setUint32(gps + 14, 0, true);
+
+  // 40° 42' 46" N (Manhattan demo coordinates)
+  const rat = t + 104;
+  v.setUint32(rat, 40, true);
+  v.setUint32(rat + 4, 1, true);
+  v.setUint32(rat + 8, 42, true);
+  v.setUint32(rat + 12, 1, true);
+  v.setUint32(rat + 16, 46, true);
+  v.setUint32(rat + 20, 1, true);
+
+  return u8;
+}
+
+function generateMelodyWav(durationSec = 3.6, sampleRate = 44100) {
+  const numSamples = Math.floor(durationSec * sampleRate);
+  const buffer = new ArrayBuffer(44 + numSamples * 2);
+  const view = new DataView(buffer);
+  const writeStr = (off, s) => {
+    for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+  };
+  writeStr(0, "RIFF");
+  view.setUint32(4, 36 + numSamples * 2, true);
+  writeStr(8, "WAVE");
+  writeStr(12, "fmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true); // PCM
+  view.setUint16(22, 1, true); // Mono
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  writeStr(36, "data");
+  view.setUint32(40, numSamples * 2, true);
+
+  const notes = [261.63, 329.63, 392.0, 523.25, 392.0, 659.25];
+  const noteLen = durationSec / notes.length;
+  for (let i = 0; i < numSamples; i++) {
+    const t = i / sampleRate;
+    const idx = Math.min(notes.length - 1, Math.floor(t / noteLen));
+    const localT = t - idx * noteLen;
+    const env = Math.exp(-localT * 3.2) * Math.min(1, localT * 60);
+    const sample =
+      (Math.sin(2 * Math.PI * notes[idx] * t) * 0.65 + Math.sin(4 * Math.PI * notes[idx] * t) * 0.2) * env;
+    view.setInt16(44 + i * 2, Math.max(-32767, Math.min(32767, Math.round(sample * 28000))), true);
+  }
+  return buffer;
+}
+
+async function generateSyntheticVideoClip() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 480;
+  canvas.height = 270;
+  const ctx = canvas.getContext("2d");
+
+  if (typeof canvas.captureStream === "function" && typeof MediaRecorder !== "undefined") {
+    const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp8") ? "video/webm;codecs=vp8" : "video/webm";
+    const stream = canvas.captureStream(20);
+    const rec = new MediaRecorder(stream, { mimeType: mime });
+    const chunks = [];
+    rec.ondataavailable = (e) => {
+      if (e.data && e.data.size > 0) chunks.push(e.data);
+    };
+    const stopped = new Promise((res) => {
+      rec.onstop = res;
+    });
+    rec.start();
+
+    for (let f = 0; f < 24; f++) {
+      const p = f / 24;
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(0, 0, 480, 270);
+      ctx.fillStyle = "#10b981";
+      ctx.beginPath();
+      ctx.arc(70 + p * 340, 135 + Math.sin(p * Math.PI * 2) * 48, 36, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 22px system-ui, sans-serif";
+      ctx.fillText(`VaultFile Motion Clip · Frame ${f + 1}/24`, 44, 46);
+      await new Promise((r) => setTimeout(r, 45));
+    }
+    rec.stop();
+    await stopped;
+    return new File([new Blob(chunks, { type: "video/webm" })], "vaultfile-motion-demo.webm", {
+      type: "video/webm",
+    });
+  }
+  throw new Error("MediaRecorder is not supported in this browser; please drop an MP4 or WebM file.");
+}

@@ -342,6 +342,12 @@
 .rtCraft {
   background: linear-gradient(150deg, var(--candy-coral), #ff5e7e);
 }
+.rtVault {
+  background: linear-gradient(145deg, #10b981, #059669 56%, #4f46e5);
+}
+.rtGeul {
+  background: linear-gradient(145deg, #ff7eb6, #ff5fa2);
+}
 .rtSoon {
   background: var(--surface-2);
   border: 1px dashed var(--hairline);

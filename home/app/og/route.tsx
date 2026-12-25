@@ -9,6 +9,8 @@ import { ImageResponse } from "next/og";
  *        링크의 title/description 메타가 담당)
  */
 export const runtime = "nodejs";
+// D-VF2: Windows 로컬 next build 시 @vercel/og 의 import.meta.url 백슬래시 fileURLToPath 충돌 방지 (런타임 서빙 + Cloudflare 캐시 유지)
+export const dynamic = "force-dynamic";
 
 const SIZE = { width: 1200, height: 630 } as const;
 

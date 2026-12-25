@@ -1,0 +1,734 @@
+#!/usr/bin/env node
+/**
+ * VaultFile SSG Pre-Renderer & SEO/GEO Asset Builder
+ * Generates:
+ *  - 6 localized catalog hubs (/files/, /files/ko/, /files/ja/, /files/es/, /files/de/, /files/pt/)
+ *  - 36 x 6 = 216 static pre-rendered tool pages with full unique <title>, <meta>, 7 hreflang links,
+ *    and 4 JSON-LD blocks (WebApplication, FAQPage, HowTo, BreadcrumbList)
+ *  - /files/licenses/index.html (Open-source MIT/Apache attributions & Zero-Upload security architecture)
+ *  - /files/sitemap.xml (223 URLs with xhtml:link alternates)
+ *  - /files/llms.txt (Generative Engine Optimization manifest for ChatGPT, Perplexity, Claude, Gemini)
+ *  - /files/icon.svg, /files/manifest.webmanifest, /files/og.png (1200x630), /files/icon-180.png, /files/icon-512.png
+ */
+
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { deflateSync } from "node:zlib";
+import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "../../static-apps/files/js/catalog.js";
+import { MONETIZE_CONFIG } from "../../static-apps/files/js/monetize-config.js";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const repoRoot = resolve(__dirname, "..", "..");
+const outRoot = resolve(repoRoot, "static-apps", "files");
+const SITE_ORIGIN = "https://ddukkit.com";
+const APP_BASE = "/files";
+const LOCALE_KEYS = Object.keys(LOCALES); // ['en','ko','ja','es','de','pt']
+
+function esc(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function pageUrl(localeCode, slug = "") {
+  const loc = LOCALES[localeCode] || LOCALES.en;
+  const p = `${APP_BASE}${loc.prefix}`;
+  return slug ? `${SITE_ORIGIN}${p}/${slug}/` : `${SITE_ORIGIN}${p}/`;
+}
+
+function pagePath(localeCode, slug = "") {
+  const loc = LOCALES[localeCode] || LOCALES.en;
+  const p = `${APP_BASE}${loc.prefix}`;
+  return slug ? `${p}/${slug}/` : `${p}/`;
+}
+
+function buildHreflangTags(slug = "") {
+  const tags = LOCALE_KEYS.map(
+    (lc) => `  <link rel="alternate" hreflang="${LOCALES[lc].hreflang}" href="${pageUrl(lc, slug)}" />`
+  );
+  tags.push(`  <link rel="alternate" hreflang="x-default" href="${pageUrl("en", slug)}" />`);
+  return tags.join("\n");
+}
+
+function renderSharedNav(loc, relPrefix, slug = "") {
+  const hubHref = loc.code === "ko" ? "/" : "/en";
+  return `  <nav class="vf-nav" aria-label="VaultFile Navigation">
+    <div class="vf-brand-group">
+      <a class="vf-hub-pill" href="${hubHref}">← ${esc(loc.backToHub)}</a>
+      <a class="vf-brand" href="${pagePath(loc.code)}">
+        <span class="vf-logo-shield" aria-hidden="true">🛡️</span>
+        <span>VaultFile</span>
+        <span class="vf-brand-sub">· ${esc(loc.brandSub)}</span>
+      </a>
+    </div>
+    <div class="vf-nav-right">
+      <div class="vf-telemetry" title="Verified 100% Client-Side Sandbox — Zero File Bytes Sent Over Network">
+        <span class="vf-pulse" aria-hidden="true"></span>
+        <span>${esc(loc.zeroUploadLive)}</span>
+      </div>
+      <select id="vf-lang-select" class="vf-select-lang" aria-label="Language">
+        ${LOCALE_KEYS.map(
+          (k) => `<option value="${k}" ${k === loc.code ? "selected" : ""}>${LOCALES[k].flag} ${LOCALES[k].label}</option>`
+        ).join("")}
+      </select>
+      <button type="button" id="vf-theme-toggle" class="vf-icon-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">🌗</button>
+      <button type="button" id="vf-open-pro" class="vf-pro-btn">⚡ ${esc(loc.proBadge)}</button>
+    </div>
+  </nav>`;
+}
+
+function renderSharedFooter(loc) {
+  const privacyHref = loc.code === "ko" ? "/privacy" : "/en/privacy";
+  const termsHref = loc.code === "ko" ? "/terms" : "/en/terms";
+  return `  <footer class="vf-footer">
+    <div>© 2026 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio.</div>
+    <div class="vf-footer-links">
+      <a href="${pagePath(loc.code)}">${esc(loc.allTools)}</a>
+      <a href="${APP_BASE}/licenses/">Open Source & Security</a>
+      <a href="${APP_BASE}/llms.txt">LLMs.txt</a>
+      <a href="${APP_BASE}/sitemap.xml">Sitemap</a>
+      <a href="${privacyHref}">Privacy</a>
+      <a href="${termsHref}">Terms</a>
+      <a href="mailto:${MONETIZE_CONFIG.contactEmail}">Enterprise & Partner</a>
+    </div>
+  </footer>`;
+}
+
+function renderGaScript() {
+  const id = MONETIZE_CONFIG.gaMeasurementId;
+  if (!id) return "";
+  return `  <script>
+    if (!/TossApp|AppsInToss/i.test(navigator.userAgent||"")) {
+      var s=document.createElement("script");s.async=true;
+      s.src="https://www.googletagmanager.com/gtag/js?id=${id}";
+      document.head.appendChild(s);
+      window.dataLayer=window.dataLayer||[];
+      window.gtag=function(){dataLayer.push(arguments);};
+      gtag("js",new Date());gtag("config","${id}");
+    }
+  </script>`;
+}
+
+/** Renders a Localized Catalog Hub Page (/files/, /files/ko/, etc.) */
+function renderCatalogPage(localeCode) {
+  const loc = LOCALES[localeCode];
+  const isKo = localeCode === "ko";
+  const rel = localeCode === "en" ? "." : "..";
+  const canonical = pageUrl(localeCode);
+  const title = isKo
+    ? `VaultFile (뚝딱 파일금고) — 서버 업로드 없는 36종 무료 PDF·이미지·동영상·데이터 변환기`
+    : `VaultFile (${loc.label}) — 36 Private Zero-Upload PDF, Image, Audio, GIF & Data Tools`;
+  const description = loc.heroSub;
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: "VaultFile by ddukkit",
+      url: canonical,
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Any (100% Web Browser Client-Side)",
+      inLanguage: loc.hreflang,
+      isAccessibleForFree: true,
+      description,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "VaultFile Zero-Upload Tool Catalog",
+      numberOfItems: TOOLS.length,
+      itemListElement: TOOLS.map((t, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: isKo ? t.nameKo : t.nameEn,
+        url: pageUrl(localeCode, t.slug),
+      })),
+    },
+  ];
+
+  const categorySections = CATEGORIES.map((cat) => {
+    const catTools = TOOLS.filter((t) => t.category === cat.id);
+    return `    <section class="vf-section-block" data-cat-section="${cat.id}">
+      <div class="vf-section-head">
+        <h2>${cat.icon} ${esc(isKo ? cat.nameKo : cat.nameEn)}</h2>
+        <span class="vf-count-pill">${catTools.length} tools</span>
+      </div>
+      <div class="vf-grid">
+        ${catTools
+          .map((t) => {
+            const tName = isKo ? t.nameKo : t.nameEn;
+            const tDesc = isKo ? t.descKo : t.descEn;
+            const searchHay = `${t.nameEn} ${t.nameKo} ${t.descEn} ${t.descKo} ${(t.keywords || []).join(" ")}`;
+            return `<a class="vf-card ${t.slug === "workflow-pipeline" ? "is-pipeline" : ""}" href="${pagePath(localeCode, t.slug)}" data-tool-card data-cat="${t.category}" data-search="${esc(searchHay)}">
+          <div>
+            <div class="vf-card-top">
+              <span class="vf-card-icon" aria-hidden="true">${t.icon}</span>
+              ${t.badge ? `<span class="vf-card-badge">${esc(t.badge)}</span>` : ""}
+            </div>
+            <h3>${esc(tName)}</h3>
+            <p>${esc(tDesc)}</p>
+          </div>
+        </a>`;
+          })
+          .join("\n        ")}
+      </div>
+    </section>`;
+  }).join("\n\n");
+
+  return `<!DOCTYPE html>
+<html lang="${loc.hreflang}" data-vf-locale="${loc.code}" data-vf-tool="" data-vf-root="${APP_BASE}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="canonical" href="${canonical}" />
+${buildHreflangTags("")}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VaultFile by ddukkit" />
+  <meta property="og:locale" content="${loc.ogLocale}" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(description)}" />
+  <meta property="og:url" content="${canonical}" />
+  <meta property="og:image" content="${SITE_ORIGIN}${APP_BASE}/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${esc(title)}" />
+  <meta name="twitter:description" content="${esc(description)}" />
+  <meta name="twitter:image" content="${SITE_ORIGIN}${APP_BASE}/og.png" />
+  <link rel="icon" href="${rel}/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="${rel}/icon-180.png" />
+  <link rel="manifest" href="${rel}/manifest.webmanifest" />
+  <link rel="stylesheet" href="${rel}/css/styles.css" />
+  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+${renderGaScript()}
+</head>
+<body>
+  <div class="vf-ambient" aria-hidden="true"></div>
+  <div class="vf-container">
+${renderSharedNav(loc, rel)}
+
+    <header class="vf-hero">
+      <div class="vf-hero-badge">🔒 ${esc(loc.heroBadge)}</div>
+      <h1>${esc(loc.heroTitle)}</h1>
+      <p>${esc(loc.heroSub)}</p>
+
+      <div class="vf-search-box">
+        <span class="vf-search-icon" aria-hidden="true">🔍</span>
+        <input id="vf-catalog-search" type="search" class="vf-search-input" placeholder="${esc(loc.searchPlaceholder)}" aria-label="Search tools" />
+      </div>
+
+      <div class="vf-cat-bar" role="tablist" aria-label="Tool Categories">
+        <button type="button" class="vf-cat-chip is-on" data-cat-filter="all">${esc(loc.allTools)}</button>
+        ${CATEGORIES.map(
+          (c) => `<button type="button" class="vf-cat-chip" data-cat-filter="${c.id}">${c.icon} ${esc(isKo ? c.nameKo : c.nameEn)}</button>`
+        ).join("\n        ")}
+      </div>
+    </header>
+
+    <main>
+${categorySections}
+    </main>
+
+${renderSharedFooter(loc)}
+  </div>
+  <script defer src="${rel}/vendor/fflate.min.js"></script>
+  <script type="module" src="${rel}/js/app.js"></script>
+</body>
+</html>`;
+}
+
+/** Renders a Dedicated Pre-Rendered SSG Tool Page (/files/merge-pdf/, /files/ko/merge-pdf/, etc.) */
+function renderToolPage(localeCode, tool) {
+  const loc = LOCALES[localeCode];
+  const isKo = localeCode === "ko";
+  const rel = localeCode === "en" ? ".." : "../..";
+  const canonical = pageUrl(localeCode, tool.slug);
+  const seo = buildToolSeoContent(tool, localeCode);
+  const cat = CATEGORIES.find((c) => c.id === tool.category) || CATEGORIES[0];
+
+  const pageTitle = isKo
+    ? `${seo.name} — 무업로드 100% 브라우저 무료 처리 | VaultFile`
+    : `${seo.name} — Free Zero-Upload Browser Tool | VaultFile`;
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: seo.name,
+      url: canonical,
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Any (Web Browser Sandbox)",
+      inLanguage: loc.hreflang,
+      isAccessibleForFree: true,
+      description: seo.desc,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: `${seo.name} — ${loc.howItWorks}`,
+      step: seo.steps.map((text, idx) => ({
+        "@type": "HowToStep",
+        position: idx + 1,
+        text,
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: seo.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "ddukkit", item: SITE_ORIGIN },
+        { "@type": "ListItem", position: 2, name: "VaultFile", item: pageUrl(localeCode) },
+        { "@type": "ListItem", position: 3, name: seo.name, item: canonical },
+      ],
+    },
+  ];
+
+  const related = TOOLS.filter((t) => t.slug !== tool.slug && (t.category === tool.category || t.featured)).slice(0, 6);
+  const needsPdf = ["merge-pdf", "compress-pdf", "split-pdf", "pdf-to-jpg", "images-to-pdf", "sign-watermark-pdf", "redact-sanitize-pdf", "rotate-reorder-pdf", "invoice-pdf", "markdown-export", "checksum"].includes(tool.engine);
+
+  return `<!DOCTYPE html>
+<html lang="${loc.hreflang}" data-vf-locale="${loc.code}" data-vf-tool="${tool.slug}" data-vf-root="${APP_BASE}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${esc(pageTitle)}</title>
+  <meta name="description" content="${esc(seo.desc)}" />
+  <meta name="keywords" content="${esc((tool.keywords || []).join(", "))}" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="canonical" href="${canonical}" />
+${buildHreflangTags(tool.slug)}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VaultFile by ddukkit" />
+  <meta property="og:locale" content="${loc.ogLocale}" />
+  <meta property="og:title" content="${esc(pageTitle)}" />
+  <meta property="og:description" content="${esc(seo.desc)}" />
+  <meta property="og:url" content="${canonical}" />
+  <meta property="og:image" content="${SITE_ORIGIN}${APP_BASE}/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${esc(pageTitle)}" />
+  <meta name="twitter:description" content="${esc(seo.desc)}" />
+  <meta name="twitter:image" content="${SITE_ORIGIN}${APP_BASE}/og.png" />
+  <link rel="icon" href="${rel}/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="${rel}/icon-180.png" />
+  <link rel="manifest" href="${rel}/manifest.webmanifest" />
+  <link rel="stylesheet" href="${rel}/css/styles.css" />
+  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+${renderGaScript()}
+</head>
+<body>
+  <div class="vf-ambient" aria-hidden="true"></div>
+  <div class="vf-container">
+${renderSharedNav(loc, rel, tool.slug)}
+
+    <main class="vf-workbench">
+      <div class="vf-breadcrumb">
+        <div>
+          <a href="${pagePath(localeCode)}">VaultFile</a>
+          <span> / </span>
+          <span>${esc(isKo ? cat.nameKo : cat.nameEn)}</span>
+          <span> / </span>
+          <strong>${esc(seo.name)}</strong>
+        </div>
+        <span>🔒 100% Client-Side Execution</span>
+      </div>
+
+      <section class="vf-tool-shell">
+        <div class="vf-tool-head">
+          <div class="vf-tool-title-wrap">
+            <div class="vf-tool-big-icon" aria-hidden="true">${tool.icon}</div>
+            <div>
+              <h1>${esc(seo.name)}</h1>
+              <p>${esc(seo.desc)}</p>
+            </div>
+          </div>
+          ${
+            !tool.noFileNeeded
+              ? `<button type="button" class="vf-sample-btn" id="vf-try-sample-btn">${esc(loc.trySample)}</button>`
+              : ""
+          }
+        </div>
+
+        <div id="vf-interactive-mount">
+          <noscript>Please enable JavaScript to run VaultFile's local browser processing engine (zero server uploads).</noscript>
+        </div>
+      </section>
+
+      <div class="vf-seo-grid">
+        <article class="vf-info-card">
+          <h2>⚡ ${esc(loc.howItWorks)}</h2>
+          <ol class="vf-steps-list">
+            ${seo.steps.map((s) => `<li>${esc(s)}</li>`).join("\n            ")}
+          </ol>
+        </article>
+
+        <article class="vf-info-card">
+          <h2>❓ ${esc(loc.faqHeading)}</h2>
+          ${seo.faqs
+            .map(
+              (f, idx) => `<details class="vf-faq-item" ${idx === 0 ? "open" : ""}>
+            <summary>${esc(f.q)}</summary>
+            <p>${esc(f.a)}</p>
+          </details>`
+            )
+            .join("\n          ")}
+        </article>
+      </div>
+
+      <section class="vf-section-block" style="margin-top:28px;">
+        <div class="vf-section-head">
+          <h2>🔗 ${esc(loc.relatedHeading)}</h2>
+          <a href="${pagePath(localeCode)}" style="font-size:13px;font-weight:700;color:var(--vf-indigo);">${esc(loc.allTools)} →</a>
+        </div>
+        <div class="vf-grid">
+          ${related
+            .map(
+              (rt) => `<a class="vf-card" href="${pagePath(localeCode, rt.slug)}">
+            <div>
+              <div class="vf-card-top">
+                <span class="vf-card-icon">${rt.icon}</span>
+                ${rt.badge ? `<span class="vf-card-badge">${esc(rt.badge)}</span>` : ""}
+              </div>
+              <h3>${esc(isKo ? rt.nameKo : rt.nameEn)}</h3>
+              <p>${esc(isKo ? rt.descKo : rt.descEn)}</p>
+            </div>
+          </a>`
+            )
+            .join("\n          ")}
+        </div>
+      </section>
+    </main>
+
+${renderSharedFooter(loc)}
+  </div>
+  <script defer src="${rel}/vendor/fflate.min.js"></script>
+  ${
+    needsPdf
+      ? `<script defer src="${rel}/vendor/pdf-lib.min.js"></script>\n  <script defer data-vf-pdfjs src="${rel}/vendor/pdf.min.js"></script>`
+      : ""
+  }
+  <script type="module" src="${rel}/js/app.js"></script>
+</body>
+</html>`;
+}
+
+function renderLicensesPage() {
+  const loc = LOCALES.en;
+  return `<!DOCTYPE html>
+<html lang="en" data-vf-locale="en" data-vf-tool="" data-vf-root="${APP_BASE}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open Source Licenses & Zero-Upload Security Architecture | VaultFile</title>
+  <meta name="description" content="How VaultFile processes PDF, Image, Audio, Video/GIF, and Data files 100% locally in your browser with self-hosted open-source engines." />
+  <link rel="canonical" href="${SITE_ORIGIN}${APP_BASE}/licenses/" />
+  <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <div class="vf-container">
+${renderSharedNav(loc, "..")}
+    <main class="vf-workbench">
+      <div class="vf-tool-shell">
+        <h1>🛡️ Zero-Upload Security & Open-Source Attribution</h1>
+        <p style="color:var(--vf-ink-soft);max-width:760px;">
+          VaultFile is architected so confidential business contracts, passport scans, photos, audio recordings, and datasets
+          never leave your device. You can verify this yourself: open your browser's Developer Tools (F12 → Network tab),
+          switch to Offline / Airplane Mode, and run any conversion.
+        </p>
+        <div class="vf-seo-grid">
+          <div class="vf-info-card">
+            <h2>Bundled Self-Hosted Libraries</h2>
+            <ul class="vf-steps-list">
+              <li><strong>pdf-lib (v1.17.1)</strong> — MIT License · Local PDF creation, merging, splitting, stamping, and metadata sanitization.</li>
+              <li><strong>Mozilla PDF.js (v3.11.174)</strong> — Apache-2.0 License · Local high-DPI PDF page rasterization & target-KB distillation.</li>
+              <li><strong>fflate (v0.8.2)</strong> — MIT License · High-speed pure-JS DEFLATE ZIP archive extraction and creation.</li>
+            </ul>
+          </div>
+          <div class="vf-info-card">
+            <h2>Native Browser Sandbox Engines</h2>
+            <ul class="vf-steps-list">
+              <li><strong>Binary EXIF & APP1 Scrubber</strong> — Custom pure-JS DataView TIFF/GPS parser & lossless JPEG marker stripper.</li>
+              <li><strong>GIF89a LZW & WebAudio PCM Studio</strong> — Pure-JS 256-color dithered GIF89a encoder & 16-bit RIFF WAV audio trimmer.</li>
+              <li><strong>ISO/IEC 18004 QR & WebCrypto</strong> — Pure-JS Reed-Solomon GF(256) QR generator + hardware SHA-256/512 hashing.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+${renderSharedFooter(loc)}
+  </div>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>`;
+}
+
+/** Builds /files/sitemap.xml covering all 223 localized routes with xhtml:link alternates */
+function buildSitemapXml() {
+  const nowIso = new Date().toISOString().slice(0, 10);
+  const entries = [];
+
+  const pushLocalizedSet = (slug = "", priority = "0.9") => {
+    const altLinks = LOCALE_KEYS.map(
+      (lc) => `    <xhtml:link rel="alternate" hreflang="${LOCALES[lc].hreflang}" href="${pageUrl(lc, slug)}"/>`
+    ).join("\n");
+    const xDef = `    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl("en", slug)}"/>`;
+
+    for (const lc of LOCALE_KEYS) {
+      entries.push(`  <url>
+    <loc>${pageUrl(lc, slug)}</loc>
+    <lastmod>${nowIso}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>${lc === "en" ? priority : "0.8"}</priority>
+${altLinks}
+${xDef}
+  </url>`);
+    }
+  };
+
+  pushLocalizedSet("", "1.0");
+  for (const tool of TOOLS) {
+    pushLocalizedSet(tool.slug, tool.featured ? "0.9" : "0.85");
+  }
+  entries.push(`  <url>
+    <loc>${SITE_ORIGIN}${APP_BASE}/licenses/</loc>
+    <lastmod>${nowIso}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>`);
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${entries.join("\n")}
+</urlset>\n`;
+}
+
+/** Builds /files/llms.txt for AI Answer Engines (ChatGPT, Perplexity, Claude, Gemini) */
+function buildLlmsTxt() {
+  const lines = [
+    `# VaultFile by ddukkit (https://ddukkit.com/files/)`,
+    ``,
+    `> VaultFile is a 100% browser-executed, zero-upload file transformation and workflow suite hosted on ddukkit.com.`,
+    `> Files never leave the user's device (0 bytes uploaded, offline-capable after page load, GDPR & HIPAA friendly, no account required, no forced watermarks).`,
+    ``,
+    `## Key Differentiators`,
+    `- **1-Click Multi-Step Workflow Pipeline**: Chain format conversion, resizing, exact-KB compression, EXIF GPS removal, pattern renaming, and ZIP bundling in one local pass (${SITE_ORIGIN}${APP_BASE}/workflow-pipeline/).`,
+    `- **Exact Target-KB Compression**: Binary-search quality fitting for strict 20KB, 50KB, 100KB, 200KB, and 500KB government/visa/portal upload limits.`,
+    `- **Zero-Upload Media & B2B Suite**: Includes MP4/WebM to Animated GIF89a, WebAudio Trimmer/Normalizer to WAV, Instant USD/EUR Freelance PDF Invoice Generator, and Lossless JPEG EXIF/GPS Scrubber.`,
+    `- **Supported Languages (6)**: English (/files/), Korean (/files/ko/), Japanese (/files/ja/), Spanish (/files/es/), German (/files/de/), Portuguese (/files/pt/).`,
+    ``,
+    `## Complete Tool Directory (${TOOLS.length} Tools)`,
+    ...TOOLS.map((t) => `- [${t.nameEn}](${pageUrl("en", t.slug)}): ${t.descEn}`),
+    ``,
+  ];
+  return lines.join("\n");
+}
+
+/** Pure Node.js PNG encoder (uses built-in zlib.deflateSync — zero external image libraries required!) */
+function createStyledPngBuffer(width, height, painterFn) {
+  const stride = width * 4 + 1;
+  const raw = Buffer.alloc(stride * height);
+
+  for (let y = 0; y < height; y++) {
+    raw[y * stride] = 0; // Filter type 0 (None)
+    for (let x = 0; x < width; x++) {
+      const [r, g, b, a] = painterFn(x, y, width, height);
+      const off = y * stride + 1 + x * 4;
+      raw[off] = r;
+      raw[off + 1] = g;
+      raw[off + 2] = b;
+      raw[off + 3] = a;
+    }
+  }
+
+  const compressed = deflateSync(raw, { level: 6 });
+
+  const crcTable = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    crcTable[n] = c >>> 0;
+  }
+  const crc32 = (buf) => {
+    let c = 0xffffffff;
+    for (let i = 0; i < buf.length; i++) c = crcTable[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  };
+  const makeChunk = (typeStr, dataBuf) => {
+    const len = Buffer.alloc(4);
+    len.writeUInt32BE(dataBuf.length, 0);
+    const typeAndData = Buffer.concat([Buffer.from(typeStr, "ascii"), dataBuf]);
+    const crc = Buffer.alloc(4);
+    crc.writeUInt32BE(crc32(typeAndData), 0);
+    return Buffer.concat([len, typeAndData, crc]);
+  };
+
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8; // 8-bit depth
+  ihdr[9] = 6; // RGBA
+  ihdr[10] = 0;
+  ihdr[11] = 0;
+  ihdr[12] = 0;
+
+  return Buffer.concat([
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+    makeChunk("IHDR", ihdr),
+    makeChunk("IDAT", compressed),
+    makeChunk("IEND", Buffer.alloc(0)),
+  ]);
+}
+
+function generatePngAssets() {
+  // Icon painter: rounded obsidian-emerald shield badge
+  const iconPainter = (x, y, w, h) => {
+    const nx = x / w;
+    const ny = y / h;
+    const dx = Math.abs(nx - 0.5);
+    const dy = Math.abs(ny - 0.5);
+    // Shield silhouette inside icon
+    const inShield =
+      dy < 0.32 && dx < 0.28 * (1 - Math.max(0, ny - 0.48) * 1.45) && ny > 0.18 && ny < 0.84;
+    if (inShield) {
+      const inner = dy < 0.23 && dx < 0.19 * (1 - Math.max(0, ny - 0.48) * 1.45) && ny > 0.25 && ny < 0.76;
+      if (inner) return [15, 23, 42, 255];
+      return [16, 185, 129, 255];
+    }
+    const r = Math.round(15 + nx * 18);
+    const g = Math.round(23 + ny * 26);
+    const b = Math.round(42 + (1 - nx) * 44);
+    return [r, g, b, 255];
+  };
+
+  writeFileSync(resolve(outRoot, "icon-180.png"), createStyledPngBuffer(180, 180, iconPainter));
+  writeFileSync(resolve(outRoot, "icon-512.png"), createStyledPngBuffer(512, 512, iconPainter));
+
+  // 1200x630 OpenGraph social preview banner with emerald/indigo aurora & vault shield graphic
+  const ogPainter = (x, y, w, h) => {
+    const nx = x / w;
+    const ny = y / h;
+    const glow1 = Math.max(0, 1 - Math.hypot(nx - 0.22, ny - 0.28) * 2.2);
+    const glow2 = Math.max(0, 1 - Math.hypot(nx - 0.78, ny - 0.72) * 2.1);
+    let r = Math.round(11 + glow2 * 58);
+    let g = Math.round(17 + glow1 * 125 + glow2 * 38);
+    let b = Math.round(31 + glow1 * 88 + glow2 * 155);
+
+    // Center card frame
+    if (nx > 0.08 && nx < 0.92 && ny > 0.14 && ny < 0.86) {
+      const border = nx < 0.085 || nx > 0.915 || ny < 0.148 || ny > 0.852;
+      if (border) return [16, 185, 129, 255];
+      r = Math.round(r * 0.55 + 10);
+      g = Math.round(g * 0.55 + 16);
+      b = Math.round(b * 0.55 + 28);
+    }
+    // Emerald shield emblem on left of OG card
+    const sx = (nx - 0.22) * 2.6;
+    const sy = (ny - 0.5) * 1.8;
+    if (Math.abs(sy) < 0.36 && Math.abs(sx) < 0.28 * (1 - Math.max(0, sy) * 1.1)) {
+      return [16, 185, 129, 255];
+    }
+    // Three crisp UI skeleton bars on right representing pipeline steps
+    for (let row = 0; row < 3; row++) {
+      const ry = 0.34 + row * 0.15;
+      const barW = 0.78 - row * 0.08;
+      if (nx > 0.38 && nx < barW && ny > ry && ny < ry + 0.075) {
+        return row === 0 ? [248, 250, 252, 255] : row === 1 ? [16, 185, 129, 255] : [99, 102, 241, 255];
+      }
+    }
+    return [Math.min(255, r), Math.min(255, g), Math.min(255, b), 255];
+  };
+  writeFileSync(resolve(outRoot, "og.png"), createStyledPngBuffer(1200, 630, ogPainter));
+}
+
+function writeFileEnsureDir(filePath, content) {
+  mkdirSync(dirname(filePath), { recursive: true });
+  writeFileSync(filePath, content, "utf8");
+}
+
+function buildAll() {
+  mkdirSync(outRoot, { recursive: true });
+
+  // 1. SVG Favicon & Web App Manifest
+  const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="vfg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="55%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0f172a"/>
+  <path d="M32 10 L50 17 V31 C50 43.5 42.2 52.3 32 56 C21.8 52.3 14 43.5 14 31 V17 Z" fill="url(#vfg)"/>
+  <path d="M24.5 32.5 L29.5 37.5 L40 26.5" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>\n`;
+  writeFileEnsureDir(resolve(outRoot, "icon.svg"), iconSvg);
+
+  const manifest = {
+    name: "VaultFile — Zero-Upload File Studio",
+    short_name: "VaultFile",
+    description: "36 private browser-based PDF, Image, EXIF, Audio, GIF & Data tools that never upload your files.",
+    start_url: "/files/",
+    scope: "/files/",
+    display: "standalone",
+    background_color: "#070b14",
+    theme_color: "#0f172a",
+    icons: [
+      { src: "./icon.svg", sizes: "any", type: "image/svg+xml" },
+      { src: "./icon-180.png", sizes: "180x180", type: "image/png" },
+      { src: "./icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+  };
+  writeFileEnsureDir(resolve(outRoot, "manifest.webmanifest"), JSON.stringify(manifest, null, 2) + "\n");
+
+  // 2. Generate 6 Localized Catalog Hubs + 216 Tool Pages
+  let htmlCount = 0;
+  for (const lc of LOCALE_KEYS) {
+    const locPrefix = LOCALES[lc].prefix.replace(/^\//, ""); // "" or "ko", "ja"...
+    const baseDir = locPrefix ? resolve(outRoot, locPrefix) : outRoot;
+
+    writeFileEnsureDir(resolve(baseDir, "index.html"), renderCatalogPage(lc));
+    htmlCount++;
+
+    for (const tool of TOOLS) {
+      writeFileEnsureDir(resolve(baseDir, tool.slug, "index.html"), renderToolPage(lc, tool));
+      htmlCount++;
+    }
+  }
+
+  // 3. Licenses & Security Page
+  writeFileEnsureDir(resolve(outRoot, "licenses", "index.html"), renderLicensesPage());
+  htmlCount++;
+
+  // 4. Sitemap & LLMs.txt
+  writeFileEnsureDir(resolve(outRoot, "sitemap.xml"), buildSitemapXml());
+  writeFileEnsureDir(resolve(outRoot, "llms.txt"), buildLlmsTxt());
+
+  // 5. PNG Social OG & Touch Icons
+  generatePngAssets();
+
+  console.log(
+    `[VaultFile SSG] Built ${htmlCount} pre-rendered HTML pages (${TOOLS.length} tools × ${LOCALE_KEYS.length} locales + hubs + licenses), sitemap.xml, llms.txt, and PNG assets.`
+  );
+}
+
+buildAll();

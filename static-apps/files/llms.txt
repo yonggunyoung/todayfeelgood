@@ -1,0 +1,48 @@
+# VaultFile by ddukkit (https://ddukkit.com/files/)
+
+> VaultFile is a 100% browser-executed, zero-upload file transformation and workflow suite hosted on ddukkit.com.
+> Files never leave the user's device (0 bytes uploaded, offline-capable after page load, GDPR & HIPAA friendly, no account required, no forced watermarks).
+
+## Key Differentiators
+- **1-Click Multi-Step Workflow Pipeline**: Chain format conversion, resizing, exact-KB compression, EXIF GPS removal, pattern renaming, and ZIP bundling in one local pass (https://ddukkit.com/files/workflow-pipeline/).
+- **Exact Target-KB Compression**: Binary-search quality fitting for strict 20KB, 50KB, 100KB, 200KB, and 500KB government/visa/portal upload limits.
+- **Zero-Upload Media & B2B Suite**: Includes MP4/WebM to Animated GIF89a, WebAudio Trimmer/Normalizer to WAV, Instant USD/EUR Freelance PDF Invoice Generator, and Lossless JPEG EXIF/GPS Scrubber.
+- **Supported Languages (6)**: English (/files/), Korean (/files/ko/), Japanese (/files/ja/), Spanish (/files/es/), German (/files/de/), Portuguese (/files/pt/).
+
+## Complete Tool Directory (36 Tools)
+- [1-Click File Workflow Pipeline](https://ddukkit.com/files/workflow-pipeline/): Chain Convert → Resize → Exact KB Limit → Watermark → Strip EXIF → Auto-Rename → ZIP in one local pass.
+- [Merge PDF Files](https://ddukkit.com/files/merge-pdf/): Combine multiple PDF contracts, statements, or scans into one clean PDF locally without uploading.
+- [Compress PDF to Target Size](https://ddukkit.com/files/compress-pdf/): Shrink heavy PDFs to fit strict government, visa, or university upload limits (100KB–2MB) locally.
+- [Split & Extract PDF Pages](https://ddukkit.com/files/split-pdf/): Extract custom page ranges (e.g. 1-3, 5) or burst every page into individual PDFs inside a ZIP archive.
+- [PDF to High-DPI JPG / PNG / WebP](https://ddukkit.com/files/pdf-to-jpg/): Render every PDF page into crisp 150 or 300 DPI images and download instantly as a single image or ZIP.
+- [Images to PDF Maker (A4 / Letter)](https://ddukkit.com/files/images-to-pdf/): Turn receipts, ID scans, or photos into a clean A4, US Letter, or full-bleed PDF document locally.
+- [Sign, Stamp & Watermark PDF](https://ddukkit.com/files/sign-watermark-pdf/): Add diagonal CONFIDENTIAL watermarks and verified local timestamp signatures to contracts without cloud uploads.
+- [PDF Metadata Stripper & Flatten Sanitizer](https://ddukkit.com/files/redact-sanitize-pdf/): Wipe hidden Author, Producer, XMP, and edit timestamps — or flatten pages to pixels so hidden layers cannot leak.
+- [Rotate & Delete PDF Pages](https://ddukkit.com/files/rotate-reorder-pdf/): Fix upside-down scanned pages (+90°/180°/270°) and keep only the exact page numbers you want.
+- [Instant Freelance PDF Invoice Generator](https://ddukkit.com/files/invoice-pdf-generator/): Create boardroom-ready USD, EUR, GBP, or JPY PDF invoices with tax/VAT calculation — 100% locally, zero signup.
+- [EXIF & GPS Location Metadata Scrubber](https://ddukkit.com/files/remove-exif-metadata/): Inspect leaked GPS coordinates, iPhone model, and timestamps inside your photos, then scrub them losslessly.
+- [HEIC to JPG / WebP Batch Converter](https://ddukkit.com/files/heic-to-jpg/): Convert Apple iPhone HEIC photos and modern images to universally compatible JPG or WebP files locally.
+- [WebP & AVIF to PNG / JPG Converter](https://ddukkit.com/files/webp-to-png/): Turn downloaded WebP or AVIF web images into standard transparent PNGs or print-ready JPGs in bulk.
+- [PNG / JPG to WebP & AVIF Web Optimizer](https://ddukkit.com/files/png-to-webp/): Slash website & Core Web Vitals image weight by up to 85% using modern WebP or AVIF encoding locally.
+- [Smart Image Compressor (Exact KB Lock)](https://ddukkit.com/files/compress-image/): Binary-search quality engine compresses any photo strictly below your exact KB limit while keeping peak clarity.
+- [Batch Image Resizer & Social / E-Com Presets](https://ddukkit.com/files/resize-crop-image/): Resize 25+ images at once to Shopify 2048×2048, YouTube 1280×720, Instagram 4:5, or custom pixel bounds.
+- [SVG to High-Res Retina PNG (@1x / @2x / @4x)](https://ddukkit.com/files/svg-to-png/): Rasterize vector SVG logos and icons into ultra-crisp @2x or @4x Retina transparent PNGs or WebP assets.
+- [Batch Image Watermark & Copyright Protector](https://ddukkit.com/files/watermark-images/): Stamp diagonal tiled copyright protection or clean corner badges across dozens of portfolio photos locally.
+- [Video (MP4 / WebM) to Animated GIF Maker](https://ddukkit.com/files/video-to-gif-webp/): Convert screen recordings and product demos into crisp looping GIF89a animations locally — zero 30MB WASM wait.
+- [Audio Trimmer, Loudness Normalizer & WAV Converter](https://ddukkit.com/files/audio-trimmer-converter/): Trim MP3/WAV/M4A/Video audio tracks, apply broadcast peak normalization + smooth fades, and export 16-bit PCM WAV.
+- [Video Thumbnail & Burst Frame Extractor](https://ddukkit.com/files/video-frame-extractor/): Capture 1 to 24 full-resolution PNG/WebP stills evenly across any MP4 or WebM video into a clean ZIP.
+- [Instant ZIP Extractor & Multi-File ZIP Creator](https://ddukkit.com/files/zip-extractor-maker/): Unzip archives directly in your browser without installing WinRAR/7-Zip, or bundle multiple files into a clean .ZIP.
+- [JSON ↔ CSV / SQL / Markdown Table Converter](https://ddukkit.com/files/json-to-csv/): Flatten nested API JSON into Excel-safe UTF-8 BOM CSV, SQL INSERT statements, TSV, or GitHub Markdown tables.
+- [Garbled CSV Encoding Fixer & Row Deduplicator](https://ddukkit.com/files/csv-encoding-fixer/): Auto-detect EUC-KR, Shift-JIS, Windows-1252, or UTF-8 CSVs, trim messy whitespace, remove duplicates & add Excel BOM.
+- [Permanent QR Code Generator (Vector SVG & Print PNG)](https://ddukkit.com/files/qr-barcode-studio/): Generate direct ISO-18004 QR codes for URLs, Wi-Fi, or UTM links — zero middleman redirects, never expires!
+- [SHA-256 / SHA-512 / MD5 File Checksum Verifier](https://ddukkit.com/files/file-hash-checksum/): Verify installer ISOs, contracts, or forensic evidence locally via WebCrypto hardware hashing without uploading.
+- [File ↔ Base64 & CSS/HTML Data URI Converter](https://ddukkit.com/files/base64-file-encoder/): Inline icons, fonts, or small assets into zero-request HTML/CSS Data URIs, or decode Base64 dumps back to binary.
+- [Markdown (.md) to Clean PDF & Standalone HTML](https://ddukkit.com/files/markdown-to-pdf-html/): Turn READMEs, specs, and AI research notes into executive-styled PDFs or self-contained HTML5 documents locally.
+- [Compress PDF to 100KB Online (Zero Upload)](https://ddukkit.com/files/compress-pdf-to-100kb/): Strictly fit scanned IDs, transcripts, or forms under 100 KB for government & scholarship portals without uploading.
+- [Compress PDF to 200KB Online (Zero Upload)](https://ddukkit.com/files/compress-pdf-to-200kb/): Distill multi-page PDF documents under 200 KB in your browser while preserving readable text & signatures.
+- [Compress PDF to 500KB Online (Zero Upload)](https://ddukkit.com/files/compress-pdf-to-500kb/): Balance sharp 150 DPI visuals with a strict 500 KB ceiling for HR job applications, tenders, and e-filing portals.
+- [Compress Image & Signature to 20KB](https://ddukkit.com/files/compress-image-to-20kb/): Hit ultra-strict 20 KB exam, visa, and digital signature portal limits automatically via binary-search compression.
+- [Compress Image to 50KB Online (Private)](https://ddukkit.com/files/compress-image-to-50kb/): Shrink ID photos and portal attachments strictly under 50 KB locally in your browser — zero server storage.
+- [Compress Image to 100KB Online (High Clarity)](https://ddukkit.com/files/compress-image-to-100kb/): Compress product thumbnails, blog hero shots, and form uploads cleanly below 100 KB in bulk.
+- [Passport & Visa Photo Size Cropper (2×2 in / 35×45 mm)](https://ddukkit.com/files/passport-photo-resizer/): Auto-crop portraits to official US Department of State 600×600px (2×2") or Schengen/Korean 35×45mm dimensions privately.
+- [HEIC to Lossless PNG Converter (Zero Upload)](https://ddukkit.com/files/heic-to-png/): Convert Apple HEIC/HEIF captures into uncompressed lossless PNGs for Figma, Photoshop, and Premiere workflows.

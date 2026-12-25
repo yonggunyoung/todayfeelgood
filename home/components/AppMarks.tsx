@@ -20,6 +20,7 @@ const MONO = "ui-monospace, SFMono-Regular, Menlo, monospace";
 /** 전용 비주얼이 있는 앱인지 — 타일/썸네일 분기에 사용. */
 export function hasAppMark(id: string): boolean {
   return (
+    id === "files" ||
     id === "naengbiseo" ||
     id === "gwangclick" ||
     id === "geulkkumi" ||
@@ -30,6 +31,24 @@ export function hasAppMark(id: string): boolean {
 /** 앱별 고유 SVG 심볼(흰 면 + 본체색 악센트). 하단 아이콘 타일·메인홈 썸네일 공용. */
 export function AppMark({ id, size = 30 }: { id: string; size?: number }): ReactNode {
   switch (id) {
+    case "files":
+      // 프라이버시 파일 금고 방패 + 체크마크.
+      return (
+        <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden>
+          <path
+            d="M24 6 L39 11.8 V23.4 C39 33.4 32.8 40.3 24 43 C15.2 40.3 9 33.4 9 23.4 V11.8 Z"
+            fill="#fff"
+          />
+          <path
+            d="M18.2 24.4 L22.3 28.5 L30.8 19.6"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
     case "naengbiseo":
       // 양문형 냉장고 — 흰 본체에 본체색(currentColor) 분할선·손잡이.
       return (
@@ -284,7 +303,62 @@ function MoodScene(): ReactNode {
   );
 }
 
+/** 파일금고 (VaultFile) 썸네일 — 다크 옵시디언 & 에메랄드 무업로드 파일 스튜디오 미니어처. */
+function FilesScene(): ReactNode {
+  const pills = [
+    { label: "PDF ≤ 100KB", bg: "#10b981", fg: "#031b12", x: 18, w: 86 },
+    { label: "HEIC → JPG", bg: "#4f46e5", fg: "#ffffff", x: 110, w: 84 },
+    { label: "EXIF GPS ✕", bg: "#1e293b", fg: "#34d399", x: 200, w: 82 },
+  ];
+  return (
+    <svg viewBox="0 0 300 276" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style={{ display: "block" }} aria-hidden>
+      <defs>
+        <radialGradient id="vfGlow" cx="25%" cy="0%" r="85%">
+          <stop offset="0" stopColor="#10b981" stopOpacity="0.32" />
+          <stop offset="1" stopColor="#070b14" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="vfBar" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#10b981" />
+          <stop offset="1" stopColor="#6366f1" />
+        </linearGradient>
+      </defs>
+      <rect width="300" height="276" fill="#070b14" />
+      <rect width="300" height="276" fill="url(#vfGlow)" />
+
+      {/* 상단: ZERO-UPLOAD 라이브 상태 칩 */}
+      <rect x="18" y="18" width="154" height="24" rx="12" fill="#064e3b" opacity="0.85" />
+      <circle cx="31" cy="30" r="4.2" fill="#34d399" />
+      <text x="41" y="34" fill="#6ee7b7" fontFamily={MONO} fontSize="10.5" fontWeight="800">0 B UPLOADED · RAM</text>
+      <text x="282" y="34" textAnchor="end" fill="#e2e8f0" fontFamily={SANS} fontSize="12" fontWeight="800">36 TOOLS</text>
+
+      {/* 중앙 드롭존 카드 */}
+      <rect x="18" y="54" width="264" height="106" rx="16" fill="#0f172a" stroke="#10b981" strokeWidth="1.4" strokeDasharray="5 4" />
+      <rect x="34" y="72" width="42" height="42" rx="12" fill="#065f46" />
+      <path d="M55 80 L66 84.5 V93 C66 100.5 61.3 105.6 55 107.6 C48.7 105.6 44 100.5 44 93 V84.5 Z" fill="#34d399" />
+      <text x="88" y="90" fill="#f8fafc" fontFamily={SANS} fontSize="16" fontWeight="900">VaultFile Studio</text>
+      <text x="88" y="109" fill="#94a3b8" fontFamily={SANS} fontSize="11" fontWeight="600">PDF · Image · GIF · Audio · Invoice</text>
+      <rect x="34" y="125" width="232" height="22" rx="7" fill="#1e293b" />
+      <rect x="34" y="125" width="196" height="22" rx="7" fill="url(#vfBar)" />
+      <text x="150" y="140" textAnchor="middle" fill="#ffffff" fontFamily={MONO} fontSize="10.5" fontWeight="900">2.4 MB → 96 KB (-96% SAVED)</text>
+
+      {/* 기능 필 3종 */}
+      {pills.map((p, i) => (
+        <g key={i}>
+          <rect x={p.x} y="174" width={p.w} height="26" rx="9" fill={p.bg} />
+          <text x={p.x + p.w / 2} y="191" textAnchor="middle" fill={p.fg} fontFamily={MONO} fontSize="10" fontWeight="900">{p.label}</text>
+        </g>
+      ))}
+
+      {/* 하단 파이프라인 체인 바 */}
+      <rect x="18" y="212" width="264" height="46" rx="13" fill="#111827" stroke="#334155" strokeWidth="1" />
+      <text x="32" y="232" fill="#a5b4fc" fontFamily={MONO} fontSize="9.5" fontWeight="800">⚡ 1-CLICK CHAIN PIPELINE</text>
+      <text x="32" y="248" fill="#f1f5f9" fontFamily={SANS} fontSize="12" fontWeight="800">Convert → Resize → Strip EXIF → ZIP</text>
+    </svg>
+  );
+}
+
 const SCENES: Record<string, () => ReactNode> = {
+  files: FilesScene,
   gwangclick: GwangclickScene,
   naengbiseo: NaengbiseoScene,
   geulkkumi: GeulkkumiScene,

@@ -139,7 +139,7 @@ export const FONT_STYLES: FontStyleItem[] = [
   { id: "sans-bold", nameKo: "깔끔 고딕 볼드", nameEn: "Modern Sans Bold", tag: "clean", iosSafe: true, kakaoSafe: true, gameSafe: false, transform: (s) => mapAlpha(s, 0x1d5d4, 0x1d5ee, 0x1d7ec) },
   { id: "sans-italic", nameKo: "모던 고딕 기울임", nameEn: "Modern Sans Italic", tag: "clean", iosSafe: true, kakaoSafe: true, gameSafe: false, transform: (s) => mapAlpha(s, 0x1d608, 0x1d622) },
   { id: "sans-bold-italic", nameKo: "강조 고딕 볼드 기울임", nameEn: "Impact Sans Bold Italic", tag: "insta", iosSafe: true, kakaoSafe: true, gameSafe: false, transform: (s) => mapAlpha(s, 0x1d63c, 0x1d656) },
-  { id: "small-caps", nameKo: "미니멀 스몰캡스 (인스타 1위)", nameEn: "Minimal Small Caps", tag: "insta", iosSafe: true, kakaoSafe: true, gameSafe: true, transform: (s) => mapTable(s, [...s.toUpperCase()], SMALL_CAPS_L).replace(/[A-Z]/g, (c) => SMALL_CAPS_L[c.charCodeAt(0) - 65] ?? c) },
+  { id: "small-caps", nameKo: "미니멀 스몰캡스 (인스타 1위)", nameEn: "Minimal Small Caps", tag: "insta", iosSafe: true, kakaoSafe: true, gameSafe: true, transform: (s) => mapTable(s, SMALL_CAPS_L, SMALL_CAPS_L) },
   { id: "typewriter", nameKo: "타자기 모노스페이스", nameEn: "Typewriter Monospace", tag: "clean", iosSafe: true, kakaoSafe: true, gameSafe: false, transform: (s) => mapAlpha(s, 0x1d670, 0x1d68a, 0x1d7f6) },
   { id: "double-struck", nameKo: "더블 스트럭 윤곽체", nameEn: "Double-Struck Outline", tag: "insta", iosSafe: true, kakaoSafe: true, gameSafe: false, transform: (s) => mapAlpha(s, 0x1d538, 0x1d552, 0x1d7d8, DOUBLE_EXC) },
   { id: "fraktur-bold", nameKo: "고딕 블랙레터 (다크)", nameEn: "Gothic Blackletter Bold", tag: "game", iosSafe: true, kakaoSafe: true, gameSafe: false, transform: (s) => mapAlpha(s, 0x1d56c, 0x1d586) },

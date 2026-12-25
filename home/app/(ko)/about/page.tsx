@@ -53,7 +53,7 @@ export default function AboutPage() {
       <p style={{ marginTop: 14 }}>
         <strong>뚝딱(ddukkit.com)</strong>은 독립 소프트웨어·게임 개발 스튜디오{" "}
         <strong>SummonPet Studio</strong>가 직접 기획·개발·운영하는 통합 웹 유틸리티·창작 도구·게임 허브입니다.
-        불필요한 회원가입, 강제 월 구독, 개인 파일을 외부 서버로 전송하는 불안한 클라우드 구조를 배제하고,
+        불필요한 회원가입, 강제 월 구독, 개인 파일을 외부 서버로 전송하는 불안한 클라우드 구조를 배제하고,{" "}
         <strong>브라우저에서 즉시 동작하는 무업로드 실용 도구</strong>와{" "}
         <strong>광고·인터넷 없이 쾌적한 오프라인 유료 게임 및 원격 소프트웨어</strong>를 한곳에서 제공합니다.
       </p>

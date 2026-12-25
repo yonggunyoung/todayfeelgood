@@ -21,7 +21,7 @@ const CHECKS = [
   { url: "https://ddukkit.com/sitemap.xml", mustContain: "/files/pii-text-redactor/" },
   { url: "https://ddukkit.com/files/", mustContain: "ca-pub-9828999554814217" },
   { url: "https://ddukkit.com/files/ko/", mustContain: "48종" },
-  { url: "https://ddukkit.com/files/pii-text-redactor/", mustContain: "API_KEY" },
+  { url: "https://ddukkit.com/files/pii-text-redactor/", mustContain: "API Keys" },
   { url: "https://ddukkit.com/files/bank-statement-csv-cleaner/", mustContain: "QuickBooks" },
   { url: "https://ddukkit.com/files/guides/", mustContain: "compress-pdf-under-100kb" },
   { url: "https://ddukkit.com/files/mcp/", mustContain: "vaultfile-mcp" },

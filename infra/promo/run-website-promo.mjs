@@ -278,7 +278,7 @@ async function runLivePings(includeArchive = false) {
     `https://${HOST}/`,
     `https://${HOST}/en`,
     `https://${HOST}/gwangclick/`,
-    `https://${HOST}/naengbiseo/`,
+    `https://${HOST}/fridge/`,
     `https://${HOST}/geulkkumi/`,
     `https://${HOST}/files/global-hub/`,
     `https://${HOST}/files/mcp/`,

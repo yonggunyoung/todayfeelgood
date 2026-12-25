@@ -25,7 +25,7 @@ const CHECKS = [
   { url: "https://ddukkit.com/stories", mustContain: "insta-font-kaomoji-guide" },
   { url: "https://ddukkit.com/geulkkumi/", mustContain: "ca-pub-9828999554814217" },
   { url: "https://ddukkit.com/gwangclick/", mustContain: "ca-pub-9828999554814217" },
-  { url: "https://ddukkit.com/naengbiseo/", mustContain: "ca-pub-9828999554814217" },
+  { url: "https://ddukkit.com/fridge/", mustContain: "ca-pub-9828999554814217" },
   { url: "https://ddukkit.com/ads.txt", mustContain: "pub-9828999554814217" },
   { url: "https://ddukkit.com/robots.txt", mustContain: "/files/sitemap.xml" },
   { url: "https://ddukkit.com/sitemap.xml", mustContain: "/files/vs/ilovepdf/" },

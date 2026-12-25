@@ -34,7 +34,10 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: t.rootDescription,
     applicationName: t.appName,
-    authors: [{ name: "획 공방" }],
+    authors: [{ name: "뚝딱 (ddukkit)" }],
+    other: {
+      "google-adsense-account": "ca-pub-9828999554814217",
+    },
     icons: {
       icon: [
         {
@@ -51,10 +54,19 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   const locale = localeFromHeaders(headers());
+  const hasEnvAds = /^ca-pub-\d+$/.test((process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "").trim());
+  const isToss = process.env.NEXT_PUBLIC_TOSS_BUILD === "1";
   return (
     <html lang={LANG_TAG[locale]} className={`${sansKr.variable} ${display.variable}`}>
       <body>
         <SiteScripts />
+        {!hasEnvAds && !isToss ? (
+          <script
+            async
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9828999554814217"
+            crossOrigin="anonymous"
+          />
+        ) : null}
         <LocaleProvider locale={locale}>{children}</LocaleProvider>
       </body>
     </html>

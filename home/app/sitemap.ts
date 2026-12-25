@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@webapp/seo";
 import { ARTICLES } from "./(ko)/stories/articles";
+import { KEYWORD_HUBS } from "../lib/keywordHubData";
 
 /**
  * 홈(루트) sitemap — 한국어(`/`)·영어(`/en`) 양쪽을 언어 대체(alternates)와 함께 노출.
@@ -89,12 +90,36 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     },
+    // 세부 키워드 인터랙티브 SEO 허브 (/k/[slug] — 12종: 인스타 폰트, 카오모지, 특수기호, 공백문자, 손글씨 폰트 등)
+    ...KEYWORD_HUBS.map((hub) => {
+      const langs: Record<string, string> = {};
+      if (hub.locale === "ko") {
+        langs.ko = `${base}/k/${hub.slug}`;
+        if (hub.altSlug) langs.en = `${base}/k/${hub.altSlug}`;
+        langs["x-default"] = `${base}/k/${hub.slug}`;
+      } else {
+        langs.en = `${base}/k/${hub.slug}`;
+        if (hub.altSlug) {
+          langs.ko = `${base}/k/${hub.altSlug}`;
+          langs["x-default"] = `${base}/k/${hub.altSlug}`;
+        } else {
+          langs["x-default"] = `${base}/k/${hub.slug}`;
+        }
+      }
+      return {
+        url: `${base}/k/${hub.slug}`,
+        lastModified: now,
+        changeFrequency: "weekly" as const,
+        priority: 0.9,
+        alternates: { languages: langs },
+      };
+    }),
     // 소개·FAQ·읽을거리(목록) — 본문 콘텐츠(애드센스/검색). 현재 ko.
     ...["about", "faq", "stories"].map((doc) => ({
       url: `${base}/${doc}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
-      priority: 0.6,
+      priority: 0.7,
     })),
     // 개별 아티클(읽을거리 글) — 각각 고유 URL. 실용 가이드는 검색 유입 우선이라 priority↑.
     ...ARTICLES.map((a) => ({

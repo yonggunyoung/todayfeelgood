@@ -21,6 +21,11 @@ const MONO = "ui-monospace, SFMono-Regular, Menlo, monospace";
 export function hasAppMark(id: string): boolean {
   return (
     id === "files" ||
+    id === "fleetai" ||
+    id === "vaultfile-mcp" ||
+    id === "startrawl" ||
+    id === "summonpet" ||
+    id === "selectgear" ||
     id === "naengbiseo" ||
     id === "gwangclick" ||
     id === "geulkkumi" ||
@@ -47,6 +52,57 @@ export function AppMark({ id, size = 30 }: { id: string; size?: number }): React
             strokeLinecap="round"
             strokeLinejoin="round"
           />
+        </svg>
+      );
+    case "fleetai":
+      // 멀티 PC 원격 모니터 + 터미널 프롬프트.
+      return (
+        <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden>
+          <rect x="7" y="9" width="34" height="23" rx="4.5" fill="#fff" />
+          <rect x="19" y="34" width="10" height="3.2" rx="1.5" fill="#fff" />
+          <rect x="14" y="38" width="20" height="3" rx="1.5" fill="#fff" />
+          <path d="M14 17 L19.5 20.5 L14 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="22.5" y1="24" x2="32" y2="24" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
+        </svg>
+      );
+    case "vaultfile-mcp":
+      // AI 에이전트 브릿지 노드.
+      return (
+        <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden>
+          <circle cx="14" cy="24" r="6" fill="#fff" />
+          <circle cx="34" cy="14" r="5" fill="#fff" />
+          <circle cx="34" cy="34" r="5" fill="#fff" />
+          <line x1="19" y1="21.5" x2="29.5" y2="16" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+          <line x1="19" y1="26.5" x2="29.5" y2="32" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      );
+    case "startrawl":
+      // 별그물 우주 고양이 실루엣.
+      return (
+        <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden>
+          <path d="M12 19 L15 9 L21 15 H27 L33 9 L36 19 C38 22 38 33 24 37 C10 33 10 22 12 19 Z" fill="#fff" />
+          <circle cx="19" cy="24" r="2.2" fill="currentColor" />
+          <circle cx="29" cy="24" r="2.2" fill="currentColor" />
+          <path d="M22 28.5 Q24 30.5 26 28.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      );
+    case "summonpet":
+      // 16-bit 픽셀 발바닥 펫 심볼.
+      return (
+        <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden>
+          <circle cx="14" cy="20" r="4.2" fill="#fff" />
+          <circle cx="21" cy="14" r="4.2" fill="#fff" />
+          <circle cx="29" cy="14" r="4.2" fill="#fff" />
+          <circle cx="35" cy="20" r="4.2" fill="#fff" />
+          <ellipse cx="24.5" cy="29.5" rx="10.5" ry="8" fill="#fff" />
+        </svg>
+      );
+    case "selectgear":
+      // 기어 나침반 다이아몬드.
+      return (
+        <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden>
+          <circle cx="24" cy="24" r="15" fill="none" stroke="#fff" strokeWidth="3.5" />
+          <polygon points="24,13 28.5,24 24,35 19.5,24" fill="#fff" />
         </svg>
       );
     case "naengbiseo":
@@ -357,8 +413,173 @@ function FilesScene(): ReactNode {
   );
 }
 
+/** FleetAI Console 썸네일 — 30fps 원격 데스크톱 + 멀티PC AI 코딩 에이전트 허브. */
+function FleetaiScene(): ReactNode {
+  return (
+    <svg viewBox="0 0 300 276" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style={{ display: "block" }} aria-hidden>
+      <defs>
+        <linearGradient id="faBg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#081226" />
+          <stop offset="1" stopColor="#122146" />
+        </linearGradient>
+      </defs>
+      <rect width="300" height="276" fill="url(#faBg)" />
+      <rect x="18" y="18" width="142" height="24" rx="12" fill="#1d4ed8" />
+      <circle cx="31" cy="30" r="4" fill="#34d399" />
+      <text x="41" y="34" fill="#ffffff" fontFamily={MONO} fontSize="10" fontWeight="800">30FPS H.264 LIVE</text>
+      <text x="282" y="34" textAnchor="end" fill="#93c5fd" fontFamily={MONO} fontSize="10.5" fontWeight="800">0 OPEN PORTS</text>
+
+      {/* 멀티 PC 관제 화면 */}
+      <rect x="18" y="54" width="264" height="122" rx="14" fill="#0b162c" stroke="#3b82f6" strokeWidth="1.4" />
+      <text x="32" y="78" fill="#60a5fa" fontFamily={MONO} fontSize="10" fontWeight="800">● PC1-MAIN  ● PC2  ● SUWON  ● HONGCHUN</text>
+      <rect x="30" y="90" width="114" height="72" rx="10" fill="#172554" />
+      <text x="40" y="112" fill="#e0f2fe" fontFamily={MONO} fontSize="11" fontWeight="800">Remote View</text>
+      <text x="40" y="130" fill="#34d399" fontFamily={MONO} fontSize="10">H.264 · 18ms</text>
+      <text x="40" y="148" fill="#93c5fd" fontFamily={MONO} fontSize="9.5">Phone Touch OK</text>
+      <rect x="154" y="90" width="116" height="72" rx="10" fill="#1e1b4b" />
+      <text x="164" y="112" fill="#c7d2fe" fontFamily={MONO} fontSize="11" fontWeight="800">AI Fleet Hub</text>
+      <text x="164" y="130" fill="#a5b4fc" fontFamily={MONO} fontSize="9.5">Claude · Codex</text>
+      <text x="164" y="148" fill="#34d399" fontFamily={MONO} fontSize="9.5">AGY · Gemini</text>
+
+      {/* 가격/라이선스 바 */}
+      <rect x="18" y="190" width="264" height="66" rx="14" fill="#0f172a" stroke="#1e40af" strokeWidth="1.2" />
+      <text x="32" y="216" fill="#f8fafc" fontFamily={SANS} fontSize="15" fontWeight="900">FleetAI Console</text>
+      <text x="32" y="238" fill="#94a3b8" fontFamily={SANS} fontSize="11" fontWeight="600">Free 2 PCs · Pro Lifetime $29.99</text>
+      <rect x="218" y="206" width="52" height="28" rx="9" fill="#2563eb" />
+      <text x="244" y="224" textAnchor="middle" fill="#fff" fontFamily={MONO} fontSize="10.5" fontWeight="900">PRO</text>
+    </svg>
+  );
+}
+
+/** 별그물 고양이단 (Startrawl Cats) 썸네일 — 우주 픽셀 고양이 낚시 게임. */
+function StartrawlScene(): ReactNode {
+  return (
+    <svg viewBox="0 0 300 276" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style={{ display: "block" }} aria-hidden>
+      <defs>
+        <linearGradient id="stSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#09152c" />
+          <stop offset="0.62" stopColor="#142d59" />
+          <stop offset="1" stopColor="#0d3b66" />
+        </linearGradient>
+      </defs>
+      <rect width="300" height="276" fill="url(#stSky)" />
+      {/* 픽셀 별들 */}
+      {[
+        [34, 34, 4], [82, 52, 3], [148, 28, 4], [216, 44, 5], [262, 74, 3], [52, 92, 3], [244, 24, 3],
+      ].map(([x, y, s], i) => (
+        <rect key={i} x={x} y={y} width={s} height={s} fill="#fde68a" opacity="0.9" />
+      ))}
+      {/* 행성 */}
+      <circle cx="238" cy="86" r="24" fill="#f59e0b" />
+      <ellipse cx="238" cy="88" rx="38" ry="8" fill="none" stroke="#fde68a" strokeWidth="3" />
+
+      {/* MS Store 유료 배지 */}
+      <rect x="18" y="18" width="128" height="24" rx="12" fill="#f59e0b" />
+      <text x="82" y="34" textAnchor="middle" fill="#1e1b09" fontFamily={MONO} fontSize="10.5" fontWeight="900">MS STORE LIVE</text>
+
+      {/* 바다 파도 + 목선 + 픽셀 고양이 선장 */}
+      <rect x="0" y="168" width="300" height="108" fill="#0c4a6e" />
+      <rect x="0" y="168" width="300" height="10" fill="#38bdf8" opacity="0.45" />
+      {/* 나무 보트 */}
+      <path d="M74 166 H216 L198 194 H92 Z" fill="#b45309" stroke="#fde68a" strokeWidth="2" />
+      {/* 픽셀 고양이 선장 */}
+      <rect x="116" y="128" width="38" height="38" rx="6" fill="#fff7ed" />
+      <polygon points="116,128 124,114 132,128" fill="#fff7ed" />
+      <polygon points="138,128 146,114 154,128" fill="#fff7ed" />
+      <rect x="125" y="141" width="5" height="5" fill="#0f172a" />
+      <rect x="140" y="141" width="5" height="5" fill="#0f172a" />
+      {/* 낚싯대 & 우주 물고기 */}
+      <line x1="154" y1="148" x2="210" y2="112" stroke="#fde68a" strokeWidth="3" />
+      <line x1="210" y1="112" x2="210" y2="178" stroke="#bae6fd" strokeWidth="1.6" strokeDasharray="3 3" />
+
+      {/* 하단 타이틀 */}
+      <rect x="18" y="208" width="264" height="50" rx="13" fill="rgba(7,15,32,0.85)" stroke="#fbbf24" strokeWidth="1.2" />
+      <text x="32" y="230" fill="#fef08a" fontFamily={SANS} fontSize="14.5" fontWeight="900">별그물 고양이단 · Startrawl</text>
+      <text x="32" y="247" fill="#cbd5e1" fontFamily={MONO} fontSize="10" fontWeight="700">ZERO ADS · 100% OFFLINE · ₩5,900</text>
+    </svg>
+  );
+}
+
+/** 서몬펫 (SummonPet) 썸네일 — 60fps 16-bit 3D 데스크톱 & 폰 펫. */
+function SummonpetScene(): ReactNode {
+  return (
+    <svg viewBox="0 0 300 276" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style={{ display: "block" }} aria-hidden>
+      <defs>
+        <linearGradient id="spBg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#2e1065" />
+          <stop offset="1" stopColor="#4c1d95" />
+        </linearGradient>
+      </defs>
+      <rect width="300" height="276" fill="url(#spBg)" />
+      <rect x="18" y="18" width="154" height="24" rx="12" fill="#a855f7" />
+      <text x="95" y="34" textAnchor="middle" fill="#ffffff" fontFamily={MONO} fontSize="10" fontWeight="900">60FPS DESKTOP PET</text>
+      <text x="282" y="34" textAnchor="end" fill="#e9d5ff" fontFamily={MONO} fontSize="10" fontWeight="800">OBS READY</text>
+
+      {/* 작업표시줄 위 픽셀 펫 캐릭터 */}
+      <rect x="26" y="64" width="248" height="122" rx="16" fill="#1e1b4b" stroke="#c084fc" strokeWidth="1.5" />
+      <circle cx="150" cy="122" r="36" fill="#fef3c7" />
+      <polygon points="122,98 130,78 144,94" fill="#fef3c7" />
+      <polygon points="178,98 170,78 156,94" fill="#fef3c7" />
+      <rect x="134" y="114" width="8" height="8" rx="2" fill="#1e1b4b" />
+      <rect x="158" y="114" width="8" height="8" rx="2" fill="#1e1b4b" />
+      <circle cx="128" cy="128" r="5" fill="#fb7185" opacity="0.6" />
+      <circle cx="172" cy="128" r="5" fill="#fb7185" opacity="0.6" />
+      <rect x="26" y="164" width="248" height="22" rx="6" fill="#312e81" />
+      <text x="150" y="179" textAnchor="middle" fill="#c4b5fd" fontFamily={MONO} fontSize="9.5" fontWeight="800">WINDOWS · CHROME · EDGE · ANDROID</text>
+
+      <rect x="18" y="202" width="264" height="56" rx="14" fill="rgba(15,10,36,0.84)" stroke="#a855f7" strokeWidth="1.2" />
+      <text x="32" y="226" fill="#ffffff" fontFamily={SANS} fontSize="15" fontWeight="900">서몬펫 · SummonPet</text>
+      <text x="32" y="245" fill="#d8b4fe" fontFamily={MONO} fontSize="10.5" fontWeight="700">NO SUBSCRIPTION · FREE / PRO</text>
+    </svg>
+  );
+}
+
+/** VaultFile MCP Server 썸네일. */
+function VaultfileMcpScene(): ReactNode {
+  return (
+    <svg viewBox="0 0 300 276" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style={{ display: "block" }} aria-hidden>
+      <rect width="300" height="276" fill="#090d1a" />
+      <rect x="18" y="18" width="144" height="24" rx="12" fill="#4f46e5" />
+      <text x="90" y="34" textAnchor="middle" fill="#ffffff" fontFamily={MONO} fontSize="10" fontWeight="900">OPEN SOURCE MCP</text>
+      <rect x="18" y="56" width="264" height="128" rx="14" fill="#111827" stroke="#6366f1" strokeWidth="1.4" />
+      <text x="30" y="82" fill="#34d399" fontFamily={MONO} fontSize="10.5" fontWeight="800">$ claude mcp add vaultfile</text>
+      <text x="30" y="102" fill="#cbd5e1" fontFamily={MONO} fontSize="9.5">  -- npx -y github:yonggunyoung/</text>
+      <text x="30" y="118" fill="#a5b4fc" fontFamily={MONO} fontSize="9.5">     vaultfile-mcp</text>
+      <text x="30" y="146" fill="#94a3b8" fontFamily={MONO} fontSize="9.5">✓ redact_pii · parse_ofx_to_csv</text>
+      <text x="30" y="164" fill="#94a3b8" fontFamily={MONO} fontSize="9.5">✓ hash_file · shift_subtitles · ics</text>
+      <rect x="18" y="200" width="264" height="58" rx="14" fill="#1e1b4b" />
+      <text x="32" y="224" fill="#ffffff" fontFamily={SANS} fontSize="14.5" fontWeight="900">VaultFile MCP Server</text>
+      <text x="32" y="244" fill="#c7d2fe" fontFamily={MONO} fontSize="10">MIT · Zero Dependencies · Node 20+</text>
+    </svg>
+  );
+}
+
+/** 셀렉트기어 (Select Gear) 썸네일. */
+function SelectgearScene(): ReactNode {
+  return (
+    <svg viewBox="0 0 300 276" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style={{ display: "block" }} aria-hidden>
+      <rect width="300" height="276" fill="#0c192c" />
+      <rect x="18" y="18" width="132" height="24" rx="12" fill="#0284c7" />
+      <text x="84" y="34" textAnchor="middle" fill="#fff" fontFamily={MONO} fontSize="10" fontWeight="900">30s DIAGNOSTIC</text>
+      <rect x="18" y="58" width="264" height="128" rx="16" fill="#12263f" stroke="#38bdf8" strokeWidth="1.2" />
+      <text x="34" y="92" fill="#f8fafc" fontFamily={SANS} fontSize="18" fontWeight="900">SELECT GEAR</text>
+      <text x="34" y="116" fill="#7dd3fc" fontFamily={SANS} fontSize="11.5" fontWeight="700">공식몰 실할인 검증 &amp; 단점 비교</text>
+      <rect x="34" y="136" width="104" height="30" rx="10" fill="#0ea5e9" />
+      <text x="86" y="155" textAnchor="middle" fill="#082f49" fontFamily={SANS} fontSize="11.5" fontWeight="900">30초 맞춤 진단</text>
+      <text x="152" y="155" fill="#94a3b8" fontFamily={MONO} fontSize="10.5">VERIFIED DEALS</text>
+      <rect x="18" y="202" width="264" height="54" rx="13" fill="#0f172a" />
+      <text x="32" y="234" fill="#e2e8f0" fontFamily={SANS} fontSize="13.5" fontWeight="800">프리미엄 기어 큐레이션 허브 →</text>
+    </svg>
+  );
+}
+
 const SCENES: Record<string, () => ReactNode> = {
   files: FilesScene,
+  fleetai: FleetaiScene,
+  "vaultfile-mcp": VaultfileMcpScene,
+  startrawl: StartrawlScene,
+  summonpet: SummonpetScene,
+  selectgear: SelectgearScene,
   gwangclick: GwangclickScene,
   naengbiseo: NaengbiseoScene,
   geulkkumi: GeulkkumiScene,

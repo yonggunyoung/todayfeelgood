@@ -171,6 +171,26 @@ export function LandingView({ locale }: { locale: Locale }) {
           <Link href={guideRoute(locale)} className={styles.guideLink}>
             {t.seoSection.guideLink} →
           </Link>
+          <nav
+            aria-label={locale === "ko" ? "연관 무료 도구" : "Related Free Tools"}
+            style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 22, fontSize: ".9rem" }}
+          >
+            <a href={locale === "ko" ? "/k/handwriting-font" : "/k/handwriting-font-en"} style={{ padding: "7px 13px", borderRadius: 999, border: "1px solid rgba(128,128,128,.28)", textDecoration: "none", color: "inherit", fontWeight: 600 }}>
+              {locale === "ko" ? "📖 손글씨 폰트 제작 비교 가이드" : "📖 Handwriting Font Guide"}
+            </a>
+            <a href={locale === "ko" ? "/k/insta-font" : "/k/fancy-text-en"} style={{ padding: "7px 13px", borderRadius: 999, border: "1px solid rgba(128,128,128,.28)", textDecoration: "none", color: "inherit", fontWeight: 600 }}>
+              {locale === "ko" ? "✨ 인스타 폰트 변환기 42종" : "✨ 40+ Fancy Instagram Fonts"}
+            </a>
+            <a href={locale === "ko" ? "/k/kaomoji" : "/k/kaomoji-en"} style={{ padding: "7px 13px", borderRadius: 999, border: "1px solid rgba(128,128,128,.28)", textDecoration: "none", color: "inherit", fontWeight: 600 }}>
+              {locale === "ko" ? "ʕ•ᴥ•ʔ 카오모지 · 이모티콘" : "ʕ•ᴥ•ʔ 300+ Kaomoji"}
+            </a>
+            <a href={locale === "ko" ? "/files/ko/" : "/files/"} style={{ padding: "7px 13px", borderRadius: 999, border: "1px solid rgba(128,128,128,.28)", textDecoration: "none", color: "inherit", fontWeight: 600 }}>
+              {locale === "ko" ? "🔒 파일금고 48종" : "🔒 VaultFile 48 Tools"}
+            </a>
+            <a href={locale === "ko" ? "/" : "/en"} style={{ padding: "7px 13px", borderRadius: 999, border: "1px solid rgba(128,128,128,.28)", textDecoration: "none", color: "inherit", fontWeight: 600 }}>
+              {locale === "ko" ? "🏠 뚝딱 전체 허브" : "🏠 ddukkit Home"}
+            </a>
+          </nav>
         </section>
 
         {/* 광고(웹 전용) — env 설정 시에만. 콘텐츠 하단, 그리기 화면(스튜디오)엔 두지 않음. */}

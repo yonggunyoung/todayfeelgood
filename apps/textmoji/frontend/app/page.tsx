@@ -35,12 +35,49 @@ export default function LandingPage() {
   const locale = localeFromHeaders(headers());
   const dict = getDict(locale);
   const t = dict.landing;
-  const jsonLd = webApplicationJsonLd({
-    name: dict.meta.appName,
-    description: dict.meta.jsonLdDescription,
-    path: "/textmoji",
-    category: "DesignApplication",
-  });
+  const isKo = locale === "ko";
+  const faqs = isKo
+    ? [
+        {
+          q: "다른 카오모지 사이트와 이모티콘공방은 무엇이 다른가요?",
+          a: "고정된 목록만 나열하는 대신 눈·입·볼터치·팔·꾸밈 기호를 절차적으로 조합해 세상에 없는 텍스트 이모티콘을 무한 생성하며, 모든 결과에 iOS·카카오톡·게임 호환성 안전등급(🟢🟡🔴)을 표시합니다.",
+        },
+        {
+          q: "아이폰·카카오톡·인스타그램에서 복사해도 깨지지 않나요?",
+          a: "네. 🟢 안전 등급으로 필터링하면 아이폰, 갤럭시, 카카오톡, 인스타그램, 디스코드에서 네모(□) 깨짐 없이 깔끔하게 표시되는 표준 유니코드만 골라 원탭 복사할 수 있습니다.",
+        },
+        {
+          q: "인스타 폰트 변환이나 공백 특수문자도 함께 쓸 수 있나요?",
+          a: "네! 스튜디오 내부의 멋글씨·꾸미기 탭뿐만 아니라 뚝딱 세부 허브(/k/insta-font, /k/kaomoji, /k/special-symbols, /k/blank-text)에서 42종 폰트·300+ 기호·공백 문자 조합함까지 무료로 이용할 수 있습니다.",
+        },
+      ]
+    : [
+        {
+          q: "How is Textmoji Workshop different from static kaomoji lists?",
+          a: "Instead of repeating the same old list, Textmoji procedurally combines eyes, mouths, cheeks, and arms to generate fresh emoticons on demand — with automatic iOS/Android/Discord breakage safety grades.",
+        },
+        {
+          q: "Are these text emoticons free for Instagram, Discord & Twitch?",
+          a: "Yes — 100% free, zero signup, runs entirely in your browser, and standard Unicode has no copyright restrictions.",
+        },
+      ];
+  const jsonLd = [
+    webApplicationJsonLd({
+      name: dict.meta.appName,
+      description: dict.meta.jsonLdDescription,
+      path: "/textmoji",
+      category: "DesignApplication",
+    }),
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ];
 
   return (
     <>
@@ -136,6 +173,58 @@ export default function LandingPage() {
               </Link>
             </div>
           </div>
+        </section>
+
+        <section
+          className="container"
+          style={{ padding: "12px 0 56px", maxWidth: 860, lineHeight: 1.75 }}
+          aria-label={isKo ? "자주 묻는 질문 및 연관 도구" : "FAQ and Related Tools"}
+        >
+          <h2 className="display" style={{ fontSize: "1.35rem", marginBottom: 14 }}>
+            {isKo ? "자주 묻는 질문 & 함께 쓰는 뚝딱 도구" : "FAQ & Related Free Tools"}
+          </h2>
+          <div style={{ display: "grid", gap: 10, marginBottom: 24 }}>
+            {faqs.map((f) => (
+              <details
+                key={f.q}
+                open
+                style={{
+                  border: "1px solid rgba(128,128,128,.22)",
+                  borderRadius: 14,
+                  padding: "12px 16px",
+                }}
+              >
+                <summary style={{ fontWeight: 700, cursor: "pointer" }}>{f.q}</summary>
+                <p style={{ marginTop: 8, opacity: 0.85, fontSize: ".95rem" }}>{f.a}</p>
+              </details>
+            ))}
+          </div>
+          <nav
+            aria-label={isKo ? "연관 키워드 허브" : "Related Keyword Hubs"}
+            style={{ display: "flex", flexWrap: "wrap", gap: 10, fontSize: ".92rem" }}
+          >
+            <a href={isKo ? "/k/kaomoji" : "/k/kaomoji-en"} style={{ padding: "7px 13px", borderRadius: 999, border: "1px solid rgba(128,128,128,.25)", textDecoration: "none", color: "inherit", fontWeight: 600 }}>
+              {isKo ? "ʕ•ᴥ•ʔ 카오모지 300+ 원탭 복사" : "ʕ•ᴥ•ʔ 300+ Cute Kaomoji"}
+            </a>
+            <a href={isKo ? "/k/insta-font" : "/k/fancy-text-en"} style={{ padding: "7px 13px", borderRadius: 999, border: "1px solid rgba(128,128,128,.25)", textDecoration: "none", color: "inherit", fontWeight: 600 }}>
+              {isKo ? "✨ 인스타 폰트 변환기 42종" : "✨ 40+ Fancy Fonts"}
+            </a>
+            <a href="/k/special-symbols" style={{ padding: "7px 13px", borderRadius: 999, border: "1px solid rgba(128,128,128,.25)", textDecoration: "none", color: "inherit", fontWeight: 600 }}>
+              {isKo ? "♥ 하트·별·리본 특수기호" : "♥ Symbols & Dividers"}
+            </a>
+            <a href={isKo ? "/k/blank-text" : "/k/invisible-text-en"} style={{ padding: "7px 13px", borderRadius: 999, border: "1px solid rgba(128,128,128,.25)", textDecoration: "none", color: "inherit", fontWeight: 600 }}>
+              {isKo ? "⬜ 공백 특수문자" : "⬜ Invisible Text"}
+            </a>
+            <a href="/geulkkumi/" style={{ padding: "7px 13px", borderRadius: 999, border: "1px solid rgba(128,128,128,.25)", textDecoration: "none", color: "inherit", fontWeight: 600 }}>
+              {isKo ? "🎨 사진 도트아트 (글꾸미)" : "🎨 Dot Art (Geulkkumi)"}
+            </a>
+            <a href="/font" style={{ padding: "7px 13px", borderRadius: 999, border: "1px solid rgba(128,128,128,.25)", textDecoration: "none", color: "inherit", fontWeight: 600 }}>
+              {isKo ? "✍️ 손글씨 TTF 폰트공방" : "✍️ Handwriting Font Studio"}
+            </a>
+            <a href={isKo ? "/" : "/en"} style={{ padding: "7px 13px", borderRadius: 999, border: "1px solid rgba(128,128,128,.25)", textDecoration: "none", color: "inherit", fontWeight: 600 }}>
+              {isKo ? "🏠 뚝딱 전체 서비스" : "🏠 ddukkit Home"}
+            </a>
+          </nav>
         </section>
       </main>
 

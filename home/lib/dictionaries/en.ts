@@ -7,42 +7,50 @@ import type { ko } from "./ko";
 
 export const en: typeof ko = {
   seo: {
-    title: "Hoek — Turn your handwriting into a real font",
+    title: "ddukkit — Turn your handwriting into a real font",
     description:
-      "Draw your own letters and turn them into a real font you actually own. Use it as images anywhere or download real font files. Korean & Latin supported — free, no AI.",
+      "Draw your own letters and turn them into a real TTF/WOFF font you actually own, plus 48 zero-upload file tools, fancy Instagram fonts, kaomoji & offline games.",
     keywords: [
       "handwriting font generator",
       "make your own font",
       "draw your own font",
       "free handwriting to font",
+      "zero upload pdf tools",
     ],
   },
   jsonLd: {
-    name: "Hoek",
+    name: "ddukkit",
     description:
-      "A small workshop of web tools — from turning your handwriting into a font to text emoticons and stickers.",
+      "48 zero-upload browser file tools, handwriting font workshop, fancy text & kaomoji hub, offline indie games, and self-hosted remote desktop suite.",
   },
   // Neutral hub home (root `/`) — landing that gathers the web apps.
   hub: {
     brand: "ddukkit",
     seo: {
-      title: "ddukkit — Handy web apps in one place",
+      title: "ddukkit — 48 Zero-Upload File Tools, Fancy Fonts, Kaomoji, Offline Games & Remote Hub",
       description:
-        "Small web tools to create, make and use — all in one place. Starting with Neoguri's little tool workshop for handwriting fonts, emoji and stickers.",
-      keywords: ["web apps", "web tools", "free web tools", "handwriting font"],
+        "Zero-upload VaultFile 48 browser suite (PDF 100KB, AI PII scrubber, EXIF remover, QBO→CSV), 42 Instagram fancy fonts, 300+ kaomoji, free handwriting TTF maker, offline pixel games & 30fps self-hosted remote desktop.",
+      keywords: [
+        "zero upload pdf tools",
+        "fancy text generator",
+        "kaomoji copy paste",
+        "invisible text u+3164",
+        "handwriting font generator",
+        "offline indie games",
+      ],
     },
     jsonLd: {
-      name: "ddukkit",
-      description: "A hub of handy web apps, all in one place.",
+      name: "ddukkit × SummonPet Studio",
+      description: "Unified hub for 48 zero-upload browser tools, creative font/kaomoji utilities, offline pixel games & remote desktop software.",
     },
     nav: { apps: "Apps", partner: "Partner", partnerCta: "Partner with us" },
     theme: { toLight: "Switch to light", toDark: "Switch to dark" },
     hero: {
       kick: "Web App Studio",
-      titleA: "Every web app you need,",
-      titleB: "in one place.",
-      lede: "Private, zero-upload web tools in one place. No installs, no signups — right in your browser.",
-      searchPlaceholder: "Search 40+ tools — PDF 100KB, HEIC to JPG, EXIF scrub, Invoice, GIF, fonts …",
+      titleA: "Games, Remote & File Tools,",
+      titleB: "all in one hub.",
+      lede: "Offline indie games, 30fps remote desktop + AI fleet hub, 48 zero-upload file tools, and instant creative web apps.",
+      searchPlaceholder: "Search — PDF 100KB, Startrawl Cats, SummonPet, FleetAI Remote, PII …",
     },
     search: {
       feature: "Tools",
@@ -215,7 +223,7 @@ export const en: typeof ko = {
       },
     ],
   },
-  footer: "Hoek — small tools made by hand. Everything you make is yours.",
+  footer: "ddukkit — hand-crafted privacy tools, fonts & offline games. Everything you make belongs to you.",
   legal: {
     navAria: "Legal & policies",
     backToHome: "← Back to home",
@@ -224,11 +232,11 @@ export const en: typeof ko = {
       linkLabel: "Privacy Policy",
       seoTitle: "Privacy Policy",
       seoDescription:
-        "Hoek (ddukkit.com) Privacy Policy — what we collect, cookies, third-party tools such as Google AdSense and Analytics, your choices, and how to contact us.",
+        "ddukkit (ddukkit.com) Privacy Policy — zero-upload local processing, cookies, third-party tools such as Google AdSense and Analytics, your choices, and how to contact us.",
       title: "Privacy Policy",
-      updated: "June 3, 2026",
+      updated: "December 25, 2026",
       intro:
-        "Hoek (the “Service”) respects your privacy and complies with applicable laws. The Service has no sign-up or login, and everything you make — fonts, stickers, signatures, text emoticons — is generated in your browser and is not stored on our servers. This policy explains what information the Service handles and how.",
+        "ddukkit (ddukkit.com, operated by SummonPet Studio, the “Service”) respects your privacy and complies with applicable laws. The Service has no sign-up or login, and everything you process or create — VaultFile 48 file tools, fonts, stickers, signatures, dot art, and text emoticons — runs locally in your browser and is not stored on our servers. This policy explains what information the Service handles and how.",
       sections: [
         {
           heading: "1. What we collect and how",
@@ -297,23 +305,23 @@ export const en: typeof ko = {
       linkLabel: "Terms of Service",
       seoTitle: "Terms of Service",
       seoDescription:
-        "Hoek (ddukkit.com) Terms of Service — what the Service provides, your rights to what you create, prohibited uses, disclaimers, and governing law.",
+        "ddukkit (ddukkit.com) Terms of Service — free web tools, paid external store software, your rights to what you create, prohibited uses, disclaimers, and governing law.",
       title: "Terms of Service",
-      updated: "June 3, 2026",
+      updated: "December 25, 2026",
       intro:
-        "These Terms govern the conditions for using Hoek (the “Service”) and the rights and obligations of users and the Service. By using the Service, you agree to these Terms.",
+        "These Terms govern the conditions for using ddukkit (ddukkit.com, operated by SummonPet Studio, the “Service”) and the rights and obligations of users and the Service. By using the Service, you agree to these Terms.",
       sections: [
         {
           heading: "1. Purpose",
           body: [
-            "These Terms set out the conditions for a web tool service that lets you make fonts, stickers, signatures, text emoticons, and more — for free, without any sign-up.",
+            "These Terms set out the conditions for our zero-upload web tools (VaultFile 48), handwriting font & kaomoji/fancy text workshops, browser mini-games, and official store-linked studio software (Microsoft Store, Chrome Web Store, Gumroad).",
           ],
         },
         {
-          heading: "2. What the Service provides",
+          heading: "2. What the Service provides & Free vs. Paid transparency",
           body: [
-            "The Service offers tools that generate font files (WOFF, TTF), images (PNG, SVG), text emoticons, and similar, based on the letters and drawings you make and the values you enter.",
-            "All core features work in a traditional (non-AI) way and are provided free of charge. If AI features are added in the future, their output will carry an “AI-generated” label and be disclosed separately.",
+            "The Service offers free browser-local tools for file conversion, compression, privacy redaction, font files (WOFF, TTF), images (PNG, SVG), dot art, and text emoticons without requiring registration.",
+            "Separately packaged desktop games (Startrawl Cats, SummonPet) and Pro remote utilities (FleetAI Console Pro) are clearly labeled with prices and offered through their respective official storefronts (Microsoft Store, Gumroad) under those storefronts' billing and refund terms.",
           ],
         },
         {

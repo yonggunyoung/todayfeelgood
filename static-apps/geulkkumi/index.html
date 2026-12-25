@@ -5,9 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>글꾸미 — 특수문자·멋글씨 만들기 & 사진 도트아트</title>
   <meta name="description" content="텍스트를 30가지 멋글씨(𝓯𝓪𝓷𝓬𝔂·ⓑⓤⓑⓑⓛⓔ)로 변환하고, 사진·그림을 도트(브라유)·문자·이모지 아트로 만들어 인스타·카톡·게임 닉네임에 바로 붙여넣기. 특수문자·이모티콘·텍대 DB 내장." />
-  <meta name="keywords" content="특수문자, 멋글씨, 인스타폰트, 글씨체 변환, 이모티콘, 카오모지, 텍대, 도트아트, 아스키아트, 닉네임 꾸미기, 폰트 생성기" />
+  <meta name="keywords" content="특수문자, 멋글씨, 인스타폰트, 글씨체 변환, 이모티콘, 카오모지, 텍대, 도트아트, 아스키아트, 닉네임 꾸미기, 공백 특수문자, 폰트 생성기" />
+  <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
   <meta name="theme-color" content="#ff7eb6" />
   <link rel="canonical" href="https://ddukkit.com/geulkkumi/" />
+  <script>
+    (function () {
+      if (window.__TOSS__ === true) return;
+      var ga = document.createElement("script");
+      ga.async = true;
+      ga.src = "https://www.googletagmanager.com/gtag/js?id=G-PL3FR4TCB9";
+      document.head.appendChild(ga);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", "G-PL3FR4TCB9");
+      var ads = document.createElement("script");
+      ads.async = true;
+      ads.crossOrigin = "anonymous";
+      ads.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9828999554814217";
+      document.head.appendChild(ads);
+    })();
+  </script>
 
   <!-- Open Graph / 트위터 카드 (스크래퍼는 SVG를 무시 → PNG·절대 URL 사용) -->
   <meta property="og:type" content="website" />
@@ -23,11 +42,18 @@
   <meta name="twitter:image" content="https://ddukkit.com/geulkkumi/og.png" />
 
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebApplication","name":"글꾸미",
-   "applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko",
-   "url":"https://ddukkit.com/geulkkumi/",
-   "description":"특수문자·멋글씨 변환과 사진·그림을 도트/문자 아트로 만드는 무료 웹앱. 복사해서 SNS·채팅에 붙여넣기.",
-   "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+  [
+    {"@context":"https://schema.org","@type":"WebApplication","name":"글꾸미 — 뚝딱(ddukkit)",
+     "applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko",
+     "url":"https://ddukkit.com/geulkkumi/",
+     "description":"특수문자·멋글씨 변환과 사진·그림을 도트/문자 아트로 만드는 무료 웹앱. 복사해서 인스타·카톡·디스코드·게임에 바로 붙여넣기.",
+     "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"글꾸미에서 사진 도트아트를 만들면 사진이 서버에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 사진 도트(브라유 점자)·문자·이모지 아트 변환은 100% 브라우저 내부 Canvas 메모리에서만 처리되며 서버로 업로드되지 않습니다."}},
+      {"@type":"Question","name":"만든 멋글씨와 특수문자가 아이폰·카카오톡·인스타에서 깨지지 않나요?","acceptedAnswer":{"@type":"Answer","text":"표준 유니코드 기반으로 동작하며, 아이폰·안드로이드·카카오톡·인스타그램 바이오에서 바로 붙여넣어 쓸 수 있습니다."}},
+      {"@type":"Question","name":"진짜 내 손글씨 TTF 폰트 파일도 무료로 만들 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 뚝딱 폰트공방(https://ddukkit.com/font)에서 마우스나 손가락으로 직접 글자를 그려 TTF·WOFF 폰트를 무료 다운로드할 수 있습니다."}}
+    ]}
+  ]
   </script>
 
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -54,6 +80,7 @@
         </div>
       </div>
       <div class="top-actions">
+        <a href="/" class="icon-btn" style="text-decoration:none;display:inline-flex;align-items:center;" title="뚝딱 홈으로">🏠 홈</a>
         <button id="quick-btn" class="icon-btn" type="button" title="빠른 불러오기 (즐겨찾기·슬롯)" aria-label="빠른 불러오기">⚡</button>
         <button id="install-btn" class="icon-btn" type="button" hidden title="앱으로 설치">⬇️ 설치</button>
         <button id="theme-btn" class="icon-btn" type="button" title="테마 전환" aria-label="테마 전환">🌗</button>
@@ -66,6 +93,29 @@
       <span>만든 글씨는 어디든 자유롭게 — 인스타 · 카톡 · 디스코드 · 게임</span>
       <a id="support-link" href="#" rel="noopener" hidden>☕ 후원하기</a>
     </footer>
+
+    <section id="seo-guide" style="padding:16px 16px calc(var(--tab-h) + 28px);font-size:13px;line-height:1.7;color:var(--ink-2);border-top:1px solid var(--line);">
+      <details>
+        <summary style="font-weight:700;color:var(--ink);cursor:pointer;">📖 글꾸미 사용법 · 인스타 폰트 · 사진 도트아트 가이드 &amp; 연관 도구</summary>
+        <p style="margin-top:10px;">
+          <strong>글꾸미</strong>는 뚝딱(ddukkit.com)이 운영하는 무료 유니코드 멋글씨 변환기 &amp; 사진 도트아트(브라유 점자 ⣿ · 아스키아트) 웹앱입니다.
+          입력한 문구를 30종 이상 영어 필기체·버블체·고딕체·한글 감성 프레임으로 바꾸고, 사진이나 직접 그린 그림을 서버 업로드 없이 브라우저 메모리에서 즉시 도트아트로 변환합니다.
+        </p>
+        <p style="margin-top:8px;">
+          카카오톡에서 도트아트가 줄바꿈으로 밀릴 때는 가로 폭 슬라이더를 18~20 이하로 조절하고, 디스코드 다크모드에서는 반전(Invert) 옵션을 켜면 가장 선명하게 표시됩니다.
+        </p>
+        <nav aria-label="뚝딱 연관 도구" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+          <a href="/k/insta-font" style="color:var(--pink-ink);font-weight:700;">✨ 인스타 폰트 42종</a>
+          <a href="/k/kaomoji" style="color:var(--pink-ink);font-weight:700;">ʕ•ᴥ•ʔ 카오모지 300+</a>
+          <a href="/k/special-symbols" style="color:var(--pink-ink);font-weight:700;">♥ 특수기호·구분선</a>
+          <a href="/k/blank-text" style="color:var(--pink-ink);font-weight:700;">⬜ 공백 특수문자</a>
+          <a href="/font" style="color:var(--violet-ink);font-weight:700;">✍️ 손글씨 TTF 폰트공방</a>
+          <a href="/textmoji" style="color:var(--violet-ink);font-weight:700;">🧪 이모티콘 조합 공방</a>
+          <a href="/files/ko/" style="color:var(--mint-ink);font-weight:700;">🔒 파일금고 48종</a>
+          <a href="/" style="color:var(--ink);font-weight:700;">🏠 뚝딱 전체 서비스</a>
+        </nav>
+      </details>
+    </section>
 
     <nav id="tabbar" aria-label="주요 메뉴"></nav>
   </div>

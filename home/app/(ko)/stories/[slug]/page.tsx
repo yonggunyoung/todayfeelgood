@@ -10,9 +10,9 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const a = getArticle(params.slug);
-  if (!a) return { title: "읽을거리 — 뚝킷" };
+  if (!a) return { title: "실전 가이드 — 뚝딱 (ddukkit)" };
   return {
-    title: `${a.title} — 읽을거리`,
+    title: `${a.title} — 뚝딱 가이드`,
     description: a.desc,
     keywords: a.kw,           // 검색 키워드(있을 때만)
     alternates: { canonical: `/stories/${a.slug}` },
@@ -101,7 +101,14 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
           </section>
         )}
 
-        <p style={{ marginTop: 30 }}><a href="/gwangclick/">⚡ 오늘의 떡밥, 지금 플레이하기 →</a></p>
+        <div style={{ marginTop: 32, padding: "16px 18px", borderRadius: 14, border: "1px solid rgba(128,128,128,.22)", display: "flex", flexWrap: "wrap", gap: 12 }}>
+          <a href="/files/ko/" style={{ fontWeight: 700 }}>🔒 파일금고 48종 →</a>
+          <a href="/k/insta-font" style={{ fontWeight: 700 }}>✨ 인스타 폰트 42종 →</a>
+          <a href="/k/kaomoji" style={{ fontWeight: 700 }}>ʕ•ᴥ•ʔ 카오모지 300+ →</a>
+          <a href="/k/blank-text" style={{ fontWeight: 700 }}>⬜ 공백 특수문자 →</a>
+          <a href="/font" style={{ fontWeight: 700 }}>✍️ 손글씨 TTF 폰트 →</a>
+          <a href="/" style={{ fontWeight: 700 }}>🏠 뚝딱 전체 서비스 →</a>
+        </div>
       </article>
       <hr style={{ margin: "36px 0 18px", border: 0, borderTop: "1px solid rgba(128,128,128,.2)" }} />
       <h2 style={{ fontSize: "1.1rem" }}>다른 이야기</h2>

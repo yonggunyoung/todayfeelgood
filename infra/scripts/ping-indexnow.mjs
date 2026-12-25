@@ -12,9 +12,41 @@ import { EDITORIAL_GUIDES } from "../../static-apps/files/js/guides-data.js";
 
 const HOST = "ddukkit.com";
 const KEY = "d4f8e2a91c6b40739e5a12c8b0f74e31";
-const KEY_LOCATION = `https://${HOST}/files/${KEY}.txt`;
+const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
+
+const ROOT_URLS = [
+  `https://${HOST}/`,
+  `https://${HOST}/en`,
+  `https://${HOST}/about`,
+  `https://${HOST}/faq`,
+  `https://${HOST}/stories`,
+  `https://${HOST}/guide`,
+  `https://${HOST}/en/guide`,
+  `https://${HOST}/font`,
+  `https://${HOST}/textmoji`,
+  `https://${HOST}/geulkkumi/`,
+  `https://${HOST}/k/insta-font`,
+  `https://${HOST}/k/kaomoji`,
+  `https://${HOST}/k/special-symbols`,
+  `https://${HOST}/k/nickname-maker`,
+  `https://${HOST}/k/blank-text`,
+  `https://${HOST}/k/handwriting-font`,
+  `https://${HOST}/k/dot-ascii-art`,
+  `https://${HOST}/k/discord-bio`,
+  `https://${HOST}/k/fancy-text-en`,
+  `https://${HOST}/k/kaomoji-en`,
+  `https://${HOST}/k/invisible-text-en`,
+  `https://${HOST}/k/handwriting-font-en`,
+  `https://${HOST}/stories/insta-font-kaomoji-guide`,
+  `https://${HOST}/stories/blank-text-unicode-guide`,
+  `https://${HOST}/stories/handwriting-font-comparison`,
+  `https://${HOST}/stories/zero-upload-pdf-privacy-guide`,
+  `https://${HOST}/stories/self-hosted-remote-desktop-guide`,
+  `https://${HOST}/stories/offline-pixel-game-design-guide`,
+];
 
 const urls = [
+  ...ROOT_URLS,
   ...Object.values(LOCALES).map((l) => `https://${HOST}/files${l.prefix}/`),
   `https://${HOST}/files/guides/`,
   `https://${HOST}/files/ko/guides/`,

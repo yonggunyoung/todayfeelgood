@@ -31,23 +31,35 @@ const ICON_SVG =
 /** 로케일별 루트 레이아웃 메타데이터(title 템플릿·description). */
 export function rootMetadata(locale: Locale): Metadata {
   const t = getDictionary(locale);
-  const template = locale === "ko" ? "%s · 획 폰트공방" : "%s · Hoek Font Workshop";
+  const template = locale === "ko" ? "%s · 뚝딱 폰트공방" : "%s · ddukkit Font Workshop";
   return {
     metadataBase: new URL(siteUrl()),
     title: { default: t.seo.title, template },
     description: t.seo.description,
     applicationName: t.jsonLd.name,
-    authors: [{ name: t.jsonLd.name }],
+    authors: [{ name: "뚝딱 (ddukkit)" }],
     icons: { icon: [{ url: ICON_SVG }] },
+    other: {
+      "google-adsense-account": "ca-pub-9828999554814217",
+    },
   };
 }
 
 /** `<html lang>`를 로케일에 맞춰 렌더하는 공용 루트 셸. ko/en 그룹이 공유. */
 export function RootShell({ locale, children }: { locale: Locale; children: ReactNode }) {
+  const hasEnvAds = /^ca-pub-\d+$/.test((process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "").trim());
+  const isToss = process.env.NEXT_PUBLIC_TOSS_BUILD === "1";
   return (
     <html lang={htmlLang(locale)} className={`${sansKr.variable} ${display.variable}`}>
       <body>
         <SiteScripts />
+        {!hasEnvAds && !isToss ? (
+          <script
+            async
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9828999554814217"
+            crossOrigin="anonymous"
+          />
+        ) : null}
         {children}
       </body>
     </html>

@@ -44,7 +44,13 @@ const ts =
   `export interface AppEntry {
   id: string;
   path: string;
+  buyUrl?: string;
   type: "next" | "static" | "external";
+  category?: "game" | "utility" | "webapp";
+  pricing?: "free" | "paid" | "freemium" | "opensource";
+  priceKo?: string;
+  priceEn?: string;
+  platforms?: string[];
   status: "live" | "soon";
   featured: boolean;
   emoji?: string;

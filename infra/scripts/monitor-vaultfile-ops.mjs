@@ -14,11 +14,19 @@ const repoRoot = resolve(__dirname, "..", "..");
 const logPath = resolve(repoRoot, ".agents", "reports", "live-ops-log.jsonl");
 
 const CHECKS = [
-  { url: "https://ddukkit.com/", mustContain: "파일금고" },
-  { url: "https://ddukkit.com/en", mustContain: "VaultFile" },
+  { url: "https://ddukkit.com/", mustContain: "adsbygoogle.js?client=ca-pub-9828999554814217" },
+  { url: "https://ddukkit.com/en", mustContain: "Startrawl Cats" },
+  { url: "https://ddukkit.com/k/insta-font", mustContain: "인스타 폰트 변환기" },
+  { url: "https://ddukkit.com/k/kaomoji", mustContain: "귀여운 카오모지" },
+  { url: "https://ddukkit.com/k/blank-text", mustContain: "U+3164" },
+  { url: "https://ddukkit.com/k/handwriting-font", mustContain: "손글씨 폰트" },
+  { url: "https://ddukkit.com/about", mustContain: "SummonPet Studio" },
+  { url: "https://ddukkit.com/faq", mustContain: "FAQPage" },
+  { url: "https://ddukkit.com/stories", mustContain: "insta-font-kaomoji-guide" },
+  { url: "https://ddukkit.com/geulkkumi/", mustContain: "ca-pub-9828999554814217" },
   { url: "https://ddukkit.com/ads.txt", mustContain: "pub-9828999554814217" },
   { url: "https://ddukkit.com/robots.txt", mustContain: "/files/sitemap.xml" },
-  { url: "https://ddukkit.com/sitemap.xml", mustContain: "/files/pii-text-redactor/" },
+  { url: "https://ddukkit.com/sitemap.xml", mustContain: "/k/insta-font" },
   { url: "https://ddukkit.com/files/", mustContain: "ca-pub-9828999554814217" },
   { url: "https://ddukkit.com/files/ko/", mustContain: "48종" },
   { url: "https://ddukkit.com/files/pii-text-redactor/", mustContain: "API Keys" },

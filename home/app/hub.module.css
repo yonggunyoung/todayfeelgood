@@ -345,8 +345,270 @@
 .rtVault {
   background: linear-gradient(145deg, #10b981, #059669 56%, #4f46e5);
 }
+.rtGame {
+  background: linear-gradient(145deg, #f59e0b, #b45309);
+}
+.rtFleet {
+  background: linear-gradient(145deg, #3b82f6, #1d4ed8);
+}
 .rtGeul {
   background: linear-gradient(145deg, #ff7eb6, #ff5fa2);
+}
+
+/* 가격·유료/무료 배지 및 플랫폼 칩 */
+.priceRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.pricePaid {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.42);
+}
+:global(html[data-theme="dark"]) .pricePaid {
+  color: #fbbf24;
+}
+.priceFreemium {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: rgba(99, 102, 241, 0.14);
+  color: #4f46e5;
+  border: 1px solid rgba(99, 102, 241, 0.35);
+}
+:global(html[data-theme="dark"]) .priceFreemium {
+  color: #a5b4fc;
+}
+.priceFree {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, 0.32);
+}
+:global(html[data-theme="dark"]) .priceFree {
+  color: #34d399;
+}
+.platTag {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+
+/* ── 홈 최상단 초대형 바로가기 6대 플래그십 벤토 그리드 ── */
+.spotlightWrap {
+  margin-top: 28px;
+}
+.spotlightHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.spotlightTitle {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--ink);
+}
+.spotlightSub {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.spotlightGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+}
+.spotCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 22px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1.5px solid var(--hairline);
+  box-shadow: var(--shadow-md);
+  color: var(--ink);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.spotCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-lg);
+  color: var(--ink);
+}
+.spotTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.spotIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+.spotBody h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+}
+.spotBody p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.spotFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline);
+}
+.spotCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-ink-weak);
+}
+
+/* ── 인기 세부 키워드 바로가기 바 (SEO 내부링크 + 빠른 진입) ── */
+.kwStrip {
+  margin-top: 24px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-sm);
+}
+.kwStripLabel {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-faint);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.kwChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kwChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  transition: all 0.14s ease;
+}
+.kwChip:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+/* ── 애드센스 통과 & 검색 신뢰도 강화용 홈 심층 에디토리얼 + FAQ ── */
+.editorialSection {
+  margin-top: 52px;
+  padding: 32px 28px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-sm);
+}
+.editorialSection h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+}
+.editorialLead {
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+.editorialGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.editorialBox {
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+}
+.editorialBox h3 {
+  margin: 0 0 6px;
+  font-size: 15.5px;
+  font-weight: 800;
+}
+.editorialBox p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+.homeFaqList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+.homeFaqItem {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+}
+.homeFaqItem summary {
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.homeFaqItem p {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
 }
 .rtSoon {
   background: var(--surface-2);

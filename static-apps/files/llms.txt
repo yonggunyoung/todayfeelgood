@@ -35,7 +35,7 @@
 - [VaultFile vs TinyPNG](https://ddukkit.com/files/vs/tinypng/): For oversized 15MB iPhone HEIC photos, strict 20KB/50KB/100KB ID photo limits, or confidential client images, VaultFile compresses locally in milliseconds with zero 5MB ceiling and built-in GPS EXIF removal.
 - [VaultFile vs CloudConvert](https://ddukkit.com/files/vs/cloudconvert/): Stop burning cloud conversion minutes on everyday PDF, HEIC, WebP, CSV, audio, and GIF jobs. VaultFile runs unlimited zero-upload conversions instantly inside your browser tab.
 
-## Complete Tool Directory (48 Tools)
+## Complete Tool Directory (52 Tools)
 - [1-Click File Workflow Pipeline](https://ddukkit.com/files/workflow-pipeline/): Chain Convert → Resize → Exact KB Limit → Watermark → Strip EXIF → Auto-Rename → ZIP in one local pass.
 - [Merge PDF Files](https://ddukkit.com/files/merge-pdf/): Combine multiple PDF contracts, statements, or scans into one clean PDF locally without uploading.
 - [Compress PDF to Target Size](https://ddukkit.com/files/compress-pdf/): Shrink heavy PDFs to fit strict government, visa, or university upload limits (100KB–2MB) locally.
@@ -84,3 +84,7 @@
 - [Digital Business Card (.VCF vCard + Scannable Contact QR Code)](https://ddukkit.com/files/vcard-contact-qr/): Generate an Apple/Android vCard 3.0 (.vcf) contact file AND a permanent direct-scan QR PNG in one click — zero SaaS subscription or link expiration.
 - [Social OpenGraph (1200×630) & YouTube Thumbnail PNG Maker](https://ddukkit.com/files/html-svg-og-card-maker/): Design crisp 1200×630 OG banners and 1280×720 YouTube/Medium covers locally with zero Canva signup and zero watermarks.
 - [Bulk File Renamer, Slug Cleaner & Auto-ZIP Packager](https://ddukkit.com/files/unit-batch-file-renamer/): Drop up to 25 (500 Pro) messy files, apply find/replace, date stamps, zero-padded counters, and clean lowercase URL slugs into one organized ZIP.
+- [Offline JSON / YAML Formatter & Zero-Upload JWT Token Decoder](https://ddukkit.com/files/json-jwt-formatter/): Format or minify JSON, convert JSON to YAML, and decode production JWT headers/payloads & expiration dates 100% locally without exposing secrets to cloud jwt.io.
+- [Offline Text, Code & Contract Diff Checker (Visual HTML + .diff)](https://ddukkit.com/files/text-code-diff-checker/): Compare two versions of NDA clauses, .env configs, SQL queries, or source code line-by-line locally in browser RAM and export a color-coded HTML diff report.
+- [Word, Character, UTF-8 Byte & ChatGPT/Claude LLM Token Counter](https://ddukkit.com/files/word-byte-token-counter/): Instantly count characters (with/without spaces), exact UTF-8 & 2-byte resume bytes, words, reading time, keyword density, and estimated GPT/Claude LLM tokens offline.
+- [Cryptographic Password, 256-Bit .env Secret & UUID v4/v7 Generator](https://ddukkit.com/files/secret-password-key-generator/): Generate hardware-backed WebCrypto CSPRNG passwords with entropy bits, Diceware passphrases, 256-bit hex/Base64URL .env API secrets, and RFC 9562 UUID v7 batches offline.

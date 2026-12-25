@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-vf-locale="zh-tw" data-vf-tool="" data-vf-subpath="guides" data-vf-root="/files">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VaultFile 實戰指南 — 免上傳 PDF 100KB 壓縮・AI 個資遮罩・去除照片 GPS 教學</title>
+  <meta name="description" content="12 篇實用教學：免上傳壓縮 PDF 至 100KB、貼進 ChatGPT 前自動遮罩個資、無損移除 iPhone 照片 GPS EXIF、銀行 OFX/QBO 轉 CSV 等完整步驟。" />
+  <link rel="canonical" href="https://ddukkit.com/files/zh-tw/guides/" />
+  <link rel="alternate" hreflang="en" href="https://ddukkit.com/files/guides/" />
+  <link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/guides/" />
+  <link rel="alternate" hreflang="ja" href="https://ddukkit.com/files/ja/guides/" />
+  <link rel="alternate" hreflang="es" href="https://ddukkit.com/files/es/guides/" />
+  <link rel="alternate" hreflang="de" href="https://ddukkit.com/files/de/guides/" />
+  <link rel="alternate" hreflang="pt" href="https://ddukkit.com/files/pt/guides/" />
+  <link rel="alternate" hreflang="it" href="https://ddukkit.com/files/it/guides/" />
+  <link rel="alternate" hreflang="fr" href="https://ddukkit.com/files/fr/guides/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://ddukkit.com/files/zh-tw/guides/" />
+  <link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/guides/" />
+  <link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/guides/" />
+  <link rel="icon" href="../../icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../css/styles.css?v=20261225v3" />
+  <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
+  <script>
+    (function(){
+      var isToss=/TossApp|AppsInToss/i.test(navigator.userAgent||"")||location.search.indexOf("toss=1")>-1;
+      if (isToss) return;
+      var gs=document.createElement("script");gs.async=true;gs.src="https://www.googletagmanager.com/gtag/js?id=G-PL3FR4TCB9";document.head.appendChild(gs);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config","G-PL3FR4TCB9");
+      var proRaw=null;try{proRaw=localStorage.getItem("vf_pro_license_v1");}catch(e){}
+      if(!proRaw){var as=document.createElement("script");as.async=true;as.crossOrigin="anonymous";as.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9828999554814217";document.head.appendChild(as);}
+    })();
+  </script>
+</head>
+<body>
+  <div class="vf-ambient" aria-hidden="true"></div>
+  <div class="vf-container">
+  <nav class="vf-nav" aria-label="VaultFile Navigation">
+    <div class="vf-brand-group">
+      <a class="vf-hub-pill" href="/en">← ddukkit 首頁</a>
+      <a class="vf-brand" href="/files/zh-tw/">
+        <span class="vf-logo-shield" aria-hidden="true">🛡️</span>
+        <span>VaultFile</span>
+        <span class="vf-brand-sub">· 免上傳本機檔案工作室</span>
+      </a>
+    </div>
+    <div class="vf-nav-right">
+      <div class="vf-telemetry" title="Verified 100% Client-Side Sandbox — Zero File Bytes Sent Over Network">
+        <span class="vf-pulse" aria-hidden="true"></span>
+        <span>上傳 0 B · 本機執行</span>
+      </div>
+      <select id="vf-lang-select" class="vf-select-lang" aria-label="Language">
+        <option value="en" >🇺🇸 English</option><option value="ko" >🇰🇷 한국어</option><option value="ja" >🇯🇵 日本語</option><option value="es" >🇪🇸 Español</option><option value="de" >🇩🇪 Deutsch</option><option value="pt" >🇧🇷 Português</option><option value="it" >🇮🇹 Italiano</option><option value="fr" >🇫🇷 Français</option><option value="zh-tw" selected>🇹🇼 繁體中文</option><option value="pl" >🇵🇱 Polski</option>
+      </select>
+      <button type="button" id="vf-theme-toggle" class="vf-icon-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">🌗</button>
+      <button type="button" id="vf-open-pro" class="vf-pro-btn">⚡ PRO</button>
+    </div>
+  </nav>
+    <header class="vf-hero">
+      <div class="vf-hero-badge">📚 免上傳本機實戰指南</div>
+      <h1>100% 瀏覽器本機執行：安全檔案處理實戰指南</h1>
+      <p>12 篇實用教學：免上傳壓縮 PDF 至 100KB、貼進 ChatGPT 前自動遮罩個資、無損移除 iPhone 照片 GPS EXIF、銀行 OFX/QBO 轉 CSV 等完整步驟。</p>
+    </header>
+    <main class="vf-grid">
+      <a class="vf-card" href="/files/zh-tw/guides/compress-pdf-under-100kb-without-uploading/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">PDF &amp; Compliance</span>
+            <span class="vf-count-pill">4 min</span>
+          </div>
+          <h3>免上傳伺服器：如何將護照與證件 PDF 精準壓縮至 100KB 以下</h3>
+          <p>免上傳伺服器：如何將護照與證件 PDF 精準壓縮至 100KB 以下 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/zh-tw/guides/scrub-pii-ssn-api-keys-before-chatgpt/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">AI Privacy &amp; Security</span>
+            <span class="vf-count-pill">5 min</span>
+          </div>
+          <h3>貼上 ChatGPT／Claude 前自動遮罩個資、信用卡與 API 金鑰教學</h3>
+          <p>貼上 ChatGPT／Claude 前自動遮罩個資、信用卡與 API 金鑰教學 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/zh-tw/guides/permanent-pdf-redaction-flatten-security/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Legal &amp; Enterprise</span>
+            <span class="vf-count-pill">4 min</span>
+          </div>
+          <h3>為什麼 PDF 只蓋黑框會洩密？永久點陣化遮蔽塗黑安全教學</h3>
+          <p>為什麼 PDF 只蓋黑框會洩密？永久點陣化遮蔽塗黑安全教學 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/zh-tw/guides/strip-iphone-gps-exif-metadata-photos/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Photo Privacy</span>
+            <span class="vf-count-pill">4 min</span>
+          </div>
+          <h3>iPhone 照片恐洩露住家 GPS 座標：無損檢查並一鍵移除 EXIF 教學</h3>
+          <p>iPhone 照片恐洩露住家 GPS 座標：無損檢查並一鍵移除 EXIF 教學 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/zh-tw/guides/convert-qbo-ofx-bank-statements-to-csv/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Accounting &amp; Finance</span>
+            <span class="vf-count-pill">5 min</span>
+          </div>
+          <h3>免上傳銀行帳單：本機將 OFX／QBO／QFX 轉換為 Excel 與會計 CSV</h3>
+          <p>免上傳銀行帳單：本機將 OFX／QBO／QFX 轉換為 Excel 與會計 CSV — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/zh-tw/guides/visual-compare-two-pdf-contracts-free/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Legal &amp; B2B</span>
+            <span class="vf-count-pill">4 min</span>
+          </div>
+          <h3>免買 Adobe Acrobat Pro：免費本機比對兩份合約 PDF 視覺差異教學</h3>
+          <p>免買 Adobe Acrobat Pro：免費本機比對兩份合約 PDF 視覺差異教學 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/zh-tw/guides/heic-vs-jpg-vs-webp-vs-avif-benchmarks/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Web Performance</span>
+            <span class="vf-count-pill">5 min</span>
+          </div>
+          <h3>HEIC vs JPG vs WebP vs AVIF 完整比較：網站 SEO 提速與 iPhone 轉檔指南</h3>
+          <p>HEIC vs JPG vs WebP vs AVIF 完整比較：網站 SEO 提速與 iPhone 轉檔指南 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/zh-tw/guides/free-freelance-pdf-invoice-usd-eur/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Freelance &amp; SaaS</span>
+            <span class="vf-count-pill">4 min</span>
+          </div>
+          <h3>免月費！自由接案者必備的 USD／EUR／TWD 專業 PDF 請款單免費生成</h3>
+          <p>免月費！自由接案者必備的 USD／EUR／TWD 專業 PDF 請款單免費生成 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/zh-tw/guides/fix-garbled-csv-encoding-excel-utf8-bom/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Data &amp; Spreadsheets</span>
+            <span class="vf-count-pill">4 min</span>
+          </div>
+          <h3>解決 Excel 開啟 CSV 中文亂碼：UTF-8 BOM 一鍵自動修復與去重教學</h3>
+          <p>解決 Excel 開啟 CSV 中文亂碼：UTF-8 BOM 一鍵自動修復與去重教學 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/zh-tw/guides/mp4-screen-recording-to-animated-gif-offline/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Creator Media</span>
+            <span class="vf-count-pill">4 min</span>
+          </div>
+          <h3>免上傳將螢幕錄影 MP4／WebM 轉成 GitHub 與簡報專用高畫質 GIF 動圖</h3>
+          <p>免上傳將螢幕錄影 MP4／WebM 轉成 GitHub 與簡報專用高畫質 GIF 動圖 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/zh-tw/guides/us-visa-eu-passport-photo-size-guide/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Passport &amp; Travel</span>
+            <span class="vf-count-pill">4 min</span>
+          </div>
+          <h3>美國簽證 (2×2吋) 與護照 (35×45mm) 數位大頭照規格及免上傳裁切指南</h3>
+          <p>美國簽證 (2×2吋) 與護照 (35×45mm) 數位大頭照規格及免上傳裁切指南 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/zh-tw/guides/client-side-browser-processing-gdpr-hipaa-audit/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Security Architecture</span>
+            <span class="vf-count-pill">5 min</span>
+          </div>
+          <h3>瀏覽器本機運算 vs 雲端轉檔：企業資安、GDPR 與離線實測架構報告</h3>
+          <p>瀏覽器本機運算 vs 雲端轉檔：企業資安、GDPR 與離線實測架構報告 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</p>
+        </div>
+      </a>
+    </main>
+  <footer class="vf-footer">
+    <div>© 2026 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (52 Tools).</div>
+    <div class="vf-footer-links">
+      <a href="/files/zh-tw/">全部 52 款工具</a>
+      <a href="/files/zh-tw/vs/">競品比較 (vs)</a>
+      <a href="/files/zh-tw/guides/">實戰指南</a>
+      <a href="/files/global-hub/">Global Hub</a>
+      <a href="/files/mcp/">AI MCP Server</a>
+      <a href="/files/licenses/">Open Source & Security</a>
+      <a href="/files/llms.txt">LLMs.txt</a>
+      <a href="/files/sitemap.xml">Sitemap</a>
+      <a href="/en/privacy">Privacy</a>
+      <a href="/en/terms">Terms</a>
+      <a href="mailto:contact@ddukkit.com">Enterprise & Partner</a>
+    </div>
+  </footer>
+  </div>
+  <script type="module" src="../../js/app.js?v=20261225v3"></script>
+</body>
+</html>

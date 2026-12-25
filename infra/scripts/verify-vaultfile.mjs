@@ -14,6 +14,12 @@ import { COMPETITORS } from "../../static-apps/files/js/comparisons-data.js";
 import { EDITORIAL_GUIDES } from "../../static-apps/files/js/guides-data.js";
 import { verifyLicenseChecksum } from "../../static-apps/files/js/monetize-config.js";
 import { parsePageRanges } from "../../static-apps/files/js/engines/pdf-studio.js";
+import {
+  analyzeWordByteTokens,
+  diffTwoTexts,
+  formatJsonYamlJwt,
+  generateSecretsAndKeys,
+} from "../../static-apps/files/js/engines/dev-text-pro.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, "..", "..");
@@ -44,9 +50,9 @@ assert.deepEqual(parsePageRanges("4-2", 6), [1, 2, 3], "Reversed range clamped/m
 assert.deepEqual(parsePageRanges("", 4), [0, 1, 2, 3], "None/empty range defaults to all pages");
 assert.deepEqual(parsePageRanges("999, -5, abc", 3), [0, 1, 2], "Tampered/out-of-bounds input falls back safely");
 
-// 3. SSG SEO Parity Audit across all 519 HTML pages (48 tools x 10 locales + 10 hubs + 26 guides + mcp + licenses + global-hub)
-assert.equal(TOOLS.length, 48, "Expected exactly 48 tools in catalog");
-assert.equal(EDITORIAL_GUIDES.length, 12, "Expected 12 bilingual editorial SEO guides");
+// 3. SSG SEO Parity Audit across all 733 HTML pages (52 tools x 10 + 10 hubs + 70 vs + 130 guides + mcp + licenses + global-hub)
+assert.equal(TOOLS.length, 52, "Expected exactly 52 tools in catalog");
+assert.equal(EDITORIAL_GUIDES.length, 12, "Expected 12 editorial SEO guides across 10 locales");
 const localeKeys = Object.keys(LOCALES);
 assert.equal(localeKeys.length, 10, "Expected 10 global locales (en, ko, ja, es, de, pt, it, fr, zh-tw, pl)");
 
@@ -101,10 +107,24 @@ for (const lc of localeKeys) {
     assert.equal(JSON.parse(vsLd[1]).length, 3, `VS ${comp.slug} (${lc}) must have 3 JSON-LD blocks (WebPage, FAQPage, BreadcrumbList)`);
     checkedPages++;
   }
+
+  // Verify 13 localized Editorial Guide pages per locale (1 index + 12 guides = 130 total)
+  const gIdxFile = prefix ? resolve(filesRoot, prefix, "guides", "index.html") : resolve(filesRoot, "guides", "index.html");
+  assert.equal(existsSync(gIdxFile), true, `Missing guides index HTML: ${gIdxFile}`);
+  checkedPages++;
+  for (const g of EDITORIAL_GUIDES) {
+    const gf = prefix
+      ? resolve(filesRoot, prefix, "guides", g.slug, "index.html")
+      : resolve(filesRoot, "guides", g.slug, "index.html");
+    assert.equal(existsSync(gf), true, `Missing localized guide HTML: ${gf}`);
+    const gHtml = readFileSync(gf, "utf8");
+    assert.equal((gHtml.match(/rel="alternate" hreflang="/g) || []).length, 11, `Guide ${g.slug} (${lc}) must have 11 hreflang alternates`);
+    checkedPages++;
+  }
 }
 
-// 4. Verify Editorial SEO Guides (26 pages), MCP page, Global Hub, Atom RSS Feeds, and live stdio MCP Server handshake
-for (const extra of ["guides/index.html", "ko/guides/index.html", "mcp/index.html", "licenses/index.html", "global-hub/index.html"]) {
+// 4. Verify Global Authority Pages (mcp, licenses, global-hub), Atom RSS Feeds, Wave 3 Engines, and live stdio MCP handshake
+for (const extra of ["mcp/index.html", "licenses/index.html", "global-hub/index.html"]) {
   assert.equal(existsSync(resolve(filesRoot, extra)), true, `Missing page: ${extra}`);
   checkedPages++;
 }
@@ -114,12 +134,22 @@ for (const fl of localeKeys) {
   const xml = readFileSync(fp, "utf8");
   assert.ok(xml.includes("pubsubhubbub.appspot.com"), `Feed ${fl}.xml must include WebSub hub`);
 }
-for (const g of EDITORIAL_GUIDES) {
-  for (const p of [`guides/${g.slug}/index.html`, `ko/guides/${g.slug}/index.html`]) {
-    assert.equal(existsSync(resolve(filesRoot, p)), true, `Missing guide page: ${p}`);
-    checkedPages++;
-  }
-}
+
+// 4b. Verify Wave 3 Local Dev/Text/Diff/Crypto Engines
+const sampleJwt = `${Buffer.from(JSON.stringify({ alg: "HS256", typ: "JWT" })).toString("base64url")}.${Buffer.from(JSON.stringify({ sub: "vaultfile", exp: 1999999999 })).toString("base64url")}.sig`;
+const jwtRes = await formatJsonYamlJwt({ mode: "decode-jwt", rawInput: sampleJwt });
+assert.ok(jwtRes[0].previewText.includes('"sub": "vaultfile"'), "JWT local decoder must extract payload");
+const yamlRes = await formatJsonYamlJwt({ mode: "json-to-yaml", rawInput: '{"a":1,"b":[2,3]}' });
+assert.ok(yamlRes[0].previewText.includes("a: 1"), "JSON->YAML engine must convert cleanly");
+const diffRes = await diffTwoTexts({ textA: "line1\nold", textB: "line1\nnew" });
+assert.ok(diffRes[0].previewText.includes("- old") && diffRes[0].previewText.includes("+ new"), "LCS diff must report add/remove");
+assert.equal(diffRes.length, 2, "Diff engine must return both .diff and .html report");
+const countRes = await analyzeWordByteTokens({ rawText: "Hello 안녕" });
+assert.ok(countRes[0].previewText.includes("UTF-8 Exact Bytes"), "Word/byte/token counter must output UTF-8 metrics");
+const secRes = await generateSecretsAndKeys({ mode: "uuid-v7", count: 5 });
+assert.equal(secRes[0].previewText.trim().split("\n").length, 5, "UUID v7 generator must emit exact count");
+const envRes = await generateSecretsAndKeys({ mode: "api-hex256", count: 2 });
+assert.ok(envRes[0].previewText.includes("SECRET_HEX_1="), "256-bit .env secret generator must emit hex/b64 pairs");
 
 const mcpOut = execFileSync(process.execPath, [resolve(repoRoot, "packages", "vaultfile-mcp", "index.mjs")], {
   input:

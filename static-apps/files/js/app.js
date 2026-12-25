@@ -4,7 +4,7 @@
  * live 0-Byte Upload telemetry verification, Command-K search, and 3-engine monetization.
  */
 
-import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20261225v2";
+import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20261225v3";
 import {
   MONETIZE_CONFIG,
   activateProLicense,
@@ -12,7 +12,7 @@ import {
   getProStatus,
   isTossEnvironment,
   trackEvent,
-} from "./monetize-config.js?v=20261225v2";
+} from "./monetize-config.js?v=20261225v3";
 import { compressImageToTargetKB, inspectImageExif, stripJpegSegmentsLossless, transformImage } from "./engines/image-exif.js";
 import {
   compressPdfToTarget,
@@ -51,6 +51,12 @@ import {
   removeBackgroundChroma,
   trimAudioSilenceAndSpeed,
 } from "./engines/global-pro.js";
+import {
+  analyzeWordByteTokens,
+  diffTwoTexts,
+  formatJsonYamlJwt,
+  generateSecretsAndKeys,
+} from "./engines/dev-text-pro.js?v=20261225v3";
 
 const state = {
   locale: document.documentElement.dataset.vfLocale || "en",
@@ -212,6 +218,14 @@ async function executeToolEngine(tool, files, opts) {
       return generateSocialOgCard(opts);
     case "bulk-rename":
       return bulkRenameAndZipFiles(files, opts);
+    case "json-jwt-formatter":
+      return formatJsonYamlJwt(opts);
+    case "text-code-diff":
+      return diffTwoTexts(opts);
+    case "word-byte-token":
+      return analyzeWordByteTokens(opts);
+    case "secret-key-gen":
+      return generateSecretsAndKeys(opts);
     default:
       throw new Error(`Unknown engine: ${tool.engine}`);
   }
@@ -652,7 +666,7 @@ function renderFullPageClientSwitch() {
 const PRO_MODAL_COPY = {
   en: {
     h2: "Unlock 500-File Bulk Pipelines & Ad-Free Studio",
-    sub: "All 48 zero-upload tools stay free forever (up to 25 files/batch). Upgrade once for 500-file bulk automation, saved recipes, and an ad-free studio.",
+    sub: "All 52 zero-upload tools stay free forever (up to 25 files/batch). Upgrade once for 500-file bulk automation, saved recipes, and an ad-free studio.",
     monthlyBtn: "Start Monthly ($5)",
     lifetimeBtn: "Get Lifetime ($29)",
     keyLabel: "Already have a License Key?",
@@ -662,7 +676,7 @@ const PRO_MODAL_COPY = {
   },
   ko: {
     h2: "500개 대량 자동화 & 무광고 프로 워크벤치",
-    sub: "기본 48종 무업로드 로컬 도구는 가입 없이 평생 무료(배치 25개)입니다. 대량 작업·팀 업무를 위해 500개 일괄 파이프라인과 무광고 모드를 잠금 해제하세요.",
+    sub: "기본 52종 무업로드 로컬 도구는 가입 없이 평생 무료(배치 25개)입니다. 대량 작업·팀 업무를 위해 500개 일괄 파이프라인과 무광고 모드를 잠금 해제하세요.",
     monthlyBtn: "월간 패스 ($5)",
     lifetimeBtn: "평생 패스 구매 ($29)",
     keyLabel: "보유한 프로 라이선스 키 등록",
@@ -672,7 +686,7 @@ const PRO_MODAL_COPY = {
   },
   ja: {
     h2: "500件一括処理＆広告なしプロ版ワークベンチ",
-    sub: "全48種のローカルツールは登録不要で永久無料（1回25件まで）。500件一括パイプラインと広告非表示を買い切りで解除できます。",
+    sub: "全52種のローカルツールは登録不要で永久無料（1回25件まで）。500件一括パイプラインと広告非表示を買い切りで解除できます。",
     monthlyBtn: "月額パス ($5)",
     lifetimeBtn: "買い切り永久パス ($29)",
     keyLabel: "ライセンスキーをお持ちの方",
@@ -682,7 +696,7 @@ const PRO_MODAL_COPY = {
   },
   "zh-tw": {
     h2: "解鎖 500 檔批次流程與無廣告專業版",
-    sub: "全部 48 款免上傳本機工具永久免費（單次 25 檔）。一次買斷即可解鎖 500 檔批次自動化與純淨無廣告介面。",
+    sub: "全部 52 款免上傳本機工具永久免費（單次 25 檔）。一次買斷即可解鎖 500 檔批次自動化與純淨無廣告介面。",
     monthlyBtn: "月付方案 ($5)",
     lifetimeBtn: "終身買斷 ($29)",
     keyLabel: "已有專業版授權金鑰？",
@@ -692,7 +706,7 @@ const PRO_MODAL_COPY = {
   },
   de: {
     h2: "500-Dateien-Stapelverarbeitung & Werbefreies Studio",
-    sub: "Alle 48 lokalen DSGVO-Tools bleiben dauerhaft kostenlos (bis 25 Dateien/Stapel). Einmalig upgraden für 500 Dateien & werbefreies Arbeiten.",
+    sub: "Alle 52 lokalen DSGVO-Tools bleiben dauerhaft kostenlos (bis 25 Dateien/Stapel). Einmalig upgraden für 500 Dateien & werbefreies Arbeiten.",
     monthlyBtn: "Monatlich ($5)",
     lifetimeBtn: "Lifetime-Pass ($29)",
     keyLabel: "Lizenzschlüssel bereits vorhanden?",
@@ -702,7 +716,7 @@ const PRO_MODAL_COPY = {
   },
   fr: {
     h2: "Débloquez 500 fichiers par lot et le mode sans publicité",
-    sub: "Les 48 outils locaux RGPD restent gratuits à vie (25 fichiers/lot). Passez au pass à vie pour 500 fichiers par lot et zéro pub.",
+    sub: "Les 52 outils locaux RGPD restent gratuits à vie (25 fichiers/lot). Passez au pass à vie pour 500 fichiers par lot et zéro pub.",
     monthlyBtn: "Mensuel ($5)",
     lifetimeBtn: "Pass à vie ($29)",
     keyLabel: "Vous avez déjà une clé de licence ?",
@@ -712,7 +726,7 @@ const PRO_MODAL_COPY = {
   },
   it: {
     h2: "Sblocca 500 file in blocco e modalità senza pubblicità",
-    sub: "Tutti i 48 strumenti locali restano gratuiti per sempre (25 file/lotto). Passa a Pro per lotti da 500 file senza pubblicità.",
+    sub: "Tutti i 52 strumenti locali restano gratuiti per sempre (25 file/lotto). Passa a Pro per lotti da 500 file senza pubblicità.",
     monthlyBtn: "Mensile ($5)",
     lifetimeBtn: "Pass a Vita ($29)",
     keyLabel: "Hai già una chiave di licenza?",
@@ -722,7 +736,7 @@ const PRO_MODAL_COPY = {
   },
   pl: {
     h2: "Odblokuj partie 500 plików i tryb bez reklam",
-    sub: "Wszystkie 48 lokalnych narzędzi RODO jest darmowych na zawsze (do 25 plików). Wykup raz i przetwarzaj 500 plików bez reklam.",
+    sub: "Wszystkie 52 lokalnych narzędzi RODO jest darmowych na zawsze (do 25 plików). Wykup raz i przetwarzaj 500 plików bez reklam.",
     monthlyBtn: "Miesięczny ($5)",
     lifetimeBtn: "Licencja Dożywotnia ($29)",
     keyLabel: "Masz już klucz licencyjny?",
@@ -732,7 +746,7 @@ const PRO_MODAL_COPY = {
   },
   es: {
     h2: "Desbloquea lotes de 500 archivos y estudio sin anuncios",
-    sub: "Las 48 herramientas locales son gratis para siempre (hasta 25 archivos). Actualiza una vez para 500 archivos por lote sin anuncios.",
+    sub: "Las 52 herramientas locales son gratis para siempre (hasta 25 archivos). Actualiza una vez para 500 archivos por lote sin anuncios.",
     monthlyBtn: "Mensual ($5)",
     lifetimeBtn: "Pase Vitalicio ($29)",
     keyLabel: "¿Ya tienes una clave de licencia?",
@@ -742,7 +756,7 @@ const PRO_MODAL_COPY = {
   },
   pt: {
     h2: "Desbloqueie lotes de 500 arquivos e modo sem anúncios",
-    sub: "Todas as 48 ferramentas locais são grátis para sempre (até 25 arquivos). Pague uma vez para 500 arquivos por lote sem anúncios.",
+    sub: "Todas as 52 ferramentas locais são grátis para sempre (até 25 arquivos). Pague uma vez para 500 arquivos por lote sem anúncios.",
     monthlyBtn: "Mensal ($5)",
     lifetimeBtn: "Passe Vitalício ($29)",
     keyLabel: "Já possui uma chave de licença?",
@@ -770,7 +784,7 @@ function openProModal() {
   modal.innerHTML = `
     <div class="vf-modal" role="dialog" aria-modal="true" aria-labelledby="vf-pro-title">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span class="vf-card-badge">⚡ VAULTFILE PRO WORKBENCH · 48 TOOLS</span>
+        <span class="vf-card-badge">⚡ VAULTFILE PRO WORKBENCH · ${TOOLS.length} TOOLS</span>
         <button type="button" class="vf-icon-btn" id="vf-close-pro" aria-label="Close">✕</button>
       </div>
       <h2 id="vf-pro-title" style="margin-top:10px;">${esc(copy.h2)}</h2>

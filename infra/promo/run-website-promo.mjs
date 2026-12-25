@@ -22,6 +22,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LOCALES, TOOLS } from "../../static-apps/files/js/catalog.js";
 import { COMPETITORS } from "../../static-apps/files/js/comparisons-data.js";
+import { EDITORIAL_GUIDES } from "../../static-apps/files/js/guides-data.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROUTES_PATH = resolve(__dirname, "global-routes-db.json");
@@ -286,6 +287,10 @@ async function runLivePings(includeArchive = false) {
     ...localeCodes.map((lc) => `https://${HOST}/files${LOCALES[lc].prefix}/vs/`),
     ...COMPETITORS.flatMap((c) =>
       localeCodes.map((lc) => `https://${HOST}/files${LOCALES[lc].prefix}/vs/${c.slug}/`)
+    ),
+    ...localeCodes.map((lc) => `https://${HOST}/files${LOCALES[lc].prefix}/guides/`),
+    ...EDITORIAL_GUIDES.slice(0, 6).flatMap((g) =>
+      localeCodes.map((lc) => `https://${HOST}/files${LOCALES[lc].prefix}/guides/${g.slug}/`)
     ),
     ...localeCodes.map((lc) => `https://${HOST}/files/feeds/${lc}.xml`),
     ...TOOLS.filter((t) => t.featured).flatMap((t) =>

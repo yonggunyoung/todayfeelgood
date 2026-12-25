@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-vf-locale="zh-tw" data-vf-tool="" data-vf-subpath="guides/strip-iphone-gps-exif-metadata-photos" data-vf-root="/files">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iPhone 照片恐洩露住家 GPS 座標：無損檢查並一鍵移除 EXIF 教學 | VaultFile Guide</title>
+  <meta name="description" content="iPhone 照片恐洩露住家 GPS 座標：無損檢查並一鍵移除 EXIF 教學 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。" />
+  <link rel="canonical" href="https://ddukkit.com/files/zh-tw/guides/strip-iphone-gps-exif-metadata-photos/" />
+  <link rel="alternate" hreflang="en" href="https://ddukkit.com/files/guides/strip-iphone-gps-exif-metadata-photos/" />
+  <link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/guides/strip-iphone-gps-exif-metadata-photos/" />
+  <link rel="alternate" hreflang="ja" href="https://ddukkit.com/files/ja/guides/strip-iphone-gps-exif-metadata-photos/" />
+  <link rel="alternate" hreflang="es" href="https://ddukkit.com/files/es/guides/strip-iphone-gps-exif-metadata-photos/" />
+  <link rel="alternate" hreflang="de" href="https://ddukkit.com/files/de/guides/strip-iphone-gps-exif-metadata-photos/" />
+  <link rel="alternate" hreflang="pt" href="https://ddukkit.com/files/pt/guides/strip-iphone-gps-exif-metadata-photos/" />
+  <link rel="alternate" hreflang="it" href="https://ddukkit.com/files/it/guides/strip-iphone-gps-exif-metadata-photos/" />
+  <link rel="alternate" hreflang="fr" href="https://ddukkit.com/files/fr/guides/strip-iphone-gps-exif-metadata-photos/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://ddukkit.com/files/zh-tw/guides/strip-iphone-gps-exif-metadata-photos/" />
+  <link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/guides/strip-iphone-gps-exif-metadata-photos/" />
+  <link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/guides/strip-iphone-gps-exif-metadata-photos/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="iPhone 照片恐洩露住家 GPS 座標：無損檢查並一鍵移除 EXIF 教學" />
+  <meta property="og:description" content="iPhone 照片恐洩露住家 GPS 座標：無損檢查並一鍵移除 EXIF 教學 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。" />
+  <meta property="og:url" content="https://ddukkit.com/files/zh-tw/guides/strip-iphone-gps-exif-metadata-photos/" />
+  <meta property="og:image" content="https://ddukkit.com/files/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../../css/styles.css?v=20261225v3" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"iPhone 照片恐洩露住家 GPS 座標：無損檢查並一鍵移除 EXIF 教學","description":"iPhone 照片恐洩露住家 GPS 座標：無損檢查並一鍵移除 EXIF 教學 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。","inLanguage":"zh-Hant","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/zh-tw/guides/strip-iphone-gps-exif-metadata-photos/","datePublished":"2026-12-25","dateModified":"2026-12-25"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/zh-tw/"},{"@type":"ListItem","position":2,"name":"實戰指南","item":"https://ddukkit.com/files/zh-tw/guides/"},{"@type":"ListItem","position":3,"name":"iPhone 照片恐洩露住家 GPS 座標：無損檢查並一鍵移除 EXIF 教學","item":"https://ddukkit.com/files/zh-tw/guides/strip-iphone-gps-exif-metadata-photos/"}]}]</script>
+  <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
+  <script>
+    (function(){
+      var isToss=/TossApp|AppsInToss/i.test(navigator.userAgent||"")||location.search.indexOf("toss=1")>-1;
+      if (isToss) return;
+      var gs=document.createElement("script");gs.async=true;gs.src="https://www.googletagmanager.com/gtag/js?id=G-PL3FR4TCB9";document.head.appendChild(gs);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config","G-PL3FR4TCB9");
+      var proRaw=null;try{proRaw=localStorage.getItem("vf_pro_license_v1");}catch(e){}
+      if(!proRaw){var as=document.createElement("script");as.async=true;as.crossOrigin="anonymous";as.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9828999554814217";document.head.appendChild(as);}
+    })();
+  </script>
+</head>
+<body>
+  <div class="vf-ambient" aria-hidden="true"></div>
+  <div class="vf-container">
+  <nav class="vf-nav" aria-label="VaultFile Navigation">
+    <div class="vf-brand-group">
+      <a class="vf-hub-pill" href="/en">← ddukkit 首頁</a>
+      <a class="vf-brand" href="/files/zh-tw/">
+        <span class="vf-logo-shield" aria-hidden="true">🛡️</span>
+        <span>VaultFile</span>
+        <span class="vf-brand-sub">· 免上傳本機檔案工作室</span>
+      </a>
+    </div>
+    <div class="vf-nav-right">
+      <div class="vf-telemetry" title="Verified 100% Client-Side Sandbox — Zero File Bytes Sent Over Network">
+        <span class="vf-pulse" aria-hidden="true"></span>
+        <span>上傳 0 B · 本機執行</span>
+      </div>
+      <select id="vf-lang-select" class="vf-select-lang" aria-label="Language">
+        <option value="en" >🇺🇸 English</option><option value="ko" >🇰🇷 한국어</option><option value="ja" >🇯🇵 日本語</option><option value="es" >🇪🇸 Español</option><option value="de" >🇩🇪 Deutsch</option><option value="pt" >🇧🇷 Português</option><option value="it" >🇮🇹 Italiano</option><option value="fr" >🇫🇷 Français</option><option value="zh-tw" selected>🇹🇼 繁體中文</option><option value="pl" >🇵🇱 Polski</option>
+      </select>
+      <button type="button" id="vf-theme-toggle" class="vf-icon-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">🌗</button>
+      <button type="button" id="vf-open-pro" class="vf-pro-btn">⚡ PRO</button>
+    </div>
+  </nav>
+    <main class="vf-workbench" style="max-width:860px;margin:24px auto 0;">
+      <div class="vf-breadcrumb">
+        <div>
+          <a href="/files/zh-tw/">VaultFile</a> /
+          <a href="/files/zh-tw/guides/">實戰指南</a> /
+          <strong>Photo Privacy</strong>
+        </div>
+        <span>⏱️ 4 min read</span>
+      </div>
+      <article class="vf-tool-shell">
+        <span class="vf-card-badge">Photo Privacy</span>
+        <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">iPhone 照片恐洩露住家 GPS 座標：無損檢查並一鍵移除 EXIF 教學</h1>
+        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">iPhone 照片恐洩露住家 GPS 座標：無損檢查並一鍵移除 EXIF 教學 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</p>
+
+        <div class="vf-partner-card" style="margin-bottom:26px;background:var(--vf-emerald-bg);border-color:rgba(16,185,129,0.4);">
+          <div>
+            <span class="vf-partner-tag" style="color:var(--vf-emerald);">⚡ 立即免費使用對應本機工具</span>
+            <h4>🕵️ EXIF &amp; GPS Location Metadata Scrubber</h4>
+            <p>Inspect leaked GPS coordinates, iPhone model, and timestamps inside your photos, then scrub them losslessly.</p>
+          </div>
+          <a class="vf-dl-btn" href="/files/zh-tw/remove-exif-metadata/">免費開啟工具 →</a>
+        </div>
+
+        <section style="margin-bottom:22px;">
+          <h2 style="font-size:20px;margin:0 0 8px;">10 秒斷網（離線模式）實測驗證</h2>
+          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</p>
+        </section>
+        <section style="margin-bottom:22px;">
+          <h2 style="font-size:20px;margin:0 0 8px;">What Is Hidden Inside JPEG APP1 EXIF Headers?</h2>
+          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">Modern smartphones embed GPS latitude/longitude accurate to 3 meters, lens model, exact timestamp, and editing software inside binary APP1/XMP segments.</p>
+        </section>
+        <section style="margin-bottom:22px;">
+          <h2 style="font-size:20px;margin:0 0 8px;">Lossless Marker Stripping vs Re-Compression</h2>
+          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">Unlike naive tools that re-encode your JPEG and degrade image sharpness, VaultFile parses the binary JPEG stream and surgically removes APP1..APP15 and COM metadata markers while keeping the original Huffman image scan untouched.</p>
+        </section>
+      </article>
+    </main>
+  <footer class="vf-footer">
+    <div>© 2026 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (52 Tools).</div>
+    <div class="vf-footer-links">
+      <a href="/files/zh-tw/">全部 52 款工具</a>
+      <a href="/files/zh-tw/vs/">競品比較 (vs)</a>
+      <a href="/files/zh-tw/guides/">實戰指南</a>
+      <a href="/files/global-hub/">Global Hub</a>
+      <a href="/files/mcp/">AI MCP Server</a>
+      <a href="/files/licenses/">Open Source & Security</a>
+      <a href="/files/llms.txt">LLMs.txt</a>
+      <a href="/files/sitemap.xml">Sitemap</a>
+      <a href="/en/privacy">Privacy</a>
+      <a href="/en/terms">Terms</a>
+      <a href="mailto:contact@ddukkit.com">Enterprise & Partner</a>
+    </div>
+  </footer>
+  </div>
+  <script type="module" src="../../../js/app.js?v=20261225v3"></script>
+</body>
+</html>

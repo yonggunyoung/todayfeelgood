@@ -18,6 +18,7 @@ import { deflateSync } from "node:zlib";
 import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "../../static-apps/files/js/catalog.js";
 import { COMPETITORS, VS_INDEX_LOCALE, localizeComparison } from "../../static-apps/files/js/comparisons-data.js";
 import { EDITORIAL_GUIDES } from "../../static-apps/files/js/guides-data.js";
+import { GUIDES_HUB_LOCALE, localizeGuide } from "../../static-apps/files/js/guides-i18n.js";
 import { MONETIZE_CONFIG } from "../../static-apps/files/js/monetize-config.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -25,7 +26,7 @@ const repoRoot = resolve(__dirname, "..", "..");
 const outRoot = resolve(repoRoot, "static-apps", "files");
 const SITE_ORIGIN = "https://ddukkit.com";
 const APP_BASE = "/files";
-const ASSET_VER = "20261225v2";
+const ASSET_VER = "20261225v3";
 const LOCALE_KEYS = Object.keys(LOCALES); // 10 locales
 
 function esc(s) {
@@ -86,7 +87,8 @@ function renderSharedNav(loc, relPrefix, slug = "") {
 function renderSharedFooter(loc) {
   const privacyHref = loc.code === "ko" ? "/privacy" : "/en/privacy";
   const termsHref = loc.code === "ko" ? "/terms" : "/en/terms";
-  const guidesHref = loc.code === "ko" ? `${APP_BASE}/ko/guides/` : `${APP_BASE}/guides/`;
+  const guidesHref = pagePath(loc.code, "guides");
+  const guidesLabel = (GUIDES_HUB_LOCALE[loc.code] || GUIDES_HUB_LOCALE.en).navLabel;
   const vsHref = pagePath(loc.code, "vs");
   const vsLabel = (VS_INDEX_LOCALE[loc.code] || VS_INDEX_LOCALE.en).navLabel;
   return `  <footer class="vf-footer">
@@ -94,7 +96,7 @@ function renderSharedFooter(loc) {
     <div class="vf-footer-links">
       <a href="${pagePath(loc.code)}">${esc(loc.allTools)}</a>
       <a href="${vsHref}">${esc(vsLabel)}</a>
-      <a href="${guidesHref}">${loc.code === "ko" ? "실전 가이드" : "Guides"}</a>
+      <a href="${guidesHref}">${esc(guidesLabel)}</a>
       <a href="${APP_BASE}/global-hub/">Global Hub</a>
       <a href="${APP_BASE}/mcp/">AI MCP Server</a>
       <a href="${APP_BASE}/licenses/">Open Source & Security</a>
@@ -458,29 +460,21 @@ ${renderSharedFooter(loc)}
 }
 
 function renderGuidesIndexPage(localeCode) {
-  const isKo = localeCode === "ko";
-  const loc = LOCALES[isKo ? "ko" : "en"];
-  const rel = isKo ? "../.." : "..";
-  const baseGuides = isKo ? `${APP_BASE}/ko/guides` : `${APP_BASE}/guides`;
-  const canonical = `${SITE_ORIGIN}${baseGuides}/`;
-  const title = isKo
-    ? "VaultFile 실전 가이드 — 무업로드 PDF·개인정보·이미지·회계 파일 처리 완벽 정리"
-    : "VaultFile Practical Guides — Zero-Upload PDF, AI Privacy, EXIF, Bank OFX & Web Speed";
-  const desc = isKo
-    ? "외부 서버 업로드 없이 브라우저에서 안전하게 PDF 압축, ChatGPT 개인정보 마스킹, 아이폰 GPS 삭제, 은행 QBO CSV 변환을 처리하는 12편의 실무 가이드."
-    : "12 deep practical guides on compressing PDFs under 100KB, scrubbing PII before ChatGPT, permanent PDF redaction, bank QBO/OFX conversion, and WebP/AVIF speed.";
+  const loc = LOCALES[localeCode] || LOCALES.en;
+  const hub = GUIDES_HUB_LOCALE[localeCode] || GUIDES_HUB_LOCALE.en;
+  const rel = localeCode === "en" ? ".." : "../..";
+  const baseGuides = pagePath(localeCode, "guides").replace(/\/$/, "");
+  const canonical = pageUrl(localeCode, "guides");
 
   return `<!DOCTYPE html>
-<html lang="${loc.hreflang}" data-vf-locale="${loc.code}" data-vf-tool="" data-vf-root="${APP_BASE}">
+<html lang="${loc.hreflang}" data-vf-locale="${loc.code}" data-vf-tool="" data-vf-subpath="guides" data-vf-root="${APP_BASE}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${esc(title)}</title>
-  <meta name="description" content="${esc(desc)}" />
+  <title>${esc(hub.title)}</title>
+  <meta name="description" content="${esc(hub.desc)}" />
   <link rel="canonical" href="${canonical}" />
-  <link rel="alternate" hreflang="en" href="${SITE_ORIGIN}${APP_BASE}/guides/" />
-  <link rel="alternate" hreflang="ko" href="${SITE_ORIGIN}${APP_BASE}/ko/guides/" />
-  <link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${APP_BASE}/guides/" />
+${buildHreflangTags("guides")}
   <link rel="icon" href="${rel}/icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="${rel}/css/styles.css?v=${ASSET_VER}" />
 ${renderGaScript()}
@@ -490,23 +484,24 @@ ${renderGaScript()}
   <div class="vf-container">
 ${renderSharedNav(loc, rel)}
     <header class="vf-hero">
-      <div class="vf-hero-badge">📚 ${isKo ? "실무 보안·최적화 가이드" : "ZERO-UPLOAD PLAYBOOKS"}</div>
-      <h1>${esc(isKo ? "안전한 파일 처리 실전 가이드" : "Practical Zero-Upload File Guides")}</h1>
-      <p>${esc(desc)}</p>
+      <div class="vf-hero-badge">📚 ${esc(hub.badge)}</div>
+      <h1>${esc(hub.h1)}</h1>
+      <p>${esc(hub.desc)}</p>
     </header>
     <main class="vf-grid">
-      ${EDITORIAL_GUIDES.map(
-        (g) => `<a class="vf-card" href="${baseGuides}/${g.slug}/">
+      ${EDITORIAL_GUIDES.map((g) => {
+        const lg = localizeGuide(g, localeCode);
+        return `<a class="vf-card" href="${baseGuides}/${g.slug}/">
         <div>
           <div class="vf-card-top">
             <span class="vf-card-badge">${esc(g.category)}</span>
             <span class="vf-count-pill">${g.readMin} min</span>
           </div>
-          <h3>${esc(isKo ? g.titleKo : g.titleEn)}</h3>
-          <p>${esc(isKo ? g.descKo : g.descEn)}</p>
+          <h3>${esc(lg.title)}</h3>
+          <p>${esc(lg.desc)}</p>
         </div>
-      </a>`
-      ).join("\n      ")}
+      </a>`;
+      }).join("\n      ")}
     </main>
 ${renderSharedFooter(loc)}
   </div>
@@ -517,23 +512,20 @@ ${renderSharedFooter(loc)}
 
 function renderSingleGuidePage(localeCode, guide) {
   const isKo = localeCode === "ko";
-  const loc = LOCALES[isKo ? "ko" : "en"];
-  const rel = isKo ? "../../.." : "../..";
-  const canonical = isKo
-    ? `${SITE_ORIGIN}${APP_BASE}/ko/guides/${guide.slug}/`
-    : `${SITE_ORIGIN}${APP_BASE}/guides/${guide.slug}/`;
-  const title = isKo ? guide.titleKo : guide.titleEn;
-  const desc = isKo ? guide.descKo : guide.descEn;
-  const sections = isKo ? guide.sectionsKo : guide.sectionsEn;
+  const loc = LOCALES[localeCode] || LOCALES.en;
+  const rel = localeCode === "en" ? "../.." : "../../..";
+  const subPath = `guides/${guide.slug}`;
+  const canonical = pageUrl(localeCode, subPath);
+  const lg = localizeGuide(guide, localeCode);
   const tool = TOOLS.find((t) => t.slug === guide.toolSlug) || TOOLS[0];
-  const toolHref = pagePath(isKo ? "ko" : "en", tool.slug);
+  const toolHref = pagePath(localeCode, tool.slug);
 
   const jsonLd = [
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      headline: title,
-      description: desc,
+      headline: lg.title,
+      description: lg.desc,
       inLanguage: loc.hreflang,
       author: { "@type": "Organization", name: "VaultFile by ddukkit", url: SITE_ORIGIN },
       publisher: { "@type": "Organization", name: "ddukkit", url: SITE_ORIGIN },
@@ -545,27 +537,25 @@ function renderSingleGuidePage(localeCode, guide) {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "VaultFile", item: pageUrl(isKo ? "ko" : "en") },
-        { "@type": "ListItem", position: 2, name: isKo ? "가이드" : "Guides", item: isKo ? `${SITE_ORIGIN}${APP_BASE}/ko/guides/` : `${SITE_ORIGIN}${APP_BASE}/guides/` },
-        { "@type": "ListItem", position: 3, name: title, item: canonical },
+        { "@type": "ListItem", position: 1, name: "VaultFile", item: pageUrl(localeCode) },
+        { "@type": "ListItem", position: 2, name: lg.hub.navLabel, item: pageUrl(localeCode, "guides") },
+        { "@type": "ListItem", position: 3, name: lg.title, item: canonical },
       ],
     },
   ];
 
   return `<!DOCTYPE html>
-<html lang="${loc.hreflang}" data-vf-locale="${loc.code}" data-vf-tool="" data-vf-root="${APP_BASE}">
+<html lang="${loc.hreflang}" data-vf-locale="${loc.code}" data-vf-tool="" data-vf-subpath="${subPath}" data-vf-root="${APP_BASE}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${esc(title)} | VaultFile Guide</title>
-  <meta name="description" content="${esc(desc)}" />
+  <title>${esc(lg.title)} | VaultFile Guide</title>
+  <meta name="description" content="${esc(lg.desc)}" />
   <link rel="canonical" href="${canonical}" />
-  <link rel="alternate" hreflang="en" href="${SITE_ORIGIN}${APP_BASE}/guides/${guide.slug}/" />
-  <link rel="alternate" hreflang="ko" href="${SITE_ORIGIN}${APP_BASE}/ko/guides/${guide.slug}/" />
-  <link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${APP_BASE}/guides/${guide.slug}/" />
+${buildHreflangTags(subPath)}
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="${esc(title)}" />
-  <meta property="og:description" content="${esc(desc)}" />
+  <meta property="og:title" content="${esc(lg.title)}" />
+  <meta property="og:description" content="${esc(lg.desc)}" />
   <meta property="og:url" content="${canonical}" />
   <meta property="og:image" content="${SITE_ORIGIN}${APP_BASE}/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -581,27 +571,27 @@ ${renderSharedNav(loc, rel)}
     <main class="vf-workbench" style="max-width:860px;margin:24px auto 0;">
       <div class="vf-breadcrumb">
         <div>
-          <a href="${pagePath(isKo ? "ko" : "en")}">VaultFile</a> /
-          <a href="${isKo ? `${APP_BASE}/ko/guides/` : `${APP_BASE}/guides/`}">${isKo ? "가이드" : "Guides"}</a> /
+          <a href="${pagePath(localeCode)}">VaultFile</a> /
+          <a href="${pagePath(localeCode, "guides")}">${esc(lg.hub.navLabel)}</a> /
           <strong>${esc(guide.category)}</strong>
         </div>
         <span>⏱️ ${guide.readMin} min read</span>
       </div>
       <article class="vf-tool-shell">
         <span class="vf-card-badge">${esc(guide.category)}</span>
-        <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">${esc(title)}</h1>
-        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">${esc(desc)}</p>
+        <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">${esc(lg.title)}</h1>
+        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">${esc(lg.desc)}</p>
 
         <div class="vf-partner-card" style="margin-bottom:26px;background:var(--vf-emerald-bg);border-color:rgba(16,185,129,0.4);">
           <div>
-            <span class="vf-partner-tag" style="color:var(--vf-emerald);">⚡ ${isKo ? "추천 무료 로컬 도구" : "TRY THIS ZERO-UPLOAD TOOL NOW"}</span>
+            <span class="vf-partner-tag" style="color:var(--vf-emerald);">⚡ ${esc(lg.hub.ctaTag)}</span>
             <h4>${tool.icon} ${esc(isKo ? tool.nameKo : tool.nameEn)}</h4>
             <p>${esc(isKo ? tool.descKo : tool.descEn)}</p>
           </div>
-          <a class="vf-dl-btn" href="${toolHref}">${isKo ? "도구 바로 실행 →" : "Open Tool Free →"}</a>
+          <a class="vf-dl-btn" href="${toolHref}">${esc(lg.hub.ctaBtn)}</a>
         </div>
 
-        ${sections
+        ${lg.sections
           .map(
             ([h2, body]) => `<section style="margin-bottom:22px;">
           <h2 style="font-size:20px;margin:0 0 8px;">${esc(h2)}</h2>
@@ -774,35 +764,9 @@ ${xDef}
   for (const comp of COMPETITORS) {
     pushLocalizedSet(`vs/${comp.slug}`, "0.9");
   }
-  entries.push(`  <url>
-    <loc>${SITE_ORIGIN}${APP_BASE}/guides/</loc>
-    <lastmod>${nowIso}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>`);
-  entries.push(`  <url>
-    <loc>${SITE_ORIGIN}${APP_BASE}/ko/guides/</loc>
-    <lastmod>${nowIso}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>`);
+  pushLocalizedSet("guides", "0.85");
   for (const g of EDITORIAL_GUIDES) {
-    entries.push(`  <url>
-    <loc>${SITE_ORIGIN}${APP_BASE}/guides/${g.slug}/</loc>
-    <lastmod>${nowIso}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="${SITE_ORIGIN}${APP_BASE}/guides/${g.slug}/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="${SITE_ORIGIN}${APP_BASE}/ko/guides/${g.slug}/"/>
-  </url>`);
-    entries.push(`  <url>
-    <loc>${SITE_ORIGIN}${APP_BASE}/ko/guides/${g.slug}/</loc>
-    <lastmod>${nowIso}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="${SITE_ORIGIN}${APP_BASE}/guides/${g.slug}/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="${SITE_ORIGIN}${APP_BASE}/ko/guides/${g.slug}/"/>
-  </url>`);
+    pushLocalizedSet(`guides/${g.slug}`, "0.82");
   }
   entries.push(`  <url>
     <loc>${SITE_ORIGIN}${APP_BASE}/global-hub/</loc>
@@ -999,14 +963,17 @@ function buildAtomFeedXml(langCode) {
     <author><name>VaultFile by ddukkit</name></author>
     <summary>${esc(langCode === "ko" ? t.descKo : t.descEn)}</summary>
   </entry>`),
-    ...EDITORIAL_GUIDES.slice(0, 6).map((g) => `  <entry>
+    ...EDITORIAL_GUIDES.slice(0, 6).map((g) => {
+      const lg = localizeGuide(g, langCode);
+      return `  <entry>
     <id>tag:ddukkit.com,2026:guide:${langCode}:${g.slug}</id>
-    <title>${esc(langCode === "ko" ? g.titleKo : g.titleEn)}</title>
-    <link rel="alternate" href="${SITE_ORIGIN}${APP_BASE}${langCode === "ko" ? "/ko" : ""}/guides/${g.slug}/" />
+    <title>${esc(lg.title)}</title>
+    <link rel="alternate" href="${pageUrl(langCode, `guides/${g.slug}`)}" />
     <updated>${nowIso}</updated>
     <author><name>VaultFile by ddukkit</name></author>
-    <summary>${esc(langCode === "ko" ? g.descKo : g.descEn)}</summary>
-  </entry>`),
+    <summary>${esc(lg.desc)}</summary>
+  </entry>`;
+    }),
     ...COMPETITORS.slice(0, 4).map((c) => {
       const lcComp = localizeComparison(c, langCode);
       return `  <entry>
@@ -1329,9 +1296,9 @@ function renderGlobalHubPage() {
 ${renderSharedNav(loc, "..")}
   <main class="vf-shell">
     <section class="vf-hero">
-      <div class="vf-badge">🌍 10 LANGUAGES · 589 SSG PAGES · PRESS &amp; REVIEWER KIT</div>
+      <div class="vf-badge">🌍 10 LANGUAGES · ${TOOLS.length} TOOLS · 733 SSG PAGES · PRESS &amp; REVIEWER KIT</div>
       <h1>VaultFile Global Hub &amp; Reviewer Press Kit</h1>
-      <p>48 browser-local file tools where <strong>0 bytes ever leave the user's device</strong> — verifiable in Chrome DevTools Offline Mode. Explore all 10 native language editions, Atom/WebSub feeds, and reviewer assets below.</p>
+      <p>${TOOLS.length} browser-local file tools where <strong>0 bytes ever leave the user's device</strong> — verifiable in Chrome DevTools Offline Mode. Explore all 10 native language editions, localized guides, comparisons, Atom/WebSub feeds, and reviewer assets below.</p>
     </section>
 
     <section class="vf-grid" style="margin-top:20px;">
@@ -1384,7 +1351,7 @@ function buildAll() {
   const manifest = {
     name: "VaultFile — Zero-Upload File Studio",
     short_name: "VaultFile",
-    description: "48 private browser-based PDF, Image, EXIF, Audio, GIF & Data tools that never upload your files.",
+    description: "52 private browser-based PDF, Image, EXIF, Audio, GIF, Diff, JWT & Crypto tools that never upload your files.",
     start_url: "/files/",
     scope: "/files/",
     display: "standalone",
@@ -1418,17 +1385,16 @@ function buildAll() {
       writeFileEnsureDir(resolve(baseDir, "vs", comp.slug, "index.html"), renderVsCompetitorPage(lc, comp));
       htmlCount++;
     }
+
+    writeFileEnsureDir(resolve(baseDir, "guides", "index.html"), renderGuidesIndexPage(lc));
+    htmlCount++;
+    for (const g of EDITORIAL_GUIDES) {
+      writeFileEnsureDir(resolve(baseDir, "guides", g.slug, "index.html"), renderSingleGuidePage(lc, g));
+      htmlCount++;
+    }
   }
 
-  // 3. Editorial SEO Guides (EN + KO = 26 pages), AI MCP Page, & Licenses Page
-  writeFileEnsureDir(resolve(outRoot, "guides", "index.html"), renderGuidesIndexPage("en"));
-  writeFileEnsureDir(resolve(outRoot, "ko", "guides", "index.html"), renderGuidesIndexPage("ko"));
-  htmlCount += 2;
-  for (const g of EDITORIAL_GUIDES) {
-    writeFileEnsureDir(resolve(outRoot, "guides", g.slug, "index.html"), renderSingleGuidePage("en", g));
-    writeFileEnsureDir(resolve(outRoot, "ko", "guides", g.slug, "index.html"), renderSingleGuidePage("ko", g));
-    htmlCount += 2;
-  }
+  // 3. AI MCP Page & Licenses Page
 
   writeFileEnsureDir(resolve(outRoot, "mcp", "index.html"), renderMcpPage());
   htmlCount++;

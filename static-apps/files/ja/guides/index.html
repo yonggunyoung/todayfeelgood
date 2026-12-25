@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja" data-vf-locale="ja" data-vf-tool="" data-vf-subpath="guides" data-vf-root="/files">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VaultFile 実践ガイド — サーバー送信0バイトPDF圧縮・AI個人情報マスク・EXIF削除</title>
+  <meta name="description" content="PDF100KB以下圧縮、ChatGPT前のPII自動マスク、iPhone写真GPS(EXIF)削除、銀行OFX/CSV変換を完全ローカルで完結させる12の実践ガイド。" />
+  <link rel="canonical" href="https://ddukkit.com/files/ja/guides/" />
+  <link rel="alternate" hreflang="en" href="https://ddukkit.com/files/guides/" />
+  <link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/guides/" />
+  <link rel="alternate" hreflang="ja" href="https://ddukkit.com/files/ja/guides/" />
+  <link rel="alternate" hreflang="es" href="https://ddukkit.com/files/es/guides/" />
+  <link rel="alternate" hreflang="de" href="https://ddukkit.com/files/de/guides/" />
+  <link rel="alternate" hreflang="pt" href="https://ddukkit.com/files/pt/guides/" />
+  <link rel="alternate" hreflang="it" href="https://ddukkit.com/files/it/guides/" />
+  <link rel="alternate" hreflang="fr" href="https://ddukkit.com/files/fr/guides/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://ddukkit.com/files/zh-tw/guides/" />
+  <link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/guides/" />
+  <link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/guides/" />
+  <link rel="icon" href="../../icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../css/styles.css?v=20261225v3" />
+  <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
+  <script>
+    (function(){
+      var isToss=/TossApp|AppsInToss/i.test(navigator.userAgent||"")||location.search.indexOf("toss=1")>-1;
+      if (isToss) return;
+      var gs=document.createElement("script");gs.async=true;gs.src="https://www.googletagmanager.com/gtag/js?id=G-PL3FR4TCB9";document.head.appendChild(gs);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config","G-PL3FR4TCB9");
+      var proRaw=null;try{proRaw=localStorage.getItem("vf_pro_license_v1");}catch(e){}
+      if(!proRaw){var as=document.createElement("script");as.async=true;as.crossOrigin="anonymous";as.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9828999554814217";document.head.appendChild(as);}
+    })();
+  </script>
+</head>
+<body>
+  <div class="vf-ambient" aria-hidden="true"></div>
+  <div class="vf-container">
+  <nav class="vf-nav" aria-label="VaultFile Navigation">
+    <div class="vf-brand-group">
+      <a class="vf-hub-pill" href="/en">← ddukkit ホーム</a>
+      <a class="vf-brand" href="/files/ja/">
+        <span class="vf-logo-shield" aria-hidden="true">🛡️</span>
+        <span>VaultFile</span>
+        <span class="vf-brand-sub">· ゼロアップロード・ファイル工房</span>
+      </a>
+    </div>
+    <div class="vf-nav-right">
+      <div class="vf-telemetry" title="Verified 100% Client-Side Sandbox — Zero File Bytes Sent Over Network">
+        <span class="vf-pulse" aria-hidden="true"></span>
+        <span>送信 0 B · ローカル実行</span>
+      </div>
+      <select id="vf-lang-select" class="vf-select-lang" aria-label="Language">
+        <option value="en" >🇺🇸 English</option><option value="ko" >🇰🇷 한국어</option><option value="ja" selected>🇯🇵 日本語</option><option value="es" >🇪🇸 Español</option><option value="de" >🇩🇪 Deutsch</option><option value="pt" >🇧🇷 Português</option><option value="it" >🇮🇹 Italiano</option><option value="fr" >🇫🇷 Français</option><option value="zh-tw" >🇹🇼 繁體中文</option><option value="pl" >🇵🇱 Polski</option>
+      </select>
+      <button type="button" id="vf-theme-toggle" class="vf-icon-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">🌗</button>
+      <button type="button" id="vf-open-pro" class="vf-pro-btn">⚡ PRO</button>
+    </div>
+  </nav>
+    <header class="vf-hero">
+      <div class="vf-hero-badge">📚 ゼロアップロード実践ガイド</div>
+      <h1>外部送信ゼロの安全なファイル処理・実践ガイド</h1>
+      <p>PDF100KB以下圧縮、ChatGPT前のPII自動マスク、iPhone写真GPS(EXIF)削除、銀行OFX/CSV変換を完全ローカルで完結させる12の実践ガイド。</p>
+    </header>
+    <main class="vf-grid">
+      <a class="vf-card" href="/files/ja/guides/compress-pdf-under-100kb-without-uploading/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">PDF &amp; Compliance</span>
+            <span class="vf-count-pill">4 min</span>
+          </div>
+          <h3>機密PDFを外部送信せずに100KB以下へ精密圧縮する方法</h3>
+          <p>機密PDFを外部送信せずに100KB以下へ精密圧縮する方法 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/ja/guides/scrub-pii-ssn-api-keys-before-chatgpt/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">AI Privacy &amp; Security</span>
+            <span class="vf-count-pill">5 min</span>
+          </div>
+          <h3>ChatGPT・Claudeに貼る前に個人情報・カード番号・APIキーを自動マスクする方法</h3>
+          <p>ChatGPT・Claudeに貼る前に個人情報・カード番号・APIキーを自動マスクする方法 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/ja/guides/permanent-pdf-redaction-flatten-security/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Legal &amp; Enterprise</span>
+            <span class="vf-count-pill">4 min</span>
+          </div>
+          <h3>PDFに黒い四角を置くだけでは危険な理由と完全ラスタライズ墨消し手順</h3>
+          <p>PDFに黒い四角を置くだけでは危険な理由と完全ラスタライズ墨消し手順 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/ja/guides/strip-iphone-gps-exif-metadata-photos/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Photo Privacy</span>
+            <span class="vf-count-pill">4 min</span>
+          </div>
+          <h3>iPhone写真に埋め込まれた自宅GPS座標(EXIF)を無劣化で一括削除する方法</h3>
+          <p>iPhone写真に埋め込まれた自宅GPS座標(EXIF)を無劣化で一括削除する方法 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/ja/guides/convert-qbo-ofx-bank-statements-to-csv/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Accounting &amp; Finance</span>
+            <span class="vf-count-pill">5 min</span>
+          </div>
+          <h3>銀行明細OFX・QBO・QFXを外部送信せずExcel/会計用CSVへローカル変換</h3>
+          <p>銀行明細OFX・QBO・QFXを外部送信せずExcel/会計用CSVへローカル変換 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/ja/guides/visual-compare-two-pdf-contracts-free/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Legal &amp; B2B</span>
+            <span class="vf-count-pill">4 min</span>
+          </div>
+          <h3>有料Acrobat不要！2つの契約書PDFの差分を視覚的ピクセル比較する方法</h3>
+          <p>有料Acrobat不要！2つの契約書PDFの差分を視覚的ピクセル比較する方法 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/ja/guides/heic-vs-jpg-vs-webp-vs-avif-benchmarks/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Web Performance</span>
+            <span class="vf-count-pill">5 min</span>
+          </div>
+          <h3>HEIC・JPG・WebP・AVIF徹底比較(2026)：SEO高速化とiPhone変換の最適解</h3>
+          <p>HEIC・JPG・WebP・AVIF徹底比較(2026)：SEO高速化とiPhone変換の最適解 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/ja/guides/free-freelance-pdf-invoice-usd-eur/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Freelance &amp; SaaS</span>
+            <span class="vf-count-pill">4 min</span>
+          </div>
+          <h3>月額不要でUSD/EUR/JPY対応の請求書PDFをローカル作成するガイド</h3>
+          <p>月額不要でUSD/EUR/JPY対応の請求書PDFをローカル作成するガイド — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/ja/guides/fix-garbled-csv-encoding-excel-utf8-bom/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Data &amp; Spreadsheets</span>
+            <span class="vf-count-pill">4 min</span>
+          </div>
+          <h3>ExcelでCSVの日本語・中国語が文字化けする原因とUTF-8 BOM一発修復</h3>
+          <p>ExcelでCSVの日本語・中国語が文字化けする原因とUTF-8 BOM一発修復 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/ja/guides/mp4-screen-recording-to-animated-gif-offline/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Creator Media</span>
+            <span class="vf-count-pill">4 min</span>
+          </div>
+          <h3>画面録画MP4・WebMをサーバー送信なしで高画質ループGIFへ変換する方法</h3>
+          <p>画面録画MP4・WebMをサーバー送信なしで高画質ループGIFへ変換する方法 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/ja/guides/us-visa-eu-passport-photo-size-guide/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Passport &amp; Travel</span>
+            <span class="vf-count-pill">4 min</span>
+          </div>
+          <h3>米国ビザ(2×2インチ)・パスポート(35×45mm)証明写真サイズ規格とローカル作成</h3>
+          <p>米国ビザ(2×2インチ)・パスポート(35×45mm)証明写真サイズ規格とローカル作成 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/ja/guides/client-side-browser-processing-gdpr-hipaa-audit/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Security Architecture</span>
+            <span class="vf-count-pill">5 min</span>
+          </div>
+          <h3>ブラウザローカル処理 vs クラウド変換：企業セキュリティ・GDPR技術監査レポート</h3>
+          <p>ブラウザローカル処理 vs クラウド変換：企業セキュリティ・GDPR技術監査レポート — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</p>
+        </div>
+      </a>
+    </main>
+  <footer class="vf-footer">
+    <div>© 2026 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (52 Tools).</div>
+    <div class="vf-footer-links">
+      <a href="/files/ja/">全52ツール</a>
+      <a href="/files/ja/vs/">他社比較 (vs)</a>
+      <a href="/files/ja/guides/">実践ガイド</a>
+      <a href="/files/global-hub/">Global Hub</a>
+      <a href="/files/mcp/">AI MCP Server</a>
+      <a href="/files/licenses/">Open Source & Security</a>
+      <a href="/files/llms.txt">LLMs.txt</a>
+      <a href="/files/sitemap.xml">Sitemap</a>
+      <a href="/en/privacy">Privacy</a>
+      <a href="/en/terms">Terms</a>
+      <a href="mailto:contact@ddukkit.com">Enterprise & Partner</a>
+    </div>
+  </footer>
+  </div>
+  <script type="module" src="../../js/app.js?v=20261225v3"></script>
+</body>
+</html>

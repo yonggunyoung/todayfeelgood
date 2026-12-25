@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-vf-locale="ko" data-vf-tool="" data-vf-root="/files">
+<html lang="ko" data-vf-locale="ko" data-vf-tool="" data-vf-subpath="guides/permanent-pdf-redaction-flatten-security" data-vf-root="/files">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,6 +8,14 @@
   <link rel="canonical" href="https://ddukkit.com/files/ko/guides/permanent-pdf-redaction-flatten-security/" />
   <link rel="alternate" hreflang="en" href="https://ddukkit.com/files/guides/permanent-pdf-redaction-flatten-security/" />
   <link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/guides/permanent-pdf-redaction-flatten-security/" />
+  <link rel="alternate" hreflang="ja" href="https://ddukkit.com/files/ja/guides/permanent-pdf-redaction-flatten-security/" />
+  <link rel="alternate" hreflang="es" href="https://ddukkit.com/files/es/guides/permanent-pdf-redaction-flatten-security/" />
+  <link rel="alternate" hreflang="de" href="https://ddukkit.com/files/de/guides/permanent-pdf-redaction-flatten-security/" />
+  <link rel="alternate" hreflang="pt" href="https://ddukkit.com/files/pt/guides/permanent-pdf-redaction-flatten-security/" />
+  <link rel="alternate" hreflang="it" href="https://ddukkit.com/files/it/guides/permanent-pdf-redaction-flatten-security/" />
+  <link rel="alternate" hreflang="fr" href="https://ddukkit.com/files/fr/guides/permanent-pdf-redaction-flatten-security/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://ddukkit.com/files/zh-tw/guides/permanent-pdf-redaction-flatten-security/" />
+  <link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/guides/permanent-pdf-redaction-flatten-security/" />
   <link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/guides/permanent-pdf-redaction-flatten-security/" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="PDF에 검은 네모만 덮으면 안 되는 이유: 텍스트 복사가 불가능한 영구 평탄화 마스킹 원리" />
@@ -16,8 +24,8 @@
   <meta property="og:image" content="https://ddukkit.com/files/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="../../../icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../../../css/styles.css?v=20261225v2" />
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"PDF에 검은 네모만 덮으면 안 되는 이유: 텍스트 복사가 불가능한 영구 평탄화 마스킹 원리","description":"일반 PDF 뷰어에서 검은 상자로 가린 문서는 드래그·복사 한 번에 원문이 그대로 노출됩니다. 픽셀 평탄화로 원본 레이어를 완전히 파괴하는 보안 마스킹 기법을 알아봅니다.","inLanguage":"ko","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/ko/guides/permanent-pdf-redaction-flatten-security/","datePublished":"2026-12-25","dateModified":"2026-12-25"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/ko/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://ddukkit.com/files/ko/guides/"},{"@type":"ListItem","position":3,"name":"PDF에 검은 네모만 덮으면 안 되는 이유: 텍스트 복사가 불가능한 영구 평탄화 마스킹 원리","item":"https://ddukkit.com/files/ko/guides/permanent-pdf-redaction-flatten-security/"}]}]</script>
+  <link rel="stylesheet" href="../../../css/styles.css?v=20261225v3" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"PDF에 검은 네모만 덮으면 안 되는 이유: 텍스트 복사가 불가능한 영구 평탄화 마스킹 원리","description":"일반 PDF 뷰어에서 검은 상자로 가린 문서는 드래그·복사 한 번에 원문이 그대로 노출됩니다. 픽셀 평탄화로 원본 레이어를 완전히 파괴하는 보안 마스킹 기법을 알아봅니다.","inLanguage":"ko","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/ko/guides/permanent-pdf-redaction-flatten-security/","datePublished":"2026-12-25","dateModified":"2026-12-25"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/ko/"},{"@type":"ListItem","position":2,"name":"실전 가이드","item":"https://ddukkit.com/files/ko/guides/"},{"@type":"ListItem","position":3,"name":"PDF에 검은 네모만 덮으면 안 되는 이유: 텍스트 복사가 불가능한 영구 평탄화 마스킹 원리","item":"https://ddukkit.com/files/ko/guides/permanent-pdf-redaction-flatten-security/"}]}]</script>
   <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
   <script>
     (function(){
@@ -57,7 +65,7 @@
       <div class="vf-breadcrumb">
         <div>
           <a href="/files/ko/">VaultFile</a> /
-          <a href="/files/ko/guides/">가이드</a> /
+          <a href="/files/ko/guides/">실전 가이드</a> /
           <strong>Legal &amp; Enterprise</strong>
         </div>
         <span>⏱️ 4 min read</span>
@@ -84,12 +92,16 @@
           <h2 style="font-size:20px;margin:0 0 8px;">픽셀 평탄화(Flattening)로 원본 텍스트를 물리적으로 제거</h2>
           <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">VaultFile 영구 마스킹 도구는 페이지를 고해상도 비트맵으로 변환한 뒤 그 위에 검정 블록을 직접 덮어 새 PDF로 굽기 때문에 숨겨진 텍스트 레이어가 완전히 소멸합니다.</p>
         </section>
+        <section style="margin-bottom:22px;">
+          <h2 style="font-size:20px;margin:0 0 8px;">10초 개발자도구 오프라인 검증법</h2>
+          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">도구 페이지를 연 뒤 F12 → Network → 오프라인(Offline)을 켜거나 비행기 모드로 전환해도 동일하게 변환이 완료됩니다. 서버 전송량은 정확히 0바이트입니다.</p>
+        </section>
       </article>
     </main>
   <footer class="vf-footer">
-    <div>© 2026 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (48 Tools).</div>
+    <div>© 2026 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (52 Tools).</div>
     <div class="vf-footer-links">
-      <a href="/files/ko/">전체 48종 도구</a>
+      <a href="/files/ko/">전체 52종 도구</a>
       <a href="/files/ko/vs/">타사 비교 (vs)</a>
       <a href="/files/ko/guides/">실전 가이드</a>
       <a href="/files/global-hub/">Global Hub</a>
@@ -103,6 +115,6 @@
     </div>
   </footer>
   </div>
-  <script type="module" src="../../../js/app.js?v=20261225v2"></script>
+  <script type="module" src="../../../js/app.js?v=20261225v3"></script>
 </body>
 </html>

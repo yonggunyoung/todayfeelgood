@@ -6,12 +6,12 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/" />
   <link rel="alternate" href="https://ddukkit.com/files/ko/" />
   <id>https://ddukkit.com/files/feeds/ko.xml</id>
-  <updated>2026-12-25T14:09:14.075Z</updated>
+  <updated>2026-12-26T01:14:47.770Z</updated>
   <entry>
     <id>tag:ddukkit.com,2026:vf:ko:workflow-pipeline</id>
     <title>원클릭 다단계 파일 파이프라인 — VaultFile (한국어)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ko/workflow-pipeline/" />
-    <updated>2026-12-25T14:09:14.075Z</updated>
+    <updated>2026-12-26T01:14:47.770Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>포맷 변환 → 리사이즈 → 목표 KB 압축 → 워터마크 → EXIF 삭제 → 일괄 이름변경 → ZIP 패키징을 한 번에 실행합니다.</summary>
   </entry>
@@ -19,7 +19,7 @@
     <id>tag:ddukkit.com,2026:vf:ko:merge-pdf</id>
     <title>PDF 합치기 (병합) — VaultFile (한국어)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ko/merge-pdf/" />
-    <updated>2026-12-25T14:09:14.075Z</updated>
+    <updated>2026-12-26T01:14:47.770Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>계약서·입사지원서·스캔본 등 여러 개의 PDF를 외부 서버 업로드 없이 브라우저에서 하나로 깔끔하게 합칩니다.</summary>
   </entry>
@@ -27,7 +27,7 @@
     <id>tag:ddukkit.com,2026:vf:ko:compress-pdf</id>
     <title>PDF 용량 줄이기 (목표 KB 지정) — VaultFile (한국어)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ko/compress-pdf/" />
-    <updated>2026-12-25T14:09:14.075Z</updated>
+    <updated>2026-12-26T01:14:47.770Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>관공서·비자·원서 접수 사이트의 엄격한 용량 제한에 맞춰 PDF를 원하는 KB 이하로 정밀 압축합니다.</summary>
   </entry>
@@ -35,7 +35,7 @@
     <id>tag:ddukkit.com,2026:vf:ko:pdf-to-jpg</id>
     <title>PDF를 고화질 JPG · PNG · WebP로 변환 — VaultFile (한국어)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ko/pdf-to-jpg/" />
-    <updated>2026-12-25T14:09:14.075Z</updated>
+    <updated>2026-12-26T01:14:47.770Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>PDF의 모든 페이지를 150~300 DPI 고해상도 이미지(JPG/PNG/WebP)로 변환해 ZIP으로 한 번에 내려받습니다.</summary>
   </entry>
@@ -43,7 +43,7 @@
     <id>tag:ddukkit.com,2026:vf:ko:invoice-pdf-generator</id>
     <title>글로벌 프리랜서 · B2B 영문 인보이스 PDF 즉시 생성기 — VaultFile (한국어)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ko/invoice-pdf-generator/" />
-    <updated>2026-12-25T14:09:14.075Z</updated>
+    <updated>2026-12-26T01:14:47.770Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>가입이나 회계 SaaS 결제 없이 USD·EUR·GBP·JPY 글로벌 영문 인보이스(세금·VAT 자동 계산)를 즉시 PDF로 발행합니다.</summary>
   </entry>
@@ -51,7 +51,7 @@
     <id>tag:ddukkit.com,2026:vf:ko:remove-exif-metadata</id>
     <title>사진 GPS 위치 · 카메라 EXIF 메타데이터 완전 삭제 — VaultFile (한국어)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ko/remove-exif-metadata/" />
-    <updated>2026-12-25T14:09:14.075Z</updated>
+    <updated>2026-12-26T01:14:47.770Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>사진 속에 숨겨진 촬영 GPS 좌표·아이폰 기종·시간 정보를 먼저 눈으로 확인한 뒤 화질 손실 없이 완벽히 제거합니다.</summary>
   </entry>
@@ -59,7 +59,7 @@
     <id>tag:ddukkit.com,2026:vf:ko:heic-to-jpg</id>
     <title>아이폰 HEIC → JPG · WebP 일괄 변환 — VaultFile (한국어)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ko/heic-to-jpg/" />
-    <updated>2026-12-25T14:09:14.075Z</updated>
+    <updated>2026-12-26T01:14:47.770Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>윈도우·관공서·쇼핑몰에 안 올라가는 아이폰 HEIC 사진을 범용 JPG 또는 초경량 WebP로 한 번에 변환합니다.</summary>
   </entry>
@@ -67,7 +67,7 @@
     <id>tag:ddukkit.com,2026:vf:ko:compress-image</id>
     <title>이미지 정밀 용량 압축기 (목표 KB 맞춤) — VaultFile (한국어)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ko/compress-image/" />
-    <updated>2026-12-25T14:09:14.075Z</updated>
+    <updated>2026-12-26T01:14:47.770Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>이진 탐색 화질 엔진이 해상도와 선명도를 최대한 유지하면서 지정한 KB 용량 이하로 정확히 맞춰 압축합니다.</summary>
   </entry>
@@ -75,7 +75,7 @@
     <id>tag:ddukkit.com,2026:vf:ko:video-to-gif-webp</id>
     <title>동영상(MP4·WebM) → 고화질 움직이는 GIF 변환기 — VaultFile (한국어)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ko/video-to-gif-webp/" />
-    <updated>2026-12-25T14:09:14.075Z</updated>
+    <updated>2026-12-26T01:14:47.770Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>화면 녹화 영상이나 제품 데모 MP4·WebM 클립을 무거운 엔진 다운로드 대기 없이 즉시 부드러운 무한반복 GIF로 변환합니다.</summary>
   </entry>
@@ -83,7 +83,7 @@
     <id>tag:ddukkit.com,2026:vf:ko:audio-trimmer-converter</id>
     <title>오디오 컷편집 · 음량 평준화(노멀라이즈) · WAV 변환 — VaultFile (한국어)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ko/audio-trimmer-converter/" />
-    <updated>2026-12-25T14:09:14.075Z</updated>
+    <updated>2026-12-26T01:14:47.770Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>음성 녹음·팟캐스트·영상 음원을 원하는 구간만 자르고 볼륨 자동 증폭(노멀라이즈)과 페이드 효과를 입혀 고음질 WAV로 저장합니다.</summary>
   </entry>
@@ -91,7 +91,7 @@
     <id>tag:ddukkit.com,2026:vf:ko:zip-extractor-maker</id>
     <title>초고속 ZIP 압축 풀기 및 다중 파일 ZIP 압축 생성 — VaultFile (한국어)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ko/zip-extractor-maker/" />
-    <updated>2026-12-25T14:09:14.075Z</updated>
+    <updated>2026-12-26T01:14:47.770Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>별도 프로그램 설치 없이 브라우저에서 즉시 ZIP 압축을 풀거나 여러 파일을 하나의 표준 ZIP 아카이브로 묶습니다.</summary>
   </entry>
@@ -99,7 +99,7 @@
     <id>tag:ddukkit.com,2026:vf:ko:pii-text-redactor</id>
     <title>AI · ChatGPT 프롬프트 개인정보·API키 자동 마스킹 보안기 — VaultFile (한국어)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ko/pii-text-redactor/" />
-    <updated>2026-12-25T14:09:14.075Z</updated>
+    <updated>2026-12-26T01:14:47.770Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>ChatGPT·Claude에 문서나 로그를 붙여넣기 전 이메일·신용카드·SSN·IBAN·전화번호·AWS/OpenAI API 키를 100% 로컬에서 안전한 토큰으로 자동 치환합니다.</summary>
   </entry>
@@ -107,7 +107,7 @@
     <id>tag:ddukkit.com,2026:guide:ko:compress-pdf-under-100kb-without-uploading</id>
     <title>민감한 신분증·서류 PDF를 외부 서버 업로드 없이 100KB 이하로 압축하는 법</title>
     <link rel="alternate" href="https://ddukkit.com/files/ko/guides/compress-pdf-under-100kb-without-uploading/" />
-    <updated>2026-12-25T14:09:14.075Z</updated>
+    <updated>2026-12-26T01:14:47.770Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>비자·관공서·원서 접수 포털의 까다로운 100KB~200KB 용량 제한을 개인정보 유출 없이 브라우저 내부에서 정확히 맞추는 원리와 실전 팁을 정리합니다.</summary>
   </entry>
@@ -115,7 +115,7 @@
     <id>tag:ddukkit.com,2026:guide:ko:scrub-pii-ssn-api-keys-before-chatgpt</id>
     <title>ChatGPT·Claude에 문서 붙여넣기 전 이메일·주민/SSN·카드번호·API 키 자동 마스킹 가이드</title>
     <link rel="alternate" href="https://ddukkit.com/files/ko/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
-    <updated>2026-12-25T14:09:14.075Z</updated>
+    <updated>2026-12-26T01:14:47.770Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>업무 계약서·로그·고객 엑셀을 AI에 넣기 전 1초 만에 민감 개인정보와 AWS/OpenAI API 키를 로컬에서 안전한 토큰([EMAIL_1])으로 치환하는 방법을 소개합니다.</summary>
   </entry>
@@ -123,7 +123,7 @@
     <id>tag:ddukkit.com,2026:guide:ko:permanent-pdf-redaction-flatten-security</id>
     <title>PDF에 검은 네모만 덮으면 안 되는 이유: 텍스트 복사가 불가능한 영구 평탄화 마스킹 원리</title>
     <link rel="alternate" href="https://ddukkit.com/files/ko/guides/permanent-pdf-redaction-flatten-security/" />
-    <updated>2026-12-25T14:09:14.075Z</updated>
+    <updated>2026-12-26T01:14:47.770Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>일반 PDF 뷰어에서 검은 상자로 가린 문서는 드래그·복사 한 번에 원문이 그대로 노출됩니다. 픽셀 평탄화로 원본 레이어를 완전히 파괴하는 보안 마스킹 기법을 알아봅니다.</summary>
   </entry>
@@ -131,7 +131,7 @@
     <id>tag:ddukkit.com,2026:guide:ko:strip-iphone-gps-exif-metadata-photos</id>
     <title>아이폰 사진 속 집 주소 GPS 좌표 노출 위험: 화질 저하 없이 EXIF 메타데이터 삭제하기</title>
     <link rel="alternate" href="https://ddukkit.com/files/ko/guides/strip-iphone-gps-exif-metadata-photos/" />
-    <updated>2026-12-25T14:09:14.075Z</updated>
+    <updated>2026-12-26T01:14:47.770Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>중고거래·커뮤니티·이메일로 보낸 사진에 숨겨진 정확한 촬영 위치(GPS 위도·경도)와 기기 정보를 먼저 확인하고 무손실로 제거하는 방법을 안내합니다.</summary>
   </entry>
@@ -139,7 +139,7 @@
     <id>tag:ddukkit.com,2026:guide:ko:convert-qbo-ofx-bank-statements-to-csv</id>
     <title>은행 거래내역 OFX·QFX·QBO 파일을 엑셀·QuickBooks·Xero CSV로 안전하게 로컬 변환</title>
     <link rel="alternate" href="https://ddukkit.com/files/ko/guides/convert-qbo-ofx-bank-statements-to-csv/" />
-    <updated>2026-12-25T14:09:14.075Z</updated>
+    <updated>2026-12-26T01:14:47.770Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>민감한 법인·개인 계좌 거래내역(OFX/QBO/QFX)을 외부 서버에 올리지 않고 회계 소프트웨어(QuickBooks·Xero) 및 엑셀 표준 CSV로 변환하는 가이드입니다.</summary>
   </entry>
@@ -147,7 +147,7 @@
     <id>tag:ddukkit.com,2026:guide:ko:visual-compare-two-pdf-contracts-free</id>
     <title>유료 Adobe Acrobat Pro 없이 계약서 PDF 수정본 2개를 시각적으로 완벽 비교하는 법</title>
     <link rel="alternate" href="https://ddukkit.com/files/ko/guides/visual-compare-two-pdf-contracts-free/" />
-    <updated>2026-12-25T14:09:14.075Z</updated>
+    <updated>2026-12-26T01:14:47.770Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>계약서 초안과 수정본 사이에 몰래 바뀐 숫자·날짜·특약 문구를 빨간색 픽셀 Diff 오버레이로 1초 만에 찾아내는 무료 로컬 비교 방법입니다.</summary>
   </entry>
@@ -155,7 +155,7 @@
     <id>tag:ddukkit.com,2026:vs:ko:ilovepdf</id>
     <title>VaultFile vs iLovePDF 비교 (2026) — 서버 업로드 없는 무료 대체 도구</title>
     <link rel="alternate" href="https://ddukkit.com/files/ko/vs/ilovepdf/" />
-    <updated>2026-12-25T14:09:14.075Z</updated>
+    <updated>2026-12-26T01:14:47.770Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>VaultFile(뚝딱 파일금고)과 iLovePDF의 파일 업로드 보안, 일일 무료 한도, 정밀 KB 압축, 워터마크 유무를 비교하고 지금 바로 무업로드 도구를 실행하세요.</summary>
   </entry>
@@ -163,7 +163,7 @@
     <id>tag:ddukkit.com,2026:vs:ko:smallpdf</id>
     <title>VaultFile vs Smallpdf 비교 (2026) — 서버 업로드 없는 무료 대체 도구</title>
     <link rel="alternate" href="https://ddukkit.com/files/ko/vs/smallpdf/" />
-    <updated>2026-12-25T14:09:14.075Z</updated>
+    <updated>2026-12-26T01:14:47.770Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>VaultFile(뚝딱 파일금고)과 Smallpdf의 파일 업로드 보안, 일일 무료 한도, 정밀 KB 압축, 워터마크 유무를 비교하고 지금 바로 무업로드 도구를 실행하세요.</summary>
   </entry>
@@ -171,7 +171,7 @@
     <id>tag:ddukkit.com,2026:vs:ko:adobe-acrobat</id>
     <title>VaultFile vs Adobe Acrobat Online 비교 (2026) — 서버 업로드 없는 무료 대체 도구</title>
     <link rel="alternate" href="https://ddukkit.com/files/ko/vs/adobe-acrobat/" />
-    <updated>2026-12-25T14:09:14.075Z</updated>
+    <updated>2026-12-26T01:14:47.770Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>VaultFile(뚝딱 파일금고)과 Adobe Acrobat Online의 파일 업로드 보안, 일일 무료 한도, 정밀 KB 압축, 워터마크 유무를 비교하고 지금 바로 무업로드 도구를 실행하세요.</summary>
   </entry>
@@ -179,7 +179,7 @@
     <id>tag:ddukkit.com,2026:vs:ko:ezpzfile</id>
     <title>VaultFile vs EZPZ File 비교 (2026) — 서버 업로드 없는 무료 대체 도구</title>
     <link rel="alternate" href="https://ddukkit.com/files/ko/vs/ezpzfile/" />
-    <updated>2026-12-25T14:09:14.075Z</updated>
+    <updated>2026-12-26T01:14:47.770Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>VaultFile(뚝딱 파일금고)과 EZPZ File의 파일 업로드 보안, 일일 무료 한도, 정밀 KB 압축, 워터마크 유무를 비교하고 지금 바로 무업로드 도구를 실행하세요.</summary>
   </entry>

@@ -25,6 +25,7 @@ export const APPS: AppEntry[] = [
   {
     "id": "files",
     "path": "/files",
+    "buyUrl": "https://yonggun6.gumroad.com/l/vaultfile-pro",
     "type": "static",
     "category": "utility",
     "pricing": "freemium",
@@ -40,8 +41,8 @@ export const APPS: AppEntry[] = [
     "color": "#059669",
     "nameKo": "파일금고 (VaultFile)",
     "nameEn": "VaultFile Studio",
-    "descKo": "서버 업로드 0% · PDF·AI마스킹·누끼·OFX·GIF 48종",
-    "descEn": "Zero-Upload 48 PDF, AI PII, QBO, EXIF & GIF Tools",
+    "descKo": "서버 업로드 0% · PDF·AI마스킹·JWT·Diff·글자수·GIF 52종",
+    "descEn": "Zero-Upload 52 PDF, AI PII, JWT, Diff, QBO & GIF Tools",
     "keywords": [
       "pdf",
       "pdf 합치기",

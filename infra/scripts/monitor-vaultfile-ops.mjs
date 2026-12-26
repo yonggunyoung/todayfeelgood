@@ -57,6 +57,7 @@ const CHECKS = [
   { url: "https://ddukkit.com/files/sitemap.xml", mustContain: "/files/de/" },
   { url: "https://ddukkit.com/files/llms.txt", mustContain: "VaultFile by ddukkit" },
   { url: "https://ddukkit.com/files/d4f8e2a91c6b40739e5a12c8b0f74e31.txt", mustContain: "d4f8e2a91c6b40739e5a12c8b0f74e31" },
+  { url: "https://ddukkit.com/api/vaultfile/verify-license", mustContain: "vaultfile-gumroad-license-verifier" },
 ];
 
 async function run() {

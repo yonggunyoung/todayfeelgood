@@ -26,7 +26,7 @@ const repoRoot = resolve(__dirname, "..", "..");
 const outRoot = resolve(repoRoot, "static-apps", "files");
 const SITE_ORIGIN = "https://ddukkit.com";
 const APP_BASE = "/files";
-const ASSET_VER = "20261225v3";
+const ASSET_VER = "20261226v1";
 const LOCALE_KEYS = Object.keys(LOCALES); // 10 locales
 
 function esc(s) {

@@ -4,15 +4,15 @@
  * live 0-Byte Upload telemetry verification, Command-K search, and 3-engine monetization.
  */
 
-import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20261225v3";
+import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20261226v1";
 import {
   MONETIZE_CONFIG,
-  activateProLicense,
   deactivateProLicense,
   getProStatus,
   isTossEnvironment,
   trackEvent,
-} from "./monetize-config.js?v=20261225v3";
+  verifyAndActivateGumroadLicense,
+} from "./monetize-config.js?v=20261226v1";
 import { compressImageToTargetKB, inspectImageExif, stripJpegSegmentsLossless, transformImage } from "./engines/image-exif.js";
 import {
   compressPdfToTarget,
@@ -666,100 +666,120 @@ function renderFullPageClientSwitch() {
 const PRO_MODAL_COPY = {
   en: {
     h2: "Unlock 500-File Bulk Pipelines & Ad-Free Studio",
-    sub: "All 52 zero-upload tools stay free forever (up to 25 files/batch). Upgrade once for 500-file bulk automation, saved recipes, and an ad-free studio.",
-    monthlyBtn: "Start Monthly ($5)",
-    lifetimeBtn: "Get Lifetime ($29)",
-    keyLabel: "Already have a License Key?",
-    activate: "Activate",
+    sub: "All 52 zero-upload tools stay free forever (up to 25 files/batch). Buy once on Gumroad ($29 Lifetime) for 500-file bulk automation and an ad-free studio.",
+    monthlyBtn: "Team / Monthly Inquiry",
+    lifetimeBtn: "Buy Lifetime Pass ($29) ↗",
+    keyLabel: "Activate Gumroad License Key (1 Seat per Purchase)",
+    keyHelp: "Paste the UUID License key from your Gumroad receipt email to unlock Pro immediately.",
+    verifying: "Verifying with Gumroad…",
+    activate: "Verify & Activate",
     reset: "Reset",
     studioHeading: "⚡ Ready-to-Buy SummonPet × DDUkkit Studio Apps (Live Now)",
   },
   ko: {
     h2: "500개 대량 자동화 & 무광고 프로 워크벤치",
-    sub: "기본 52종 무업로드 로컬 도구는 가입 없이 평생 무료(배치 25개)입니다. 대량 작업·팀 업무를 위해 500개 일괄 파이프라인과 무광고 모드를 잠금 해제하세요.",
-    monthlyBtn: "월간 패스 ($5)",
-    lifetimeBtn: "평생 패스 구매 ($29)",
-    keyLabel: "보유한 프로 라이선스 키 등록",
-    activate: "인증",
+    sub: "기본 52종 무업로드 로컬 도구는 가입 없이 평생 무료(배치 25개)입니다. Gumroad 1회 결제($29 평생 패스)로 500개 일괄 파이프라인과 무광고 모드를 잠금 해제하세요.",
+    monthlyBtn: "팀·월간 도입 문의",
+    lifetimeBtn: "Gumroad 평생 패스 구매 ($29) ↗",
+    keyLabel: "Gumroad 라이선스 키 인증 (1건당 1좌석)",
+    keyHelp: "Gumroad 결제 완료 메일에 발급된 License key(UUID)를 입력하면 즉시 Pro가 활성화됩니다.",
+    verifying: "Gumroad 라이선스 검증 중…",
+    activate: "키 인증하기",
     reset: "해제",
     studioHeading: "⚡ 지금 바로 구매·다운로드 가능한 뚝딱 스튜디오 유료 앱",
   },
   ja: {
     h2: "500件一括処理＆広告なしプロ版ワークベンチ",
-    sub: "全52種のローカルツールは登録不要で永久無料（1回25件まで）。500件一括パイプラインと広告非表示を買い切りで解除できます。",
-    monthlyBtn: "月額パス ($5)",
-    lifetimeBtn: "買い切り永久パス ($29)",
-    keyLabel: "ライセンスキーをお持ちの方",
+    sub: "全52種のローカルツールは登録不要で永久無料（1回25件まで）。Gumroad買い切り($29)で500件一括処理と広告非表示を解除できます。",
+    monthlyBtn: "チーム・月額のお問い合わせ",
+    lifetimeBtn: "Gumroadで買い切り購入 ($29) ↗",
+    keyLabel: "Gumroadライセンスキー認証（1購入1シート）",
+    keyHelp: "Gumroad購入メール記載のLicense key（UUID）を入力して即座に有効化してください。",
+    verifying: "Gumroadで認証確認中…",
     activate: "認証",
     reset: "解除",
     studioHeading: "⚡ 今すぐ購入できる DDUkkit スタジオ製品",
   },
   "zh-tw": {
     h2: "解鎖 500 檔批次流程與無廣告專業版",
-    sub: "全部 52 款免上傳本機工具永久免費（單次 25 檔）。一次買斷即可解鎖 500 檔批次自動化與純淨無廣告介面。",
-    monthlyBtn: "月付方案 ($5)",
-    lifetimeBtn: "終身買斷 ($29)",
-    keyLabel: "已有專業版授權金鑰？",
-    activate: "啟用",
+    sub: "全部 52 款免上傳本機工具永久免費（單次 25 檔）。透過 Gumroad 一次買斷 ($29) 即可解鎖 500 檔批次自動化與純淨無廣告介面。",
+    monthlyBtn: "團隊／月付方案洽詢",
+    lifetimeBtn: "前往 Gumroad 購買終身版 ($29) ↗",
+    keyLabel: "輸入 Gumroad 授權金鑰（每組 1 席位）",
+    keyHelp: "請貼上 Gumroad 購買收據中的 License key（UUID）立即驗證啟用。",
+    verifying: "正在透過 Gumroad 驗證…",
+    activate: "驗證啟用",
     reset: "重設",
     studioHeading: "⚡ 立即購買 DDUkkit 工作室正式上架產品",
   },
   de: {
     h2: "500-Dateien-Stapelverarbeitung & Werbefreies Studio",
-    sub: "Alle 52 lokalen DSGVO-Tools bleiben dauerhaft kostenlos (bis 25 Dateien/Stapel). Einmalig upgraden für 500 Dateien & werbefreies Arbeiten.",
-    monthlyBtn: "Monatlich ($5)",
-    lifetimeBtn: "Lifetime-Pass ($29)",
-    keyLabel: "Lizenzschlüssel bereits vorhanden?",
+    sub: "Alle 52 lokalen DSGVO-Tools bleiben dauerhaft kostenlos (bis 25 Dateien/Stapel). Einmalig über Gumroad ($29) für 500 Dateien & werbefreies Arbeiten.",
+    monthlyBtn: "Team / Monats-Anfrage",
+    lifetimeBtn: "Lifetime-Pass kaufen ($29) ↗",
+    keyLabel: "Gumroad-Lizenzschlüssel aktivieren (1 Platz)",
+    keyHelp: "Geben Sie den UUID-Lizenzschlüssel aus Ihrer Gumroad-Bestätigung ein.",
+    verifying: "Prüfung über Gumroad…",
     activate: "Aktivieren",
     reset: "Zurücksetzen",
     studioHeading: "⚡ Sofort verfügbare DDUkkit Studio Pro-Apps",
   },
   fr: {
     h2: "Débloquez 500 fichiers par lot et le mode sans publicité",
-    sub: "Les 52 outils locaux RGPD restent gratuits à vie (25 fichiers/lot). Passez au pass à vie pour 500 fichiers par lot et zéro pub.",
-    monthlyBtn: "Mensuel ($5)",
-    lifetimeBtn: "Pass à vie ($29)",
-    keyLabel: "Vous avez déjà une clé de licence ?",
+    sub: "Les 52 outils locaux RGPD restent gratuits à vie (25 fichiers/lot). Passez au pass à vie sur Gumroad ($29) pour 500 fichiers/lot et zéro pub.",
+    monthlyBtn: "Demande Équipe / Mensuel",
+    lifetimeBtn: "Acheter Pass à vie ($29) ↗",
+    keyLabel: "Activer votre clé de licence Gumroad (1 poste)",
+    keyHelp: "Collez la clé UUID reçue dans votre reçu Gumroad pour activer Pro.",
+    verifying: "Vérification Gumroad…",
     activate: "Activer",
     reset: "Réinitialiser",
     studioHeading: "⚡ Applications payantes DDUkkit Studio déjà en ligne",
   },
   it: {
     h2: "Sblocca 500 file in blocco e modalità senza pubblicità",
-    sub: "Tutti i 52 strumenti locali restano gratuiti per sempre (25 file/lotto). Passa a Pro per lotti da 500 file senza pubblicità.",
-    monthlyBtn: "Mensile ($5)",
-    lifetimeBtn: "Pass a Vita ($29)",
-    keyLabel: "Hai già una chiave di licenza?",
+    sub: "Tutti i 52 strumenti locali restano gratuiti per sempre (25 file/lotto). Passa a Pro su Gumroad ($29 una tantum) per lotti da 500 file senza pubblicità.",
+    monthlyBtn: "Richiesta Team / Mensile",
+    lifetimeBtn: "Acquista Pass a Vita ($29) ↗",
+    keyLabel: "Attiva chiave di licenza Gumroad (1 postazione)",
+    keyHelp: "Incolla la chiave UUID ricevuta nella ricevuta Gumroad.",
+    verifying: "Verifica con Gumroad…",
     activate: "Attiva",
     reset: "Reimposta",
     studioHeading: "⚡ App ufficiali DDUkkit Studio disponibili subito",
   },
   pl: {
     h2: "Odblokuj partie 500 plików i tryb bez reklam",
-    sub: "Wszystkie 52 lokalnych narzędzi RODO jest darmowych na zawsze (do 25 plików). Wykup raz i przetwarzaj 500 plików bez reklam.",
-    monthlyBtn: "Miesięczny ($5)",
-    lifetimeBtn: "Licencja Dożywotnia ($29)",
-    keyLabel: "Masz już klucz licencyjny?",
+    sub: "Wszystkie 52 lokalne narzędzia RODO są darmowe na zawsze (do 25 plików). Wykup raz na Gumroad ($29) i przetwarzaj 500 plików bez reklam.",
+    monthlyBtn: "Zapytanie Zespołowe",
+    lifetimeBtn: "Kup Licencję Dożywotnią ($29) ↗",
+    keyLabel: "Aktywuj klucz licencyjny Gumroad (1 stanowisko)",
+    keyHelp: "Wklej klucz UUID z potwierdzenia zakupu Gumroad.",
+    verifying: "Weryfikacja w Gumroad…",
     activate: "Aktywuj",
     reset: "Resetuj",
     studioHeading: "⚡ Oficjalne płatne aplikacje DDUkkit Studio",
   },
   es: {
     h2: "Desbloquea lotes de 500 archivos y estudio sin anuncios",
-    sub: "Las 52 herramientas locales son gratis para siempre (hasta 25 archivos). Actualiza una vez para 500 archivos por lote sin anuncios.",
-    monthlyBtn: "Mensual ($5)",
-    lifetimeBtn: "Pase Vitalicio ($29)",
-    keyLabel: "¿Ya tienes una clave de licencia?",
+    sub: "Las 52 herramientas locales son gratis para siempre (hasta 25 archivos). Compra una vez en Gumroad ($29) para 500 archivos por lote sin anuncios.",
+    monthlyBtn: "Consulta Equipo / Mensual",
+    lifetimeBtn: "Comprar Pase Vitalicio ($29) ↗",
+    keyLabel: "Activar clave de licencia Gumroad (1 puesto)",
+    keyHelp: "Pega la clave UUID de tu recibo de compra de Gumroad.",
+    verifying: "Verificando con Gumroad…",
     activate: "Activar",
     reset: "Restablecer",
     studioHeading: "⚡ Apps oficiales de DDUkkit Studio disponibles hoy",
   },
   pt: {
     h2: "Desbloqueie lotes de 500 arquivos e modo sem anúncios",
-    sub: "Todas as 52 ferramentas locais são grátis para sempre (até 25 arquivos). Pague uma vez para 500 arquivos por lote sem anúncios.",
-    monthlyBtn: "Mensal ($5)",
-    lifetimeBtn: "Passe Vitalício ($29)",
-    keyLabel: "Já possui uma chave de licença?",
+    sub: "Todas as 52 ferramentas locais são grátis para sempre (até 25 arquivos). Pague uma vez no Gumroad ($29) para 500 arquivos por lote sem anúncios.",
+    monthlyBtn: "Consulta Equipe / Mensal",
+    lifetimeBtn: "Comprar Passe Vitalício ($29) ↗",
+    keyLabel: "Ativar chave de licença Gumroad (1 assento)",
+    keyHelp: "Cole a chave UUID do seu recibo Gumroad para ativar.",
+    verifying: "Verificando no Gumroad…",
     activate: "Ativar",
     reset: "Redefinir",
     studioHeading: "⚡ Apps oficiais do DDUkkit Studio disponíveis agora",
@@ -800,22 +820,25 @@ function openProModal() {
           </button>
         </div>
         <div class="vf-tier-box is-featured">
-          <div style="font-size:12px;font-weight:800;color:var(--vf-indigo);">LIFETIME PASS · BEST VALUE</div>
+          <div style="font-size:12px;font-weight:800;color:var(--vf-indigo);">LIFETIME PASS · GUMROAD LIVE</div>
           <div class="vf-price-big">$${lifetimeUsd}<span style="font-size:13px;font-weight:600;"> once</span></div>
-          <div style="font-size:12px;color:var(--vf-ink-soft);margin-bottom:12px;">Pay once, own forever · Offline License Key</div>
-          <button type="button" class="vf-primary-btn" style="width:100%;padding:9px 12px;" data-checkout="lifetime">
-            ${esc(copy.lifetimeBtn)}
-          </button>
+          <div style="font-size:12px;color:var(--vf-ink-soft);margin-bottom:12px;">Pay once, own forever · Instant Gumroad License Key (1 seat)</div>
+          ${
+            checkoutUrlLifetime
+              ? `<a class="vf-primary-btn" style="width:100%;padding:9px 12px;display:inline-flex;justify-content:center;text-align:center;" href="${esc(checkoutUrlLifetime)}" target="_blank" rel="noopener noreferrer" data-checkout="lifetime">${esc(copy.lifetimeBtn)}</a>`
+              : `<button type="button" class="vf-primary-btn" style="width:100%;padding:9px 12px;" data-checkout="lifetime">${esc(copy.lifetimeBtn)}</button>`
+          }
         </div>
       </div>
 
       <div style="padding-top:12px;border-top:1px solid var(--vf-border);">
-        <label style="font-size:12px;font-weight:700;display:block;margin-bottom:6px;">
+        <label for="vf-license-input" style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">
           ${pro.active ? `✅ Active License: ${esc(pro.key)}` : esc(copy.keyLabel)}
         </label>
+        ${!pro.active ? `<p style="margin:0 0 8px;font-size:11.5px;color:var(--vf-ink-faint);">${esc(copy.keyHelp)}</p>` : ""}
         <div style="display:flex;gap:8px;">
-          <input type="text" id="vf-license-input" placeholder="VFPRO-XXXX-XXXX-XXXX"
-            style="flex:1;padding:9px 11px;border-radius:9px;border:1px solid var(--vf-border-strong);background:var(--vf-bg);color:var(--vf-ink);font-family:var(--vf-mono);" />
+          <input type="text" id="vf-license-input" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off" spellcheck="false"
+            style="flex:1;padding:9px 11px;border-radius:9px;border:1px solid var(--vf-border-strong);background:var(--vf-bg);color:var(--vf-ink);font-family:var(--vf-mono);font-size:12.5px;" />
           <button type="button" class="vf-dl-btn" id="vf-activate-key-btn">${esc(copy.activate)}</button>
           ${pro.active ? `<button type="button" class="vf-secondary-btn" id="vf-deactivate-key-btn">${esc(copy.reset)}</button>` : ""}
         </div>
@@ -853,13 +876,14 @@ function openProModal() {
     btn.addEventListener("click", () => {
       const plan = btn.getAttribute("data-checkout");
       trackEvent("checkout_click", { plan });
+      if (btn.tagName === "A") return;
       const url = plan === "lifetime" ? checkoutUrlLifetime : checkoutUrlMonthly;
       if (url) {
         window.open(url, "_blank", "noopener");
       } else {
-        const subj = encodeURIComponent(`VaultFile Pro (${plan.toUpperCase()}) Early-Bird Pass Request`);
+        const subj = encodeURIComponent(`VaultFile Pro (${plan.toUpperCase()}) Team / Monthly Inquiry`);
         const body = encodeURIComponent(
-          `Hi DDUkkit Team,\n\nI'd like to purchase the VaultFile ${plan} pass ($${plan === "lifetime" ? lifetimeUsd : monthlyUsd}). Please send the Stripe/LemonSqueezy payment link & offline license key.\n`
+          `Hi DDUkkit Team,\n\nI'd like to inquire about VaultFile Pro (${plan}) seats.\n`
         );
         window.location.href = `mailto:${MONETIZE_CONFIG.contactEmail}?subject=${subj}&body=${body}`;
       }
@@ -876,17 +900,31 @@ function openProModal() {
     modal.remove();
   });
 
-  document.getElementById("vf-activate-key-btn")?.addEventListener("click", () => {
+  const activateBtn = document.getElementById("vf-activate-key-btn");
+  activateBtn?.addEventListener("click", async () => {
     const val = document.getElementById("vf-license-input")?.value || "";
-    const res = activateProLicense(val);
     const fb = document.getElementById("vf-key-feedback");
+    if (!val.trim()) {
+      if (fb) {
+        fb.style.color = "#dc2626";
+        fb.textContent = `❌ ${copy.keyHelp}`;
+      }
+      return;
+    }
+    activateBtn.disabled = true;
+    if (fb) {
+      fb.style.color = "var(--vf-indigo)";
+      fb.textContent = `⏳ ${copy.verifying}`;
+    }
+    const res = await verifyAndActivateGumroadLicense(val);
+    activateBtn.disabled = false;
     if (res.ok) {
       if (fb) {
         fb.style.color = "#059669";
-        fb.textContent = "✅ VaultFile Pro Activated! 500-file bulk limit & Ad-Free mode unlocked.";
+        fb.textContent = "✅ VaultFile Pro Activated via Gumroad! 500-file bulk limit & Ad-Free mode unlocked.";
       }
       updateProButtonBadge();
-      setTimeout(() => modal.remove(), 1100);
+      setTimeout(() => modal.remove(), 1200);
     } else if (fb) {
       fb.style.color = "#dc2626";
       fb.textContent = `❌ ${res.error}`;

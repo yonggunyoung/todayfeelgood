@@ -6,12 +6,12 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/" />
   <link rel="alternate" href="https://ddukkit.com/files/ja/" />
   <id>https://ddukkit.com/files/feeds/ja.xml</id>
-  <updated>2026-12-25T14:09:14.076Z</updated>
+  <updated>2026-12-26T01:14:47.771Z</updated>
   <entry>
     <id>tag:ddukkit.com,2026:vf:ja:workflow-pipeline</id>
     <title>1-Click File Workflow Pipeline — VaultFile (日本語)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/workflow-pipeline/" />
-    <updated>2026-12-25T14:09:14.076Z</updated>
+    <updated>2026-12-26T01:14:47.771Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Chain Convert → Resize → Exact KB Limit → Watermark → Strip EXIF → Auto-Rename → ZIP in one local pass.</summary>
   </entry>
@@ -19,7 +19,7 @@
     <id>tag:ddukkit.com,2026:vf:ja:merge-pdf</id>
     <title>Merge PDF Files — VaultFile (日本語)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/merge-pdf/" />
-    <updated>2026-12-25T14:09:14.076Z</updated>
+    <updated>2026-12-26T01:14:47.771Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Combine multiple PDF contracts, statements, or scans into one clean PDF locally without uploading.</summary>
   </entry>
@@ -27,7 +27,7 @@
     <id>tag:ddukkit.com,2026:vf:ja:compress-pdf</id>
     <title>Compress PDF to Target Size — VaultFile (日本語)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/compress-pdf/" />
-    <updated>2026-12-25T14:09:14.076Z</updated>
+    <updated>2026-12-26T01:14:47.771Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Shrink heavy PDFs to fit strict government, visa, or university upload limits (100KB–2MB) locally.</summary>
   </entry>
@@ -35,7 +35,7 @@
     <id>tag:ddukkit.com,2026:vf:ja:pdf-to-jpg</id>
     <title>PDF to High-DPI JPG / PNG / WebP — VaultFile (日本語)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/pdf-to-jpg/" />
-    <updated>2026-12-25T14:09:14.076Z</updated>
+    <updated>2026-12-26T01:14:47.771Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Render every PDF page into crisp 150 or 300 DPI images and download instantly as a single image or ZIP.</summary>
   </entry>
@@ -43,7 +43,7 @@
     <id>tag:ddukkit.com,2026:vf:ja:invoice-pdf-generator</id>
     <title>Instant Freelance PDF Invoice Generator — VaultFile (日本語)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/invoice-pdf-generator/" />
-    <updated>2026-12-25T14:09:14.076Z</updated>
+    <updated>2026-12-26T01:14:47.771Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Create boardroom-ready USD, EUR, GBP, or JPY PDF invoices with tax/VAT calculation — 100% locally, zero signup.</summary>
   </entry>
@@ -51,7 +51,7 @@
     <id>tag:ddukkit.com,2026:vf:ja:remove-exif-metadata</id>
     <title>EXIF &amp; GPS Location Metadata Scrubber — VaultFile (日本語)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/remove-exif-metadata/" />
-    <updated>2026-12-25T14:09:14.076Z</updated>
+    <updated>2026-12-26T01:14:47.771Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Inspect leaked GPS coordinates, iPhone model, and timestamps inside your photos, then scrub them losslessly.</summary>
   </entry>
@@ -59,7 +59,7 @@
     <id>tag:ddukkit.com,2026:vf:ja:heic-to-jpg</id>
     <title>HEIC to JPG / WebP Batch Converter — VaultFile (日本語)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/heic-to-jpg/" />
-    <updated>2026-12-25T14:09:14.076Z</updated>
+    <updated>2026-12-26T01:14:47.771Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Convert Apple iPhone HEIC photos and modern images to universally compatible JPG or WebP files locally.</summary>
   </entry>
@@ -67,7 +67,7 @@
     <id>tag:ddukkit.com,2026:vf:ja:compress-image</id>
     <title>Smart Image Compressor (Exact KB Lock) — VaultFile (日本語)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/compress-image/" />
-    <updated>2026-12-25T14:09:14.076Z</updated>
+    <updated>2026-12-26T01:14:47.771Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Binary-search quality engine compresses any photo strictly below your exact KB limit while keeping peak clarity.</summary>
   </entry>
@@ -75,7 +75,7 @@
     <id>tag:ddukkit.com,2026:vf:ja:video-to-gif-webp</id>
     <title>Video (MP4 / WebM) to Animated GIF Maker — VaultFile (日本語)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/video-to-gif-webp/" />
-    <updated>2026-12-25T14:09:14.076Z</updated>
+    <updated>2026-12-26T01:14:47.771Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Convert screen recordings and product demos into crisp looping GIF89a animations locally — zero 30MB WASM wait.</summary>
   </entry>
@@ -83,7 +83,7 @@
     <id>tag:ddukkit.com,2026:vf:ja:audio-trimmer-converter</id>
     <title>Audio Trimmer, Loudness Normalizer &amp; WAV Converter — VaultFile (日本語)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/audio-trimmer-converter/" />
-    <updated>2026-12-25T14:09:14.076Z</updated>
+    <updated>2026-12-26T01:14:47.771Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Trim MP3/WAV/M4A/Video audio tracks, apply broadcast peak normalization + smooth fades, and export 16-bit PCM WAV.</summary>
   </entry>
@@ -91,7 +91,7 @@
     <id>tag:ddukkit.com,2026:vf:ja:zip-extractor-maker</id>
     <title>Instant ZIP Extractor &amp; Multi-File ZIP Creator — VaultFile (日本語)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/zip-extractor-maker/" />
-    <updated>2026-12-25T14:09:14.076Z</updated>
+    <updated>2026-12-26T01:14:47.771Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Unzip archives directly in your browser without installing WinRAR/7-Zip, or bundle multiple files into a clean .ZIP.</summary>
   </entry>
@@ -99,7 +99,7 @@
     <id>tag:ddukkit.com,2026:vf:ja:pii-text-redactor</id>
     <title>AI &amp; ChatGPT Prompt Privacy Scrubber (PII / SSN / API Keys) — VaultFile (日本語)</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/pii-text-redactor/" />
-    <updated>2026-12-25T14:09:14.076Z</updated>
+    <updated>2026-12-26T01:14:47.771Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Scrub emails, US SSNs, Luhn-validated credit cards, EU IBANs, phones &amp; OpenAI/AWS keys into [EMAIL_1] tokens locally before pasting into AI chats.</summary>
   </entry>
@@ -107,7 +107,7 @@
     <id>tag:ddukkit.com,2026:guide:ja:compress-pdf-under-100kb-without-uploading</id>
     <title>機密PDFを外部送信せずに100KB以下へ精密圧縮する方法</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/guides/compress-pdf-under-100kb-without-uploading/" />
-    <updated>2026-12-25T14:09:14.076Z</updated>
+    <updated>2026-12-26T01:14:47.771Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>機密PDFを外部送信せずに100KB以下へ精密圧縮する方法 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</summary>
   </entry>
@@ -115,7 +115,7 @@
     <id>tag:ddukkit.com,2026:guide:ja:scrub-pii-ssn-api-keys-before-chatgpt</id>
     <title>ChatGPT・Claudeに貼る前に個人情報・カード番号・APIキーを自動マスクする方法</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
-    <updated>2026-12-25T14:09:14.076Z</updated>
+    <updated>2026-12-26T01:14:47.771Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>ChatGPT・Claudeに貼る前に個人情報・カード番号・APIキーを自動マスクする方法 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</summary>
   </entry>
@@ -123,7 +123,7 @@
     <id>tag:ddukkit.com,2026:guide:ja:permanent-pdf-redaction-flatten-security</id>
     <title>PDFに黒い四角を置くだけでは危険な理由と完全ラスタライズ墨消し手順</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/guides/permanent-pdf-redaction-flatten-security/" />
-    <updated>2026-12-25T14:09:14.076Z</updated>
+    <updated>2026-12-26T01:14:47.771Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>PDFに黒い四角を置くだけでは危険な理由と完全ラスタライズ墨消し手順 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</summary>
   </entry>
@@ -131,7 +131,7 @@
     <id>tag:ddukkit.com,2026:guide:ja:strip-iphone-gps-exif-metadata-photos</id>
     <title>iPhone写真に埋め込まれた自宅GPS座標(EXIF)を無劣化で一括削除する方法</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/guides/strip-iphone-gps-exif-metadata-photos/" />
-    <updated>2026-12-25T14:09:14.076Z</updated>
+    <updated>2026-12-26T01:14:47.771Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>iPhone写真に埋め込まれた自宅GPS座標(EXIF)を無劣化で一括削除する方法 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</summary>
   </entry>
@@ -139,7 +139,7 @@
     <id>tag:ddukkit.com,2026:guide:ja:convert-qbo-ofx-bank-statements-to-csv</id>
     <title>銀行明細OFX・QBO・QFXを外部送信せずExcel/会計用CSVへローカル変換</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/guides/convert-qbo-ofx-bank-statements-to-csv/" />
-    <updated>2026-12-25T14:09:14.076Z</updated>
+    <updated>2026-12-26T01:14:47.771Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>銀行明細OFX・QBO・QFXを外部送信せずExcel/会計用CSVへローカル変換 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</summary>
   </entry>
@@ -147,7 +147,7 @@
     <id>tag:ddukkit.com,2026:guide:ja:visual-compare-two-pdf-contracts-free</id>
     <title>有料Acrobat不要！2つの契約書PDFの差分を視覚的ピクセル比較する方法</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/guides/visual-compare-two-pdf-contracts-free/" />
-    <updated>2026-12-25T14:09:14.076Z</updated>
+    <updated>2026-12-26T01:14:47.771Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>有料Acrobat不要！2つの契約書PDFの差分を視覚的ピクセル比較する方法 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</summary>
   </entry>
@@ -155,7 +155,7 @@
     <id>tag:ddukkit.com,2026:vs:ja:ilovepdf</id>
     <title>VaultFile vs iLovePDF 徹底比較 (2026) — サーバー送信0バイトの無料代替ツール</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/vs/ilovepdf/" />
-    <updated>2026-12-25T14:09:14.076Z</updated>
+    <updated>2026-12-26T01:14:47.771Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>VaultFileとiLovePDFを比較。サーバー送信0バイト・登録不要・回数制限なし・透かしなしでPDFや画像を端末内ローカル処理できます。</summary>
   </entry>
@@ -163,7 +163,7 @@
     <id>tag:ddukkit.com,2026:vs:ja:smallpdf</id>
     <title>VaultFile vs Smallpdf 徹底比較 (2026) — サーバー送信0バイトの無料代替ツール</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/vs/smallpdf/" />
-    <updated>2026-12-25T14:09:14.076Z</updated>
+    <updated>2026-12-26T01:14:47.771Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>VaultFileとSmallpdfを比較。サーバー送信0バイト・登録不要・回数制限なし・透かしなしでPDFや画像を端末内ローカル処理できます。</summary>
   </entry>
@@ -171,7 +171,7 @@
     <id>tag:ddukkit.com,2026:vs:ja:adobe-acrobat</id>
     <title>VaultFile vs Adobe Acrobat Online 徹底比較 (2026) — サーバー送信0バイトの無料代替ツール</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/vs/adobe-acrobat/" />
-    <updated>2026-12-25T14:09:14.076Z</updated>
+    <updated>2026-12-26T01:14:47.771Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>VaultFileとAdobe Acrobat Onlineを比較。サーバー送信0バイト・登録不要・回数制限なし・透かしなしでPDFや画像を端末内ローカル処理できます。</summary>
   </entry>
@@ -179,7 +179,7 @@
     <id>tag:ddukkit.com,2026:vs:ja:ezpzfile</id>
     <title>VaultFile vs EZPZ File 徹底比較 (2026) — サーバー送信0バイトの無料代替ツール</title>
     <link rel="alternate" href="https://ddukkit.com/files/ja/vs/ezpzfile/" />
-    <updated>2026-12-25T14:09:14.076Z</updated>
+    <updated>2026-12-26T01:14:47.771Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>VaultFileとEZPZ Fileを比較。サーバー送信0バイト・登録不要・回数制限なし・透かしなしでPDFや画像を端末内ローカル処理できます。</summary>
   </entry>

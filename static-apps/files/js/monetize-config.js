@@ -29,15 +29,16 @@ export const MONETIZE_CONFIG = {
     sidebarCompanion: "",
   },
 
-  // Freemium Tier Limits & Checkout Links (Stripe Payment Link / LemonSqueezy / Gumroad)
+  // Freemium Tier Limits & Live Gumroad Checkout Links
   freeBatchLimit: 25,
   proBatchLimit: 500,
   pricing: {
     monthlyUsd: 5,
     lifetimeUsd: 29,
-    // Paste Stripe Payment Link or LemonSqueezy hosted checkout URLs here when live:
     checkoutUrlMonthly: "",
-    checkoutUrlLifetime: "",
+    checkoutUrlLifetime: "https://yonggun6.gumroad.com/l/vaultfile-pro",
+    gumroadProductId: "cjqbrldkfcUFN-iiZJRaXA==",
+    verifyApiEndpoint: "/api/vaultfile/verify-license",
   },
 
   // Live Payable Studio Products (Immediate Real Revenue Conversion — Gumroad & MS Store)
@@ -143,20 +144,90 @@ export function isTossEnvironment() {
 
 const PRO_STORAGE_KEY = "vf_pro_license_v1";
 
-/** Checks local Pro license status (supports deterministic offline activation format VFPRO-XXXX-XXXX-XXXX) */
+/** Checks local Pro license status (supports Gumroad API-verified licenses & legacy checksum keys) */
 export function getProStatus() {
-  if (typeof localStorage === "undefined") return { active: false, plan: "free", key: "" };
+  if (typeof localStorage === "undefined") return { active: false, plan: "free", key: "", provider: "" };
   try {
     const raw = localStorage.getItem(PRO_STORAGE_KEY);
-    if (!raw) return { active: false, plan: "free", key: "" };
+    if (!raw) return { active: false, plan: "free", key: "", provider: "" };
     const parsed = JSON.parse(raw);
-    if (parsed && parsed.active && verifyLicenseChecksum(parsed.key)) {
-      return { active: true, plan: parsed.plan || "lifetime", key: parsed.key };
+    if (parsed && parsed.active) {
+      if (parsed.provider === "gumroad" && typeof parsed.key === "string" && parsed.key.length >= 8 && parsed.verifiedAt) {
+        return {
+          active: true,
+          plan: parsed.plan || "lifetime",
+          key: parsed.key,
+          provider: "gumroad",
+          uses: parsed.uses || 1,
+        };
+      }
+      if (verifyLicenseChecksum(parsed.key)) {
+        return { active: true, plan: parsed.plan || "lifetime", key: parsed.key, provider: "offline" };
+      }
     }
   } catch {
     /* ignore storage errors */
   }
-  return { active: false, plan: "free", key: "" };
+  return { active: false, plan: "free", key: "", provider: "" };
+}
+
+/** Validates standard Gumroad License Key / UUID syntax (e.g. XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX or RFC 4122 UUID) */
+export function isGumroadLicenseFormat(key) {
+  if (typeof key !== "string") return false;
+  const clean = key.trim();
+  return (
+    /^[A-Fa-f0-9]{8}-[A-Fa-f0-9]{8}-[A-Fa-f0-9]{8}-[A-Fa-f0-9]{8}$/.test(clean) ||
+    /^[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}$/.test(clean)
+  );
+}
+
+/**
+ * Verifies a Gumroad VaultFile Pro license key via same-origin server proxy (/api/vaultfile/verify-license)
+ * backed by POST https://api.gumroad.com/v2/licenses/verify (product_id=cjqbrldkfcUFN-iiZJRaXA==).
+ */
+export async function verifyAndActivateGumroadLicense(key) {
+  const clean = String(key || "").trim();
+  if (clean.length < 8) {
+    return { ok: false, error: "Please enter the License key from your Gumroad receipt." };
+  }
+
+  const endpoint = MONETIZE_CONFIG.pricing.verifyApiEndpoint || "/api/vaultfile/verify-license";
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ licenseKey: clean }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      return {
+        ok: false,
+        error: data.error || "License verification failed. Please check your Gumroad license key.",
+      };
+    }
+
+    const displayKey = data.keyMask || clean;
+    if (typeof localStorage !== "undefined") {
+      localStorage.setItem(
+        PRO_STORAGE_KEY,
+        JSON.stringify({
+          active: true,
+          provider: "gumroad",
+          plan: data.plan || "lifetime",
+          key: displayKey,
+          uses: data.uses || 1,
+          verifiedAt: data.verifiedAt || new Date().toISOString(),
+        })
+      );
+    }
+    trackEvent("pro_license_activated", { provider: "gumroad", plan: data.plan || "lifetime" });
+    return { ok: true, provider: "gumroad", key: displayKey, uses: data.uses || 1 };
+  } catch {
+    return {
+      ok: false,
+      error: "Network error while contacting license verification server. Please try again.",
+    };
+  }
 }
 
 /**

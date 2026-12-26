@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import { LOCALES, TOOLS } from "../../static-apps/files/js/catalog.js";
 import { COMPETITORS } from "../../static-apps/files/js/comparisons-data.js";
 import { EDITORIAL_GUIDES } from "../../static-apps/files/js/guides-data.js";
-import { verifyLicenseChecksum } from "../../static-apps/files/js/monetize-config.js";
+import { isGumroadLicenseFormat, MONETIZE_CONFIG, verifyLicenseChecksum } from "../../static-apps/files/js/monetize-config.js";
 import { parsePageRanges } from "../../static-apps/files/js/engines/pdf-studio.js";
 import {
   analyzeWordByteTokens,
@@ -43,6 +43,14 @@ assert.equal(verifyLicenseChecksum(`  ${validKey.toLowerCase()}  `), true, "Lowe
 assert.equal(verifyLicenseChecksum(""), false, "Empty/None key must fail");
 assert.equal(verifyLicenseChecksum(null), false, "Null key must fail");
 assert.equal(verifyLicenseChecksum(validKey.slice(0, -1) + (validKey.endsWith("0") ? "1" : "0")), false, "Tampered checksum must fail");
+
+// 1b. Gumroad Live Checkout & UUID License Key Format Boundary Tests
+assert.equal(MONETIZE_CONFIG.pricing.checkoutUrlLifetime, "https://yonggun6.gumroad.com/l/vaultfile-pro", "Gumroad lifetime checkout URL must be configured");
+assert.equal(MONETIZE_CONFIG.pricing.gumroadProductId, "cjqbrldkfcUFN-iiZJRaXA==", "Gumroad product ID must match");
+assert.equal(isGumroadLicenseFormat("A1B2C3D4-E5F60718-9A0B1C2D-3E4F5A6B"), true, "Gumroad 8-8-8-8 hex license key must pass format check");
+assert.equal(isGumroadLicenseFormat("550e8400-e29b-41d4-a716-446655440000"), true, "Standard RFC 4122 UUID license key must pass format check");
+assert.equal(isGumroadLicenseFormat("VFPRO-2026-GLBL-C3D0"), false, "Legacy VFPRO key is not a Gumroad UUID");
+assert.equal(isGumroadLicenseFormat(""), false, "Empty key fails Gumroad format check");
 
 // 2. 4-Class Boundary Test: PDF Page Range Parser
 assert.deepEqual(parsePageRanges("1-3, 5", 6), [0, 1, 2, 4], "Normal range mapping");

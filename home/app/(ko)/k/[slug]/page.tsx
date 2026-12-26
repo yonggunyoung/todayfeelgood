@@ -81,7 +81,11 @@ export default function KeywordHubPage({ params }: { params: { slug: string } })
         <div className={styles.crumbs}>
           <a href={isKo ? "/" : "/en"}>← {isKo ? "뚝딱 홈" : "ddukkit Home"}</a>
           <span>/</span>
-          <a href={isKo ? "/files/ko/" : "/files/"}>{isKo ? "파일금고 48종" : "VaultFile 48"}</a>
+          <a href={isKo ? "/files/ko/" : "/files/"}>{isKo ? "파일금고 52종" : "VaultFile 52"}</a>
+          <span>·</span>
+          <a href={isKo ? "/files/ko/word-byte-token-counter/" : "/files/word-byte-token-counter/"}>{isKo ? "글자수·토큰" : "Word/Token"}</a>
+          <span>·</span>
+          <a href={isKo ? "/files/ko/vs/" : "/files/vs/"}>{isKo ? "타사 비교" : "Compare (vs)"}</a>
           <span>·</span>
           <a href="/font">{isKo ? "폰트공방" : "Font Studio"}</a>
           <span>·</span>
@@ -204,7 +208,22 @@ export default function KeywordHubPage({ params }: { params: { slug: string } })
             </a>
           ))}
           <a href={isKo ? "/files/ko/" : "/files/"} className={styles.relatedChip}>
-            {isKo ? "🔒 파일금고 48종 (PDF·사진·PII)" : "🔒 VaultFile 48 Privacy Tools"}
+            {isKo ? "🔒 파일금고 52종 (10개국 · 733페이지)" : "🔒 VaultFile 52 Tools (10 Langs · 733 Pages)"}
+          </a>
+          <a href={isKo ? "/files/ko/word-byte-token-counter/" : "/files/word-byte-token-counter/"} className={styles.relatedChip}>
+            {isKo ? "🔢 글자수·바이트·LLM 토큰 계산기" : "🔢 Word, Byte & LLM Token Counter"}
+          </a>
+          <a href={isKo ? "/files/ko/text-code-diff-checker/" : "/files/text-code-diff-checker/"} className={styles.relatedChip}>
+            {isKo ? "🔀 텍스트·계약서 Diff 비교기" : "🔀 Visual Text & Code Diff"}
+          </a>
+          <a href={isKo ? "/files/ko/json-jwt-formatter/" : "/files/json-jwt-formatter/"} className={styles.relatedChip}>
+            {isKo ? "🧩 로컬 JWT·JSON·YAML 포맷터" : "🧩 Offline JSON/YAML & JWT Decoder"}
+          </a>
+          <a href={isKo ? "/files/ko/vs/" : "/files/vs/"} className={styles.relatedChip}>
+            {isKo ? "⚖️ iLovePDF·Smallpdf 비교 (vs)" : "⚖️ VaultFile vs iLovePDF / Smallpdf"}
+          </a>
+          <a href={isKo ? "/files/ko/guides/" : "/files/guides/"} className={styles.relatedChip}>
+            {isKo ? "📚 무업로드 실전 가이드 12편" : "📚 Zero-Upload Practical Guides"}
           </a>
           <a href={isKo ? "/" : "/en"} className={styles.relatedChip}>
             {isKo ? "🏠 뚝딱 전체 서비스 보기" : "🏠 All ddukkit Apps & Games"}

@@ -9,7 +9,7 @@ export const en: typeof ko = {
   seo: {
     title: "ddukkit — Turn your handwriting into a real font",
     description:
-      "Draw your own letters and turn them into a real TTF/WOFF font you actually own, plus 48 zero-upload file tools, fancy Instagram fonts, kaomoji & offline games.",
+      "Draw your own letters and turn them into a real TTF/WOFF font you actually own, plus 52 zero-upload file tools (733 pages), fancy Instagram fonts, kaomoji & offline games.",
     keywords: [
       "handwriting font generator",
       "make your own font",
@@ -21,15 +21,15 @@ export const en: typeof ko = {
   jsonLd: {
     name: "ddukkit",
     description:
-      "48 zero-upload browser file tools, handwriting font workshop, fancy text & kaomoji hub, offline indie games, and self-hosted remote desktop suite.",
+      "52 zero-upload browser file tools (10 languages · 733 pages), handwriting font workshop, fancy text & kaomoji hub, offline indie games, and self-hosted remote desktop suite.",
   },
   // Neutral hub home (root `/`) — landing that gathers the web apps.
   hub: {
     brand: "ddukkit",
     seo: {
-      title: "ddukkit — 48 Zero-Upload File Tools, Fancy Fonts, Kaomoji, Offline Games & Remote Hub",
+      title: "ddukkit — 52 Zero-Upload File Tools, Fancy Fonts, Kaomoji, Offline Games & Remote Hub",
       description:
-        "Zero-upload VaultFile 48 browser suite (PDF 100KB, AI PII scrubber, EXIF remover, QBO→CSV), 42 Instagram fancy fonts, 300+ kaomoji, free handwriting TTF maker, offline pixel games & 30fps self-hosted remote desktop.",
+        "Zero-upload VaultFile 52 browser suite (733 pages across 10 languages: PDF 100KB, Word/LLM token counter, Diff, offline JWT, AI PII scrubber, EXIF remover, QBO→CSV), 42 Instagram fancy fonts, 300+ kaomoji, free handwriting TTF maker, offline pixel games & 30fps self-hosted remote desktop.",
       keywords: [
         "zero upload pdf tools",
         "fancy text generator",
@@ -41,7 +41,7 @@ export const en: typeof ko = {
     },
     jsonLd: {
       name: "ddukkit × SummonPet Studio",
-      description: "Unified hub for 48 zero-upload browser tools, creative font/kaomoji utilities, offline pixel games & remote desktop software.",
+      description: "Unified hub for 52 zero-upload browser tools (733 pages), creative font/kaomoji utilities, offline pixel games & remote desktop software.",
     },
     nav: { apps: "Apps", partner: "Partner", partnerCta: "Partner with us" },
     theme: { toLight: "Switch to light", toDark: "Switch to dark" },
@@ -49,7 +49,7 @@ export const en: typeof ko = {
       kick: "Web App Studio",
       titleA: "Games, Remote & File Tools,",
       titleB: "all in one hub.",
-      lede: "Offline indie games, 30fps remote desktop + AI fleet hub, 48 zero-upload file tools, and instant creative web apps.",
+      lede: "Offline indie games, 30fps remote desktop + AI fleet hub, 52 zero-upload file tools (10 languages · 733 pages), and instant creative web apps.",
       searchPlaceholder: "Search — PDF 100KB, Startrawl Cats, SummonPet, FleetAI Remote, PII …",
     },
     search: {
@@ -57,7 +57,13 @@ export const en: typeof ko = {
       web: "Web",
       webGo: "Search on Google…",
       tools: [
-        { name: "VaultFile — 48 Zero-Upload File Tools", href: "/files/", keywords: ["file", "pdf", "convert", "compress", "vaultfile"] },
+        { name: "VaultFile — 52 Zero-Upload File Tools", href: "/files/", keywords: ["file", "pdf", "convert", "compress", "vaultfile"] },
+        { name: "Word, Character, UTF-8 Byte & LLM Token Counter", href: "/files/word-byte-token-counter/", keywords: ["word counter", "character", "byte", "llm", "token", "chatgpt"] },
+        { name: "Offline Text, Code & Contract Diff Checker", href: "/files/text-code-diff-checker/", keywords: ["diff", "compare text", "code diff", "contract"] },
+        { name: "Offline JSON / YAML Formatter & JWT Decoder", href: "/files/json-jwt-formatter/", keywords: ["json", "yaml", "jwt", "decoder", "formatter"] },
+        { name: "Cryptographic Password, .env Secret & UUID v7 Generator", href: "/files/secret-password-key-generator/", keywords: ["password", "secret key", "uuid", "webcrypto"] },
+        { name: "VaultFile vs Cloud Converters (iLovePDF · Smallpdf · Adobe)", href: "/files/vs/", keywords: ["compare", "ilovepdf", "smallpdf", "alternative", "vs"] },
+        { name: "12 Practical Zero-Upload Guides (10 Languages)", href: "/files/guides/", keywords: ["guides", "tutorial", "privacy", "100kb"] },
         { name: "AI & ChatGPT Prompt Privacy Scrubber (PII)", href: "/files/pii-text-redactor/", keywords: ["pii", "chatgpt", "redact", "ssn", "api key", "privacy"] },
         { name: "Visual PDF Contract Comparator (Diff)", href: "/files/pdf-compare-diff/", keywords: ["compare pdf", "pdf diff", "contract", "redline"] },
         { name: "Bank Statement OFX / QBO to QuickBooks CSV", href: "/files/bank-statement-csv-cleaner/", keywords: ["ofx", "qbo", "qfx", "quickbooks", "xero", "bank"] },
@@ -76,7 +82,7 @@ export const en: typeof ko = {
         { name: "Emoticon Workshop", href: "/textmoji", keywords: ["emoji", "emoticon", "kaomoji", "text", "이모티콘"] },
       ],
     },
-    rank: { head: "Trending", comingSoon: "Soon", vaultName: "VaultFile · 48 Private Tools", geulName: "Geulkkumi" },
+    rank: { head: "Trending", comingSoon: "Soon", vaultName: "VaultFile · 52 Private Tools", geulName: "Geulkkumi" },
     apps: {
       sectionTitle: "Browse web apps",
       sectionSub: "Drag or use the arrows",
@@ -236,7 +242,7 @@ export const en: typeof ko = {
       title: "Privacy Policy",
       updated: "December 25, 2026",
       intro:
-        "ddukkit (ddukkit.com, operated by SummonPet Studio, the “Service”) respects your privacy and complies with applicable laws. The Service has no sign-up or login, and everything you process or create — VaultFile 48 file tools, fonts, stickers, signatures, dot art, and text emoticons — runs locally in your browser and is not stored on our servers. This policy explains what information the Service handles and how.",
+        "ddukkit (ddukkit.com, operated by SummonPet Studio, the “Service”) respects your privacy and complies with applicable laws. The Service has no sign-up or login, and everything you process or create — VaultFile 52 file tools, fonts, stickers, signatures, dot art, and text emoticons — runs locally in your browser and is not stored on our servers. This policy explains what information the Service handles and how.",
       sections: [
         {
           heading: "1. What we collect and how",
@@ -314,7 +320,7 @@ export const en: typeof ko = {
         {
           heading: "1. Purpose",
           body: [
-            "These Terms set out the conditions for our zero-upload web tools (VaultFile 48), handwriting font & kaomoji/fancy text workshops, browser mini-games, and official store-linked studio software (Microsoft Store, Chrome Web Store, Gumroad).",
+            "These Terms set out the conditions for our zero-upload web tools (VaultFile 52), handwriting font & kaomoji/fancy text workshops, browser mini-games, and official store-linked studio software (Microsoft Store, Chrome Web Store, Gumroad).",
           ],
         },
         {

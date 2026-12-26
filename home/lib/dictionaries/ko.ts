@@ -9,15 +9,15 @@ export const ko = {
   jsonLd: {
     name: "뚝딱 (ddukkit)",
     description:
-      "48종 무업로드 파일금고, 내 손글씨 폰트·이모티콘·특수문자 공방, 오프라인 게임과 원격 유틸리티 통합 허브.",
+      "52종 무업로드 파일금고(10개 국어·733페이지), 내 손글씨 폰트·이모티콘·특수문자 공방, 오프라인 게임과 원격 유틸리티 통합 허브.",
   },
   // 중립 허브 홈(메인 `/`) 카피 — 웹앱·게임·유틸리티를 모아 보여주는 최상단 랜딩.
   hub: {
     brand: "뚝딱",
     seo: {
-      title: "뚝딱 (ddukkit) — 무업로드 파일 48종 · 인스타 폰트 · 카오모지 · 게임 · 원격 유틸",
+      title: "뚝딱 (ddukkit) — 무업로드 파일 52종 · 인스타 폰트 · 카오모지 · 게임 · 원격 유틸",
       description:
-        "서버 업로드 0% 파일금고 48종(PDF 100KB·EXIF·AI 개인정보 마스킹), 42종 인스타 폰트·300+ 카오모지·공백 특수문자·손글씨 TTF 폰트 제작, 그리고 SummonPet Studio 오프라인 유료 게임과 30fps 원격 AI 허브까지 한 곳에서.",
+        "서버 업로드 0% 파일금고 52종(10개 국어·733페이지: PDF 100KB·글자수/토큰·Diff·JWT·EXIF·AI 개인정보 마스킹), 42종 인스타 폰트·300+ 카오모지·공백 특수문자·손글씨 TTF 폰트 제작, 그리고 SummonPet Studio 오프라인 유료 게임과 30fps 원격 AI 허브까지 한 곳에서.",
       keywords: [
         "웹앱 모음",
         "무료 웹 도구",
@@ -32,7 +32,7 @@ export const ko = {
     },
     jsonLd: {
       name: "뚝딱 (ddukkit × SummonPet Studio)",
-      description: "48종 무업로드 파일 스튜디오, 폰트·이모티콘·특수문자 허브, 오프라인 게임과 원격 유틸리티 통합 플랫폼.",
+      description: "52종 무업로드 파일 스튜디오(733페이지), 폰트·이모티콘·특수문자 허브, 오프라인 게임과 원격 유틸리티 통합 플랫폼.",
     },
     nav: { apps: "웹앱", partner: "제휴", partnerCta: "제휴 문의" },
     theme: { toLight: "라이트 모드로 전환", toDark: "다크 모드로 전환" },
@@ -40,7 +40,7 @@ export const ko = {
       kick: "Web App Studio",
       titleA: "게임·원격·파일·웹앱,",
       titleB: "뚝딱 한 곳에서.",
-      lede: "직접 만든 오프라인 유료 게임, 30fps 원격+AI 허브, 48종 무업로드 파일 스튜디오와 생활 웹앱을 한 곳에 모았습니다.",
+      lede: "직접 만든 오프라인 유료 게임, 30fps 원격+AI 허브, 52종 무업로드 파일 스튜디오(10개 국어·733페이지)와 생활 웹앱을 한 곳에 모았습니다.",
       searchPlaceholder: "검색 — PDF 100KB, 별그물 고양이단, 서몬펫, FleetAI 원격, 폰트 …",
     },
     search: {
@@ -48,7 +48,13 @@ export const ko = {
       web: "웹 검색",
       webGo: "구글에서 검색…",
       tools: [
-        { name: "파일금고 — 48종 무업로드 파일 스튜디오", href: "/files/ko/", keywords: ["파일", "변환", "압축", "pdf", "heic", "vaultfile"] },
+        { name: "파일금고 — 52종 무업로드 파일 스튜디오", href: "/files/ko/", keywords: ["파일", "변환", "압축", "pdf", "heic", "vaultfile"] },
+        { name: "글자수 세기 · 바이트(자소서) · ChatGPT/Claude 토큰 계산기", href: "/files/ko/word-byte-token-counter/", keywords: ["글자수", "바이트", "자소서", "토큰", "word counter"] },
+        { name: "텍스트 · 코드 · 계약서 문구 차이 비교기 (Diff)", href: "/files/ko/text-code-diff-checker/", keywords: ["diff", "텍스트 비교", "코드 비교", "계약서 비교"] },
+        { name: "오프라인 JSON · YAML 포맷터 & JWT 토큰 디코더", href: "/files/ko/json-jwt-formatter/", keywords: ["json", "yaml", "jwt", "디코더", "포맷터"] },
+        { name: "암호학 비밀번호 · 256-bit 시크릿 키 · UUID v7 생성기", href: "/files/ko/secret-password-key-generator/", keywords: ["비밀번호", "시크릿키", "uuid", "패스워드"] },
+        { name: "타사 클라우드 비교 (vs iLovePDF · Smallpdf · Adobe)", href: "/files/ko/vs/", keywords: ["비교", "ilovepdf", "smallpdf", "대체", "vs"] },
+        { name: "무업로드 실전 보안·압축 가이드 12편", href: "/files/ko/guides/", keywords: ["가이드", "사용법", "보안", "압축"] },
         { name: "AI · ChatGPT 개인정보·API키 마스킹 보안기", href: "/files/ko/pii-text-redactor/", keywords: ["chatgpt", "개인정보", "마스킹", "pii", "api키", "ssn"] },
         { name: "계약서 PDF 수정본 2개 시각적 Diff 비교기", href: "/files/ko/pdf-compare-diff/", keywords: ["pdf 비교", "계약서 diff", "compare pdf"] },
         { name: "이미지 배경 투명 제거(누끼) · 흰배경 교체", href: "/files/ko/bg-remover-chroma/", keywords: ["배경제거", "누끼", "투명 png", "흰배경"] },
@@ -64,7 +70,7 @@ export const ko = {
         { name: "이모티콘공방", href: "/textmoji", keywords: ["이모티콘", "이모지", "카오모지", "텍스트", "emoji"] },
       ],
     },
-    rank: { head: "지금 인기", comingSoon: "준비중", vaultName: "파일금고 · 무업로드 48종", geulName: "글꾸미" },
+    rank: { head: "지금 인기", comingSoon: "준비중", vaultName: "파일금고 · 무업로드 52종", geulName: "글꾸미" },
     apps: {
       sectionTitle: "웹앱 둘러보기",
       sectionSub: "끌거나 화살표로 넘겨보세요",
@@ -224,7 +230,7 @@ export const ko = {
       title: "개인정보처리방침",
       updated: "2026년 12월 25일",
       intro:
-        "뚝딱(ddukkit.com, 운영: SummonPet Studio, 이하 ‘서비스’)은 이용자의 개인정보를 소중히 여기며 관련 법령을 준수합니다. 본 서비스는 회원가입이나 로그인을 요구하지 않으며, 파일금고(VaultFile 48종)·폰트·스티커·서명·텍스트 이모티콘·글꾸미 도트아트 등 핵심 결과물은 이용자의 브라우저 메모리에서 처리되고 서버에 저장되지 않습니다. 본 방침은 서비스가 어떤 정보를 어떻게 다루는지 투명하게 설명합니다.",
+        "뚝딱(ddukkit.com, 운영: SummonPet Studio, 이하 ‘서비스’)은 이용자의 개인정보를 소중히 여기며 관련 법령을 준수합니다. 본 서비스는 회원가입이나 로그인을 요구하지 않으며, 파일금고(VaultFile 52종)·폰트·스티커·서명·텍스트 이모티콘·글꾸미 도트아트 등 핵심 결과물은 이용자의 브라우저 메모리에서 처리되고 서버에 저장되지 않습니다. 본 방침은 서비스가 어떤 정보를 어떻게 다루는지 투명하게 설명합니다.",
       sections: [
         {
           heading: "1. 수집하는 항목과 방법",

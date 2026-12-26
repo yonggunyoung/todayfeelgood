@@ -9,7 +9,7 @@ export const VS_INDEX_LOCALE = {
   en: {
     badge: "SIDE-BY-SIDE ZERO-UPLOAD COMPARISONS",
     title: "VaultFile vs Cloud File Converters (iLovePDF, Smallpdf, Adobe, EZPZ, TinyPNG)",
-    desc: "Compare VaultFile's 48 zero-upload local browser tools against cloud-upload PDF & image platforms — privacy, daily limits, watermarks, offline speed & AI MCP support.",
+    desc: "Compare VaultFile's 52 zero-upload local browser tools against cloud-upload PDF & image platforms — privacy, daily limits, watermarks, offline speed & AI MCP support.",
     h1: "Why Switch from Cloud Upload Tools to Zero-Upload VaultFile?",
     sub: "Factual, DevTools-verifiable comparisons against the 6 most searched cloud PDF & file utilities. Zero server uploads, zero daily task paywalls, zero forced watermarks.",
     winnerLabel: "VaultFile (ddukkit)",
@@ -22,7 +22,7 @@ export const VS_INDEX_LOCALE = {
   ko: {
     badge: "서버 업로드 0바이트 vs 클라우드 도구 정밀 비교",
     title: "VaultFile(뚝딱 파일금고) vs iLovePDF · Smallpdf · Adobe · EZPZ · TinyPNG 비교",
-    desc: "서버 전송 0바이트 로컬 브라우저 파일금고 48종과 기존 클라우드 업로드 변환 사이트의 보안, 일일 횟수 제한, 워터마크, 오프라인 속도, MCP 지원 여부를 객관 비교합니다.",
+    desc: "서버 전송 0바이트 로컬 브라우저 파일금고 52종과 기존 클라우드 업로드 변환 사이트의 보안, 일일 횟수 제한, 워터마크, 오프라인 속도, MCP 지원 여부를 객관 비교합니다.",
     h1: "왜 클라우드 PDF 사이트 대신 무업로드 파일금고(VaultFile)를 쓸까요?",
     sub: "여권·계약서·통장 CSV를 남의 서버로 올리지 마세요. 인기 클라우드 변환기 6종과 보안·제한·속도를 DevTools 기준으로 비교했습니다.",
     winnerLabel: "VaultFile (뚝딱 파일금고)",
@@ -35,7 +35,7 @@ export const VS_INDEX_LOCALE = {
   ja: {
     badge: "ゼロアップロード vs クラウド変換ツール徹底比較",
     title: "VaultFile vs iLovePDF・Smallpdf・Adobe・EZPZ・TinyPNG 徹底比較",
-    desc: "サーバー送信0バイトのローカルブラウザ処理（48ツール）と、クラウド型PDF・画像変換サイトの安全性・回数制限・透かし・オフライン動作を比較します。",
+    desc: "サーバー送信0バイトのローカルブラウザ処理（52ツール）と、クラウド型PDF・画像変換サイトの安全性・回数制限・透かし・オフライン動作を比較します。",
     h1: "クラウド型PDF変換サイトからゼロアップロードのVaultFileへ乗り換える理由",
     sub: "契約書・マイナンバー・請求書を外部サーバーへ送信せずに処理。主要6サービスと制限・プライバシー・速度を客観比較。",
     winnerLabel: "VaultFile (ddukkit)",
@@ -48,7 +48,7 @@ export const VS_INDEX_LOCALE = {
   "zh-tw": {
     badge: "0 位元組免上傳 vs 雲端轉檔網站完整比較",
     title: "VaultFile vs iLovePDF・Smallpdf・Adobe・EZPZ・TinyPNG 免費替代比較",
-    desc: "完整比較 48 款 100% 瀏覽器本機執行的 VaultFile 與雲端 PDF/圖片壓縮網站：隱私安全、每日次數限制、浮水印、離線速度與 MCP 支援。",
+    desc: "完整比較 52 款 100% 瀏覽器本機執行的 VaultFile 與雲端 PDF/圖片壓縮網站：隱私安全、每日次數限制、浮水印、離線速度與 MCP 支援。",
     h1: "為什麼要從雲端 PDF 網站改用免上傳的 VaultFile？",
     sub: "護照、合約、銀行帳單無須上傳至任何外部伺服器。與 6 大熱門線上轉檔平台逐項比較隱私、免費額度與速度。",
     winnerLabel: "VaultFile (ddukkit)",
@@ -61,7 +61,7 @@ export const VS_INDEX_LOCALE = {
   de: {
     badge: "DSGVO ZERO-UPLOAD VS CLOUD-KONVERTER VERGLEICH",
     title: "VaultFile vs iLovePDF, Smallpdf, Adobe, EZPZ, TinyPNG — DSGVO-Alternative",
-    desc: "Objektiver Vergleich von VaultFile (48 lokale Browser-Tools, 0 Bytes Upload) gegen Cloud-PDF- & Bildkonverter: DSGVO, Tageslimits, Wasserzeichen & Offline-Modus.",
+    desc: "Objektiver Vergleich von VaultFile (52 lokale Browser-Tools, 0 Bytes Upload) gegen Cloud-PDF- & Bildkonverter: DSGVO, Tageslimits, Wasserzeichen & Offline-Modus.",
     h1: "Warum von Cloud-PDF-Tools auf 100% lokales VaultFile wechseln?",
     sub: "Verträge, Ausweise und Kontoauszüge bleiben auf Ihrem Gerät. Direkter Funktions- und DSGVO-Vergleich gegen die 6 größten Cloud-Anbieter.",
     winnerLabel: "VaultFile (ddukkit)",
@@ -74,7 +74,7 @@ export const VS_INDEX_LOCALE = {
   fr: {
     badge: "COMPARATIF RGPD ZÉRO ENVOI VS OUTILS CLOUD",
     title: "VaultFile vs iLovePDF, Smallpdf, Adobe, EZPZ, TinyPNG — Alternative RGPD",
-    desc: "Comparez les 48 outils locaux VaultFile (0 octet envoyé) face aux convertisseurs PDF et images dans le cloud : RGPD, limites quotidiennes, filigranes et mode hors ligne.",
+    desc: "Comparez les 52 outils locaux VaultFile (0 octet envoyé) face aux convertisseurs PDF et images dans le cloud : RGPD, limites quotidiennes, filigranes et mode hors ligne.",
     h1: "Pourquoi remplacer les outils PDF cloud par VaultFile 100 % local ?",
     sub: "Contrats, pièces d'identité et relevés bancaires ne quittent jamais votre navigateur. Comparatif vérifiable face aux 6 géants du cloud.",
     winnerLabel: "VaultFile (ddukkit)",
@@ -87,7 +87,7 @@ export const VS_INDEX_LOCALE = {
   it: {
     badge: "CONFRONTO ZERO-UPLOAD GDPR VS CONVERTITORI CLOUD",
     title: "VaultFile vs iLovePDF, Smallpdf, Adobe, EZPZ, TinyPNG — Alternativa Gratuita",
-    desc: "Confronta i 48 strumenti locali VaultFile (0 byte caricati) con le piattaforme cloud PDF e immagini: privacy GDPR, limiti giornalieri, filigrane e velocità offline.",
+    desc: "Confronta i 52 strumenti locali VaultFile (0 byte caricati) con le piattaforme cloud PDF e immagini: privacy GDPR, limiti giornalieri, filigrane e velocità offline.",
     h1: "Perché passare dai convertitori PDF cloud a VaultFile 100% locale?",
     sub: "Documenti, fatture e foto restano sul tuo dispositivo. Confronto trasparente con i 6 servizi cloud più cercati.",
     winnerLabel: "VaultFile (ddukkit)",
@@ -100,7 +100,7 @@ export const VS_INDEX_LOCALE = {
   pl: {
     badge: "PORÓWNANIE RODO BEZ WYSYŁANIA VS CHMURA",
     title: "VaultFile vs iLovePDF, Smallpdf, Adobe, EZPZ, TinyPNG — Darmowa Alternatywa",
-    desc: "Porównaj 48 lokalnych narzędzi VaultFile (0 bajtów wysyłki, RODO) z konwerterami PDF i obrazów w chmurze: prywatność, limity dzienne, znaki wodne i szybkość offline.",
+    desc: "Porównaj 52 lokalne narzędzia VaultFile (0 bajtów wysyłki, RODO) z konwerterami PDF i obrazów w chmurze: prywatność, limity dzienne, znaki wodne i szybkość offline.",
     h1: "Dlaczego warto zastąpić konwertery PDF w chmurze lokalnym VaultFile?",
     sub: "Umowy, paszporty i wyciągi bankowe nigdy nie opuszczają przeglądarki. Rzeczowe porównanie z 6 najpopularniejszymi serwisami.",
     winnerLabel: "VaultFile (ddukkit)",
@@ -113,7 +113,7 @@ export const VS_INDEX_LOCALE = {
   es: {
     badge: "COMPARATIVA CERO SUBIDAS VS HERRAMIENTAS EN LA NUBE",
     title: "VaultFile vs iLovePDF, Smallpdf, Adobe, EZPZ, TinyPNG — Alternativa Gratis",
-    desc: "Compara las 48 herramientas locales de VaultFile (0 bytes subidos) frente a plataformas PDF e imagen en la nube: privacidad, límites diarios, marcas de agua y modo offline.",
+    desc: "Compara las 52 herramientas locales de VaultFile (0 bytes subidos) frente a plataformas PDF e imagen en la nube: privacidad, límites diarios, marcas de agua y modo offline.",
     h1: "¿Por qué cambiar de herramientas PDF en la nube a VaultFile sin subidas?",
     sub: "Tus contratos, facturas y fotos nunca salen de tu dispositivo. Comparativa verificable frente a los 6 servicios más populares.",
     winnerLabel: "VaultFile (ddukkit)",
@@ -126,7 +126,7 @@ export const VS_INDEX_LOCALE = {
   pt: {
     badge: "COMPARAÇÃO ZERO UPLOAD VS CONVERSORES EM NUVEM",
     title: "VaultFile vs iLovePDF, Smallpdf, Adobe, EZPZ, TinyPNG — Alternativa Grátis",
-    desc: "Compare as 48 ferramentas locais do VaultFile (0 bytes enviados) com plataformas PDF e imagem na nuvem: privacidade, limites diários, marcas d'água e modo offline.",
+    desc: "Compare as 52 ferramentas locais do VaultFile (0 bytes enviados) com plataformas PDF e imagem na nuvem: privacidade, limites diários, marcas d'água e modo offline.",
     h1: "Por que trocar ferramentas PDF na nuvem pelo VaultFile 100% local?",
     sub: "Contratos, documentos e fotos nunca saem do seu dispositivo. Comparação objetiva contra os 6 serviços mais buscados.",
     winnerLabel: "VaultFile (ddukkit)",
@@ -175,8 +175,8 @@ export const COMPETITORS = [
       {
         labelEn: "Extra Local Power Tools",
         labelKo: "추가 올인원 프라이버시 도구",
-        vfEn: "48 tools: Visual 2-PDF Diff, AI PII Scrubber, Bank QBO/OFX, EXIF GPS, GIF89a, MCP",
-        vfKo: "48종: 계약서 2종 시각 비교, AI 개인정보 마스킹, 은행 OFX→CSV, EXIF GPS 삭제, MCP",
+        vfEn: "52 tools: Visual 2-PDF Diff, AI PII Scrubber, Word/Token, Text Diff, Offline JWT, Bank QBO, EXIF GPS, MCP",
+        vfKo: "52종: 계약서 2종 시각 비교, AI 개인정보 마스킹, 글자수·LLM 토큰, 텍스트 Diff, 로컬 JWT, 은행 OFX→CSV, EXIF 삭제, MCP",
         compEn: "PDF-only focus (separate site needed for images/privacy/AI)",
         compKo: "PDF 중심 (이미지·EXIF·AI 개인정보 마스킹 별도 사이트 필요)",
       },
@@ -190,7 +190,7 @@ export const COMPETITORS = [
       },
     ],
     verdictEn:
-      "Choose VaultFile whenever you handle passports, contracts, tax PDFs, or strict 100KB portal limits — you get instant local speed, zero cloud exposure, and 48 unified tools without a monthly subscription.",
+      "Choose VaultFile whenever you handle passports, contracts, tax PDFs, or strict 100KB portal limits — you get instant local speed, zero cloud exposure, and 52 unified tools without a monthly subscription.",
     verdictKo:
       "여권·계약서·입사지원서(100KB 제한)처럼 민감하거나 용량 규격이 까다로운 문서는 외부 서버에 올리지 않는 VaultFile이 보안·속도·무료 한도 모든 면에서 압도적으로 유리합니다.",
   },
@@ -277,8 +277,8 @@ export const COMPETITORS = [
       {
         labelEn: "Multi-Format Ecosystem",
         labelKo: "PDF 외 실무 도구 통합",
-        vfEn: "48 tools including Free Invoice PDF, Passport Photo, AI PII Scrubber, HEIC, GIF",
-        vfKo: "PDF 외 무료 인보이스 발행, 여권사진, AI 개인정보 마스킹, HEIC, GIF 등 48종 통합",
+        vfEn: "52 tools including Free Invoice PDF, Passport Photo, Word/LLM Counter, Diff, JWT, AI PII Scrubber, HEIC, GIF",
+        vfKo: "PDF 외 무료 인보이스 발행, 여권사진, 글자수·토큰, Diff, JWT, AI 개인정보 마스킹, HEIC, GIF 등 52종 통합",
         compEn: "Focused on Adobe ecosystem & paid Creative Cloud upsells",
         compKo: "Adobe 유료 플랜 업셀링 중심",
       },
@@ -300,8 +300,8 @@ export const COMPETITORS = [
       {
         labelEn: "Total Verified Zero-Upload Tools",
         labelKo: "검증된 무업로드 도구 수",
-        vfEn: "48 dedicated tools across 6 verticals (100% catalog parity)",
-        vfKo: "6개 분야 48종 검증 도구 (카탈로그·스키마 100% 일치)",
+        vfEn: "52 dedicated tools across 6 verticals (100% catalog parity)",
+        vfKo: "6개 분야 52종 검증 도구 (카탈로그·스키마 100% 일치)",
         compEn: "Smaller general file utility catalog",
         compKo: "기본 PDF·이미지·압축 중심의 소규모 구성",
       },
@@ -332,16 +332,16 @@ export const COMPETITORS = [
       {
         labelEn: "Native Global Language Coverage",
         labelKo: "네이티브 글로벌 다국어 지원",
-        vfEn: "10 Languages (EN, KO, JA, ZH-TW, DE, FR, IT, PL, ES, PT) + 589 SSG SEO pages",
+        vfEn: "10 Languages (EN, KO, JA, ZH-TW, DE, FR, IT, PL, ES, PT) + 733 SSG SEO pages",
         vfKo: "10개 국어(한·영·일·대만번체·독·불·이·폴·스·포) 원어민 페이지 완비",
         compEn: "Limited language coverage",
         compKo: "제한된 언어 지원",
       },
     ],
     verdictEn:
-      "Love the zero-upload philosophy of EZPZ File? VaultFile takes local browser privacy to the next level with 48 specialized tools, 1-click multi-step pipelines, AI prompt PII scrubbing, visual PDF diffing, and an open-source MCP server.",
+      "Love the zero-upload philosophy of EZPZ File? VaultFile takes local browser privacy to the next level with 52 specialized tools, 1-click multi-step pipelines, AI prompt PII scrubbing, visual PDF diffing, offline JWT/Diff/Token tools, and an open-source MCP server.",
     verdictKo:
-      "EZPZ File의 무업로드 철학이 마음에 드셨다면, VaultFile은 48종 확장 도구·원클릭 다단계 파이프라인·AI 개인정보 마스킹·계약서 시각 비교·오픈소스 MCP 서버까지 한 단계 진화시킨 글로벌 업그레이드 버전입니다.",
+      "EZPZ File의 무업로드 철학이 마음에 드셨다면, VaultFile은 52종 확장 도구·원클릭 다단계 파이프라인·AI 개인정보 마스킹·계약서 시각 비교·글자수/토큰/Diff/JWT·오픈소스 MCP 서버까지 한 단계 진화시킨 글로벌 업그레이드 버전입니다.",
   },
   {
     slug: "tinypng",
@@ -470,13 +470,13 @@ export function localizeComparison(comp, localeCode) {
     en: `Compare VaultFile against ${comp.name}: 0 bytes uploaded, unlimited daily free conversions, no watermarks, exact-KB PDF/image compression, and offline browser verification.`,
     ko: `VaultFile(뚝딱 파일금고)과 ${comp.name}의 파일 업로드 보안, 일일 무료 한도, 정밀 KB 압축, 워터마크 유무를 비교하고 지금 바로 무업로드 도구를 실행하세요.`,
     ja: `VaultFileと${comp.name}を比較。サーバー送信0バイト・登録不要・回数制限なし・透かしなしでPDFや画像を端末内ローカル処理できます。`,
-    "zh-tw": `比較 VaultFile 與 ${comp.name}：0 位元組雲端上傳、免註冊、無每日次數限制、無浮水印，支援 48 款本機 PDF 與圖片工具。`,
-    de: `VaultFile vs ${comp.name} im DSGVO-Vergleich: 0 Bytes Server-Upload, keine Tageslimits, keine Wasserzeichen und 48 sofort nutzbare Browser-Tools.`,
+    "zh-tw": `比較 VaultFile 與 ${comp.name}：0 位元組雲端上傳、免註冊、無每日次數限制、無浮水印，支援 52 款本機 PDF 與圖片工具。`,
+    de: `VaultFile vs ${comp.name} im DSGVO-Vergleich: 0 Bytes Server-Upload, keine Tageslimits, keine Wasserzeichen und 52 sofort nutzbare Browser-Tools.`,
     fr: `Comparatif VaultFile vs ${comp.name} : 0 octet envoyé sur un serveur, conversions quotidiennes illimitées, sans filigrane et conforme RGPD.`,
-    it: `Confronto tra VaultFile e ${comp.name}: 0 byte caricati, conversioni illimitate gratis, senza filigrane e 48 strumenti locali conformi GDPR.`,
-    pl: `Porównanie VaultFile i ${comp.name}: 0 bajtów wysyłki na serwer, brak limitów dziennych, brak znaków wodnych i 48 narzędzi zgodnych z RODO.`,
-    es: `Compara VaultFile frente a ${comp.name}: 0 bytes subidos a servidores, conversiones ilimitadas gratis, sin marcas de agua y 48 herramientas locales.`,
-    pt: `Compare VaultFile e ${comp.name}: 0 bytes enviados para servidores, conversões ilimitadas grátis, sem marca d'água e 48 ferramentas locais.`,
+    it: `Confronto tra VaultFile e ${comp.name}: 0 byte caricati, conversioni illimitate gratis, senza filigrane e 52 strumenti locali conformi GDPR.`,
+    pl: `Porównanie VaultFile i ${comp.name}: 0 bajtów wysyłki na serwer, brak limitów dziennych, brak znaków wodnych i 52 narzędzia zgodne z RODO.`,
+    es: `Compara VaultFile frente a ${comp.name}: 0 bytes subidos a servidores, conversiones ilimitadas gratis, sin marcas de agua y 52 herramientas locales.`,
+    pt: `Compare VaultFile e ${comp.name}: 0 bytes enviados para servidores, conversões ilimitadas grátis, sem marca d'água e 52 ferramentas locais.`,
   };
 
   const faqs = isKo
@@ -487,7 +487,7 @@ export function localizeComparison(comp, localeCode) {
         },
         {
           q: `${comp.name}의 무료 횟수·용량 제한이나 워터마크가 VaultFile에도 있나요?`,
-          a: `없습니다. VaultFile의 48종 도구는 하루 실행 횟수 제한과 강제 워터마크가 없으며, 회원가입 없이 한 번에 최대 25개 배치까지 평생 무료로 사용할 수 있습니다.`,
+          a: `없습니다. VaultFile의 52종 도구는 하루 실행 횟수 제한과 강제 워터마크가 없으며, 회원가입 없이 한 번에 최대 25개 배치까지 평생 무료로 사용할 수 있습니다.`,
         },
         {
           q: `기업 보안 문서·여권·계약서 처리에 VaultFile을 써도 안전한가요?`,
@@ -497,11 +497,11 @@ export function localizeComparison(comp, localeCode) {
     : [
         {
           q: `Does VaultFile really process files without uploading like ${comp.name}?`,
-          a: `Yes — 0 file bytes ever leave your browser. You can verify it yourself by opening Chrome DevTools (F12 → Network → Offline) and running any of our 48 tools with your internet disconnected.`,
+          a: `Yes — 0 file bytes ever leave your browser. You can verify it yourself by opening Chrome DevTools (F12 → Network → Offline) and running any of our 52 tools with your internet disconnected.`,
         },
         {
           q: `Is VaultFile free to replace ${comp.name} without daily task caps or watermarks?`,
-          a: `Yes. All 48 tools have unlimited daily runs, zero watermarks, and zero account walls (up to 25 files per batch free; optional $29 one-time Lifetime Pro Pass unlocks 500-file bulk pipelines).`,
+          a: `Yes. All 52 tools have unlimited daily runs, zero watermarks, and zero account walls (up to 25 files per batch free; optional $29 one-time Lifetime Pro Pass unlocks 500-file bulk pipelines).`,
         },
         {
           q: `Is VaultFile safer for confidential contracts, passports, and GDPR/HIPAA workflows?`,

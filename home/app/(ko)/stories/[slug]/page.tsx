@@ -102,7 +102,12 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
         )}
 
         <div style={{ marginTop: 32, padding: "16px 18px", borderRadius: 14, border: "1px solid rgba(128,128,128,.22)", display: "flex", flexWrap: "wrap", gap: 12 }}>
-          <a href="/files/ko/" style={{ fontWeight: 700 }}>🔒 파일금고 48종 →</a>
+          <a href="/files/ko/" style={{ fontWeight: 700 }}>🔒 파일금고 52종 →</a>
+          <a href="/files/ko/word-byte-token-counter/" style={{ fontWeight: 700 }}>🔢 글자수·LLM 토큰 →</a>
+          <a href="/files/ko/text-code-diff-checker/" style={{ fontWeight: 700 }}>🔀 텍스트·코드 Diff →</a>
+          <a href="/files/ko/json-jwt-formatter/" style={{ fontWeight: 700 }}>🧩 로컬 JWT·JSON →</a>
+          <a href="/files/ko/vs/" style={{ fontWeight: 700 }}>⚖️ 타사 비교 (vs) →</a>
+          <a href="/files/ko/guides/" style={{ fontWeight: 700 }}>📚 실전 가이드 →</a>
           <a href="/k/insta-font" style={{ fontWeight: 700 }}>✨ 인스타 폰트 42종 →</a>
           <a href="/k/kaomoji" style={{ fontWeight: 700 }}>ʕ•ᴥ•ʔ 카오모지 300+ →</a>
           <a href="/k/blank-text" style={{ fontWeight: 700 }}>⬜ 공백 특수문자 →</a>

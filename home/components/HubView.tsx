@@ -97,11 +97,11 @@ export function HubView({ locale }: { locale: Locale }) {
     ? [
         {
           q: "뚝딱(ddukkit.com)의 파일 변환·폰트·특수문자 도구는 정말 무료인가요?",
-          a: "네. 파일금고(VaultFile) 48종 도구, 손글씨 폰트공방, 이모티콘·카오모지·인스타 폰트 변환기, 글꾸미, 냉비서, 광클대전의 핵심 기능은 가입·워터마크 없이 무료로 이용할 수 있습니다. 별그물 고양이단·FleetAI Pro 등 별도 패키징된 PC 게임·프로 소프트웨어는 투명하게 가격을 표기해 제공합니다.",
+          a: "네. 파일금고(VaultFile) 52종 도구(10개국 733페이지), 손글씨 폰트공방, 이모티콘·카오모지·인스타 폰트 변환기, 글꾸미, 냉비서, 광클대전의 핵심 기능은 가입·워터마크 없이 무료로 이용할 수 있습니다. 별그물 고양이단·FleetAI Pro·VaultFile Pro 등 별도 패키징된 PC 게임·프로 패스는 투명하게 가격을 표기해 제공합니다.",
         },
         {
           q: "PDF·사진·은행 CSV 파일을 넣으면 외부 서버에 저장되나요?",
-          a: "아니요. VaultFile(파일금고)의 48종 도구는 100% 브라우저 내부 메모리(WebAssembly·Canvas·WebCrypto·WebAudio)에서만 실행되며 외부 서버로 파일이 단 1바이트도 전송되지 않습니다. 페이지를 연 뒤 오프라인(비행기 모드)으로 바꿔도 동일하게 작동합니다.",
+          a: "아니요. VaultFile(파일금고)의 52종 도구는 100% 브라우저 내부 메모리(WebAssembly·Canvas·WebCrypto·WebAudio)에서만 실행되며 외부 서버로 파일이 단 1바이트도 전송되지 않습니다. 페이지를 연 뒤 오프라인(비행기 모드)으로 바꿔도 동일하게 작동합니다.",
         },
         {
           q: "인스타 폰트·카오모지·특수문자가 아이폰이나 게임에서 □□로 깨지지 않나요?",
@@ -123,7 +123,7 @@ export function HubView({ locale }: { locale: Locale }) {
     : [
         {
           q: "Are VaultFile, Font Workshop, and Kaomoji/Fancy Text tools really free?",
-          a: "Yes. All 48 zero-upload file tools, handwriting font creation, Instagram fancy text, kaomoji, blank characters, and web utilities run free with no signup or watermarks. Paid desktop games (Startrawl Cats) and Pro passes (FleetAI Pro / VaultFile Pro) are clearly labeled with transparent pricing.",
+          a: "Yes. All 52 zero-upload file tools (733 pages across 10 languages), handwriting font creation, Instagram fancy text, kaomoji, blank characters, and web utilities run free with no signup or watermarks. Paid desktop games (Startrawl Cats) and Pro passes (FleetAI Pro / VaultFile Pro) are clearly labeled with transparent pricing.",
         },
         {
           q: "Do files uploaded to VaultFile ever touch an external server?",
@@ -190,17 +190,27 @@ export function HubView({ locale }: { locale: Locale }) {
         { label: "🎨 사진 도트·아스키 아트", href: "/k/dot-ascii-art", kws: ["도트아트", "아스키아트", "사진 특수문자"] },
         { label: "💬 디스코드·스레드 바이오 템플릿", href: "/k/discord-bio", kws: ["디스코드 프로필", "바이오 꾸미기", "구분선 특수문자"] },
         { label: "📄 PDF 100KB 무업로드 압축", href: "/files/ko/compress-pdf-to-100kb/", kws: ["pdf 100kb", "pdf 압축"] },
+        { label: "🔢 글자수·바이트·LLM 토큰 계산기", href: "/files/ko/word-byte-token-counter/", kws: ["글자수 세기", "바이트 계산기", "자소서 글자수", "llm 토큰"] },
+        { label: "🔀 텍스트·계약서 Diff 비교기", href: "/files/ko/text-code-diff-checker/", kws: ["텍스트 비교", "코드 diff", "계약서 비교"] },
+        { label: "🧩 로컬 JWT·JSON·YAML 포맷터", href: "/files/ko/json-jwt-formatter/", kws: ["jwt 디코더", "json 포맷터", "yaml 변환"] },
+        { label: "🔑 암호학 비밀번호·UUID 생성기", href: "/files/ko/secret-password-key-generator/", kws: ["비밀번호 생성기", "uuid v7", "시크릿키"] },
         { label: "🔒 ChatGPT 개인정보·API키 마스킹", href: "/files/ko/pii-text-redactor/", kws: ["chatgpt 개인정보", "pii", "api키 마스킹"] },
+        { label: "⚖️ iLovePDF·Smallpdf 비교 (vs)", href: "/files/ko/vs/", kws: ["ilovepdf 대체", "smallpdf 대체", "무료 pdf 비교"] },
+        { label: "📚 무업로드 실전 가이드 12편", href: "/files/ko/guides/", kws: ["pdf 100kb 방법", "exif 삭제 가이드", "실전 가이드"] },
       ]
     : [
         { label: "✨ Fancy Text & IG Fonts (40+)", href: "/k/fancy-text-en", kws: ["fancy text", "instagram font", "cursive", "aesthetic fonts"] },
         { label: "ʕ•ᴥ•ʔ Cute Kaomoji Copy Paste", href: "/k/kaomoji-en", kws: ["kaomoji", "text emoticons", "lenny face", "shrug"] },
         { label: "⬜ Invisible & Blank Text Copy", href: "/k/invisible-text-en", kws: ["invisible text", "blank character", "empty text"] },
         { label: "✍️ Free Handwriting Font Maker", href: "/k/handwriting-font-en", kws: ["handwriting font", "make your own font", "calligraphr alternative"] },
+        { label: "🔢 Word, Byte & LLM Token Counter", href: "/files/word-byte-token-counter/", kws: ["word counter", "token counter", "utf8 byte counter"] },
+        { label: "🔀 Offline Text & Code Diff", href: "/files/text-code-diff-checker/", kws: ["diff checker", "compare text offline", "contract diff"] },
+        { label: "🧩 Offline JSON/YAML & JWT Decoder", href: "/files/json-jwt-formatter/", kws: ["jwt decoder offline", "json formatter", "json to yaml"] },
+        { label: "🔑 WebCrypto Password & UUID v7", href: "/files/secret-password-key-generator/", kws: ["password generator", "uuid v7", "256-bit secret"] },
         { label: "🔒 AI Prompt PII & Key Scrubber", href: "/files/pii-text-redactor/", kws: ["pii", "chatgpt privacy", "redact ssn"] },
         { label: "📄 Compress PDF to 100KB", href: "/files/compress-pdf-to-100kb/", kws: ["compress pdf 100kb", "shrink pdf"] },
-        { label: "🏦 Bank QBO / OFX to CSV", href: "/files/bank-statement-csv-cleaner/", kws: ["qbo to csv", "ofx converter", "quickbooks"] },
-        { label: "🕵️ Strip iPhone GPS EXIF", href: "/files/remove-exif-metadata/", kws: ["remove exif", "strip gps"] },
+        { label: "⚖️ VaultFile vs iLovePDF / Smallpdf", href: "/files/vs/", kws: ["ilovepdf alternative", "smallpdf alternative", "zero upload comparison"] },
+        { label: "📚 10-Language Zero-Upload Guides", href: "/files/guides/", kws: ["pdf compression guide", "exif guide", "privacy playbook"] },
       ];
 
   const toolMap = new Map<string, { name: string; href: string; keywords: string[] }>();
@@ -233,13 +243,13 @@ export function HubView({ locale }: { locale: Locale }) {
       external: false,
       color: "#059669",
       pricing: "freemium" as const,
-      price: isKo ? "무료 48종 · Pro $29" : "48 Free Tools · Pro $29",
-      title: isKo ? "파일금고 (VaultFile Studio)" : "VaultFile Studio (48 Tools)",
+      price: isKo ? "무료 52종 · Pro $29" : "52 Free Tools · Pro $29",
+      title: isKo ? "파일금고 (VaultFile Studio)" : "VaultFile Studio (52 Tools)",
       desc: isKo
-        ? "서버 업로드 0바이트! PDF 100KB 압축·계약서 Diff 비교·ChatGPT 개인정보 마스킹·아이폰 GPS 삭제·은행 QBO→CSV·MP4→GIF까지 브라우저에서 즉시 실행."
-        : "Zero-upload browser suite: PDF 100KB lock, visual contract diff, AI PII scrubber, lossless EXIF scrub, bank QBO→CSV, MP4→GIF & 1-click pipelines.",
-      cta: isKo ? "48종 도구 바로 실행 →" : "Launch 48 Tools Free →",
-      platforms: "Web · Offline · 6 Langs",
+        ? "서버 업로드 0바이트! PDF 100KB 압축·계약서 Diff·글자수/LLM 토큰·로컬 JWT·ChatGPT 마스킹·아이폰 GPS 삭제·은행 QBO→CSV·MP4→GIF까지 10개국 733페이지 즉시 실행."
+        : "Zero-upload browser suite (733 pages · 10 languages): PDF 100KB lock, visual Diff, Word/LLM token counter, offline JWT decoder, AI PII scrubber, EXIF scrub, QBO→CSV & pipelines.",
+      cta: isKo ? "52종 도구 바로 실행 →" : "Launch 52 Tools Free →",
+      platforms: "10 Langs · 733 Pages · Gumroad Pro",
     },
     {
       id: "startrawl",
@@ -421,7 +431,7 @@ export function HubView({ locale }: { locale: Locale }) {
           <section id="utilities" aria-label={isKo ? "원격 · AI · 파일 프로 유틸리티" : "Remote, AI & File Utilities"}>
             <HubCarousel
               title={isKo ? "🛠️ 원격 · AI · 파일 프로 유틸리티" : "🛠️ Remote, AI & File Utilities"}
-              sub={isKo ? "서버 업로드 0% 파일금고 · 30fps 멀티PC 원격 · 로컬 MCP · 기어 진단" : "Zero-upload 48 file tools, 30fps remote desktop + AI fleet & open-source MCP"}
+              sub={isKo ? "서버 업로드 0% 파일금고 52종(733페이지) · 30fps 멀티PC 원격 · 로컬 MCP · 기어 진단" : "Zero-upload 52 file tools (733 pages), 30fps remote desktop + AI fleet & open-source MCP"}
               prevLabel={h.apps.prev}
               nextLabel={h.apps.next}
             >
@@ -495,8 +505,8 @@ export function HubView({ locale }: { locale: Locale }) {
             <h2>{isKo ? "왜 뚝딱(ddukkit.com)의 도구와 게임은 다른가요?" : "Why DDUkkit Tools & Games Are Built Differently"}</h2>
             <p className={styles.editorialLead}>
               {isKo
-                ? "뚝딱(ddukkit.com)과 SummonPet Studio는 무거운 회원가입, 강제 구독 결제, 개인정보를 수집하는 외부 클라우드 업로드를 철저히 배제합니다. 브라우저에서 바로 동작하는 48종 무업로드 파일 스튜디오(VaultFile), 손글씨 폰트·특수문자·카오모지 공방부터 비행기 모드에서도 쾌적하게 돌아가는 오프라인 유료 도트 게임과 자체 호스팅 원격 데스크톱까지, 사용자가 온전히 소유하고 통제할 수 있는 실용 소프트웨어를 직접 설계·운영합니다."
-                : "DDUkkit × SummonPet Studio builds practical web utilities, offline games, and self-hosted remote tools without forced signups, recurring subscription traps, or silent cloud file uploads. From 48 zero-upload browser file engines (VaultFile) and handwriting TTF font makers to offline pixel games and 30fps self-hosted remote desktop software, every tool is crafted for speed, privacy, and transparent ownership."}
+                ? "뚝딱(ddukkit.com)과 SummonPet Studio는 무거운 회원가입, 강제 구독 결제, 개인정보를 수집하는 외부 클라우드 업로드를 철저히 배제합니다. 브라우저에서 바로 동작하는 52종 무업로드 파일 스튜디오(VaultFile · 10개국 733페이지), 손글씨 폰트·특수문자·카오모지 공방부터 비행기 모드에서도 쾌적하게 돌아가는 오프라인 유료 도트 게임과 자체 호스팅 원격 데스크톱까지, 사용자가 온전히 소유하고 통제할 수 있는 실용 소프트웨어를 직접 설계·운영합니다."
+                : "DDUkkit × SummonPet Studio builds practical web utilities, offline games, and self-hosted remote tools without forced signups, recurring subscription traps, or silent cloud file uploads. From 52 zero-upload browser file engines (VaultFile · 733 pages across 10 languages) and handwriting TTF font makers to offline pixel games and 30fps self-hosted remote desktop software, every tool is crafted for speed, privacy, and transparent ownership."}
             </p>
             <div className={styles.editorialGrid}>
               <div className={styles.editorialBox}>
@@ -558,7 +568,11 @@ export function HubView({ locale }: { locale: Locale }) {
             <nav className={styles.footerNav} aria-label={t.legal.navAria}>
               <a href={isKo ? "/about" : "/en/guide"}>{isKo ? "스튜디오 소개" : "About & Guide"}</a>
               <span aria-hidden>·</span>
-              <a href={isKo ? "/stories" : "/files/guides/"}>{isKo ? "실전 가이드" : "Guides"}</a>
+              <a href={isKo ? "/files/ko/vs/" : "/files/vs/"}>{isKo ? "타사 비교 (vs)" : "Compare (vs)"}</a>
+              <span aria-hidden>·</span>
+              <a href={isKo ? "/files/ko/guides/" : "/files/guides/"}>{isKo ? "파일금고 가이드" : "VaultFile Guides"}</a>
+              <span aria-hidden>·</span>
+              <a href={isKo ? "/stories" : "/files/global-hub/"}>{isKo ? "읽을거리" : "Global Hub"}</a>
               <span aria-hidden>·</span>
               <a href={guidePath(locale)}>{t.guide.linkLabel}</a>
               <span aria-hidden>·</span>

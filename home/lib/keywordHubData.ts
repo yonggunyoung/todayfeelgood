@@ -889,7 +889,7 @@ export const KEYWORD_HUBS: KeywordHubSpec[] = [
     keywords: ["fancy text generator", "instagram font generator", "aesthetic fonts copy paste", "cursive text generator", "small caps generator", "cool fonts for bio"],
     defaultInput: "Ddukkit Studio",
     ctaPrimary: { label: "✍️ Draw Your Own Real TTF Font (Free)", href: "/k/handwriting-font-en", desc: "Need an installable TTF/WOFF font from your actual handwriting? 100% free." },
-    ctaSecondary: { label: "🔒 VaultFile — 48 Zero-Upload File Tools", href: "/files/", desc: "PDF 100KB compressor, AI PII scrubber, EXIF remover & bank QBO converter." },
+    ctaSecondary: { label: "🔒 VaultFile — 52 Zero-Upload File Tools", href: "/files/", desc: "PDF 100KB compressor, Word/LLM token counter, Diff, JWT, AI PII scrubber & EXIF remover." },
     highlights: [
       { icon: "📱", title: "Live Instagram, Messaging & Gaming Preview", body: "Stop guessing how fonts look after pasting — preview your styled name directly in realistic mockups." },
       { icon: "🧺", title: "Built-In Combine Tray", body: "Mix fancy cursive text + coquette ribbons + cute kaomojis into one bio line and copy everything in a single click." },
@@ -986,7 +986,7 @@ export const KEYWORD_HUBS: KeywordHubSpec[] = [
     keywords: ["invisible text", "blank character copy paste", "empty character", "u+3164", "u+2800 instagram line break", "invisible name generator"],
     defaultInput: "",
     ctaPrimary: { label: "✨ 40+ Fancy Instagram Font Generator", href: "/k/fancy-text-en", desc: "Pair invisible line breaks with aesthetic cursive & small caps." },
-    ctaSecondary: { label: "🔒 VaultFile — 48 Zero-Upload Privacy Tools", href: "/files/", desc: "Scrub GPS EXIF, redact ChatGPT PII & compress PDFs 100% locally." },
+    ctaSecondary: { label: "🔒 VaultFile — 52 Zero-Upload Privacy Tools", href: "/files/", desc: "Scrub GPS EXIF, redact ChatGPT PII, decode JWT & compress PDFs 100% locally." },
     highlights: [
       { icon: "⬜", title: "All 5 Proven Blank Unicode Characters", body: "Hangul Filler (U+3164), Braille Blank (U+2800), Zero-Width Space (U+200B), Halfwidth Filler (U+FFA0), and Em Space (U+2003)." },
       { icon: "🔢", title: "1 / 3 / 5 / 10 Character Multi-Copy", body: "Copy the exact invisible length you need in a single click — no repeated pasting." },

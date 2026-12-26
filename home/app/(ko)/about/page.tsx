@@ -5,7 +5,7 @@ import { siteUrl } from "@webapp/seo";
 export const metadata: Metadata = {
   title: "스튜디오 소개 — 뚝딱 (ddukkit × SummonPet Studio)",
   description:
-    "뚝딱(ddukkit.com)과 SummonPet Studio가 직접 설계·운영하는 48종 무업로드 파일금고(VaultFile), 손글씨 폰트·카오모지·인스타 폰트 허브, 오프라인 유료 도트 게임(별그물 고양이단·서몬펫), 30fps 원격+AI 허브(FleetAI Console)와 운영 철학을 소개합니다.",
+    "뚝딱(ddukkit.com)과 SummonPet Studio가 직접 설계·운영하는 52종 무업로드 파일금고(VaultFile · 10개국 733페이지), 손글씨 폰트·카오모지·인스타 폰트 허브, 오프라인 유료 도트 게임(별그물 고양이단·서몬펫), 30fps 원격+AI 허브(FleetAI Console)와 운영 철학을 소개합니다.",
   alternates: { canonical: "/about" },
 };
 
@@ -41,7 +41,9 @@ export default function AboutPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
       <p style={nav}>
         <a href="/">← 뚝딱 홈</a>
-        <a href="/files/ko/">파일금고 48종</a>
+        <a href="/files/ko/">파일금고 52종</a>
+        <a href="/files/ko/vs/">타사 비교</a>
+        <a href="/files/ko/guides/">실전 가이드</a>
         <a href="/k/insta-font">인스타 폰트·카오모지</a>
         <a href="/faq">자주 묻는 질문</a>
         <a href="/stories">실전 가이드</a>
@@ -60,10 +62,10 @@ export default function AboutPage() {
 
       <h2 style={h2}>운영 중인 핵심 서비스 라인업</h2>
 
-      <h3 style={h3}>1. 🔒 파일금고 (VaultFile Studio) — 48종 무업로드 파일·프라이버시 도구</h3>
+      <h3 style={h3}>1. 🔒 파일금고 (VaultFile Studio) — 52종 무업로드 파일·프라이버시 도구 (10개국 733페이지)</h3>
       <p>
         여권·계약서 PDF 100KB 정밀 압축, PDF 수정본 시각적 Diff 비교, ChatGPT/Claude 프롬프트 개인정보(주민번호·카드번호·API키) 자동 마스킹,
-        아이폰 사진 GPS/EXIF 무손실 삭제, 은행 OFX/QBO → 회계 CSV 변환, 동영상 MP4 → GIF 변환, 배경 제거 등 48종 도구를{" "}
+        아이폰 사진 GPS/EXIF 무손실 삭제, 은행 OFX/QBO → 회계 CSV 변환, 동영상 MP4 → GIF 변환, 배경 제거, 로컬 JWT·Diff·글자수·암호학 키 생성 등 52종 도구를{" "}
         <strong>서버 업로드 0바이트(100% 브라우저 메모리 연산)</strong>로 제공합니다. 페이지를 연 뒤 오프라인 모드에서도 그대로 동작하며
         한국어·영어·일본어·스페인어·독일어·포르투갈어 6개 국어와 오픈소스 로컬 MCP 서버(<code>vaultfile-mcp</code>)까지 지원합니다.{" "}
         <a href="/files/ko/">파일금고 바로가기 →</a>
@@ -114,7 +116,7 @@ export default function AboutPage() {
         <div style={box}>
           <strong>💎 무료·유료 투명 구분</strong>
           <p style={{ marginTop: 6, fontSize: ".93rem", opacity: 0.86 }}>
-            핵심 웹 도구(48종 파일 도구·폰트·특수문자·카오모지)는 무료로 개방하고, 별도 패키징된 유료 게임·Pro 패스는 가격과 플랫폼을 명확히 표시합니다.
+            핵심 웹 도구(52종 파일 도구·폰트·특수문자·카오모지)는 무료로 개방하고, 별도 패키징된 유료 게임·Pro 패스는 가격과 플랫폼을 명확히 표시합니다.
           </p>
         </div>
         <div style={box}>

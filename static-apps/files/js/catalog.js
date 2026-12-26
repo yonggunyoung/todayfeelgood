@@ -1255,7 +1255,7 @@ export const TOOLS = [
       { key: "aspect", labelEn: "Canvas Preset", labelKo: "캔버스 규격", type: "select", default: "og", options: [["og", "OpenGraph / X / LinkedIn (1200×630)"], ["youtube", "YouTube / Blog Cover (1280×720)"]] },
       { key: "theme", labelEn: "Visual Theme", labelKo: "디자인 테마", type: "select", default: "obsidian", options: [["obsidian", "Obsidian Emerald (SaaS Dark)"], ["indigo", "Midnight Indigo (Launch)"], ["editorial", "Editorial Light (Clean Paper)"]] },
       { key: "badge", labelEn: "Top Eyebrow Badge", labelKo: "상단 배지 문구", type: "text", default: "ZERO-UPLOAD STUDIO · 2026" },
-      { key: "headline", labelEn: "Main Headline", labelKo: "메인 헤드라인", type: "text", default: "48 Private Browser File Tools That Never Upload" },
+      { key: "headline", labelEn: "Main Headline", labelKo: "메인 헤드라인", type: "text", default: "52 Private Browser File Tools That Never Upload" },
       { key: "subhead", labelEn: "Subtitle", labelKo: "서브 설명", type: "text", default: "Merge PDFs, scrub GPS EXIF, redact AI prompts & convert MP4 to GIF in local RAM." },
       { key: "brandFooter", labelEn: "Footer Brand / URL", labelKo: "하단 브랜드 / URL", type: "text", default: "ddukkit.com/files" },
     ],
@@ -1393,7 +1393,7 @@ export function buildToolSeoContent(tool, localeCode = "en") {
       ],
       faqs: [
         { q: `${name} carica i miei file su un server esterno?`, a: `Mai. VaultFile elabora tutto localmente nella memoria RAM del tuo browser (0 byte inviati in rete), garantendo conformità GDPR per documenti d'identità, contratti e fatture.` },
-        { q: `È gratuito senza registrazione e senza filigrana?`, a: `Sì, tutti i 48 strumenti sono gratuiti senza account né filigrane, fino a 25 file per lotto.` },
+        { q: `È gratuito senza registrazione e senza filigrana?`, a: `Sì, tutti i 52 strumenti sono gratuiti senza account né filigrane, fino a 25 file per lotto.` },
         { q: `Funziona anche su smartphone (iPhone/Android) e offline?`, a: `Sì. Una volta caricata la pagina, l'elaborazione locale funziona su PC, Mac, iPhone e Android anche in modalità aereo.` },
         { q: `Perché è più veloce dei siti tradizionali di conversione online?`, a: `Eliminando completamente upload e download verso server remoti, la maggior parte delle conversioni termina in meno di 200 millisecondi.` },
       ],
@@ -1406,7 +1406,7 @@ export function buildToolSeoContent(tool, localeCode = "en") {
       ],
       faqs: [
         { q: `${name} envoie-t-il mes fichiers vers un serveur cloud ?`, a: `Jamais. VaultFile exécute 100% du traitement dans la mémoire locale de votre navigateur (0 octet transféré), idéal pour les documents confidentiels soumis au RGPD.` },
-        { q: `L'outil est-il gratuit sans compte ni filigrane ?`, a: `Oui. Les 48 outils fonctionnent gratuitement sans inscription et sans filigrane forcé.` },
+        { q: `L'outil est-il gratuit sans compte ni filigrane ?`, a: `Oui. Les 52 outils fonctionnent gratuitement sans inscription et sans filigrane forcé.` },
         { q: `Cela fonctionne-t-il sur mobile (iPhone/Android) et hors ligne ?`, a: `Oui. Après chargement de la page, le moteur fonctionne sur Windows, macOS, iOS Safari et Android Chrome, même hors connexion.` },
         { q: `Pourquoi VaultFile est-il plus rapide et sûr que les convertisseurs classiques ?`, a: `Sans transfert réseau ni file d'attente serveur, vos fichiers restent sur votre appareil et sont traités en quelques millisecondes.` },
       ],
@@ -1419,7 +1419,7 @@ export function buildToolSeoContent(tool, localeCode = "en") {
       ],
       faqs: [
         { q: `Lädt ${name} meine Dateien auf einen fremden Server hoch?`, a: `Niemals. VaultFile verarbeitet alle Dateien zu 100% lokal im Arbeitsspeicher Ihres Browsers (0 Bytes Upload) — vollständig DSGVO-konform für Verträge, Ausweise und Steuerunterlagen.` },
-        { q: `Ist das Tool kostenlos ohne Anmeldung und Wasserzeichen?`, a: `Ja, alle 48 Werkzeuge sind kostenlos ohne Konto und ohne Wasserzeichen nutzbar (bis zu 25 Dateien pro Durchgang).` },
+        { q: `Ist das Tool kostenlos ohne Anmeldung und Wasserzeichen?`, a: `Ja, alle 52 Werkzeuge sind kostenlos ohne Konto und ohne Wasserzeichen nutzbar (bis zu 25 Dateien pro Durchgang).` },
         { q: `Funktioniert die Verarbeitung auch offline und auf dem Smartphone?`, a: `Ja. Nach dem Laden der Seite laufen alle Engines lokal auf Windows, macOS, Linux, iOS und Android — sogar im Flugmodus.` },
         { q: `Warum ist VaultFile schneller als klassische Online-Konverter?`, a: `Da keinerlei Dateien hoch- oder heruntergeladen werden müssen, entfallen Wartezeiten und Datenlecks vollständig.` },
       ],
@@ -1432,7 +1432,7 @@ export function buildToolSeoContent(tool, localeCode = "en") {
       ],
       faqs: [
         { q: `使用「${name}」時，我的檔案會上傳到外部伺服器嗎？`, a: `絕對不會。VaultFile 全程於您瀏覽器本機記憶體（WebAssembly / Canvas / WebCrypto）內運算，網路傳輸量為 0 位元組，非常適合護照、合約、稅務與公司機密文件。` },
-        { q: `需要註冊帳號、付費或會加上浮水印嗎？`, a: `免註冊、無浮水印、免費即可使用全部 48 款工具，免費版單次最多支援 25 個檔案批次處理。` },
+        { q: `需要註冊帳號、付費或會加上浮水印嗎？`, a: `免註冊、無浮水印、免費即可使用全部 52 款工具，免費版單次最多支援 25 個檔案批次處理。` },
         { q: `斷網（飛航模式）或 iPhone / Android 手機也能使用嗎？`, a: `可以。網頁載入後即使斷開網路依然可於 Windows、macOS、iPhone Safari 與 Android Chrome 正常執行。` },
         { q: `和一般免費線上轉檔網站有什麼差別？`, a: `省去上傳與排隊等待時間，轉檔速度通常不到 0.2 秒，且不會有任何檔案殘留在第三方伺服器。` },
       ],
@@ -1445,7 +1445,7 @@ export function buildToolSeoContent(tool, localeCode = "en") {
       ],
       faqs: [
         { q: `Czy ${name} wysyła moje pliki na zewnętrzny serwer?`, a: `Nigdy. VaultFile przetwarza wszystko w 100% lokalnie w pamięci RAM przeglądarki (0 bajtów wysyłki), co zapewnia pełną zgodność z RODO dla umów, faktur i dokumentów.` },
-        { q: `Czy narzędzie jest darmowe bez rejestracji i znaku wodnego?`, a: `Tak, wszystkie 48 narzędzi działa za darmo, bez zakładania konta i bez znaków wodnych (do 25 plików naraz).` },
+        { q: `Czy narzędzie jest darmowe bez rejestracji i znaku wodnego?`, a: `Tak, wszystkie 52 narzędzia działają za darmo, bez zakładania konta i bez znaków wodnych (do 25 plików naraz).` },
         { q: `Czy działa offline oraz na telefonie (iPhone / Android)?`, a: `Tak. Po załadowaniu strony silnik działa lokalnie na PC, Mac, iOS i Android — nawet w trybie samolotowym.` },
         { q: `Dlaczego VaultFile jest szybszy niż zwykłe konwertery online?`, a: `Brak przesyłania plików na serwer eliminuje czas oczekiwania i ryzyko wycieku danych.` },
       ],

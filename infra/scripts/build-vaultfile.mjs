@@ -26,7 +26,7 @@ const repoRoot = resolve(__dirname, "..", "..");
 const outRoot = resolve(repoRoot, "static-apps", "files");
 const SITE_ORIGIN = "https://ddukkit.com";
 const APP_BASE = "/files";
-const ASSET_VER = "20261226v1";
+const ASSET_VER = "20261226v2";
 const LOCALE_KEYS = Object.keys(LOCALES); // 10 locales
 
 function esc(s) {
@@ -85,18 +85,27 @@ function renderSharedNav(loc, relPrefix, slug = "") {
 }
 
 function renderSharedFooter(loc) {
-  const privacyHref = loc.code === "ko" ? "/privacy" : "/en/privacy";
-  const termsHref = loc.code === "ko" ? "/terms" : "/en/terms";
+  const isKo = loc.code === "ko";
+  const privacyHref = isKo ? "/privacy" : "/en/privacy";
+  const termsHref = isKo ? "/terms" : "/en/terms";
   const guidesHref = pagePath(loc.code, "guides");
   const guidesLabel = (GUIDES_HUB_LOCALE[loc.code] || GUIDES_HUB_LOCALE.en).navLabel;
   const vsHref = pagePath(loc.code, "vs");
   const vsLabel = (VS_INDEX_LOCALE[loc.code] || VS_INDEX_LOCALE.en).navLabel;
+  const kLinks = isKo
+    ? `<a href="/k/insta-font">인스타 폰트</a>
+      <a href="/k/kaomoji">카오모지</a>
+      <a href="/k/blank-text">공백 특수문자</a>`
+    : `<a href="/k/fancy-text-en">Fancy Fonts</a>
+      <a href="/k/kaomoji-en">Kaomoji</a>
+      <a href="/k/invisible-text-en">Invisible Text</a>`;
   return `  <footer class="vf-footer">
-    <div>© 2026 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (${TOOLS.length} Tools).</div>
+    <div>© 2026 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (${TOOLS.length} Tools · 733 Pages).</div>
     <div class="vf-footer-links">
       <a href="${pagePath(loc.code)}">${esc(loc.allTools)}</a>
       <a href="${vsHref}">${esc(vsLabel)}</a>
       <a href="${guidesHref}">${esc(guidesLabel)}</a>
+      ${kLinks}
       <a href="${APP_BASE}/global-hub/">Global Hub</a>
       <a href="${APP_BASE}/mcp/">AI MCP Server</a>
       <a href="${APP_BASE}/licenses/">Open Source & Security</a>
@@ -665,7 +674,7 @@ claude mcp add vaultfile -- npx -y github:yonggunyoung/vaultfile-mcp
             <h2>Open Source & Browser Companion</h2>
             <p style="color:var(--vf-ink-soft);font-size:14px;">
               Standalone MIT open-source repo: <code>github.com/yonggunyoung/vaultfile-mcp</code>.
-              Need visual PDF diffing, EXIF inspection, MP4-to-GIF, or 1-click batch pipelines? Use our 48 browser tools directly.
+              Need visual PDF diffing, EXIF inspection, MP4-to-GIF, offline JWT/Diff, or 1-click batch pipelines? Use our ${TOOLS.length} browser tools directly.
             </p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
               <a class="vf-primary-btn" href="${APP_BASE}/">Explore All ${TOOLS.length} Web Tools →</a>
@@ -1247,16 +1256,16 @@ function renderGlobalHubPage() {
   const loc = LOCALES.en;
   const canonical = `${SITE_ORIGIN}${APP_BASE}/global-hub/`;
   const regions = [
-    { flag: "🇺🇸", name: "US & Global (English)", badge: "Tier-1 Hub · GEO/AEO", toolUrl: "/files/", feedUrl: "/files/feeds/en.xml", desc: "48 zero-upload browser tools, 12 practical guides & open-source vaultfile-mcp server." },
-    { flag: "🇯🇵", name: "Japan (日本語)", badge: "AI 2.0% · Zero-Leak", toolUrl: "/files/ja/", feedUrl: "/files/feeds/ja.xml", desc: "サーバー送信0バイト・登録不要の無料PDF圧縮・EXIF削除・PIIマスク48種。" },
-    { flag: "🇹🇼", name: "Taiwan / HK (繁體中文)", badge: "Free Tool Hub", toolUrl: "/files/zh-tw/", feedUrl: "/files/feeds/zh-tw.xml", desc: "免註冊免上傳、瀏覽器本機執行的 48 款免費 PDF・圖片・GIF・個資遮罩工具。" },
-    { flag: "🇩🇪", name: "Germany / DACH (Deutsch)", badge: "DSGVO 100% Lokal", toolUrl: "/files/de/", feedUrl: "/files/feeds/de.xml", desc: "DSGVO-konforme PDF-Komprimierung, EXIF-Entfernung & Bank-CSV ohne Server-Upload." },
-    { flag: "🇫🇷", name: "France (Français)", badge: "RGPD 0 Octet", toolUrl: "/files/fr/", feedUrl: "/files/feeds/fr.xml", desc: "48 outils PDF, images, EXIF et confidentialité IA 100% locaux conformes RGPD." },
-    { flag: "🇮🇹", name: "Italy (Italiano)", badge: "GDPR Locale", toolUrl: "/files/it/", feedUrl: "/files/feeds/it.xml", desc: "48 strumenti PDF, immagini e privacy 100% nel browser senza caricare file online." },
-    { flag: "🇵🇱", name: "Poland (Polski)", badge: "RODO Lokalnie", toolUrl: "/files/pl/", feedUrl: "/files/feeds/pl.xml", desc: "48 darmowych narzędzi PDF, EXIF i konwersji działających lokalnie zgodnie z RODO." },
-    { flag: "🇪🇸", name: "Spain & LATAM (Español)", badge: "Sin Subidas", toolUrl: "/files/es/", feedUrl: "/files/feeds/es.xml", desc: "48 herramientas privadas de PDF, EXIF, facturas y GIF sin subir archivos a la nube." },
-    { flag: "🇧🇷", name: "Brazil (Português)", badge: "0 Bytes Enviados", toolUrl: "/files/pt/", feedUrl: "/files/feeds/pt.xml", desc: "48 ferramentas gratuitas de PDF, imagens, EXIF e áudio rodando direto no navegador." },
-    { flag: "🇰🇷", name: "Korea (한국어)", badge: "뚝딱 파일금고", toolUrl: "/files/ko/", feedUrl: "/files/feeds/ko.xml", desc: "서버 전송 0바이트 48종 파일 스튜디오 · 폰트·특수문자·카오모지 통합 허브." },
+    { flag: "🇺🇸", name: "US & Global (English)", badge: "Tier-1 Hub · GEO/AEO", toolUrl: "/files/", feedUrl: "/files/feeds/en.xml", desc: "52 zero-upload browser tools, 12 practical guides & open-source vaultfile-mcp server." },
+    { flag: "🇯🇵", name: "Japan (日本語)", badge: "AI 2.0% · Zero-Leak", toolUrl: "/files/ja/", feedUrl: "/files/feeds/ja.xml", desc: "サーバー送信0バイト・登録不要の無料PDF圧縮・文字数/トークン・EXIF削除・PIIマスク52種。" },
+    { flag: "🇹🇼", name: "Taiwan / HK (繁體中文)", badge: "Free Tool Hub", toolUrl: "/files/zh-tw/", feedUrl: "/files/feeds/zh-tw.xml", desc: "免註冊免上傳、瀏覽器本機執行的 52 款免費 PDF・圖片・字數・Diff・JWT・個資遮罩工具。" },
+    { flag: "🇩🇪", name: "Germany / DACH (Deutsch)", badge: "DSGVO 100% Lokal", toolUrl: "/files/de/", feedUrl: "/files/feeds/de.xml", desc: "52 DSGVO-konforme Browser-Tools (PDF, Diff, JWT, EXIF & Bank-CSV) ohne Server-Upload." },
+    { flag: "🇫🇷", name: "France (Français)", badge: "RGPD 0 Octet", toolUrl: "/files/fr/", feedUrl: "/files/feeds/fr.xml", desc: "52 outils PDF, images, Diff, JWT, EXIF et confidentialité IA 100% locaux conformes RGPD." },
+    { flag: "🇮🇹", name: "Italy (Italiano)", badge: "GDPR Locale", toolUrl: "/files/it/", feedUrl: "/files/feeds/it.xml", desc: "52 strumenti PDF, immagini, Diff, JWT e privacy 100% nel browser senza caricare file online." },
+    { flag: "🇵🇱", name: "Poland (Polski)", badge: "RODO Lokalnie", toolUrl: "/files/pl/", feedUrl: "/files/feeds/pl.xml", desc: "52 darmowe narzędzia PDF, Diff, JWT, EXIF i konwersji działające lokalnie zgodnie z RODO." },
+    { flag: "🇪🇸", name: "Spain & LATAM (Español)", badge: "Sin Subidas", toolUrl: "/files/es/", feedUrl: "/files/feeds/es.xml", desc: "52 herramientas privadas de PDF, Diff, JWT, EXIF, facturas y GIF sin subir archivos a la nube." },
+    { flag: "🇧🇷", name: "Brazil (Português)", badge: "0 Bytes Enviados", toolUrl: "/files/pt/", feedUrl: "/files/feeds/pt.xml", desc: "52 ferramentas gratuitas de PDF, imagens, Diff, JWT, EXIF e áudio rodando direto no navegador." },
+    { flag: "🇰🇷", name: "Korea (한국어)", badge: "뚝딱 파일금고", toolUrl: "/files/ko/", feedUrl: "/files/feeds/ko.xml", desc: "서버 전송 0바이트 52종 파일 스튜디오(733페이지) · 글자수/Diff/JWT · 폰트·특수문자·카오모지 통합 허브." },
   ];
 
   const ld = [
@@ -1265,7 +1274,7 @@ function renderGlobalHubPage() {
       "@type": "CollectionPage",
       name: "VaultFile by ddukkit — 10-Language Global Directory & Press Kit",
       url: canonical,
-      description: "Official 10-language directory, press review kit, and WebSub Atom feeds for VaultFile's 48 zero-upload browser tools and open-source vaultfile-mcp server.",
+      description: "Official 10-language directory, press review kit, and WebSub Atom feeds for VaultFile's 52 zero-upload browser tools (733 SSG pages) and open-source vaultfile-mcp server.",
     },
     {
       "@context": "https://schema.org",
@@ -1283,8 +1292,8 @@ function renderGlobalHubPage() {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>VaultFile 10-Language Global Hub &amp; Press Kit — Zero-Upload 48 File Tools | ddukkit</title>
-  <meta name="description" content="Official 10-language directory, reviewer press kit, zero-upload verification steps, and WebSub Atom feeds for VaultFile (48 zero-upload browser file tools + open-source MCP server)." />
+  <title>VaultFile 10-Language Global Hub &amp; Press Kit — Zero-Upload 52 File Tools | ddukkit</title>
+  <meta name="description" content="Official 10-language directory, reviewer press kit, zero-upload verification steps, and WebSub Atom feeds for VaultFile (52 zero-upload browser file tools, 733 pages + open-source MCP server)." />
   <link rel="canonical" href="${canonical}" />
   ${LOCALE_KEYS.map((lc) => `<link rel="alternate" type="application/atom+xml" title="${esc(LOCALES[lc].label)} Feed" href="${SITE_ORIGIN}${APP_BASE}/feeds/${lc}.xml" />`).join("\n  ")}
   <link rel="icon" href="../icon.svg" type="image/svg+xml" />
@@ -1307,7 +1316,7 @@ ${renderSharedNav(loc, "..")}
         <h3>${esc(r.name)}</h3>
         <p>${esc(r.desc)}</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;">
-          <a href="${r.toolUrl}" style="font-weight:700;color:var(--vf-accent);">Open 48 Tools →</a>
+          <a href="${r.toolUrl}" style="font-weight:700;color:var(--vf-accent);">Open ${TOOLS.length} Tools →</a>
           <a href="${r.feedUrl}" style="opacity:.85;">Atom RSS</a>
         </div>
       </article>`).join("\n      ")}

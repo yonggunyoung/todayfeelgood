@@ -4,7 +4,7 @@
  * live 0-Byte Upload telemetry verification, Command-K search, and 3-engine monetization.
  */
 
-import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20261226v1";
+import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20261226v2";
 import {
   MONETIZE_CONFIG,
   deactivateProLicense,
@@ -12,7 +12,7 @@ import {
   isTossEnvironment,
   trackEvent,
   verifyAndActivateGumroadLicense,
-} from "./monetize-config.js?v=20261226v1";
+} from "./monetize-config.js?v=20261226v2";
 import { compressImageToTargetKB, inspectImageExif, stripJpegSegmentsLossless, transformImage } from "./engines/image-exif.js";
 import {
   compressPdfToTarget,
@@ -590,7 +590,7 @@ function renderDynamicMount() {
     }
   });
   document.getElementById("vf-copy-badge-btn")?.addEventListener("click", async () => {
-    const md = `[![Zero-Upload VaultFile 48 Tools](https://img.shields.io/badge/Zero--Upload-VaultFile_48_Tools-10b981)](https://ddukkit.com/files/)`;
+    const md = `[![Zero-Upload VaultFile 52 Tools](https://img.shields.io/badge/Zero--Upload-VaultFile_52_Tools-10b981)](https://ddukkit.com/files/)`;
     try {
       await navigator.clipboard.writeText(md);
       trackEvent("viral_share_copy", { tool_slug: tool.slug, type: "md_badge" });

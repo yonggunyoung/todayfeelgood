@@ -15,11 +15,11 @@ const qStyle: CSSProperties = { marginTop: 26, fontSize: "1.12rem", fontWeight: 
 const FAQ_DATA = [
   {
     q: "뚝딱(ddukkit.com)의 웹 도구를 쓰려면 회원가입이나 결제가 필요한가요?",
-    a: "아니요. 파일금고(VaultFile) 48종 파일 도구, 인스타 폰트 42종·카오모지 300+·특수기호·공백 특수문자 허브, 내 손글씨 TTF 폰트공방, 글꾸미, 광클대전, 냉비서의 모든 핵심 기능은 회원가입과 설치 없이 무료로 바로 사용할 수 있습니다.",
+    a: "아니요. 파일금고(VaultFile) 52종 파일 도구, 인스타 폰트 42종·카오모지 300+·특수기호·공백 특수문자 허브, 내 손글씨 TTF 폰트공방, 글꾸미, 광클대전, 냉비서의 모든 핵심 기능은 회원가입과 설치 없이 무료로 바로 사용할 수 있습니다.",
   },
   {
     q: "파일금고(VaultFile)에 여권 PDF나 은행 거래내역·개인 사진을 올려도 정말 안전한가요?",
-    a: "네. 파일금고의 48종 도구는 서버로 파일을 전송하지 않고 100% 사용자 기기의 브라우저 메모리(WebAssembly·Canvas·WebCrypto·WebAudio) 내부에서만 연산합니다. 브라우저 개발자도구(F12)의 Network 탭을 열거나 인터넷 연결을 끊은(오프라인) 상태에서도 동일하게 동작하는 것을 직접 검증할 수 있습니다.",
+    a: "네. 파일금고의 52종 도구는 서버로 파일을 전송하지 않고 100% 사용자 기기의 브라우저 메모리(WebAssembly·Canvas·WebCrypto·WebAudio) 내부에서만 연산합니다. 브라우저 개발자도구(F12)의 Network 탭을 열거나 인터넷 연결을 끊은(오프라인) 상태에서도 동일하게 동작하는 것을 직접 검증할 수 있습니다.",
   },
   {
     q: "직접 만든 손글씨 폰트(TTF/WOFF)를 유튜브·블로그·인쇄물 등 상업 용도로 써도 되나요?",
@@ -73,13 +73,15 @@ export default function FaqPage() {
       <p style={nav}>
         <a href="/">← 뚝딱 홈</a>
         <a href="/about">스튜디오 소개</a>
-        <a href="/files/ko/">파일금고 48종</a>
+        <a href="/files/ko/">파일금고 52종</a>
+        <a href="/files/ko/vs/">타사 비교</a>
+        <a href="/files/ko/guides/">실전 가이드</a>
         <a href="/k/insta-font">인스타 폰트·카오모지</a>
         <a href="/stories">실전 가이드</a>
       </p>
       <h1 className="display" style={{ fontSize: "2.05rem" }}>자주 묻는 질문 (FAQ)</h1>
       <p style={{ marginTop: 10, opacity: 0.85 }}>
-        뚝딱(ddukkit.com)의 48종 무업로드 파일 도구, 폰트·특수문자·카오모지 공방, 그리고 SummonPet Studio의 게임·원격 유틸리티 이용 시 자주 물어보시는 내용을 정리했습니다.
+        뚝딱(ddukkit.com)의 52종 무업로드 파일 도구(10개국 733페이지), 폰트·특수문자·카오모지 공방, 그리고 SummonPet Studio의 게임·원격 유틸리티 이용 시 자주 물어보시는 내용을 정리했습니다.
       </p>
 
       {FAQ_DATA.map((item) => (

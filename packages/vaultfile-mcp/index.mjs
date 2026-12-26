@@ -19,12 +19,12 @@ const TOOLS = [
   {
     name: "redact_pii",
     description:
-      "Locally scrub sensitive PII & secrets (emails, US SSNs, Luhn-valid credit cards, ISO 13616 Mod-97 EU IBANs, phone numbers, AWS/OpenAI/Stripe/GitHub API keys) from raw text OR directly from a local filePath on disk before sharing with external services. Zero network calls. Web UI: https://ddukkit.com/files/pii-text-redactor/",
+      "Locally scrub sensitive PII & secrets (emails, US SSNs, Luhn-valid credit cards, ISO 13616 Mod-97 EU IBANs, phone numbers, AWS/OpenAI/Stripe/GitHub API keys) from raw text OR directly from a local filePath on disk (read-only: returns redactedText without modifying the source file) before sharing with external services. Zero network calls. Web UI: https://ddukkit.com/files/pii-text-redactor/",
     inputSchema: {
       type: "object",
       properties: {
         text: { type: "string", description: "Raw text to sanitize locally (optional if filePath is provided)" },
-        filePath: { type: "string", description: "Optional local file path to read and redact directly on disk without pasting secrets into chat" },
+        filePath: { type: "string", description: "Optional local file path to read and redact on disk (read-only; returns redactedText without modifying the original file)" },
         style: { type: "string", enum: ["placeholder", "solid"], default: "placeholder" },
       },
     },
@@ -113,15 +113,15 @@ function ibanOk(raw) {
   return rem === 1;
 }
 
+const XML_NAMED_ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
+
 function decodeXmlEntities(s) {
-  return String(s || "")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
-    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)));
+  return String(s || "").replace(/&(amp|lt|gt|quot|apos|#x[0-9a-fA-F]+|#\d+);/gi, (full, body) => {
+    const lower = body.toLowerCase();
+    if (lower in XML_NAMED_ENTITIES) return XML_NAMED_ENTITIES[lower];
+    const cp = lower.startsWith("#x") ? parseInt(body.slice(2), 16) : parseInt(body.slice(1), 10);
+    return Number.isFinite(cp) && cp >= 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : full;
+  });
 }
 
 function escapeIcsText(s) {
@@ -148,10 +148,18 @@ function runTool(name, args = {}) {
       (m) => rep("API_KEY", m)
     );
     out = out.replace(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g, (m) => rep("EMAIL", m));
-    // EU / International IBAN (ISO 13616 Mod-97 verified)
-    out = out.replace(/\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){2,7}(?:[ ]?[A-Z0-9]{1,4})?\b/g, (m) =>
-      ibanOk(m) ? rep("IBAN", m) : m
-    );
+    // EU / International IBAN (ISO 13616 Mod-97 verified; trims trailing space-separated tokens like "EUR")
+    out = out.replace(/\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){2,7}(?:[ ]?[A-Z0-9]{1,4})?\b/g, (m) => {
+      if (ibanOk(m)) return rep("IBAN", m);
+      const parts = m.split(" ");
+      for (let len = parts.length - 1; len >= 1; len--) {
+        const candidate = parts.slice(0, len).join(" ");
+        if (ibanOk(candidate)) {
+          return `${rep("IBAN", candidate)} ${parts.slice(len).join(" ")}`;
+        }
+      }
+      return m;
+    });
     out = out.replace(/\b(?!000|666|9\d\d)\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b/g, (m) => rep("SSN", m));
     out = out.replace(/\b(?:\d[ -]*?){13,19}\b/g, (m) => {
       const d = m.replace(/\D/g, "");
@@ -240,7 +248,7 @@ rl.on("line", (line) => {
     send({
       protocolVersion: "2024-11-05",
       capabilities: { tools: {} },
-      serverInfo: { name: "vaultfile-mcp", version: "1.0.0" },
+      serverInfo: { name: "vaultfile-mcp", version: "1.1.3" },
     });
   } else if (req.method === "tools/list") {
     send({ tools: TOOLS });

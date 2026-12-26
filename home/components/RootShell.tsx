@@ -109,7 +109,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
             style={{ display: "flex", gap: 16, flexWrap: "wrap", justifyContent: "center", marginBottom: 10 }}
           >
             <a href={locale === "ko" ? "/" : "/en"}>{locale === "ko" ? "홈" : "Home"}</a>
-            <a href={locale === "ko" ? "/files/ko/" : "/files/"}>{locale === "ko" ? "파일금고 (48종)" : "VaultFile (48 Tools)"}</a>
+            <a href={locale === "ko" ? "/files/ko/" : "/files/"}>{locale === "ko" ? "파일금고 (52종)" : "VaultFile (52 Tools)"}</a>
             <a href={locale === "ko" ? "/k/insta-font" : "/k/fancy-text-en"}>{locale === "ko" ? "인스타 폰트" : "Fancy Fonts"}</a>
             <a href={locale === "ko" ? "/k/kaomoji" : "/k/kaomoji-en"}>{locale === "ko" ? "카오모지" : "Kaomoji"}</a>
             <a href={locale === "ko" ? "/k/handwriting-font" : "/k/handwriting-font-en"}>{locale === "ko" ? "손글씨 폰트" : "Handwriting Font"}</a>

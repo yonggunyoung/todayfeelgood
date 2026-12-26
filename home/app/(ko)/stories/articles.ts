@@ -958,7 +958,7 @@ export const ARTICLES: Article[] = [
       {
         h: "서버 업로드 0바이트(Zero-Upload) 방식은 기술적으로 어떻게 작동할까?",
         p: [
-          "최신 웹 브라우저는 WebAssembly, Canvas 2D, WebCrypto, WebAudio, File API를 기본 내장하고 있다. 뚝딱 파일금고(VaultFile, /files/ko/)의 48종 도구는 PDF 병합·분할·압축·Diff 비교, 이미지 리사이즈·EXIF GPS 삭제, 은행 QBO/OFX→CSV 변환, AI 프롬프트 개인정보 마스킹 전 과정을 외부 서버 API 호출 없이 사용자 컴퓨터·스마트폰의 RAM 안에서만 계산한다.",
+          "최신 웹 브라우저는 WebAssembly, Canvas 2D, WebCrypto, WebAudio, File API를 기본 내장하고 있다. 뚝딱 파일금고(VaultFile, /files/ko/)의 52종 도구는 PDF 병합·분할·압축·Diff 비교, 이미지 리사이즈·EXIF GPS 삭제, 은행 QBO/OFX→CSV 변환, AI 프롬프트 개인정보 마스킹, 로컬 JWT·텍스트 Diff·글자수/LLM 토큰·암호학 시크릿 생성 전 과정을 외부 서버 API 호출 없이 사용자 컴퓨터·스마트폰의 RAM 안에서만 계산한다.",
         ],
         list: [
           "직접 검증하는 법: 파일금고 페이지를 연 뒤 Wi-Fi를 끄거나 Chrome 개발자도구(F12) → Network 탭을 ‘Offline’으로 전환해 보라. 모든 압축·변환·마스킹 도구가 단 1바이트의 네트워크 요청 없이 그대로 동작한다.",

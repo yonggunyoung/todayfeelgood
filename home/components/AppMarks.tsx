@@ -385,7 +385,7 @@ function FilesScene(): ReactNode {
       <rect x="18" y="18" width="154" height="24" rx="12" fill="#064e3b" opacity="0.85" />
       <circle cx="31" cy="30" r="4.2" fill="#34d399" />
       <text x="41" y="34" fill="#6ee7b7" fontFamily={MONO} fontSize="10.5" fontWeight="800">0 B UPLOADED · RAM</text>
-      <text x="282" y="34" textAnchor="end" fill="#e2e8f0" fontFamily={SANS} fontSize="12" fontWeight="800">48 TOOLS</text>
+      <text x="282" y="34" textAnchor="end" fill="#e2e8f0" fontFamily={SANS} fontSize="12" fontWeight="800">52 TOOLS</text>
 
       {/* 중앙 드롭존 카드 */}
       <rect x="18" y="54" width="264" height="106" rx="16" fill="#0f172a" stroke="#10b981" strokeWidth="1.4" strokeDasharray="5 4" />

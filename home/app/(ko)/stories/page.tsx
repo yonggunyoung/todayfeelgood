@@ -46,7 +46,7 @@ export default function StoriesIndex() {
   return (
     <main style={wrap}>
       <p style={nav}>
-        <a href="/">← 뚝딱 홈</a><a href="/files/ko/">파일금고 48종</a><a href="/k/insta-font">인스타 폰트·카오모지</a><a href="/about">스튜디오 소개</a><a href="/faq">FAQ</a>
+        <a href="/">← 뚝딱 홈</a><a href="/files/ko/">파일금고 52종</a><a href="/files/ko/vs/">타사 비교</a><a href="/files/ko/guides/">실전 가이드</a><a href="/k/insta-font">인스타 폰트·카오모지</a><a href="/about">스튜디오 소개</a><a href="/faq">FAQ</a>
       </p>
       <h1 className="display" style={{ fontSize: "2rem" }}>실전 가이드 &amp; 읽을거리</h1>
       <p>인스타 폰트·카오모지 깨짐 방지, 공백 특수문자 원리, 무료 손글씨 TTF 제작, 무업로드 PDF·AI 보안, 자체 호스팅 원격과 게임 개발 노트까지 바로 써먹는 실용 가이드를 모았습니다.</p>
@@ -62,7 +62,7 @@ export default function StoriesIndex() {
       {culture.map((a) => <Card key={a.slug} a={a} />)}
 
       <nav aria-label="뚝딱 주요 도구 바로가기" style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 28 }}>
-        <a href="/files/ko/">🔒 파일금고 48종 →</a>
+        <a href="/files/ko/">🔒 파일금고 52종 →</a>
         <a href="/k/insta-font">✨ 인스타 폰트 42종 →</a>
         <a href="/k/kaomoji">ʕ•ᴥ•ʔ 카오모지 300+ →</a>
         <a href="/k/blank-text">⬜ 공백 특수문자 →</a>

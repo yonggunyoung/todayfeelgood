@@ -34,7 +34,7 @@ claude mcp add vaultfile -- npx -y github:yonggunyoung/vaultfile-mcp
 
 | Tool | What It Does Locally | Visual Browser Companion |
 | :--- | :--- | :--- |
-| `redact_pii` | Scrubs emails, US SSNs, Luhn-validated credit cards, EU IBANs & AWS/OpenAI/Stripe/GitHub API keys into deterministic `[EMAIL_1]` / `[API_KEY_1]` tokens before prompting external LLMs | [AI Prompt Privacy Scrubber](https://ddukkit.com/files/pii-text-redactor/) |
+| `redact_pii` | Scrubs emails, US SSNs, Luhn-validated credit cards, ISO 13616 Mod-97 EU IBANs (preserving adjacent currency labels like `EUR`), phone numbers & AWS/OpenAI/Stripe/GitHub API keys from text or a local `filePath` (read-only: returns `redactedText` without modifying the source file) before prompting external LLMs | [AI Prompt Privacy Scrubber](https://ddukkit.com/files/pii-text-redactor/) |
 | `hash_file_checksum` | Hardware-fast SHA-256, SHA-512 & MD5 binary verification on local files | [File Hash Checksum Verifier](https://ddukkit.com/files/file-hash-checksum/) |
 | `parse_ofx_to_csv` | Converts bank OFX, QFX & QBO exports directly into clean QuickBooks/Xero CSV | [Bank Statement QBO/OFX Cleaner](https://ddukkit.com/files/bank-statement-csv-cleaner/) |
 | `shift_subtitles` | Converts SRT ↔ WebVTT ↔ plain text and shifts cue timestamps by `±ms` | [Subtitle SRT/VTT Shifter](https://ddukkit.com/files/subtitle-srt-vtt-converter/) |

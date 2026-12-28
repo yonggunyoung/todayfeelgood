@@ -15,8 +15,8 @@
 | 순서 | 채널 | 로그인 필요 | 제출 URL / 발송처 (2026-12-26 실검증) | 비고 |
 | :---: | :--- | :---: | :--- | :--- |
 | **1** | **Glama MCP** | GitHub OAuth | `https://glama.ai/mcp/servers` (HTTP 200) | **최우선**: 등재 완료 시 `punkpeye/awesome-mcp-servers`(99.5k★) PR 조건 충족 |
-| **2** | **MCPServers.org** | 로그인/폼 | `https://mcpservers.org/submit` (HTTP 200) | Glama와 동일 원고 그대로 붙여넣기 |
-| **3** | **PulseMCP** | 로그인/폼 | `https://www.pulsemcp.com/submit` (HTTP 200) | 주간 뉴스레터·디렉터리 동시 노출 |
+| **2** | **MCPServers.org** | 로그인/폼 | `https://mcpservers.org/submit` (HTTP 200) | **`wong2/awesome-mcp-servers`(4.4k★) 공식 접수처** · Glama와 동일 원고 복붙 |
+| **3** | **PulseMCP & MCP.so** | 로그인/폼 | `https://www.pulsemcp.com/submit` (HTTP 200) · `https://mcp.so/submit` (HTTP 200) | 주간 뉴스레터 + 16,000+ MCP 디렉터리 동시 노출 |
 | **4** | **AlternativeTo** | 계정 로그인 | `https://alternativeto.net/` (브라우저 직접 접속) | iLovePDF/Smallpdf/Adobe/TinyPNG 대체 검색 트래픽 핵심 |
 | **5** | **대만 Free.com.tw / 電腦玩物** | 폼/메일 | `https://free.com.tw/contact/` (HTTP 200) · `https://www.playpcesor.com/` (HTTP 200) | 번체중문(`/files/zh-tw/`) 원고 그대로 복붙 |
 | **6** | **일본 GIGAZINE / 窓の杜 / note** | 폼/메일/note | `https://gigazine.net/news/about/` (HTTP 200) · `https://forest.watch.impress.co.jp/` (HTTP 200) · `https://note.com/` | 일본어(`/files/ja/`) 원고 그대로 복붙 |
@@ -49,10 +49,11 @@
 
 ---
 
-## 2. MCPServers.org & 3. PulseMCP (동일 스펙 복붙)
+## 2. MCPServers.org (`wong2` 4.4k★ 공식 접수) & 3. PulseMCP · MCP.so (동일 스펙 복붙)
 
-- **제출 URL A**: `https://mcpservers.org/submit`
-- **제출 URL B**: `https://www.pulsemcp.com/submit`
+- **제출 URL A (MCPServers.org)**: `https://mcpservers.org/submit`
+- **제출 URL B (PulseMCP)**: `https://www.pulsemcp.com/submit`
+- **제출 URL C (MCP.so — 16,000+ 디렉터리)**: `https://mcp.so/submit`
 - **Name**: `VaultFile MCP (vaultfile-mcp)`
 - **Repository URL**: `https://github.com/yonggunyoung/vaultfile-mcp`
 - **Website / Documentation URL**: `https://ddukkit.com/files/mcp/`

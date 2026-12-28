@@ -7,6 +7,8 @@
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0_npm_deps-0ea5e9?style=for-the-badge)](./package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-334155?style=for-the-badge)](./LICENSE)
 
+[![VaultFile MCP server](https://glama.ai/mcp/servers/yonggunyoung/vaultfile-mcp/badges/score.svg)](https://glama.ai/mcp/servers/yonggunyoung/vaultfile-mcp)
+
 > **🌐 Quick Language Launch**: [🇺🇸 English (52 Tools)](https://ddukkit.com/files/) · [🇯🇵 日本語 (52種・送信0バイト)](https://ddukkit.com/files/ja/) · [🇰🇷 한국어 (52종)](https://ddukkit.com/files/ko/) · [🇹🇼 繁體中文](https://ddukkit.com/files/zh-tw/) · [🇩🇪 Deutsch (DSGVO)](https://ddukkit.com/files/de/) · [🇫🇷 Français (RGPD)](https://ddukkit.com/files/fr/) · [⚡ Pro Lifetime Pass ($29)](https://yonggun6.gumroad.com/l/vaultfile-pro)
 
 ---
@@ -65,8 +67,12 @@ Need visual PDF diffing, exact 100KB PDF compression, lossless iPhone GPS/EXIF r
 
 ---
 
-## 🔍 Testing & Directory Discovery
-- Test locally with the official MCP Inspector or Glama Inspector: `npx @modelcontextprotocol/inspector node index.mjs`
+## 🔍 Glama MCP Server Listing & Online Testing
+
+VaultFile MCP is officially listed on **[Glama MCP Servers](https://glama.ai/mcp/servers/yonggunyoung/vaultfile-mcp)**, where you can try it before installing locally:
+
+- Browse the server's 5 built-in tools and check its quality score on [Glama (`yonggunyoung/vaultfile-mcp`)](https://glama.ai/mcp/servers/yonggunyoung/vaultfile-mcp)
+- Test the server online using [MCP Inspector](https://glama.ai/mcp/inspector) (or locally via `npx @modelcontextprotocol/inspector node index.mjs`)
 - Press & Reviewer Verification Kit: [https://ddukkit.com/files/global-hub/](https://ddukkit.com/files/global-hub/)
 - Official MCP Documentation: [https://ddukkit.com/files/mcp/](https://ddukkit.com/files/mcp/)
 

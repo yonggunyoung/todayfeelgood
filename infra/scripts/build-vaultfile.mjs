@@ -703,6 +703,7 @@ claude mcp add vaultfile -- npx -y --package=https://github.com/yonggunyoung/vau
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
               <a class="vf-primary-btn" href="${APP_BASE}/">Explore All ${TOOLS.length} Web Tools →</a>
               <a class="vf-secondary-btn" href="${MONETIZE_CONFIG.pricing.checkoutUrlLifetime}" target="_blank" rel="noopener">⚡ Pro Lifetime Pass ($29) ↗</a>
+              <a class="vf-secondary-btn" href="https://glama.ai/mcp/servers/yonggunyoung/vaultfile-mcp" target="_blank" rel="noopener">Glama MCP Listing ↗</a>
               <a class="vf-secondary-btn" href="https://github.com/yonggunyoung/vaultfile-mcp" target="_blank" rel="noopener">View vaultfile-mcp on GitHub ↗</a>
             </div>
           </div>

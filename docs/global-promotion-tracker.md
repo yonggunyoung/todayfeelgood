@@ -23,7 +23,7 @@
 | 1 | **AlternativeTo** | 소프트웨어 대안 (DR 81) | `https://alternativeto.net/` | iLovePDF, Smallpdf, Adobe Acrobat, ezpzfile, CloudConvert의 *Zero-Upload Offline Alternative* |
 | 2 | **SaaSHub** | SaaS 비교 (DR 74) | `https://www.saashub.com/services/submit` | 48 Private Browser Tools + 1-Click Pipeline + AI PII Redactor |
 | 3 | **cursor.directory** | MCP 디렉터리 (DR 68) | `https://cursor.directory/mcp` | `vaultfile-mcp` (Local PII Redactor, OFX→CSV, SHA-256, SRT Shift) |
-| 4 | **Smithery / PulseMCP / Glama** | MCP 생태계 (DR 55~65) | `https://smithery.ai` · `https://www.pulsemcp.com` · `https://glama.ai/mcp` | Zero-Dependency Node.js 20+ Local Privacy MCP Server |
+| 4 | **Smithery / PulseMCP / Glama / MCP.so** | MCP 생태계 (DR 55~65) | `https://glama.ai/mcp/servers/yonggunyoung/vaultfile-mcp` (**LIVE**) · `https://mcpservers.org/submit` · `https://www.pulsemcp.com/submit` · `https://mcp.so/submit` | Glama 등재 완료(2026-12-28) + `punkpeye/awesome-mcp-servers`(99.6k★) PR 제출 완료 |
 | 5 | **Fazier** | 인디 런칭 (DR 54) | `https://fazier.com/` | `ezpzfile` 실노출 확인 채널 — 48종 도구 + AI PII + Bank QBO 차별화 |
 | 6 | **Twelve Tools** | 도구 디렉터리 (DR 45) | `https://twelve.tools/` | `ezpzfile` 실노출 확인 채널 |
 | 7 | **Startup Fame** | 런칭 디렉터리 (DR 48) | `https://startupfa.me/` | `ezpzfile` 실노출 확인 채널 |

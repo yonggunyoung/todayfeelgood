@@ -8,11 +8,11 @@
 
 | 채널 | 대상 URL / 수단 | 상태 | 비고 |
 | :--- | :--- | :--- | :--- |
-| **IndexNow (Bing·Yandex·Naver·DuckDuckGo)** | `pnpm files:indexnow` (132개 핵심 EN/KO/JA/ES/DE/PT + 가이드 + MCP) | 배포 직후 자동 실행 | 검증 키 `/files/d4f8e2a91c6b40739e5a12c8b0f74e31.txt` |
+| **IndexNow (Bing·Yandex·Naver·DuckDuckGo)** | `node infra/promo/run-website-promo.mjs --live-ping` (377 URL + 10개 국어 WebSub Atom RSS) | 배포 직후 자동 실행 (HTTP 200 / 204 확인) | 검증 키 `/files/d4f8e2a91c6b40739e5a12c8b0f74e31.txt` |
 | **robots.txt 듀얼 사이트맵 + AI 크롤러 허용** | `https://ddukkit.com/robots.txt` → `/sitemap.xml` & `/files/sitemap.xml` | 자동 배포 반영 | GPTBot·OAI-SearchBot·PerplexityBot·ClaudeBot 허용 |
-| **AI 답변엔진 GEO 매니페스트** | `https://ddukkit.com/files/llms.txt` | 자동 배포 반영 | 48종 도구 + 12편 가이드 + MCP 서버 구조화 |
-| **Google Search Console** | `https://ddukkit.com/files/sitemap.xml` 추가 제출 | 운영자 GSC 콘솔 1회 확인 | 루트 `ddukkit.com/sitemap.xml`에도 48종 EN/KO 통합 완료 |
-| **Google AdSense Auto Ads** | `ca-pub-9828999554814217` (`ads.txt` + 전 페이지 `<head>`) | 자동 배포 반영 | 토스 WebView·Pro 사용자 자동 제외 |
+| **AI 답변엔진 GEO 매니페스트** | `https://ddukkit.com/files/llms.txt` | 자동 배포 반영 | 52종 도구 + 12편 가이드 + 60 비교페이지 + MCP 서버 구조화 |
+| **Google Search Console** | `https://ddukkit.com/files/sitemap.xml` (733p) & `/sitemap.xml` 제출 완료 (2026-12-26) | `site:ddukkit.com/files/` 52종 색인 진입 확인 (2026-12-28) | 루트 `ddukkit.com/sitemap.xml`에도 52종·`/files/mcp/`·`/files/global-hub/` 통합 |
+| **Google AdSense & Gumroad Pro Pass** | `ca-pub-9828999554814217` (재심사 대기) + Gumroad `$29` 평생 패스 라이브 | 실서버 `/api/vaultfile/verify-license` 검증 완료 | 토스 WebView·Pro 사용자 자동 광고 제외 |
 
 ---
 
@@ -28,7 +28,7 @@
 | 6 | **Twelve Tools** | 도구 디렉터리 (DR 45) | `https://twelve.tools/` | `ezpzfile` 실노출 확인 채널 |
 | 7 | **Startup Fame** | 런칭 디렉터리 (DR 48) | `https://startupfa.me/` | `ezpzfile` 실노출 확인 채널 |
 | 8 | **LaunchIgniter / Uneed / DevHunt** | 런칭 보드 | `https://launchigniter.com` · `https://www.uneed.best` | 무료 뱃지 & 초기 DR 백링크 |
-| 9 | **GitHub Topics & Awesome Lists** | 오픈소스 (DR 96) | `yonggunyoung/todayfeelgood` + `awesome-mcp-servers` PR | `mcp`, `zero-upload`, `privacy`, `pdf-tools`, `client-side` |
+| 9 | **GitHub Awesome Lists (무가입 PR)** | 오픈소스 (DR 96) | `TensorBlock#12492`(MERGED) · `rohitg00#1459`(OPEN·CLEAN) · `yzfly#1967`(OPEN·CLEAN) · `ripienaar/free-for-dev`(146k★) · `pluja/awesome-privacy`(20k★) · `hesreallyhim/awesome-claude-code`(2027-01-08 자격 도달) | `vaultfile-mcp v1.1.3` — 14일 누적 클론 105회(고유 62명)·일본 `qiita.com` 유입 확인 |
 | 10 | **Hacker News (`Show HN`)** | 테크 바이럴 (DR 91) | `https://news.ycombinator.com/submit` | *"Show HN: VaultFile – 48 zero-upload browser file tools (PII scrubber, PDF visual diff, QBO→CSV, pure-JS GIF89a)"* |
 | 11 | **Product Hunt** | 글로벌 런칭 (DR 91) | `https://www.producthunt.com/posts/new` | *48 private file tools & 1-click pipelines. 0 bytes uploaded.* |
 | 12 | **Reddit 4대 서브레딧** | 오가닉 유입 | `r/privacy`, `r/InternetIsBeautiful`, `r/ChatGPT`, `r/freelance` | 시차 게시 (하루 1곳, DevTools 오프라인 검증 gif 첨부) |

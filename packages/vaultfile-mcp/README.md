@@ -7,13 +7,15 @@
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0_npm_deps-0ea5e9?style=for-the-badge)](./package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-334155?style=for-the-badge)](./LICENSE)
 
+> **🌐 Quick Language Launch**: [🇺🇸 English (52 Tools)](https://ddukkit.com/files/) · [🇯🇵 日本語 (52種・送信0バイト)](https://ddukkit.com/files/ja/) · [🇰🇷 한국어 (52종)](https://ddukkit.com/files/ko/) · [🇹🇼 繁體中文](https://ddukkit.com/files/zh-tw/) · [🇩🇪 Deutsch (DSGVO)](https://ddukkit.com/files/de/) · [🇫🇷 Français (RGPD)](https://ddukkit.com/files/fr/) · [⚡ Pro Lifetime Pass ($29)](https://yonggun6.gumroad.com/l/vaultfile-pro)
+
 ---
 
-## ⚡ 1-Command Install (Zero npm Dependencies · Node.js 20+)
+## ⚡ 1-Command Install (Zero npm Dependencies · Node.js 20+ · npm 10+ Verified)
 
-### Claude Code
+### Claude Code (Commit-Pinned Tarball — Works on npm 10+ Without Local `git`)
 ```bash
-claude mcp add vaultfile -- npx -y github:yonggunyoung/vaultfile-mcp
+claude mcp add vaultfile -- npx -y --package=https://github.com/yonggunyoung/vaultfile-mcp/archive/2bfaa0d1f707839d6c9d28e215e9772f63d76fa9.tar.gz vaultfile-mcp
 ```
 
 ### Cursor / Google Antigravity / Windsurf / Claude Desktop (`mcp_config.json`)
@@ -22,7 +24,11 @@ claude mcp add vaultfile -- npx -y github:yonggunyoung/vaultfile-mcp
   "mcpServers": {
     "vaultfile": {
       "command": "npx",
-      "args": ["-y", "github:yonggunyoung/vaultfile-mcp"]
+      "args": [
+        "-y",
+        "--package=https://github.com/yonggunyoung/vaultfile-mcp/archive/2bfaa0d1f707839d6c9d28e215e9772f63d76fa9.tar.gz",
+        "vaultfile-mcp"
+      ]
     }
   }
 }

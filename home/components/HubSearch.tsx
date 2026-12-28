@@ -86,7 +86,7 @@ export function HubSearch({
       {matches.length > 0 && (
         <div className={styles.suggest} role="listbox">
           {matches.map((m) => (
-            <a key={m.href} className={styles.suggestItem} href={m.href} role="option">
+            <a key={m.href} className={styles.suggestItem} href={m.href} role="option" aria-selected={false}>
               {m.name}
             </a>
           ))}

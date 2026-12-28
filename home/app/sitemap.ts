@@ -144,7 +144,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
         alternates: { languages: legalLangs(doc) },
       },
     ]),
-    // VaultFile (/files/) — 6개 국어 글로벌 허브 + 36종 무업로드 도구 프로그래매틱 SEO 경로
+    // VaultFile (/files/) — 10개 국어 글로벌 허브 + 52종 무업로드 도구 프로그래매틱 SEO 경로
+    {
+      url: `${base}/files/mcp/`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    },
+    {
+      url: `${base}/files/global-hub/`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    },
     ...[
       "",
       "workflow-pipeline",

@@ -26,7 +26,7 @@ const repoRoot = resolve(__dirname, "..", "..");
 const outRoot = resolve(repoRoot, "static-apps", "files");
 const SITE_ORIGIN = "https://ddukkit.com";
 const APP_BASE = "/files";
-const ASSET_VER = "20261226v2";
+const ASSET_VER = "20261228v1";
 const LOCALE_KEYS = Object.keys(LOCALES); // 10 locales
 
 function esc(s) {
@@ -263,6 +263,18 @@ ${renderSharedNav(loc, rel)}
 
     <main>
 ${categorySections}
+
+      <section class="vf-vs-banner" aria-label="VaultFile Pro Pass" style="margin-bottom:16px;border-color:rgba(16,185,129,0.35);">
+        <div>
+          <span class="vf-card-badge">⚡ ${isKo ? "구독 없는 1회 결제 · GUMROAD LIVE" : "ONE-TIME LIFETIME PASS · NO SUBSCRIPTION"}</span>
+          <h2 style="margin:6px 0 4px;font-size:18px;">${isKo ? "500개 대량 일괄 처리 & 무광고 프로 워크벤치 ($29 평생 소장)" : "Unlock 500-File Bulk Pipelines & Ad-Free Workbench ($29 Once)"}</h2>
+          <p style="margin:0;font-size:13.5px;color:var(--vf-ink-soft);">${isKo ? "기본 52종(배치 25개)은 평생 무료입니다. 대량 문서·이미지 자동화나 무광고 환경이 필요할 때만 1회 결제로 Gumroad 라이선스 키를 즉시 발급받으세요." : "All 52 tools stay forever free (up to 25 files/batch). Upgrade once via Gumroad for 500-file bulk pipelines, saved workflow recipes, and zero ads."}</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <a class="vf-primary-btn" href="${MONETIZE_CONFIG.pricing.checkoutUrlLifetime}" target="_blank" rel="noopener">${isKo ? "Gumroad 평생 패스 ($29) ↗" : "Get Lifetime Pass ($29) ↗"}</a>
+          <a class="vf-secondary-btn" href="${pagePath(localeCode, "workflow-pipeline")}">${isKo ? "파이프라인 체험 →" : "Try Pipeline →"}</a>
+        </div>
+      </section>
 
       <section class="vf-vs-banner" aria-label="Competitor Comparisons">
         <div>
@@ -643,41 +655,54 @@ ${renderSharedNav(loc, "..")}
         <h1 style="margin:12px 0 10px;">VaultFile MCP — Local Privacy & File Utilities for AI Agents</h1>
         <p style="color:var(--vf-ink-soft);max-width:760px;">
           Give <strong>Claude Code</strong>, <strong>Cursor</strong>, <strong>Google Antigravity</strong>, and <strong>Windsurf</strong>
-          instant access to zero-upload local file & privacy primitives — zero npm dependencies, MIT open source, 100% local Node.js 20+.
+          instant access to zero-upload local file & privacy primitives — zero npm dependencies, MIT open source (<code>v1.1.3</code>), 100% local Node.js 20+.
         </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px;font-size:13px;">
+          <a class="vf-secondary-btn" href="${APP_BASE}/">🇺🇸 English (52 Tools)</a>
+          <a class="vf-secondary-btn" href="${APP_BASE}/ja/">🇯🇵 日本語 (52種・送信0バイト)</a>
+          <a class="vf-secondary-btn" href="${APP_BASE}/ko/">🇰🇷 한국어 (52종)</a>
+          <a class="vf-secondary-btn" href="${APP_BASE}/zh-tw/">🇹🇼 繁體中文</a>
+          <a class="vf-secondary-btn" href="${APP_BASE}/de/">🇩🇪 Deutsch (DSGVO)</a>
+          <a class="vf-secondary-btn" href="${APP_BASE}/fr/">🇫🇷 Français (RGPD)</a>
+        </div>
 
-        <pre class="vf-code-preview" style="margin:18px 0;"># 1-Command Claude Code Install (Zero npm dependencies)
-claude mcp add vaultfile -- npx -y github:yonggunyoung/vaultfile-mcp
+        <pre class="vf-code-preview" style="margin:18px 0;"># 1-Command Claude Code Install (v1.1.3 commit-pinned tarball — npm 10+ verified, no local git required)
+claude mcp add vaultfile -- npx -y --package=https://github.com/yonggunyoung/vaultfile-mcp/archive/2bfaa0d1f707839d6c9d28e215e9772f63d76fa9.tar.gz vaultfile-mcp
 
 // Cursor / Google Antigravity / Windsurf mcp_config.json
 {
   "mcpServers": {
     "vaultfile": {
       "command": "npx",
-      "args": ["-y", "github:yonggunyoung/vaultfile-mcp"]
+      "args": [
+        "-y",
+        "--package=https://github.com/yonggunyoung/vaultfile-mcp/archive/2bfaa0d1f707839d6c9d28e215e9772f63d76fa9.tar.gz",
+        "vaultfile-mcp"
+      ]
     }
   }
 }</pre>
 
         <div class="vf-seo-grid">
           <div class="vf-info-card">
-            <h2>5 Built-In Local Agent Tools</h2>
+            <h2>5 Built-In Local Agent Tools (Read-Only · Zero Network)</h2>
             <ul class="vf-steps-list">
-              <li><code>redact_pii</code> — Scrub emails, SSNs, Luhn credit cards & API keys locally before sending prompts.</li>
+              <li><code>redact_pii</code> — Read-only local text or <code>filePath</code> scrubbing (returns <code>redactedText</code> without altering original file) for emails, SSNs, Luhn credit cards, Mod-97 EU IBANs & AWS/OpenAI/Stripe/GitHub keys.</li>
               <li><code>hash_file_checksum</code> — Instant SHA-256, SHA-512 & MD5 verification on local binaries.</li>
-              <li><code>parse_ofx_to_csv</code> — Convert bank OFX/QFX/QBO statements to QuickBooks/Xero CSV.</li>
+              <li><code>parse_ofx_to_csv</code> — Convert bank OFX/QFX/QBO statements (single-pass XML entity decode) to QuickBooks/Xero CSV.</li>
               <li><code>shift_subtitles</code> — Convert SRT ↔ VTT ↔ TXT and shift timestamps by ±ms.</li>
-              <li><code>create_ics_invite</code> — Generate RFC 5545 calendar invite payloads.</li>
+              <li><code>create_ics_invite</code> — Generate RFC 5545 TEXT-escaped calendar invite payloads.</li>
             </ul>
           </div>
           <div class="vf-info-card">
             <h2>Open Source & Browser Companion</h2>
             <p style="color:var(--vf-ink-soft);font-size:14px;">
-              Standalone MIT open-source repo: <code>github.com/yonggunyoung/vaultfile-mcp</code>.
+              Standalone MIT open-source repo: <code>github.com/yonggunyoung/vaultfile-mcp</code> (<code>v1.1.3</code>).
               Need visual PDF diffing, EXIF inspection, MP4-to-GIF, offline JWT/Diff, or 1-click batch pipelines? Use our ${TOOLS.length} browser tools directly.
             </p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
               <a class="vf-primary-btn" href="${APP_BASE}/">Explore All ${TOOLS.length} Web Tools →</a>
+              <a class="vf-secondary-btn" href="${MONETIZE_CONFIG.pricing.checkoutUrlLifetime}" target="_blank" rel="noopener">⚡ Pro Lifetime Pass ($29) ↗</a>
               <a class="vf-secondary-btn" href="https://github.com/yonggunyoung/vaultfile-mcp" target="_blank" rel="noopener">View vaultfile-mcp on GitHub ↗</a>
             </div>
           </div>

@@ -34,11 +34,15 @@ export function rootMetadata(locale: Locale): Metadata {
   const template = locale === "ko" ? "%s · 뚝딱 폰트공방" : "%s · ddukkit Font Workshop";
   return {
     metadataBase: new URL(siteUrl()),
+    manifest: `${process.env.NEXT_PUBLIC_BASE_PATH}/manifest.webmanifest`,
     title: { default: t.seo.title, template },
     description: t.seo.description,
     applicationName: t.jsonLd.name,
     authors: [{ name: "뚝딱 (ddukkit)" }],
-    icons: { icon: [{ url: ICON_SVG }] },
+    icons: {
+      apple: `${process.env.NEXT_PUBLIC_BASE_PATH}/icon-180.png`,
+      icon: [{ url: ICON_SVG }],
+    },
     other: {
       "google-adsense-account": "ca-pub-9828999554814217",
     },

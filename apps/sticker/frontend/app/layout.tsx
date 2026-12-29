@@ -21,6 +21,7 @@ const display = Quicksand({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
+  manifest: `${process.env.NEXT_PUBLIC_BASE_PATH}/manifest.webmanifest`,
   title: {
     default: "스티커공방 — 한 번 그리면 표정 한 세트",
     template: "%s · 스티커공방",
@@ -30,6 +31,7 @@ export const metadata: Metadata = {
   applicationName: "스티커공방",
   authors: [{ name: "획 공방" }],
   icons: {
+    apple: `${process.env.NEXT_PUBLIC_BASE_PATH}/icon-180.png`,
     icon: [
       {
         url:

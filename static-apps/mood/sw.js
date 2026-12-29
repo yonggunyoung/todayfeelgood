@@ -1,8 +1,9 @@
-// 오늘 기분 — 앱 셸 오프라인 캐시 (단독 PWA, 의존성 없음).
-// 파일 추가 시 ASSETS와 캐시 버전(C)을 같이 올린다.
-const C = 'oneulgibun-v19';
+// 오늘 기분 — 정적 앱 셸. 파일이 바뀌면 VERSION을 올린다.
+const PREFIX = 'oneulgibun-v';
+const VERSION = 20;
+const CACHE = PREFIX + VERSION;
 const ASSETS = [
-  './', './index.html', './privacy.html', './admin.html',
+  './index.html', './privacy.html', './admin.html',
   './css/styles.css',
   './js/theme-init.js',
   './js/app.js', './js/store.js', './js/recommend.js', './js/mascot.js', './js/share.js', './js/views.js', './js/quiz.js', './js/catalog.js', './js/a11y.js', './js/admin.js',
@@ -10,28 +11,32 @@ const ASSETS = [
   './js/data/moods.js', './js/data/songs.js', './js/data/nation.js',
   './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
 ];
+const scope = self.registration.scope;
+const shell = new Set(ASSETS.map((path) => new URL(path, scope).href));
 
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(C).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+self.addEventListener('install', (event) => {
+  // 버전이 바뀌면 이전 HTTP 캐시 대신 같은 배포본의 셸을 한꺼번에 받는다.
+  const requests = [...shell].map((url) => new Request(url, { cache: 'reload', redirect: 'error' }));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(requests)).then(() => self.skipWaiting()));
 });
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== C).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+
+self.addEventListener('activate', (event) => {
+  // 같은 출처의 다른 앱, 사용자 캐시, 동시에 설치 중인 새 버전은 그대로 둔다.
+  event.waitUntil(caches.keys().then((names) => Promise.all(names.map((name) => {
+    if (!name.startsWith(PREFIX)) return;
+    const version = name.slice(PREFIX.length);
+    if (/^\d+$/.test(version) && Number(version) < VERSION) return caches.delete(name);
+  }))).then(() => self.clients.claim()));
 });
-self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(
-    caches.match(e.request).then((hit) => hit || fetch(e.request).then((resp) => {
-      const cp = resp.clone();
-      caches.open(C).then((c) => c.put(e.request, cp));
-      return resp;
-    }).catch(() => {
-      // 오프라인 폴백은 '페이지 이동'에만. 폰트/이미지/스크립트 실패에 HTML을 돌려주면
-      // 엉뚱한 리소스가 되고 CSP 위반을 부른다 → 그대로 실패시킨다.
-      if (e.request.mode === 'navigate') return caches.match('./index.html');
-      return Response.error();
-    }))
-  );
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET' || !request.url.startsWith(scope) || request.headers.has('range')) return;
+
+  // 공유 문구 등 쿼리는 저장하지 않는다. 각 문서는 자기 경로에서만 열고 API는 통과시킨다.
+  const url = new URL(request.url);
+  if (request.mode === 'navigate') url.search = '';
+  const key = url.href === scope ? new URL('index.html', scope).href : url.href;
+  if (!shell.has(key)) return;
+  event.respondWith(caches.match(key, { cacheName: CACHE }).then((hit) => hit || fetch(request)));
 });

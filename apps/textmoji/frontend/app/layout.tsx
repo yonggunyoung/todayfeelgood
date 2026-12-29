@@ -28,6 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = getDict(locale).meta;
   return {
     metadataBase: new URL(siteUrl()),
+    manifest: `${process.env.NEXT_PUBLIC_BASE_PATH}/manifest.webmanifest`,
     title: {
       default: t.rootTitle,
       template: t.rootTemplate,
@@ -39,6 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "google-adsense-account": "ca-pub-9828999554814217",
     },
     icons: {
+      apple: `${process.env.NEXT_PUBLIC_BASE_PATH}/icon-180.png`,
       icon: [
         {
           url:

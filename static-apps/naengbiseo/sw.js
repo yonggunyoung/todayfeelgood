@@ -30,36 +30,42 @@ self.addEventListener('notificationclick', (e) => {
   }));
 });
 
-const CACHE = 'naengbiseo-v88';
-const SHELL = [
-  './', './index.html', './arcade.html', './js/arcade.js', './css/styles.css', './manifest.webmanifest', './icon.svg',
+const PREFIX = 'naengbiseo-v';
+const VERSION = 89;
+const CACHE = PREFIX + VERSION;
+const ASSETS = [
+  './index.html', './arcade.html', './js/arcade.js', './css/styles.css', './manifest.webmanifest', './icon.svg',
+  './icon-180.png', './icon-192.png', './icon-512.png',
   './js/main.js', './js/store.js', './js/engine.js', './js/units.js', './js/ai.js', './js/sync.js', './js/voice.js', './js/config.js', './js/analytics.js', './js/push.js',
   './js/points.js', './js/slime.js', './js/pixel.js', './js/games.js', './js/game-defense.js', './js/game-puzzle.js', './js/game-quiz.js', './js/game-gomoku.js', './js/toss.js',
   './js/data/ingredients.js', './js/data/recipes.js',
 ];
+const scope = self.registration.scope;
+const shell = new Set(ASSETS.map((path) => new URL(path, scope).href));
 
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+self.addEventListener('install', (event) => {
+  // 버전이 바뀌면 이전 HTTP 캐시 대신 같은 배포본의 셸을 한꺼번에 받는다.
+  const requests = [...shell].map((url) => new Request(url, { cache: 'reload', redirect: 'error' }));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(requests)).then(() => self.skipWaiting()));
 });
 
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+self.addEventListener('activate', (event) => {
+  // 같은 출처의 다른 앱, 사용자 캐시, 동시에 설치 중인 새 버전은 그대로 둔다.
+  event.waitUntil(caches.keys().then((names) => Promise.all(names.map((name) => {
+    if (!name.startsWith(PREFIX)) return;
+    const version = name.slice(PREFIX.length);
+    if (/^\d+$/.test(version) && Number(version) < VERSION) return caches.delete(name);
+  }))).then(() => self.clients.claim()));
 });
 
-// 네트워크 우선, 실패 시 캐시 (외부 API/CDN은 그대로 통과)
-self.addEventListener('fetch', (e) => {
-  const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  e.respondWith(
-    fetch(e.request)
-      .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copy));
-        return res;
-      })
-      .catch(() => caches.match(e.request).then((hit) => hit || caches.match('./index.html')))
-  );
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET' || !request.url.startsWith(scope) || request.headers.has('range')) return;
+
+  // 공유 문구 등 쿼리는 저장하지 않는다. 각 문서는 자기 경로에서만 열고 API는 통과시킨다.
+  const url = new URL(request.url);
+  if (request.mode === 'navigate') url.search = '';
+  const key = url.href === scope ? new URL('index.html', scope).href : url.href;
+  if (!shell.has(key)) return;
+  event.respondWith(caches.match(key, { cacheName: CACHE }).then((hit) => hit || fetch(request)));
 });

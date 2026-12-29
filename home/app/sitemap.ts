@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { APPS } from "../lib/appsRegistry";
 import { siteUrl } from "@webapp/seo";
 import { ARTICLES } from "./(ko)/stories/articles";
 import { KEYWORD_HUBS } from "../lib/keywordHubData";
@@ -22,6 +23,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "x-default": `${base}/${doc}`,
   });
   return [
+    ...APPS.filter((a) => a.type === "next" && a.status === "live" && a.id !== "font").map((a) => ({
+      url: base + a.path,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
     {
       url: base,
       lastModified: now,

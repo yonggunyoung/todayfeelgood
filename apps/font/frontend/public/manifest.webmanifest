@@ -1,0 +1,24 @@
+{
+  "name": "폰트공방 · 뚝딱",
+  "short_name": "폰트공방",
+  "description": "내 손글씨가 진짜 폰트로 · 무료",
+  "lang": "ko",
+  "id": "./studio",
+  "start_url": "./studio",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffaf4",
+  "theme_color": "#c0492b",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

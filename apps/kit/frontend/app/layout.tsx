@@ -21,6 +21,7 @@ const display = Quicksand({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
+  manifest: `${process.env.NEXT_PUBLIC_BASE_PATH}/manifest.webmanifest`,
   title: {
     default: "키트공방 — 글씨체·색·로고를 한 벌로",
     template: "%s · 키트공방",
@@ -30,6 +31,7 @@ export const metadata: Metadata = {
   applicationName: "키트공방",
   authors: [{ name: "획 공방" }],
   icons: {
+    apple: `${process.env.NEXT_PUBLIC_BASE_PATH}/icon-180.png`,
     icon: [
       {
         url:

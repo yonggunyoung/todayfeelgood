@@ -21,6 +21,7 @@ const display = Quicksand({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
+  manifest: `${process.env.NEXT_PUBLIC_BASE_PATH}/manifest.webmanifest`,
   title: {
     default: "싸인공방 — 이름으로 만드는 나만의 서명",
     template: "%s · 싸인공방",
@@ -30,6 +31,7 @@ export const metadata: Metadata = {
   applicationName: "싸인공방",
   authors: [{ name: "획 공방" }],
   icons: {
+    apple: `${process.env.NEXT_PUBLIC_BASE_PATH}/icon-180.png`,
     icon: [
       {
         url:

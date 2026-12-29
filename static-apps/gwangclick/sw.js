@@ -1,25 +1,57 @@
-// ⚡ 광클대전 — 앱 셸 오프라인 캐시 (단독 앱, 의존성 없음)
-// Phase 4: gc-globe.js(가벼운 순수 헬퍼)만 프리캐시에 추가. 무거운 vendor/globe.gl.min.js(≈1.8MB)는
-//   의도적으로 ASSETS에 넣지 않는다(D7: 설치 경량 유지) — 지구본 첫 진입 시 아래 fetch 핸들러가 캐시 → 이후 오프라인 동작.
-const C = 'gwangclick-v30';
-const ASSETS = ['./', './index.html', './toss.js', './fb-config.js', './net.js', './gc-bots.js', './gc-round.js', './gc-util.js', './gc-cosmetics.js', './gc-proposals.js', './i18n.js', './geo.js', './topics.js', './gc-globe.js', './vendor/pretendard/pretendard.css', './manifest.webmanifest', './icon.svg', './icon-512.png', './icon-512-rounded.png'];
+// 광클대전 — 기본 플레이에 필요한 파일만 설치 시 내려받는다.
+const PREFIX = 'gwangclick-v';
+const VERSION = 31;
+const CACHE = PREFIX + VERSION;
+const ASSETS = [
+  './index.html', './privacy.html', './offline.html', './manifest.webmanifest',
+  './icon.svg', './icon-192.png', './icon-512.png', './icon-512-rounded.png',
+  './toss.js', './fb-config.js', './net.js', './gc-bots.js', './gc-round.js', './gc-util.js',
+  './gc-cosmetics.js', './gc-proposals.js', './i18n.js', './geo.js', './topics.js',
+  './gc-globe.js', './vendor/pretendard/pretendard.css',
+];
+const scope = self.registration.scope;
+const shell = new Set(ASSETS.map((path) => new URL(path, scope).href));
 
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(C).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+self.addEventListener('install', (event) => {
+  // 버전이 바뀌면 이전 HTTP 캐시 대신 같은 배포본의 셸을 한꺼번에 받는다.
+  const requests = [...shell].map((url) => new Request(url, { cache: 'reload', redirect: 'error' }));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(requests)).then(() => self.skipWaiting()));
 });
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== C).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+
+self.addEventListener('activate', (event) => {
+  // 같은 출처의 다른 앱, 사용자 캐시, 동시에 설치 중인 새 버전은 그대로 둔다.
+  event.waitUntil(caches.keys().then((names) => Promise.all(names.map((name) => {
+    if (!name.startsWith(PREFIX)) return;
+    const version = name.slice(PREFIX.length);
+    if (/^\d+$/.test(version) && Number(version) < VERSION) return caches.delete(name);
+  }))).then(() => self.clients.claim()));
 });
-self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(
-    caches.match(e.request).then((hit) => hit || fetch(e.request).then((resp) => {
-      const cp = resp.clone();
-      caches.open(C).then((c) => c.put(e.request, cp));
-      return resp;
-    }).catch(() => caches.match('./index.html')))
-  );
+
+// 지구본과 분할 폰트는 실제로 사용한 파일만 캐시한다.
+const optionalAsset = /^vendor\/(?:globe\.gl\.min\.js|world-110m\.geo\.json|pretendard\/woff2-dynamic-subset\/PretendardVariable\.subset\.\d+\.woff2)$/;
+
+async function loadOptional(request) {
+  const cache = await caches.open(CACHE);
+  const hit = await cache.match(request);
+  if (hit) return hit;
+  const response = await fetch(request);
+  if (response.status === 200 && !response.redirected && !/text\/html/i.test(response.headers.get('content-type'))) {
+    await cache.put(request, response.clone()).catch(() => {});
+  }
+  return response;
+}
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET' || !request.url.startsWith(scope) || request.headers.has('range')) return;
+
+  // 공유 문구 등 쿼리는 저장하지 않는다. 각 문서는 자기 경로에서만 열고 API는 통과시킨다.
+  const url = new URL(request.url);
+  if (request.mode === 'navigate') url.search = '';
+  const key = url.href === scope ? new URL('index.html', scope).href : url.href;
+  if (shell.has(key)) {
+    event.respondWith(caches.match(key, { cacheName: CACHE }).then((hit) => hit || fetch(request)));
+  } else if (optionalAsset.test(request.url.slice(scope.length))) {
+    event.respondWith(loadOptional(request));
+  }
 });

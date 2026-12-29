@@ -105,7 +105,15 @@ bus.on((evt) => {
 
 export async function initSync(onStatus) {
   onStatusCb = onStatus;
-  if (!(await ensureFirebase())) { sync.status = 'off'; onStatus?.(); return; }
+  try {
+    if (!(await ensureFirebase())) { sync.status = 'off'; onStatus?.(); return; }
+  } catch {
+    // 설치한 앱을 오프라인에서 다시 열어도 기기에 저장한 재고를 그대로 사용한다.
+    sync.status = 'error';
+    sync.error = '지금은 이 기기에서만 사용할 수 있어요. 연결 후 다시 열면 동기화를 시도합니다.';
+    onStatus?.();
+    return;
+  }
   // 레거시: 가족 코드만 있고 로그인이 없는 기기 → 익명 인증으로 코드 동기화 유지
   if ((S.settings.spaceCode || '').trim() && !auth.currentUser) {
     try { await authMod.signInAnonymously(auth); }

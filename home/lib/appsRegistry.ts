@@ -321,6 +321,98 @@ export const APPS: AppEntry[] = [
     ]
   },
   {
+    "id": "sticker",
+    "path": "/sticker",
+    "type": "next",
+    "category": "webapp",
+    "pricing": "free",
+    "priceKo": "무료",
+    "priceEn": "Free",
+    "platforms": [
+      "Web"
+    ],
+    "port": 3002,
+    "status": "live",
+    "featured": false,
+    "emoji": "🖍️",
+    "color": "#dc703a",
+    "nameKo": "스티커공방",
+    "nameEn": "Sticker Workshop",
+    "descKo": "내 그림에 표정을 더해 투명 PNG 세트로 저장",
+    "descEn": "Turn a drawing into a set of transparent PNG stickers",
+    "keywords": [
+      "스티커",
+      "표정",
+      "그림",
+      "투명 PNG",
+      "이모티콘 만들기",
+      "sticker",
+      "draw"
+    ]
+  },
+  {
+    "id": "sign",
+    "path": "/sign",
+    "type": "next",
+    "category": "webapp",
+    "pricing": "free",
+    "priceKo": "무료",
+    "priceEn": "Free",
+    "platforms": [
+      "Web"
+    ],
+    "port": 3003,
+    "status": "live",
+    "featured": false,
+    "emoji": "✒️",
+    "color": "#375593",
+    "nameKo": "싸인공방",
+    "nameEn": "Signature Workshop",
+    "descKo": "내 이름으로 서명을 디자인하고 PNG·SVG로 저장",
+    "descEn": "Design a signature and save it as PNG or SVG",
+    "keywords": [
+      "싸인",
+      "사인",
+      "서명",
+      "이름",
+      "문서",
+      "signature",
+      "png",
+      "svg"
+    ]
+  },
+  {
+    "id": "kit",
+    "path": "/kit",
+    "type": "next",
+    "category": "webapp",
+    "pricing": "free",
+    "priceKo": "무료",
+    "priceEn": "Free",
+    "platforms": [
+      "Web"
+    ],
+    "port": 3004,
+    "status": "live",
+    "featured": false,
+    "emoji": "🎨",
+    "color": "#187d70",
+    "nameKo": "키트공방",
+    "nameEn": "Brand Kit Workshop",
+    "descKo": "브랜드 글꼴과 색상표를 골라 ZIP으로 다운로드",
+    "descEn": "Bundle a typeface, palette and preview into a brand kit",
+    "keywords": [
+      "브랜드",
+      "키트",
+      "팔레트",
+      "글꼴",
+      "색상",
+      "branding",
+      "palette",
+      "brand kit"
+    ]
+  },
+  {
     "id": "geulkkumi",
     "path": "/geulkkumi",
     "type": "static",

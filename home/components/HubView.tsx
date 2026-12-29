@@ -498,6 +498,15 @@ export function HubView({ locale }: { locale: Locale }) {
                 <ProductCard key={a.id} app={a} locale={locale} filesHref={filesHref} liveLabel={h.apps.live} />
               ))}
             </HubCarousel>
+            <a
+              className={styles.kwChip}
+              href="https://github.com/yonggunyoung/todayfeelgood/releases/tag/ddukkit-offline-v1.0.0"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {isKo ? "오프라인 앱 4종 무료 다운로드 (ZIP)" : "Download 4 free offline apps (ZIP)"}
+              <span aria-hidden>↗</span>
+            </a>
           </section>
 
           {/* ── 스튜디오 철학 · 로컬 보안 아키텍처 & FAQ (검색 노출 및 애드센스 고품질 원본 본문) ── */}

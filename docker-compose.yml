@@ -199,6 +199,8 @@ services:
     volumes:
       # 도커용 라우팅 conf(서비스명 upstream)를 마운트.
       - ./infra/nginx/webapp.compose.conf:/etc/nginx/conf.d/default.conf:ro
+      # 기본 MIME 표에 웹앱 설치 정보 확장자를 추가한다.
+      - ./infra/nginx/manifest.types.conf:/etc/nginx/conf.d/manifest.types.conf:ro
       # 정적 미니앱 라우팅(자동 생성) — server 블록에서 include.
       - ./infra/nginx/apps.generated.conf:/etc/nginx/snippets/apps.generated.conf:ro
       # 정적 미니앱 파일(레포 self-host) — nginx가 직접 서빙.

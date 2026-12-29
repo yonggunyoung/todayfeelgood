@@ -469,6 +469,35 @@
 
 /* ── 도구 카드 결과 썸네일(직관성) ──
    단색 그라데이션 대신 "진짜 결과물 목업"처럼 보이게: 손글씨·캐릭터·브랜드 보드. */
+.miniCard.secondaryCard {
+  display: grid;
+  grid-template-columns: clamp(58px, 16vw, 88px) minmax(0, 1fr);
+  column-gap: 16px;
+  row-gap: 8px;
+  box-shadow: 0 3px 12px #35211209;
+}
+.miniCard .toolThumb {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  align-self: center;
+  aspect-ratio: 1;
+  box-shadow: none;
+  margin: 0;
+}
+.miniCard > :not(.toolThumb) {
+  grid-column: 2;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.miniCard .appName { padding-right: 74px; font-size: 18px; }
+.miniCard .appDesc { display: block; font-size: 14px; }
+.miniCard .appCta { justify-self: start; min-height: 36px; }
+.miniMark { width: 100%; aspect-ratio: 1; }
+@media (max-width: 720px) {
+  .miniCard .appName { padding-right: 0; font-size: 16px; }
+  .miniCard .appDesc { font-size: 13px; }
+}
+
 .toolThumb {
   aspect-ratio: 16 / 7;
   border-radius: var(--r-md);

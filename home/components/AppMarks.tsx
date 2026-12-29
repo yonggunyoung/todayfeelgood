@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { PixelPet } from "./HubIcons";
+import { WorkshopSample } from "./WorkshopSamples";
 import type { Locale } from "../lib/i18n";
 import type { AppEntry } from "../lib/appsRegistry";
 import styles from "../app/hub.module.css";
@@ -10,145 +12,17 @@ import styles from "../app/hub.module.css";
  *  - 냉비서  : 실제 밝은 앱 화면(초록 #2fae5f 헤더·냉장고 재고 리스트·하단 탭).
  *  - 글꾸미  : 밝은 핑크(#ff5fa2) 멋글씨 변환 리스트(스타일별 변환 + 복사 버튼).
  *  - 오늘기분: 크림톤(#FBF6EE) 구름이 마스코트 + 기분 5종 칩 + 오늘의 노래 카드.
- * 새 앱은 AppMark(아이콘) + SCENES(썸네일) 두 곳에 항목만 추가하면 된다.
- * (설정이 없는 앱은 이모지 폴백 — 깨지지 않음.)
+ * 아이콘은 HubIcons, 작업 결과 견본은 WorkshopSamples에서 관리한다.
  */
 
 const SANS = "Pretendard, -apple-system, system-ui, sans-serif";
-const MONO = "ui-monospace, SFMono-Regular, Menlo, monospace";
+const MONO = "Consolas, SFMono-Regular, Menlo, monospace";
 
-/** 전용 비주얼이 있는 앱인지 — 타일/썸네일 분기에 사용. */
-export function hasAppMark(id: string): boolean {
-  return (
-    id === "files" ||
-    id === "fleetai" ||
-    id === "vaultfile-mcp" ||
-    id === "startrawl" ||
-    id === "summonpet" ||
-    id === "selectgear" ||
-    id === "naengbiseo" ||
-    id === "gwangclick" ||
-    id === "geulkkumi" ||
-    id === "mood"
-  );
-}
-
-/** 앱별 고유 SVG 심볼(흰 면 + 본체색 악센트). 하단 아이콘 타일·메인홈 썸네일 공용. */
-export function AppMark({ id, size = 30 }: { id: string; size?: number }): ReactNode {
-  switch (id) {
-    case "files":
-      // 프라이버시 파일 금고 방패 + 체크마크.
-      return (
-        <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden>
-          <path
-            d="M24 6 L39 11.8 V23.4 C39 33.4 32.8 40.3 24 43 C15.2 40.3 9 33.4 9 23.4 V11.8 Z"
-            fill="#fff"
-          />
-          <path
-            d="M18.2 24.4 L22.3 28.5 L30.8 19.6"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="3.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
-    case "fleetai":
-      // 멀티 PC 원격 모니터 + 터미널 프롬프트.
-      return (
-        <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden>
-          <rect x="7" y="9" width="34" height="23" rx="4.5" fill="#fff" />
-          <rect x="19" y="34" width="10" height="3.2" rx="1.5" fill="#fff" />
-          <rect x="14" y="38" width="20" height="3" rx="1.5" fill="#fff" />
-          <path d="M14 17 L19.5 20.5 L14 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-          <line x1="22.5" y1="24" x2="32" y2="24" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
-        </svg>
-      );
-    case "vaultfile-mcp":
-      // AI 에이전트 브릿지 노드.
-      return (
-        <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden>
-          <circle cx="14" cy="24" r="6" fill="#fff" />
-          <circle cx="34" cy="14" r="5" fill="#fff" />
-          <circle cx="34" cy="34" r="5" fill="#fff" />
-          <line x1="19" y1="21.5" x2="29.5" y2="16" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
-          <line x1="19" y1="26.5" x2="29.5" y2="32" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
-        </svg>
-      );
-    case "startrawl":
-      // 별그물 우주 고양이 실루엣.
-      return (
-        <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden>
-          <path d="M12 19 L15 9 L21 15 H27 L33 9 L36 19 C38 22 38 33 24 37 C10 33 10 22 12 19 Z" fill="#fff" />
-          <circle cx="19" cy="24" r="2.2" fill="currentColor" />
-          <circle cx="29" cy="24" r="2.2" fill="currentColor" />
-          <path d="M22 28.5 Q24 30.5 26 28.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-      );
-    case "summonpet":
-      // 16-bit 픽셀 발바닥 펫 심볼.
-      return (
-        <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden>
-          <circle cx="14" cy="20" r="4.2" fill="#fff" />
-          <circle cx="21" cy="14" r="4.2" fill="#fff" />
-          <circle cx="29" cy="14" r="4.2" fill="#fff" />
-          <circle cx="35" cy="20" r="4.2" fill="#fff" />
-          <ellipse cx="24.5" cy="29.5" rx="10.5" ry="8" fill="#fff" />
-        </svg>
-      );
-    case "selectgear":
-      // 기어 나침반 다이아몬드.
-      return (
-        <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden>
-          <circle cx="24" cy="24" r="15" fill="none" stroke="#fff" strokeWidth="3.5" />
-          <polygon points="24,13 28.5,24 24,35 19.5,24" fill="#fff" />
-        </svg>
-      );
-    case "naengbiseo":
-      // 양문형 냉장고 — 흰 본체에 본체색(currentColor) 분할선·손잡이.
-      return (
-        <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden>
-          <rect x="15" y="5" width="18" height="38" rx="4.5" fill="#fff" />
-          <line x1="15" y1="19" x2="33" y2="19" stroke="currentColor" strokeWidth="2.2" />
-          <rect x="18.4" y="9" width="2.6" height="6.5" rx="1.3" fill="currentColor" />
-          <rect x="18.4" y="23" width="2.6" height="9" rx="1.3" fill="currentColor" />
-        </svg>
-      );
-    case "gwangclick":
-      // 번개 — 속도·광클의 상징.
-      return (
-        <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden>
-          <path d="M27 4 L12 27 h9 l-3 17 18-25 h-10 z" fill="#fff" />
-        </svg>
-      );
-    case "geulkkumi":
-      // 반짝이(별) — 멋글씨·꾸미기의 상징.
-      return (
-        <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden>
-          <path d="M26 7 C27 18 30 21 41 23 C30 25 27 28 26 39 C25 28 22 25 11 23 C22 21 25 18 26 7 Z" fill="#fff" />
-          <path d="M15 8 C15.5 12 16.5 13 20 13.5 C16.5 14 15.5 15 15 19 C14.5 15 13.5 14 10 13.5 C13.5 13 14.5 12 15 8 Z" fill="#fff" opacity="0.85" />
-        </svg>
-      );
-    case "mood":
-      // 구름 — 마스코트 '구름이'.
-      return (
-        <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden>
-          <circle cx="17" cy="28" r="8" fill="#fff" />
-          <circle cx="24" cy="21" r="10" fill="#fff" />
-          <circle cx="32" cy="28" r="8" fill="#fff" />
-          <rect x="13" y="26" width="22" height="9" rx="4.5" fill="#fff" />
-          <circle cx="21" cy="26" r="1.7" fill="currentColor" />
-          <circle cx="28" cy="26" r="1.7" fill="currentColor" />
-        </svg>
-      );
-    default:
-      return null;
-  }
-}
+type PreviewProps = { locale: Locale };
 
 /** 광클대전 썸네일 — 실제 다크 게임 화면 미니어처. */
-function GwangclickScene(): ReactNode {
+function GwangclickScene({ locale }: PreviewProps): ReactNode {
+  const ko = locale === "ko";
   return (
     <svg viewBox="0 0 300 276" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style={{ display: "block" }} aria-hidden>
       <defs>
@@ -179,15 +53,15 @@ function GwangclickScene(): ReactNode {
         <rect x="22" y="54" width="150" height="12" fill="#12b39a" />
         <rect x="172" y="54" width="106" height="12" fill="#7b6ef0" />
       </g>
-      <text x="22" y="86" fill="#3fe0c6" fontFamily={SANS} fontSize="13" fontWeight="800">민초 58%</text>
-      <text x="278" y="86" textAnchor="end" fill="#a99ff7" fontFamily={SANS} fontSize="13" fontWeight="800">반민초 42%</text>
+      <text x="22" y="86" fill="#3fe0c6" fontFamily={SANS} fontSize="13" fontWeight="800">{ko ? "민초 58%" : "Mint 58%"}</text>
+      <text x="278" y="86" textAnchor="end" fill="#a99ff7" fontFamily={SANS} fontSize="13" fontWeight="800">{ko ? "반민초 42%" : "No mint 42%"}</text>
 
       {/* 글로시 탭 버튼 + 오브 + 라벨 */}
       <rect x="40" y="112" width="220" height="118" rx="22" fill="url(#gcMint)" />
       <rect x="40" y="112" width="220" height="40" rx="22" fill="#ffffff" opacity="0.16" />
       <circle cx="96" cy="171" r="30" fill="#0b6f5f" />
       <circle cx="87" cy="161" r="10" fill="#ffffff" opacity="0.5" />
-      <text x="166" y="184" textAnchor="middle" fill="#04130f" fontFamily={SANS} fontSize="34" fontWeight="900" letterSpacing="1">민초!</text>
+      <text x="166" y="184" textAnchor="middle" fill="#04130f" fontFamily={SANS} fontSize="34" fontWeight="900" letterSpacing="1">{ko ? "민초!" : "Mint!"}</text>
 
       {/* 콤보 배지 · 점수 팝 */}
       <rect x="206" y="96" width="50" height="26" rx="8" fill="#ffffff" />
@@ -199,11 +73,12 @@ function GwangclickScene(): ReactNode {
 }
 
 /** 냉비서 썸네일 — 실제 밝은 앱 화면(냉장고 재고 리스트) 미니어처. */
-function NaengbiseoScene(): ReactNode {
+function NaengbiseoScene({ locale }: PreviewProps): ReactNode {
+  const ko = locale === "ko";
   const rows = [
-    { tint: "#eaf7ec", dot: "#2fae5f", qtyBg: "#e9f7ee", qty: "#1f9a4f", q: "2개", nameW: 116 },
-    { tint: "#fdeeea", dot: "#ff453a", qtyBg: "#ffeceb", qty: "#d23b30", q: "300g", nameW: 92 },
-    { tint: "#fdf6e3", dot: "#d9930d", qtyBg: "#fdf3dd", qty: "#b07a09", q: "1팩", nameW: 104 },
+    { tint: "#eaf7ec", dot: "#2fae5f", qtyBg: "#e9f7ee", qty: "#1f9a4f", q: ko ? "2개" : "2", name: ko ? "애호박" : "Zucchini" },
+    { tint: "#fdeeea", dot: "#ff453a", qtyBg: "#ffeceb", qty: "#d23b30", q: "300g", name: ko ? "토마토" : "Tomatoes" },
+    { tint: "#fdf6e3", dot: "#d9930d", qtyBg: "#fdf3dd", qty: "#b07a09", q: ko ? "1팩" : "1 pack", name: ko ? "달걀" : "Eggs" },
   ];
   return (
     <svg viewBox="0 0 300 276" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style={{ display: "block" }} aria-hidden>
@@ -218,24 +93,27 @@ function NaengbiseoScene(): ReactNode {
       {/* 초록 헤더: 브랜드 '냉' + 절약 배지 */}
       <rect x="0" y="0" width="300" height="58" fill="url(#nbHead)" />
       <rect x="18" y="15" width="28" height="28" rx="9" fill="#ffffff" opacity="0.24" />
-      <text x="32" y="35" textAnchor="middle" fill="#ffffff" fontFamily={SANS} fontSize="16" fontWeight="800">냉</text>
-      <text x="56" y="35" fill="#ffffff" fontFamily={SANS} fontSize="16" fontWeight="800">냉비서</text>
+      <text x="32" y="35" textAnchor="middle" fill="#ffffff" fontFamily={SANS} fontSize="16" fontWeight="800">{ko ? "냉" : "F"}</text>
+      <text x="56" y="35" fill="#ffffff" fontFamily={SANS} fontSize="16" fontWeight="800">{ko ? "냉비서" : "Fridge"}</text>
       <rect x="186" y="18" width="62" height="22" rx="11" fill="#ffffff" opacity="0.26" />
       <text x="217" y="33" textAnchor="middle" fill="#ffffff" fontFamily={SANS} fontSize="12" fontWeight="800">₩8,200</text>
       <rect x="254" y="18" width="30" height="22" rx="11" fill="#ffffff" opacity="0.26" />
-      <text x="269" y="33" textAnchor="middle" fill="#ffffff" fontFamily={SANS} fontSize="12" fontWeight="800">🅿</text>
+      <text x="269" y="33" textAnchor="middle" fill="#ffffff" fontFamily={SANS} fontSize="12" fontWeight="800">P</text>
 
       {/* 재고 리스트 카드 */}
-      <text x="20" y="82" fill="#17181c" fontFamily={SANS} fontSize="13" fontWeight="800">오늘의 냉장고</text>
+      <text x="20" y="82" fill="#17181c" fontFamily={SANS} fontSize="13" fontWeight="800">{ko ? "오늘의 냉장고" : "In your fridge"}</text>
       <rect x="16" y="90" width="268" height="120" rx="16" fill="#ffffff" />
       {rows.map((r, i) => {
         const y = 102 + i * 36;
         return (
           <g key={i}>
             <rect x="28" y={y} width="30" height="30" rx="9" fill={r.tint} />
-            <circle cx="43" cy={y + 15} r="7" fill={r.dot} />
-            <rect x="68" y={y + 6} width={r.nameW} height="9" rx="4.5" fill="#e7e8ee" />
-            <rect x="68" y={y + 19} width="62" height="7" rx="3.5" fill="#f0f1f5" />
+            <g transform={`translate(43 ${y + 15})`}>
+              {i === 0 && <path d="M-7 7q-4-4 5-12l5-5 7 7-5 5q-8 10-12 5" fill={r.dot}/>}
+              {i === 1 && <><circle r="9" fill={r.dot}/><path d="M0-4l-6-5h5v-4l3 4h5Z" fill="#198158"/></>}
+              {i === 2 && <path d="M-7 3c0-6 4-13 7-13s7 7 7 13a7 7 0 0 1-14 0" fill="#fff" stroke={r.dot} strokeWidth="1.5"/>}
+            </g>
+            <text x="69" y={y + 20} fontSize="12" fontWeight="700" fontFamily={SANS} fill="#313749">{r.name}</text>
             <rect x="232" y={y + 7} width="40" height="17" rx="8.5" fill={r.qtyBg} />
             <text x="252" y={y + 19} textAnchor="middle" fill={r.qty} fontFamily={SANS} fontSize="10" fontWeight="800">{r.q}</text>
           </g>
@@ -245,29 +123,30 @@ function NaengbiseoScene(): ReactNode {
       {/* 하단 탭바 */}
       <rect x="16" y="222" width="268" height="40" rx="14" fill="#ffffff" />
       <rect x="24" y="229" width="126" height="26" rx="11" fill="#e9f7ee" />
-      <text x="87" y="246" textAnchor="middle" fill="#1f9a4f" fontFamily={SANS} fontSize="12.5" fontWeight="800">🧊 냉장고</text>
-      <text x="214" y="246" textAnchor="middle" fill="#9aa0ab" fontFamily={SANS} fontSize="12.5" fontWeight="700">🍳 레시피</text>
+      <text x="87" y="246" textAnchor="middle" fill="#1f9a4f" fontFamily={SANS} fontSize="12.5" fontWeight="800">{ko ? "냉장고" : "Fridge"}</text>
+      <text x="214" y="246" textAnchor="middle" fill="#9aa0ab" fontFamily={SANS} fontSize="12.5" fontWeight="700">{ko ? "레시피" : "Recipes"}</text>
     </svg>
   );
 }
 
 /** 글꾸미 썸네일 — 실제 밝은 앱 화면(멋글씨 변환 리스트) 미니어처. */
-function GeulkkumiScene(): ReactNode {
+function GeulkkumiScene({ locale }: PreviewProps): ReactNode {
+  const ko = locale === "ko";
   // 멋글씨 변환 행: 스타일명 + 변환된 샘플(실제 유니코드) + 복사 버튼.
   const rows = [
-    { label: "볼드", sample: "𝗛𝗲𝗹𝗹𝗼" },
-    { label: "필기체", sample: "𝓗𝓮𝓵𝓵𝓸" },
-    { label: "버블", sample: "Ⓗⓔⓛⓛⓞ" },
+    { label: ko ? "볼드" : "Bold", sample: "𝗛𝗲𝗹𝗹𝗼" },
+    { label: ko ? "필기체" : "Script", sample: "𝓗𝓮𝓵𝓵𝓸" },
+    { label: ko ? "버블" : "Bubble", sample: "Ⓗⓔⓛⓛⓞ" },
   ];
   return (
     <svg viewBox="0 0 300 276" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style={{ display: "block" }} aria-hidden>
       <rect width="300" height="276" fill="#fff5fb" />
 
       {/* 헤더: 브랜드 + 탭(특수문자 / 멋글씨* / 사진) */}
-      <text x="18" y="32" fill="#d6286f" fontFamily={SANS} fontSize="17" fontWeight="900">글꾸미 ✨</text>
+      <text x="18" y="32" fill="#d6286f" fontFamily={SANS} fontSize="17" fontWeight="900">{ko ? "글꾸미" : "Text Studio"}</text>
       <rect x="146" y="18" width="58" height="22" rx="11" fill="#ff5fa2" />
-      <text x="175" y="33" textAnchor="middle" fill="#fff" fontFamily={SANS} fontSize="11.5" fontWeight="800">멋글씨</text>
-      <text x="218" y="33" fill="#847b90" fontFamily={SANS} fontSize="11.5" fontWeight="700">사진</text>
+      <text x="175" y="33" textAnchor="middle" fill="#fff" fontFamily={SANS} fontSize="11.5" fontWeight="800">{ko ? "멋글씨" : "Style"}</text>
+      <text x="218" y="33" fill="#847b90" fontFamily={SANS} fontSize="11.5" fontWeight="700">{ko ? "사진" : "Photo"}</text>
 
       {/* 입력창 */}
       <rect x="16" y="48" width="268" height="34" rx="12" fill="#fff" stroke="#f0c8e2" strokeWidth="1.5" />
@@ -284,7 +163,7 @@ function GeulkkumiScene(): ReactNode {
             <text x="48" y={y + 25} textAnchor="middle" fill="#d6286f" fontFamily={SANS} fontSize="10" fontWeight="800">{r.label}</text>
             <text x="80" y={y + 27} fill="#2a2030" fontFamily={SANS} fontSize="18" fontWeight="700">{r.sample}</text>
             <rect x="232" y={y + 9} width="40" height="24" rx="9" fill="#ff5fa2" />
-            <text x="252" y={y + 25} textAnchor="middle" fill="#fff" fontFamily={SANS} fontSize="10.5" fontWeight="800">복사</text>
+            <text x="252" y={y + 25} textAnchor="middle" fill="#fff" fontFamily={SANS} fontSize="10.5" fontWeight="800">{ko ? "복사" : "Copy"}</text>
           </g>
         );
       })}
@@ -293,14 +172,15 @@ function GeulkkumiScene(): ReactNode {
 }
 
 /** 오늘 기분 썸네일 — 실제 크림톤 앱 화면(구름이 마스코트 + 기분 선택 + 오늘의 노래) 미니어처. */
-function MoodScene(): ReactNode {
+function MoodScene({ locale }: PreviewProps): ReactNode {
+  const ko = locale === "ko";
   // 기분 5종(색은 앱 css --mood-* 단일 출처와 동일).
   const moods = [
-    { c: "#FFC95C", ko: "행복" },
-    { c: "#FF9A8B", ko: "설렘" },
-    { c: "#9CC3A6", ko: "평온" },
-    { c: "#8AA0C9", ko: "우울" },
-    { c: "#E2725B", ko: "화남" },
+    { c: "#FFC95C", label: ko ? "행복" : "Happy" },
+    { c: "#FF9A8B", label: ko ? "설렘" : "Excited" },
+    { c: "#9CC3A6", label: ko ? "평온" : "Calm" },
+    { c: "#8AA0C9", label: ko ? "우울" : "Sad" },
+    { c: "#E2725B", label: ko ? "화남" : "Angry" },
   ];
   const n = moods.length;
   const cw = 40, gap = 12;
@@ -328,7 +208,7 @@ function MoodScene(): ReactNode {
         <circle cx="167" cy="68" r="3.4" fill="#FF9A8B" opacity="0.55" />
         <path d="M146 66 q5 5 10 0" stroke="#2A2520" strokeWidth="1.8" fill="none" strokeLinecap="round" />
       </g>
-      <text x="150" y="108" textAnchor="middle" fill="#6B6258" fontFamily={SANS} fontSize="13" fontWeight="700">오늘 기분 어때요?</text>
+      <text x="150" y="108" textAnchor="middle" fill="#6B6258" fontFamily={SANS} fontSize="13" fontWeight="700">{ko ? "오늘 기분 어때요?" : "How are you today?"}</text>
 
       {/* 기분 칩 5종 (설렘 선택 상태) */}
       {moods.map((m, i) => {
@@ -338,10 +218,11 @@ function MoodScene(): ReactNode {
           <g key={i}>
             {on && <rect x={x - 4} y={120} width={cw + 8} height={cw + 8} rx="16" fill="none" stroke="#FF6F50" strokeWidth="2.4" />}
             <rect x={x} y={124} width={cw} height={cw} rx="13" fill={m.c} />
-            <circle cx={x + 14} cy={140} r="2.4" fill="#fff" />
-            <circle cx={x + 26} cy={140} r="2.4" fill="#fff" />
-            <path d={`M${x + 13} 148 q7 5 14 0`} stroke="#fff" strokeWidth="2" fill="none" strokeLinecap="round" />
-            <text x={x + cw / 2} y={180} textAnchor="middle" fill={on ? "#2A2520" : "#8A8278"} fontFamily={SANS} fontSize="9.5" fontWeight={on ? 800 : 600}>{m.ko}</text>
+            <g transform={`translate(${x + 20} 140)`} stroke="#453236" strokeWidth="2" fill="none" strokeLinecap="round">
+              <path d={["M-10 0q4-6 8 0M2 0q4-6 8 0", "M-9 0h.8M8 0h.8", "M-10 0q3 3 6 0m8 0q3 3 6 0", "M-10-1l6-3M4-4l6 3M-7 2v1m14-1v1", "M-11-4l8 4M3 0l8-4M-7 2v1m14-1v1"][i]}/>
+              <path d={["M-7 6q7 13 14 0Z", "M-5 6q5 7 10 0", "M-4 7q4 3 8 0", "M-6 10q6-5 12 0", "M-5 9h10"][i]}/>
+            </g>
+            <text x={x + cw / 2} y={180} textAnchor="middle" fill={on ? "#2A2520" : "#8A8278"} fontFamily={SANS} fontSize="9.5" fontWeight={on ? 800 : 600}>{m.label}</text>
           </g>
         );
       })}
@@ -349,10 +230,10 @@ function MoodScene(): ReactNode {
       {/* 오늘의 노래 카드 */}
       <rect x="16" y="196" width="268" height="64" rx="16" fill="#fff" stroke="#EAE0CE" strokeWidth="1.4" strokeDasharray="5 4" />
       <rect x="28" y="208" width="42" height="42" rx="12" fill="#FFE9C9" />
-      <text x="49" y="235" textAnchor="middle" fill="#FF6F50" fontFamily={SANS} fontSize="20" fontWeight="900">♪</text>
-      <text x="82" y="218" fill="#8A8278" fontFamily={SANS} fontSize="9.5" fontWeight="700" letterSpacing="1">오늘의 노래</text>
-      <text x="82" y="236" fill="#2A2520" fontFamily={SANS} fontSize="14.5" fontWeight="800">라일락</text>
-      <text x="125" y="236" fill="#8A8278" fontFamily={SANS} fontSize="11" fontWeight="600">· 아이유</text>
+      <path d="M49 236a5 4 0 1 1-3-4v-15l10 5v5l-7-4Z" fill="#ec583b" />
+      <text x="82" y="218" fill="#8A8278" fontFamily={SANS} fontSize="9.5" fontWeight="700" letterSpacing="1">{ko ? "오늘의 노래" : "Today’s pick"}</text>
+      <text x="82" y="236" fill="#2A2520" fontFamily={SANS} fontSize="14.5" fontWeight="800">{ko ? "라일락" : "Lilac"}</text>
+      <text x="125" y="236" fill="#8A8278" fontFamily={SANS} fontSize="11" fontWeight="600">{ko ? "· 아이유" : "· IU"}</text>
       <circle cx="258" cy="228" r="17" fill="#FF6F50" />
       <path d="M254 221 l9 7 -9 7 z" fill="#fff" />
     </svg>
@@ -407,7 +288,7 @@ function FilesScene(): ReactNode {
 
       {/* 하단 파이프라인 체인 바 */}
       <rect x="18" y="212" width="264" height="46" rx="13" fill="#111827" stroke="#334155" strokeWidth="1" />
-      <text x="32" y="232" fill="#a5b4fc" fontFamily={MONO} fontSize="9.5" fontWeight="800">⚡ 1-CLICK CHAIN PIPELINE</text>
+      <text x="32" y="232" fill="#a5b4fc" fontFamily={MONO} fontSize="9.5" fontWeight="800">1-CLICK CHAIN PIPELINE</text>
       <text x="32" y="248" fill="#f1f5f9" fontFamily={SANS} fontSize="12" fontWeight="800">Convert → Resize → Strip EXIF → ZIP</text>
     </svg>
   );
@@ -463,73 +344,60 @@ function StartrawlScene(): ReactNode {
         </linearGradient>
       </defs>
       <rect width="300" height="276" fill="url(#stSky)" />
-      {/* 픽셀 별들 */}
-      {[
-        [34, 34, 4], [82, 52, 3], [148, 28, 4], [216, 44, 5], [262, 74, 3], [52, 92, 3], [244, 24, 3],
-      ].map(([x, y, s], i) => (
-        <rect key={i} x={x} y={y} width={s} height={s} fill="#fde68a" opacity="0.9" />
-      ))}
-      {/* 행성 */}
-      <circle cx="238" cy="86" r="24" fill="#f59e0b" />
-      <ellipse cx="238" cy="88" rx="38" ry="8" fill="none" stroke="#fde68a" strokeWidth="3" />
-
-      {/* MS Store 유료 배지 */}
-      <rect x="18" y="18" width="128" height="24" rx="12" fill="#f59e0b" />
-      <text x="82" y="34" textAnchor="middle" fill="#1e1b09" fontFamily={MONO} fontSize="10.5" fontWeight="900">MS STORE LIVE</text>
-
-      {/* 바다 파도 + 목선 + 픽셀 고양이 선장 */}
-      <rect x="0" y="168" width="300" height="108" fill="#0c4a6e" />
-      <rect x="0" y="168" width="300" height="10" fill="#38bdf8" opacity="0.45" />
-      {/* 나무 보트 */}
-      <path d="M74 166 H216 L198 194 H92 Z" fill="#b45309" stroke="#fde68a" strokeWidth="2" />
-      {/* 픽셀 고양이 선장 */}
-      <rect x="116" y="128" width="38" height="38" rx="6" fill="#fff7ed" />
-      <polygon points="116,128 124,114 132,128" fill="#fff7ed" />
-      <polygon points="138,128 146,114 154,128" fill="#fff7ed" />
-      <rect x="125" y="141" width="5" height="5" fill="#0f172a" />
-      <rect x="140" y="141" width="5" height="5" fill="#0f172a" />
-      {/* 낚싯대 & 우주 물고기 */}
-      <line x1="154" y1="148" x2="210" y2="112" stroke="#fde68a" strokeWidth="3" />
-      <line x1="210" y1="112" x2="210" y2="178" stroke="#bae6fd" strokeWidth="1.6" strokeDasharray="3 3" />
-
-      {/* 하단 타이틀 */}
-      <rect x="18" y="208" width="264" height="50" rx="13" fill="rgba(7,15,32,0.85)" stroke="#fbbf24" strokeWidth="1.2" />
-      <text x="32" y="230" fill="#fef08a" fontFamily={SANS} fontSize="14.5" fontWeight="900">별그물 고양이단 · Startrawl</text>
-      <text x="32" y="247" fill="#cbd5e1" fontFamily={MONO} fontSize="10" fontWeight="700">ZERO ADS · 100% OFFLINE · ₩5,900</text>
+      <path fill="#ffe794" d="M32 68h3v3h-3zm45-15h4v4h-4zm94-21h3v3h-3zm-29 64h4v4h-4zm133-66h4v4h-4zM50 122h3v3h-3zM123 27h4v4h-4z" />
+      <path fill="#fff5d2" d="M56 30h4v6h6v4h-6v6h-4v-6h-6v-4h6zm102 32h4v5h5v4h-5v5h-4v-5h-5v-4h5zm104 59h4v5h5v4h-5v5h-4v-5h-5v-4h5z"/>
+      <g transform="rotate(-20 218 60)">
+        <circle cx="218" cy="60" r="34" fill="#ff9561"/>
+        <path d="M185 55q8-38 45-26l13 9h-22v6h-17v5h19v6zm8 26h33v-6h22q-13 33-55 6" fill="#ffcb70"/>
+        <path d="M185 54c-68 15 123 14 66-1" fill="none" stroke="#ffe39d" strokeWidth="5" />
+      </g>
+      <path fill="#137aac" d="M0 181h25v-4h34v5h24v-4h35v5h28v-5h23v-5h42v8h21v-4h24v6h44v93H0z" />
+      <path fill="#06467c" d="M0 203h32v6h28v6h63v5h74v-12h28v6h38v-7h37v69H0z" />
+      <path fill="#4ddbdd" d="M10 187h30v4H10zm172 47h50v5h-50zm62-37h43v4h-43zM45 231h64v5H45zM14 219h15v4H14zm72 35h29v4H86zm144-4h32v4h-32z" />
+      <g shapeRendering="crispEdges">
+        <path fill="#ffb25c" d="M71 164v-53h7v-9h9v6h7v8h31v-9h7v-6h8v14h6v42h-7v18H82v-11z"/>
+        <path fill="#fff0d4" d="M71 160v-26h13v-5h14v-9h14v9h10v5h18v11h6v16h-8v11H80v-12z" />
+        <path fill="#f87764" d="M71 105V87h8v-8h39v8h9v13h15v6H71z"/>
+        <path fill="#ffcc71" d="M85 85h9v9h-9zm8 64h8v5h-8zm37 0h8v5h-8z"/>
+        <path fill="#222748" d="M99 137h7v10h-7zm25 0h7v10h-7zm-12 9h7v5h-7zm-5 5h5v4h-5zm12 0h5v4h-5z"/>
+      </g>
+      <path d="M137 166 210 112" stroke="#ffc76a" strokeWidth="6" strokeLinecap="round"/>
+      <path d="M210 112q20 25 16 58" stroke="#b6f9fa" fill="none" strokeWidth="2"/>
+      <path d="M213 167h10v-6h7v5h8v16h-7v5h-8v-6h-10v5h-7v-25h7z" fill="#f78b55"/>
+      <path fill="#19304f" d="M229 171h5v5h-5z"/>
+      <path d="M40 169h150l-26 39H62Z" fill="#de7240"/>
+      <path d="M42 169h147l-5 11H49z" fill="#ffe4a2"/>
+      <path d="M60 199h110l-7 10H64z" fill="#9b483f"/>
+      <path fill="#53e5e8" d="M0 201h35v-4h14v6h27v5h46v-6h30v-5h20v5h32v6h-29v-4h-17v5h-25v5H68v-4H40v-5H0z" />
     </svg>
   );
 }
 
-/** 서몬펫 (SummonPet) 썸네일 — 60fps 16-bit 3D 데스크톱 & 폰 펫. */
 function SummonpetScene(): ReactNode {
   return (
-    <svg viewBox="0 0 300 276" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style={{ display: "block" }} aria-hidden>
+    <svg viewBox="0 0 300 276" width="100%" height="100%" aria-hidden="true">
       <defs>
         <linearGradient id="spBg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#2e1065" />
-          <stop offset="1" stopColor="#4c1d95" />
+          <stop stopColor="#3d2f78" />
+          <stop offset="1" stopColor="#211e4a" />
         </linearGradient>
       </defs>
       <rect width="300" height="276" fill="url(#spBg)" />
-      <rect x="18" y="18" width="154" height="24" rx="12" fill="#a855f7" />
-      <text x="95" y="34" textAnchor="middle" fill="#ffffff" fontFamily={MONO} fontSize="10" fontWeight="900">60FPS DESKTOP PET</text>
-      <text x="282" y="34" textAnchor="end" fill="#e9d5ff" fontFamily={MONO} fontSize="10" fontWeight="800">OBS READY</text>
-
-      {/* 작업표시줄 위 픽셀 펫 캐릭터 */}
-      <rect x="26" y="64" width="248" height="122" rx="16" fill="#1e1b4b" stroke="#c084fc" strokeWidth="1.5" />
-      <circle cx="150" cy="122" r="36" fill="#fef3c7" />
-      <polygon points="122,98 130,78 144,94" fill="#fef3c7" />
-      <polygon points="178,98 170,78 156,94" fill="#fef3c7" />
-      <rect x="134" y="114" width="8" height="8" rx="2" fill="#1e1b4b" />
-      <rect x="158" y="114" width="8" height="8" rx="2" fill="#1e1b4b" />
-      <circle cx="128" cy="128" r="5" fill="#fb7185" opacity="0.6" />
-      <circle cx="172" cy="128" r="5" fill="#fb7185" opacity="0.6" />
-      <rect x="26" y="164" width="248" height="22" rx="6" fill="#312e81" />
-      <text x="150" y="179" textAnchor="middle" fill="#c4b5fd" fontFamily={MONO} fontSize="9.5" fontWeight="800">WINDOWS · CHROME · EDGE · ANDROID</text>
-
-      <rect x="18" y="202" width="264" height="56" rx="14" fill="rgba(15,10,36,0.84)" stroke="#a855f7" strokeWidth="1.2" />
-      <text x="32" y="226" fill="#ffffff" fontFamily={SANS} fontSize="15" fontWeight="900">서몬펫 · SummonPet</text>
-      <text x="32" y="245" fill="#d8b4fe" fontFamily={MONO} fontSize="10.5" fontWeight="700">NO SUBSCRIPTION · FREE / PRO</text>
+      <rect x="24" y="27" width="252" height="222" rx="16" fill="#7260d6"/>
+      <path fill="#a395ff" d="M24 45q0-18 18-18h216q18 0 18 18v12H24Z"/>
+      <path d="M42 42h.1m12 0h.1m12 0h.1" stroke="#f8ebff" strokeWidth="7" strokeLinecap="round"/>
+      <text x="150" y="46" fontSize="12" fontFamily={SANS} fontWeight="700" fill="#2f205e" textAnchor="middle">SummonPet</text>
+      <path fill="#bdb7ff" d="M35 103h25v-9h11V83h27v11h11v10h18v9H35zm147 30h18v-13h13v-9h23v8h9v12h19v10h-82z"/>
+      <path fill="#8d83e8" d="M24 154h27v-7h34v12h41v21h50v-15h42v-10h58v48H24z"/>
+      <path fill="#443682" d="M24 198h252v35q0 16-16 16H40q-16 0-16-16z"/>
+      <path fill="#b0acf4" d="M24 198h252v6H24z"/>
+      <path d="M59 226h.1m20 0h.1m20 0h.1m20 0h.1" stroke="#9a95ed" strokeWidth="11" strokeLinecap="round"/>
+      <text x="253" y="230" fontFamily={SANS} fontSize="13" fontWeight="700" fill="#fff" textAnchor="end">OBS</text>
+      <circle cx="213" cy="225" r="5" fill="#65f0b6"/>
+      <g transform="translate(56 60) scale(2.7)"><PixelPet /></g>
+      <path d="M199 76h7v-6h12v6h6v-6h12v6h6v13h-6v6h-7v6h-6v5h-6v-5h-6v-6h-6v-6h-6Z" fill="#ff8899"/>
+      <path d="M207 77h6v6h-6z" fill="#ffdfcf"/>
+      <path fill="#ffe797" d="M54 137h5v8h8v5h-8v8h-5v-8h-8v-5h8zm178 19h5v8h8v5h-8v8h-5v-8h-8v-5h8z"/>
     </svg>
   );
 }
@@ -555,7 +423,8 @@ function VaultfileMcpScene(): ReactNode {
 }
 
 /** 셀렉트기어 (Select Gear) 썸네일. */
-function SelectgearScene(): ReactNode {
+function SelectgearScene({ locale }: PreviewProps): ReactNode {
+  const ko = locale === "ko";
   return (
     <svg viewBox="0 0 300 276" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style={{ display: "block" }} aria-hidden>
       <rect width="300" height="276" fill="#0c192c" />
@@ -563,17 +432,17 @@ function SelectgearScene(): ReactNode {
       <text x="84" y="34" textAnchor="middle" fill="#fff" fontFamily={MONO} fontSize="10" fontWeight="900">30s DIAGNOSTIC</text>
       <rect x="18" y="58" width="264" height="128" rx="16" fill="#12263f" stroke="#38bdf8" strokeWidth="1.2" />
       <text x="34" y="92" fill="#f8fafc" fontFamily={SANS} fontSize="18" fontWeight="900">SELECT GEAR</text>
-      <text x="34" y="116" fill="#7dd3fc" fontFamily={SANS} fontSize="11.5" fontWeight="700">공식몰 실할인 검증 &amp; 단점 비교</text>
+      <text x="34" y="116" fill="#7dd3fc" fontFamily={SANS} fontSize="11.5" fontWeight="700">{ko ? "공식몰 실할인 검증 & 단점 비교" : "Real prices and product trade-offs"}</text>
       <rect x="34" y="136" width="104" height="30" rx="10" fill="#0ea5e9" />
-      <text x="86" y="155" textAnchor="middle" fill="#082f49" fontFamily={SANS} fontSize="11.5" fontWeight="900">30초 맞춤 진단</text>
+      <text x="86" y="155" textAnchor="middle" fill="#082f49" fontFamily={SANS} fontSize="11.5" fontWeight="900">{ko ? "30초 맞춤 진단" : "30s quiz"}</text>
       <text x="152" y="155" fill="#94a3b8" fontFamily={MONO} fontSize="10.5">VERIFIED DEALS</text>
       <rect x="18" y="202" width="264" height="54" rx="13" fill="#0f172a" />
-      <text x="32" y="234" fill="#e2e8f0" fontFamily={SANS} fontSize="13.5" fontWeight="800">프리미엄 기어 큐레이션 허브 →</text>
+      <text x="32" y="234" fill="#e2e8f0" fontFamily={SANS} fontSize="13.5" fontWeight="800">{ko ? "프리미엄 기어 큐레이션 허브 →" : "Explore the gear guide →"}</text>
     </svg>
   );
 }
 
-const SCENES: Record<string, () => ReactNode> = {
+const SCENES: Record<string, (props: PreviewProps) => ReactNode> = {
   files: FilesScene,
   fleetai: FleetaiScene,
   "vaultfile-mcp": VaultfileMcpScene,
@@ -586,7 +455,7 @@ const SCENES: Record<string, () => ReactNode> = {
   mood: MoodScene,
 };
 
-/** 허브 캐러셀 카드의 썸네일. 전용 화면 목업이 있으면 그걸, 없으면 이모지 폴백. */
+/** 허브 캐러셀 카드의 썸네일. 전용 화면 목업이 있으면 그걸, 없으면 공방 결과물 견본. */
 export function AppThumb({
   app,
   locale,
@@ -596,31 +465,14 @@ export function AppThumb({
   locale: Locale;
   liveLabel: string;
 }): ReactNode {
-  void locale;
   const Scene = SCENES[app.id];
   if (Scene) {
     // 풀블리드 화면 목업 — 패딩 제거, 모서리 라운드는 카드(overflow:hidden)가 처리.
     return (
       <div className={styles.thumb} style={{ padding: 0 }}>
-        <Scene />
+        <Scene locale={locale} />
       </div>
     );
   }
-  // 폴백: 색 배경 + 이모지(기존 동작 유지).
-  return (
-    <div
-      className={styles.thumb}
-      style={{
-        background: app.color ?? "var(--candy-mint)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      <span className={styles.badge}>{liveLabel}</span>
-      <span style={{ fontSize: "3.4rem" }} aria-hidden>
-        {app.emoji ?? "🧩"}
-      </span>
-    </div>
-  );
+  return <WorkshopSample id={app.id} live={liveLabel} />;
 }

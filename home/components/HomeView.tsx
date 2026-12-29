@@ -4,7 +4,7 @@ import type { Locale } from "../lib/i18n";
 import { getDictionary, neogulPath, legalPath, guidePath } from "../lib/i18n";
 import { APPS } from "../lib/appsRegistry";
 import { LanguageToggle } from "./LanguageToggle";
-import { AppMark, hasAppMark } from "./AppMarks";
+import { HubBadge } from "./HubIcons";
 import styles from "../app/home.module.css";
 
 // 폰트앱은 basePath=/font라 일반 <a href="/font...">로 가리켜야 한다(Link는 못 씀).
@@ -204,21 +204,12 @@ export function HomeView({ locale }: { locale: Locale }) {
               key={a.id}
               tag={locale === "ko" ? "미니앱" : "Mini app"}
               interactive
-              className={styles.secondaryCard}
+              className={`${styles.secondaryCard} ${styles.miniCard}`}
             >
-              <div
-                className={styles.toolThumb}
-                style={{
-                  background: a.color ?? "var(--candy-mint)",
-                  color: a.color,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: "2.6rem",
-                }}
-                aria-hidden
-              >
-                {hasAppMark(a.id) ? <AppMark id={a.id} size={48} /> : a.emoji ?? "🧩"}
+              <div className={styles.toolThumb} aria-hidden>
+                <div className={styles.miniMark}>
+                  <HubBadge id={a.id} />
+                </div>
               </div>
               <h3 className={`display ${styles.appName}`}>
                 {locale === "ko" ? a.nameKo : a.nameEn}
@@ -226,8 +217,8 @@ export function HomeView({ locale }: { locale: Locale }) {
               <p className={styles.appDesc}>
                 {locale === "ko" ? a.descKo : a.descEn}
               </p>
-              <a className={styles.appCta} href={a.path}>
-                {locale === "ko" ? "하러 가기" : "Play"}
+              <a className={styles.appCta} href={a.path} aria-label={locale === "ko" ? a.nameKo + " 열기" : "Open " + a.nameEn}>
+                {locale === "ko" ? "열기" : "Open"}
               </a>
             </Card>
           ))}

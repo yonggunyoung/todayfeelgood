@@ -6,26 +6,11 @@ import { APPS, type AppEntry } from "../lib/appsRegistry";
 import { LanguageToggle } from "./LanguageToggle";
 import { ThemeToggle } from "./ThemeToggle";
 import { HubCarousel } from "./HubCarousel";
+import { HubMenu } from "./HubMenu";
 import { HubSearch } from "./HubSearch";
-import { AppMark, AppThumb, hasAppMark } from "./AppMarks";
+import { AppThumb } from "./AppMarks";
+import { Glyph, HubBadge, HubLogo, type GlyphName } from "./HubIcons";
 import styles from "../app/hub.module.css";
-
-/** 도구공방(너굴이) 대표 캐릭터 아이콘 — 코랄 타일 안 흰 라쿤. */
-function NeogulMark() {
-  return (
-    <svg viewBox="0 0 48 48" aria-hidden width="30" height="30">
-      <circle cx="13" cy="13" r="6" fill="#fff" />
-      <circle cx="35" cy="13" r="6" fill="#fff" />
-      <circle cx="13" cy="13" r="2.6" fill="#c2410c" />
-      <circle cx="35" cy="13" r="2.6" fill="#c2410c" />
-      <circle cx="24" cy="26" r="15" fill="#fff" />
-      <path d="M9 22c9-6 21-6 30 0-2.5 8-8 11.5-15 11.5S11.5 30 9 22z" fill="#2b2b33" />
-      <circle cx="17.5" cy="24.5" r="2.6" fill="#fff" />
-      <circle cx="30.5" cy="24.5" r="2.6" fill="#fff" />
-      <circle cx="24" cy="33" r="2.8" fill="#2b2b33" />
-    </svg>
-  );
-}
 
 function priceBadgeClass(pricing?: AppEntry["pricing"]): string {
   if (pricing === "paid") return styles.pricePaid ?? "";
@@ -58,18 +43,8 @@ function ProductCard({
     >
       <AppThumb app={app} locale={locale} liveLabel={liveLabel} />
       <div className={styles.foot}>
-        <span
-          className={styles.appicon}
-          style={
-            hasAppMark(app.id)
-              ? { background: app.color, color: app.color }
-              : { display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.3rem" }
-          }
-          aria-hidden
-        >
-          {hasAppMark(app.id) ? <AppMark id={app.id} /> : app.emoji ?? "🧩"}
-        </span>
-        <span className={styles.meta}>
+        <span className={styles.appicon}><HubBadge id={app.id} /></span>
+        <div className={styles.meta}>
           <b>{locale === "ko" ? app.nameKo : app.nameEn}</b>
           <span>{locale === "ko" ? app.descKo : app.descEn}</span>
           <div className={styles.priceRow}>
@@ -78,7 +53,7 @@ function ProductCard({
               <span className={styles.platTag}>{app.platforms.slice(0, 2).join(" · ")}</span>
             ) : null}
           </div>
-        </span>
+        </div>
       </div>
     </a>
   );
@@ -179,54 +154,55 @@ export function HubView({ locale }: { locale: Locale }) {
   ];
 
   // 검색 도구 목록 = 사전(큐레이션) + 세부 키워드 허브(/k/*) + 레지스트리(apps.json) 통합.
-  const keywordQuickLinks = isKo
+  const keywordQuickLinks: { label: string; icon: GlyphName; href: string; kws: string[] }[] = isKo
     ? [
-        { label: "✨ 인스타 폰트 변환 40종", href: "/k/insta-font", kws: ["인스타 폰트", "인싸 폰트", "영어 필기체", "글씨체 변환"] },
-        { label: "ʕ•ᴥ•ʔ 귀여운 카오모지 300+", href: "/k/kaomoji", kws: ["카오모지", "귀여운 이모티콘", "텍스트 이모티콘", "특수문자 이모티콘"] },
-        { label: "♥ 하트·별·꽃 특수기호 복사", href: "/k/special-symbols", kws: ["특수기호", "특수문자", "하트 특수문자", "별 기호"] },
-        { label: "🎮 롤·배그·카톡 닉네임 꾸미기", href: "/k/nickname-maker", kws: ["닉네임 꾸미기", "게임 닉네임", "예쁜 닉네임"] },
-        { label: "⬜ 공백 특수문자 · 투명 닉네임", href: "/k/blank-text", kws: ["공백 특수문자", "투명 닉네임", "인스타 줄바꿈 공백"] },
-        { label: "✍️ 내 손글씨 TTF 폰트 만들기", href: "/k/handwriting-font", kws: ["손글씨 폰트 만들기", "무료 폰트 제작", "ttf 만들기"] },
-        { label: "🎨 사진 도트·아스키 아트", href: "/k/dot-ascii-art", kws: ["도트아트", "아스키아트", "사진 특수문자"] },
-        { label: "💬 디스코드·스레드 바이오 템플릿", href: "/k/discord-bio", kws: ["디스코드 프로필", "바이오 꾸미기", "구분선 특수문자"] },
-        { label: "📄 PDF 100KB 무업로드 압축", href: "/files/ko/compress-pdf-to-100kb/", kws: ["pdf 100kb", "pdf 압축"] },
-        { label: "🔢 글자수·바이트·LLM 토큰 계산기", href: "/files/ko/word-byte-token-counter/", kws: ["글자수 세기", "바이트 계산기", "자소서 글자수", "llm 토큰"] },
-        { label: "🔀 텍스트·계약서 Diff 비교기", href: "/files/ko/text-code-diff-checker/", kws: ["텍스트 비교", "코드 diff", "계약서 비교"] },
-        { label: "🧩 로컬 JWT·JSON·YAML 포맷터", href: "/files/ko/json-jwt-formatter/", kws: ["jwt 디코더", "json 포맷터", "yaml 변환"] },
-        { label: "🔑 암호학 비밀번호·UUID 생성기", href: "/files/ko/secret-password-key-generator/", kws: ["비밀번호 생성기", "uuid v7", "시크릿키"] },
-        { label: "🔒 ChatGPT 개인정보·API키 마스킹", href: "/files/ko/pii-text-redactor/", kws: ["chatgpt 개인정보", "pii", "api키 마스킹"] },
-        { label: "⚖️ iLovePDF·Smallpdf 비교 (vs)", href: "/files/ko/vs/", kws: ["ilovepdf 대체", "smallpdf 대체", "무료 pdf 비교"] },
-        { label: "📚 무업로드 실전 가이드 12편", href: "/files/ko/guides/", kws: ["pdf 100kb 방법", "exif 삭제 가이드", "실전 가이드"] },
+        { icon: "type", label: "인스타 폰트 변환 40종", href: "/k/insta-font", kws: ["인스타 폰트", "인싸 폰트", "영어 필기체", "글씨체 변환"] },
+        { icon: "face", label: "귀여운 카오모지 300+", href: "/k/kaomoji", kws: ["카오모지", "귀여운 이모티콘", "텍스트 이모티콘", "특수문자 이모티콘"] },
+        { icon: "heart", label: "하트·별·꽃 특수기호 복사", href: "/k/special-symbols", kws: ["특수기호", "특수문자", "하트 특수문자", "별 기호"] },
+        { icon: "game", label: "롤·배그·카톡 닉네임 꾸미기", href: "/k/nickname-maker", kws: ["닉네임 꾸미기", "게임 닉네임", "예쁜 닉네임"] },
+        { icon: "space", label: "공백 특수문자 · 투명 닉네임", href: "/k/blank-text", kws: ["공백 특수문자", "투명 닉네임", "인스타 줄바꿈 공백"] },
+        { icon: "pen", label: "내 손글씨 TTF 폰트 만들기", href: "/k/handwriting-font", kws: ["손글씨 폰트 만들기", "무료 폰트 제작", "ttf 만들기"] },
+        { icon: "art", label: "사진 도트·아스키 아트", href: "/k/dot-ascii-art", kws: ["도트아트", "아스키아트", "사진 특수문자"] },
+        { icon: "chat", label: "디스코드·스레드 바이오 템플릿", href: "/k/discord-bio", kws: ["디스코드 프로필", "바이오 꾸미기", "구분선 특수문자"] },
+        { icon: "pdf", label: "PDF 100KB 무업로드 압축", href: "/files/ko/compress-pdf-to-100kb/", kws: ["pdf 100kb", "pdf 압축"] },
+        { icon: "count", label: "글자수·바이트·LLM 토큰 계산기", href: "/files/ko/word-byte-token-counter/", kws: ["글자수 세기", "바이트 계산기", "자소서 글자수", "llm 토큰"] },
+        { icon: "diff", label: "텍스트·계약서 Diff 비교기", href: "/files/ko/text-code-diff-checker/", kws: ["텍스트 비교", "코드 diff", "계약서 비교"] },
+        { icon: "code", label: "로컬 JWT·JSON·YAML 포맷터", href: "/files/ko/json-jwt-formatter/", kws: ["jwt 디코더", "json 포맷터", "yaml 변환"] },
+        { icon: "key", label: "암호학 비밀번호·UUID 생성기", href: "/files/ko/secret-password-key-generator/", kws: ["비밀번호 생성기", "uuid v7", "시크릿키"] },
+        { icon: "lock", label: "ChatGPT 개인정보·API키 마스킹", href: "/files/ko/pii-text-redactor/", kws: ["chatgpt 개인정보", "pii", "api키 마스킹"] },
+        { icon: "scale", label: "iLovePDF·Smallpdf 비교 (vs)", href: "/files/ko/vs/", kws: ["ilovepdf 대체", "smallpdf 대체", "무료 pdf 비교"] },
+        { icon: "book", label: "무업로드 실전 가이드 12편", href: "/files/ko/guides/", kws: ["pdf 100kb 방법", "exif 삭제 가이드", "실전 가이드"] },
       ]
     : [
-        { label: "✨ Fancy Text & IG Fonts (40+)", href: "/k/fancy-text-en", kws: ["fancy text", "instagram font", "cursive", "aesthetic fonts"] },
-        { label: "ʕ•ᴥ•ʔ Cute Kaomoji Copy Paste", href: "/k/kaomoji-en", kws: ["kaomoji", "text emoticons", "lenny face", "shrug"] },
-        { label: "⬜ Invisible & Blank Text Copy", href: "/k/invisible-text-en", kws: ["invisible text", "blank character", "empty text"] },
-        { label: "✍️ Free Handwriting Font Maker", href: "/k/handwriting-font-en", kws: ["handwriting font", "make your own font", "calligraphr alternative"] },
-        { label: "🔢 Word, Byte & LLM Token Counter", href: "/files/word-byte-token-counter/", kws: ["word counter", "token counter", "utf8 byte counter"] },
-        { label: "🔀 Offline Text & Code Diff", href: "/files/text-code-diff-checker/", kws: ["diff checker", "compare text offline", "contract diff"] },
-        { label: "🧩 Offline JSON/YAML & JWT Decoder", href: "/files/json-jwt-formatter/", kws: ["jwt decoder offline", "json formatter", "json to yaml"] },
-        { label: "🔑 WebCrypto Password & UUID v7", href: "/files/secret-password-key-generator/", kws: ["password generator", "uuid v7", "256-bit secret"] },
-        { label: "🔒 AI Prompt PII & Key Scrubber", href: "/files/pii-text-redactor/", kws: ["pii", "chatgpt privacy", "redact ssn"] },
-        { label: "📄 Compress PDF to 100KB", href: "/files/compress-pdf-to-100kb/", kws: ["compress pdf 100kb", "shrink pdf"] },
-        { label: "⚖️ VaultFile vs iLovePDF / Smallpdf", href: "/files/vs/", kws: ["ilovepdf alternative", "smallpdf alternative", "zero upload comparison"] },
-        { label: "📚 10-Language Zero-Upload Guides", href: "/files/guides/", kws: ["pdf compression guide", "exif guide", "privacy playbook"] },
+        { icon: "type", label: "Fancy Text & IG Fonts (40+)", href: "/k/fancy-text-en", kws: ["fancy text", "instagram font", "cursive", "aesthetic fonts"] },
+        { icon: "face", label: "Cute Kaomoji Copy Paste", href: "/k/kaomoji-en", kws: ["kaomoji", "text emoticons", "lenny face", "shrug"] },
+        { icon: "space", label: "Invisible & Blank Text Copy", href: "/k/invisible-text-en", kws: ["invisible text", "blank character", "empty text"] },
+        { icon: "pen", label: "Free Handwriting Font Maker", href: "/k/handwriting-font-en", kws: ["handwriting font", "make your own font", "calligraphr alternative"] },
+        { icon: "count", label: "Word, Byte & LLM Token Counter", href: "/files/word-byte-token-counter/", kws: ["word counter", "token counter", "utf8 byte counter"] },
+        { icon: "diff", label: "Offline Text & Code Diff", href: "/files/text-code-diff-checker/", kws: ["diff checker", "compare text offline", "contract diff"] },
+        { icon: "code", label: "Offline JSON/YAML & JWT Decoder", href: "/files/json-jwt-formatter/", kws: ["jwt decoder offline", "json formatter", "json to yaml"] },
+        { icon: "key", label: "WebCrypto Password & UUID v7", href: "/files/secret-password-key-generator/", kws: ["password generator", "uuid v7", "256-bit secret"] },
+        { icon: "lock", label: "AI Prompt PII & Key Scrubber", href: "/files/pii-text-redactor/", kws: ["pii", "chatgpt privacy", "redact ssn"] },
+        { icon: "pdf", label: "Compress PDF to 100KB", href: "/files/compress-pdf-to-100kb/", kws: ["compress pdf 100kb", "shrink pdf"] },
+        { icon: "scale", label: "VaultFile vs iLovePDF / Smallpdf", href: "/files/vs/", kws: ["ilovepdf alternative", "smallpdf alternative", "zero upload comparison"] },
+        { icon: "book", label: "10-Language Zero-Upload Guides", href: "/files/guides/", kws: ["pdf compression guide", "exif guide", "privacy playbook"] },
       ];
 
   const toolMap = new Map<string, { name: string; href: string; keywords: string[] }>();
-  for (const x of h.search.tools) toolMap.set(x.href, x);
-  for (const k of keywordQuickLinks) {
-    if (!toolMap.has(k.href)) toolMap.set(k.href, { name: k.label, href: k.href, keywords: k.kws });
+  function addTool(name: string, href: string, keywords: string[]) {
+    const existing = toolMap.get(href);
+    toolMap.set(href, {
+      name: existing?.name ?? name,
+      href,
+      keywords: Array.from(new Set([...(existing?.keywords ?? []), name, ...keywords])),
+    });
   }
+  for (const x of h.search.tools) addTool(x.name, x.href, x.keywords);
+  for (const k of keywordQuickLinks) addTool(k.label, k.href, k.kws);
   for (const a of APPS) {
-    const targetHref = a.id === "files" ? filesHref : a.path;
-    if (!toolMap.has(targetHref)) {
-      toolMap.set(targetHref, {
-        name: isKo ? a.nameKo : a.nameEn,
-        href: targetHref,
-        keywords: a.keywords,
-      });
-    }
+    if (a.status !== "live") continue;
+    const href = a.id === "files" ? filesHref : a.id === "font" && !isKo ? "/font/en" : a.path;
+    addTool(isKo ? a.nameKo : a.nameEn, href, [a.nameEn, a.nameKo, ...a.keywords]);
   }
   const searchTools = [...toolMap.values()];
 
@@ -241,85 +217,79 @@ export function HubView({ locale }: { locale: Locale }) {
       id: "files",
       href: filesHref,
       external: false,
-      color: "#059669",
       pricing: "freemium" as const,
-      price: isKo ? "무료 52종 · Pro $29" : "52 Free Tools · Pro $29",
-      title: isKo ? "파일금고 (VaultFile Studio)" : "VaultFile Studio (52 Tools)",
+      price: isKo ? "52종 무료 · Pro $29" : "52 Free Tools · Pro $29",
+      title: isKo ? "파일금고" : "VaultFile Studio",
       desc: isKo
-        ? "서버 업로드 0바이트! PDF 100KB 압축·계약서 Diff·글자수/LLM 토큰·로컬 JWT·ChatGPT 마스킹·아이폰 GPS 삭제·은행 QBO→CSV·MP4→GIF까지 10개국 733페이지 즉시 실행."
-        : "Zero-upload browser suite (733 pages · 10 languages): PDF 100KB lock, visual Diff, Word/LLM token counter, offline JWT decoder, AI PII scrubber, EXIF scrub, QBO→CSV & pipelines.",
-      cta: isKo ? "52종 도구 바로 실행 →" : "Launch 52 Tools Free →",
-      platforms: "10 Langs · 733 Pages · Gumroad Pro",
+        ? "PDF 압축부터 계약서 비교, 사진 위치 정보 삭제까지 내 기기에서 처리합니다."
+        : "Compress PDFs, compare contracts, and remove photo locations without uploading your files.",
+      cta: isKo ? "52종 도구 바로 실행" : "Open tools",
+      platforms: isKo ? "웹 · 10개 언어" : "Web · 10 languages",
     },
     {
       id: "startrawl",
       href: "https://yonggunyoung.github.io/startrawl/",
       external: true,
-      color: "#b45309",
       pricing: "paid" as const,
-      price: isKo ? "💎 유료 ₩5,900 · MS Store 정식출시" : "💎 Paid · MS Store Live",
-      title: isKo ? "별그물 고양이단 (Startrawl Cats)" : "Startrawl Cats (Offline Game)",
+      price: isKo ? "₩5,900 · Microsoft Store" : "Paid · MS Store Live",
+      title: isKo ? "별그물 고양이단" : "Startrawl Cats",
       desc: isKo
-        ? "광고·구독·인터넷 권한 0개! 비행기 모드에서도 6개 우주 행성 고양이 선단 조업·AI 대결·물고기 거래소를 즐기는 상용 도트 낚시 게임."
-        : "Zero ads, zero subscriptions, zero internet required. 100% offline 6-planet pixel cat fleet fishing & AI market game on Windows (iOS in review).",
-      cta: isKo ? "공식 페이지 · MS Store 구매 →" : "View Game & MS Store →",
-      platforms: "Windows Live · iOS Review",
+        ? "고양이 선단을 이끌고 여섯 행성을 누비며 우주 물고기를 잡고 거래하는 오프라인 낚시 게임입니다."
+        : "Captain a crew of cats, fish across six planets and trade your catch in this offline pixel game.",
+      cta: isKo ? "게임 보기" : "View game",
+      platforms: isKo ? "Windows · iOS 심사 중" : "Windows · iOS in review",
     },
     {
       id: "fleetai",
       href: "https://yonggunyoung.github.io/fleetai-console/",
       external: true,
-      color: "#1d4ed8",
       pricing: "freemium" as const,
-      price: isKo ? "⚡ 무료(2PC) · Pro $29.99 평생" : "⚡ Free (2 PCs) · Pro $29.99",
-      title: isKo ? "FleetAI Console (원격 + 멀티PC AI)" : "FleetAI Console (Remote + AI Hub)",
+      price: isKo ? "PC 2대 무료 · Pro 평생 $29.99" : "Free (2 PCs) · Pro $29.99",
+      title: "FleetAI Console",
       desc: isKo
-        ? "포트 개방·월 구독 없는 30fps H.264 윈도우 원격 데스크톱 + 스마트폰에서 Claude Code·Codex·Antigravity·Gemini 전 PC 통합 조종."
-        : "Self-hosted 30fps H.264 Windows remote desktop + multi-PC AI coding agent hub (Claude Code, Codex, Antigravity, Gemini) from phone or web.",
-      cta: isKo ? "무료 다운로드 · Pro 보기 →" : "Download Free / Get Pro →",
-      platforms: "Windows · Phone Web",
+        ? "휴대폰에서 여러 Windows PC와 AI 코딩 도구를 제어하세요. 원격 화면은 30fps를 지원합니다."
+        : "Control your Windows PCs and AI coding tools from your phone with a 30fps remote desktop.",
+      cta: isKo ? "다운로드" : "Download",
+      platforms: isKo ? "Windows · 모바일 웹" : "Windows · Mobile web",
     },
     {
       id: "summonpet",
       href: "https://yonggunyoung.github.io/summonpet/",
       external: true,
-      color: "#7c3aed",
       pricing: "freemium" as const,
-      price: isKo ? "⚡ 무료 · Pro ₩6,300~" : "⚡ Free · Pro $4.99+",
-      title: isKo ? "서몬펫 (SummonPet)" : "SummonPet (16-bit 3D Pet)",
+      price: isKo ? "무료 · Pro ₩6,300~" : "Free · Pro $4.99+",
+      title: isKo ? "서몬펫" : "SummonPet",
       desc: isKo
-        ? "60fps 16-bit 3D 픽셀 데스크톱·폰 펫 컴패니언 & 방송 OBS 오버레이. 봉고캣·시메지 감성을 월 구독 없이 평생 소장하세요."
-        : "60fps 16-bit 3D pixel desktop & phone pet companion with OBS stream overlay. Windows MS Store, Chrome, Edge & Android — no subscription.",
-      cta: isKo ? "스토어 · 확장앱 바로가기 →" : "Get for PC / Chrome / Edge →",
+        ? "바탕화면과 휴대폰, OBS 방송에 나만의 픽셀 반려동물을 불러오세요."
+        : "Bring your own pixel pet to your desktop, phone or OBS stream. One purchase, no subscription.",
+      cta: isKo ? "설치하기" : "Get the app",
       platforms: "Windows · Chrome · Edge",
     },
     {
       id: "geulkkumi",
       href: isKo ? "/k/insta-font" : "/k/fancy-text-en",
       external: false,
-      color: "#ff5fa2",
       pricing: "free" as const,
-      price: isKo ? "무료 · 원탭 복사 & 조합함" : "Free · 1-Tap Copy & Combiner",
-      title: isKo ? "이모티콘 · 인스타 폰트 · 특수문자 허브" : "Fancy Fonts, Kaomoji & Blank Text",
+      price: isKo ? "무료 · 바로 복사" : "Free · 1-Tap Copy & Combiner",
+      title: isKo ? "인스타 폰트와 이모티콘" : "Fonts & Kaomoji",
       desc: isKo
-        ? "아이폰·카톡·게임 두부 깨짐(□) 0%! 40종 인싸폰트, 300+ 카오모지, 하트·별 특수기호, 공백 투명 닉네임, 실시간 인스타 바이오 미리보기 & 조합함."
-        : "40+ Instagram aesthetic fonts, 300+ iPhone-safe kaomojis, blank invisible characters, live social bio mockup & multi-symbol combine tray.",
-      cta: isKo ? "특수문자·폰트 바로 쓰기 →" : "Open Font & Kaomoji Hub →",
+        ? "글씨체 40종과 카오모지 300여 개, 특수문자를 조합하고 프로필에 어떻게 보일지 확인하세요."
+        : "Mix 40+ text styles, 300+ kaomoji and symbols, then preview your profile before copying.",
+      cta: isKo ? "꾸미기" : "Start styling",
       platforms: "iOS · Android · Web",
     },
     {
-      id: "neogul",
+      id: "handwriting",
       href: isKo ? "/k/handwriting-font" : "/k/handwriting-font-en",
       external: false,
-      color: "#ea580c",
       pricing: "free" as const,
-      price: isKo ? "무료 · TTF/WOFF 즉시 다운로드" : "Free · Real TTF & WOFF",
-      title: isKo ? "내 손글씨 폰트 제작 공방 (/font)" : "Handwriting Font Workshop (/font)",
+      price: isKo ? "무료 · TTF 및 WOFF" : "Free · Real TTF & WOFF",
+      title: isKo ? "손글씨 폰트공방" : "Handwriting Workshop",
       desc: isKo
-        ? "가입·결제 없이 마우스나 손가락으로 직접 글자를 그려 진짜 내 손글씨 TTF·WOFF 글꼴 파일을 만드세요. 한글 자모 조합 + 영문 완벽 지원."
-        : "Draw your own letters in the browser and download real installable TTF & WOFF font files — Korean & Latin supported, zero AI imitation, 100% yours.",
-      cta: isKo ? "손글씨 폰트 만들기 →" : "Draw Your Own Font →",
-      platforms: "TTF · WOFF · Korean & Latin",
+        ? "손가락이나 마우스로 한글 자모와 영문을 그려 직접 설치할 수 있는 글꼴 파일을 만드세요."
+        : "Draw Korean and Latin letters with a finger or mouse and download your own installable font.",
+      cta: isKo ? "폰트 만들기" : "Create a font",
+      platforms: "TTF · WOFF",
     },
   ];
 
@@ -331,16 +301,16 @@ export function HubView({ locale }: { locale: Locale }) {
           {/* ── 상단 바 ── */}
           <nav className={styles.nav} aria-label={h.nav.apps}>
             <a className={styles.brand} href={homePath(locale)}>
-              <span className={styles.brandMark} aria-hidden />
+              <HubLogo />
               {h.brand}
             </a>
-            <div className={styles.menu}>
+            <HubMenu label={isKo ? "메뉴" : "Menu"}>
               <a href="#spotlight">{isKo ? "대표 서비스" : "Flagship"}</a>
               <a href="#utilities">{isKo ? "유틸·원격" : "Utilities"}</a>
               <a href="#games">{isKo ? "게임" : "Games"}</a>
               <a href="#webapps">{isKo ? "웹앱" : "Web Apps"}</a>
               <a href={isKo ? "/stories" : "/files/guides/"}>{isKo ? "가이드·읽을거리" : "Guides"}</a>
-            </div>
+            </HubMenu>
             <div className={styles.navright}>
               <LanguageToggle
                 current={locale}
@@ -365,9 +335,12 @@ export function HubView({ locale }: { locale: Locale }) {
               <br />
               <span className={styles.grad}>{h.hero.titleB}</span>
             </h1>
-            <p className={styles.lede}>{h.hero.lede}</p>
+            <p className={styles.lede}>{isKo
+              ? "파일을 압축하고 내 손글씨로 폰트를 만들어 보세요. 잠깐 쉴 때는 고양이 선단과 우주로 낚시를 떠나도 좋아요."
+              : "Shrink a PDF, turn your handwriting into a font, or take a break and go fishing in space with a crew of cats."}</p>
             <HubSearch
-              placeholder={h.hero.searchPlaceholder}
+              locale={locale}
+              placeholder={isKo ? "PDF 압축, 손글씨, 서몬펫" : "PDF, fonts, SummonPet"}
               tools={searchTools}
               labels={{ feature: h.search.feature, web: h.search.web, webGo: h.search.webGo }}
             />
@@ -377,10 +350,10 @@ export function HubView({ locale }: { locale: Locale }) {
           <section id="spotlight" className={styles.spotlightWrap} aria-label={isKo ? "대표 서비스 바로가기" : "Flagship Quick Launcher"}>
             <div className={styles.spotlightHead}>
               <h2 className={styles.spotlightTitle}>
-                {isKo ? "🚀 대표 서비스 · 게임 · 원격 유틸 바로 들어가기" : "🚀 Flagship Tools, Paid Games & Remote Utilities"}
+                {isKo ? "대표 서비스" : "Featured apps"}
               </h2>
               <span className={styles.spotlightSub}>
-                {isKo ? "설치 없는 웹앱부터 MS Store 유료 게임·원격 AI 허브까지 원클릭 진입" : "Direct access to zero-upload tools, offline games & remote desktop suite"}
+                {isKo ? "설치 없는 웹앱부터 PC 게임과 원격 AI 도구까지" : "Browser tools, offline games and remote desktop apps"}
               </span>
             </div>
             <div className={styles.spotlightGrid}>
@@ -392,21 +365,19 @@ export function HubView({ locale }: { locale: Locale }) {
                   rel={s.external ? "noopener noreferrer" : undefined}
                   className={styles.spotCard}
                 >
-                  <div>
-                    <div className={styles.spotTop}>
-                      <span className={styles.spotIcon} style={{ background: s.color, color: s.color }} aria-hidden>
-                        {s.id === "neogul" ? <NeogulMark /> : <AppMark id={s.id} size={30} />}
-                      </span>
+                  <div className={styles.spotTop}>
+                    <span className={styles.spotIcon}>
+                      <HubBadge id={s.id} />
+                    </span>
+                    <div className={styles.spotBody}>
+                      <h3>{s.title}</h3>
                       <span className={priceBadgeClass(s.pricing)}>{s.price}</span>
                     </div>
-                    <div className={styles.spotBody} style={{ marginTop: 14 }}>
-                      <h3>{s.title}</h3>
-                      <p>{s.desc}</p>
-                    </div>
                   </div>
+                  <p className={styles.spotDescription}>{s.desc}</p>
                   <div className={styles.spotFoot}>
                     <span className={styles.platTag}>{s.platforms}</span>
-                    <span className={styles.spotCta}>{s.cta}</span>
+                    <span className={styles.spotCta}>{s.cta}<Glyph name={s.external ? "external" : "arrow"} size={16} /></span>
                   </div>
                 </a>
               ))}
@@ -415,12 +386,12 @@ export function HubView({ locale }: { locale: Locale }) {
             {/* 인기 세부 키워드 원클릭 바로가기 바 */}
             <div className={styles.kwStrip}>
               <div className={styles.kwStripLabel}>
-                {isKo ? "🔍 많이 찾는 인기 기능 바로가기 (무료 · 가입 없음)" : "🔍 Most Searched Instant Tools (Free · Zero Signup)"}
+                {isKo ? "자주 쓰는 도구 · 가입 없이 무료" : "Popular tools · Free without sign-up"}
               </div>
               <div className={styles.kwChips}>
                 {keywordQuickLinks.map((k) => (
                   <a key={k.href} href={k.href} className={styles.kwChip}>
-                    {k.label}
+                    <Glyph name={k.icon} size={16} />{k.label}
                   </a>
                 ))}
               </div>
@@ -430,7 +401,7 @@ export function HubView({ locale }: { locale: Locale }) {
           {/* ── Shelf 1: 원격 · AI · 파일 프로 유틸리티 ── */}
           <section id="utilities" aria-label={isKo ? "원격 · AI · 파일 프로 유틸리티" : "Remote, AI & File Utilities"}>
             <HubCarousel
-              title={isKo ? "🛠️ 원격 · AI · 파일 프로 유틸리티" : "🛠️ Remote, AI & File Utilities"}
+              title={isKo ? "원격 · AI · 파일 프로 유틸리티" : "Remote, AI & File Utilities"}
               sub={isKo ? "서버 업로드 0% 파일금고 52종(733페이지) · 30fps 멀티PC 원격 · 로컬 MCP · 기어 진단" : "Zero-upload 52 file tools (733 pages), 30fps remote desktop + AI fleet & open-source MCP"}
               prevLabel={h.apps.prev}
               nextLabel={h.apps.next}
@@ -444,7 +415,7 @@ export function HubView({ locale }: { locale: Locale }) {
           {/* ── Shelf 2: 유료 & 인디 게임 (SummonPet Studio) ── */}
           <section id="games" aria-label={isKo ? "직접 제작한 유료 & 인디 게임" : "Games by SummonPet Studio"}>
             <HubCarousel
-              title={isKo ? "🎮 유료 & 인디 게임 (SummonPet Studio)" : "🎮 Paid & Indie Games (SummonPet Studio)"}
+              title={isKo ? "유료 & 인디 게임 (SummonPet Studio)" : "Paid & Indie Games (SummonPet Studio)"}
               sub={isKo ? "광고·구독 없는 오프라인 도트 게임, 데스크톱 펫 & 웹 미니게임" : "Zero-ad offline pixel games, desktop pets & instant browser games"}
               prevLabel={h.apps.prev}
               nextLabel={h.apps.next}
@@ -458,7 +429,7 @@ export function HubView({ locale }: { locale: Locale }) {
           {/* ── Shelf 3: 설치 없는 창작 · 생활 웹앱 ── */}
           <section id="webapps" aria-label={h.apps.sectionTitle}>
             <HubCarousel
-              title={isKo ? "✨ 설치 없는 창작 · 생활 웹앱" : "✨ Instant Browser Web Apps"}
+              title={isKo ? "설치 없는 창작 · 생활 웹앱" : "Instant Browser Web Apps"}
               sub={h.apps.sectionSub}
               prevLabel={h.apps.prev}
               nextLabel={h.apps.next}
@@ -468,6 +439,7 @@ export function HubView({ locale }: { locale: Locale }) {
                 <div className={`${styles.thumb} ${styles.thumbCraft}`}>
                   <span className={styles.eyebrow}>{h.apps.neogul.eyebrow}</span>
                   <span className={styles.badge}>{h.apps.live}</span>
+                  <span className={styles.craftPortrait}><HubBadge id="neogul" /></span>
                   <div className={styles.specimen}>
                     <div className={styles.specimenWord}>{h.apps.neogul.sampleWord}</div>
                     <div className={styles.chips}>
@@ -481,16 +453,16 @@ export function HubView({ locale }: { locale: Locale }) {
                 </div>
                 <div className={styles.foot}>
                   <span className={styles.appicon}>
-                    <NeogulMark />
+                    <HubBadge id="neogul" />
                   </span>
-                  <span className={styles.meta}>
+                  <div className={styles.meta}>
                     <b>{h.apps.neogul.name}</b>
                     <span>{h.apps.neogul.desc}</span>
                     <div className={styles.priceRow}>
                       <span className={styles.priceFree}>{isKo ? "무료" : "Free"}</span>
                       <span className={styles.platTag}>Web</span>
                     </div>
-                  </span>
+                  </div>
                 </div>
               </a>
 
@@ -499,13 +471,14 @@ export function HubView({ locale }: { locale: Locale }) {
               ))}
             </HubCarousel>
             <a
-              className={styles.kwChip}
+              className={styles.offlineLink}
               href="https://github.com/yonggunyoung/todayfeelgood/releases/tag/ddukkit-offline-v1.0.0"
               target="_blank"
               rel="noopener noreferrer"
             >
+              <Glyph name="download" />
               {isKo ? "오프라인 앱 4종 무료 다운로드 (ZIP)" : "Download 4 free offline apps (ZIP)"}
-              <span aria-hidden>↗</span>
+              <Glyph name="external" size={15} />
             </a>
           </section>
 
@@ -519,7 +492,7 @@ export function HubView({ locale }: { locale: Locale }) {
             </p>
             <div className={styles.editorialGrid}>
               <div className={styles.editorialBox}>
-                <h3>🛡️ {isKo ? "서버 전송 0바이트 프라이버시 설계" : "Verifiable 0-Byte Upload Privacy"}</h3>
+                <h3><Glyph name="lock" />{isKo ? "서버 전송 0바이트 프라이버시 설계" : "Verifiable 0-Byte Upload Privacy"}</h3>
                 <p>
                   {isKo
                     ? "여권·계약서 PDF, 아이폰 GPS 사진, 은행 QBO/OFX 거래내역, ChatGPT 프롬프트 개인정보까지 모든 변환이 사용자 기기 RAM 안에서 완결됩니다."
@@ -527,7 +500,7 @@ export function HubView({ locale }: { locale: Locale }) {
                 </p>
               </div>
               <div className={styles.editorialBox}>
-                <h3>✍️ {isKo ? "아이폰·카톡 깨짐 없는 폰트·이모티콘" : "Zero-Breakage Fonts & Kaomoji"}</h3>
+                <h3><Glyph name="pen" />{isKo ? "아이폰·카톡 깨짐 없는 폰트·이모티콘" : "Zero-Breakage Fonts & Kaomoji"}</h3>
                 <p>
                   {isKo
                     ? "내 손글씨를 직접 TTF/WOFF 폰트로 굽는 폰트공방과, iOS·안드로이드·인스타·게임 닉네임 호환성을 검증한 40종 인싸폰트·300+ 카오모지 조합함을 무료 제공합니다."
@@ -535,7 +508,7 @@ export function HubView({ locale }: { locale: Locale }) {
                 </p>
               </div>
               <div className={styles.editorialBox}>
-                <h3>🎮 {isKo ? "구독 없는 오프라인 게임 & 원격 유틸" : "Buy-Once Games & Self-Hosted Remote"}</h3>
+                <h3><Glyph name="game" />{isKo ? "구독 없는 오프라인 게임 & 원격 유틸" : "Buy-Once Games & Self-Hosted Remote"}</h3>
                 <p>
                   {isKo
                     ? "30초 강제 광고 없는 상용 도트 게임(별그물 고양이단·서몬펫)과 월 구독 없는 30fps 원격·멀티PC AI 허브(FleetAI Console)를 투명한 가격으로 제공합니다."
@@ -545,7 +518,7 @@ export function HubView({ locale }: { locale: Locale }) {
             </div>
 
             <h2 style={{ fontSize: 19, marginBottom: 14 }}>
-              {isKo ? "❓ 자주 묻는 질문 (FAQ)" : "❓ Frequently Asked Questions"}
+              {isKo ? "자주 묻는 질문 (FAQ)" : "Frequently Asked Questions"}
             </h2>
             <div className={styles.homeFaqList}>
               {homeFaqs.map((item, idx) => (

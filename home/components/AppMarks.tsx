@@ -20,6 +20,85 @@ const MONO = "Consolas, SFMono-Regular, Menlo, monospace";
 
 type PreviewProps = { locale: Locale };
 
+function OneBiteScene({ locale }: PreviewProps): ReactNode {
+  const ko = locale === "ko";
+  return (
+    <svg viewBox="0 0 300 276" width="100%" height="100%" style={{ display: "block" }}
+      preserveAspectRatio="xMidYMid slice" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <defs>
+        <linearGradient id="biteNight" x2="0" y2="1">
+          <stop stopColor="#111a34"/><stop offset="1" stopColor="#1e6875"/>
+        </linearGradient>
+        <linearGradient id="biteCream" x2="0" y2="1">
+          <stop stopColor="#fff6dd"/><stop offset="1" stopColor="#edb38b"/>
+        </linearGradient>
+        <linearGradient id="biteRed" x2=".3" y2="1">
+          <stop stopColor="#ff837e"/><stop offset=".45" stopColor="#ff3958"/><stop offset="1" stopColor="#be153e"/>
+        </linearGradient>
+      </defs>
+      <rect width="300" height="276" fill="url(#biteNight)"/>
+      <path d="M10 225V140a140 140 0 01280 0v85M17 225v-85a133 133 0 01266 0v85"
+        fill="none" stroke="#e9ad7d" opacity=".3" strokeWidth="2"/>
+      {[[28,108,1],[48,69,.65],[86,46,.8],[137,97,.55],[17,149,.45],[204,35,.55],[272,126,.7],[266,85,1]].map(([x,y,s]) => (
+        <path key={x} d="M0-9Q1-1 7 0 1 1 0 9-1 1-7 0-1-1 0-9" fill="#ffdd86"
+          transform={`translate(${x} ${y}) scale(${s})`}/>
+      ))}
+      <g fontFamily={SANS} fontWeight="950" textAnchor="middle" transform="rotate(-5 150 55)">
+        <text x="150" y="39" fontSize="10" fill="#ffd688" letterSpacing="2.3">{ko ? "자정의 제과점" : "MIDNIGHT BAKERY"}</text>
+        <text x="150" y="84" fontSize={ko ? 43 : 36} letterSpacing="-1.4" fill="#622037" stroke="#622037" strokeWidth="6">{ko ? "한입만!" : "ONE BITE!"}</text>
+        <text x="150" y="79" fontSize={ko ? 43 : 36} letterSpacing="-1.4" fill="#fff4d4" stroke="#fff4d4" strokeWidth="1.3">{ko ? "한입만!" : "ONE BITE!"}</text>
+      </g>
+      {/* Amber mouse, midnight mask and silk scarf. */}
+      <g transform="translate(117 168) rotate(-7)">
+        <path d="M-50 82Q-50 39 0 36T49 82" fill="#27314c"/>
+        <path d="M-44 63Q0 77 45 63" fill="none" stroke="#ffedcc" strokeWidth="8"/>
+        <path d="M-34 46q-35-7-40 18l17-1-5 11q24-3 28-28" fill="#fc8540"/>
+        <path d="M-43 34Q-5 61 44 33L42 48Q0 71-45 48Z" fill="#ffa33f"/>
+        {[-1,1].map((side) => (
+          <g key={side} transform={`translate(${side * 54} -36)`}>
+            <circle r="31" fill="url(#biteCream)"/>
+            <circle cy="2" r="21" fill="#ee7773"/><circle cy="7" r="15" fill="#ff9984"/>
+          </g>
+        ))}
+        <path fill="url(#biteCream)" d="M-70 5Q-69-26-44-40Q0-61 44-40Q70-26 70 5C70 68-72 65-70 5"/>
+        <path fill="#221f36" d="M-70 1C-69-42-24-48 0-32C26-48 66-41 70 1Q68 29 0 13Q-69 30-70 1"/>
+        {[-1,1].map((side) => (
+          <g key={side} transform={`translate(${side * 30} -7)`}>
+            <ellipse rx="14" ry="19" fill="#110d20" stroke="#493245" strokeWidth="1.5"/>
+            <ellipse cx="4" cy="-8" rx="5" ry="6.5" fill="white"/>
+            <circle cx="-5" cy="-1" r="2" fill="#fff7d4"/>
+            <path d="M-5 12Q1 15 6 11" stroke="#ee8b46" strokeWidth="3" fill="none"/>
+            <ellipse cx={side * 21} cy="27" rx="10" ry="5" fill="#ed736b"/>
+            <path d={`M${side * 24} 20l${side * 28}-8M${side * 22} 25l${side * 29} 4`} stroke="#542f3a" fill="none" strokeWidth="2"/>
+          </g>
+        ))}
+        <ellipse cx="0" cy="19" rx="33" ry="22" fill="#ffe9cd"/>
+        <path d="M-13 25Q0 48 13 25L0 20Z" fill="#581a39"/>
+        <path d="M-6 31Q0 26 6 31Q0 38-6 31" fill="#ef7280"/>
+        <path d="M-20 21Q-11 30 0 19Q11 30 20 21M0 18V12" stroke="#4d2531" fill="none" strokeWidth="2.6"/>
+        <ellipse cy="9" rx="13" ry="8" fill="url(#biteRed)"/>
+        <ellipse cy="6" cx="-4" rx="4" ry="2" fill="#fff"/>
+      </g>
+      {/* Winged strawberry. */}
+      <g transform="translate(235 173) rotate(13)">
+        <path fill="#fff3d9" d="M21 0C36-34 66-31 46-13Q66-14 48-1Q64 2 45 9L24 12ZM-22 0C-36-34-66-31-46-13Q-66-14-48-1Q-64 2-45 9L-24 12Z"/>
+        <path d="M0-28C-53-40-28 32 0 38C25 32 54-40 0-28" fill="url(#biteRed)"/>
+        <path d="M0-25Q-19-23-25-31L-7-32Q-11-42 0-43Q10-42 7-32L25-31Q17-22 0-25" fill="#75d69b"/>
+        <circle cy="-34" r="5" fill="#feca46"/>
+        <path d="M-14-6v2m28-2v2" stroke="#28192e" strokeWidth="7"/>
+        <path d="M-5 1Q0 9 5 1" fill="none" stroke="#381834" strokeWidth="3"/>
+        <path d="M-8 14v2m16-2v2M0 23v2M-20-16v2m40-2v2" stroke="#ffe984" strokeWidth="2.4"/>
+      </g>
+      <path d="M0 231Q151 206 300 231V276H0Z" fill="#eb5462"/>
+      <path d="M0 224Q151 198 300 224V244Q285 261 271 242Q248 258 238 238Q218 251 204 235Q185 249 170 232Q150 247 130 232Q115 249 96 235Q82 251 62 238Q52 258 29 242Q15 261 0 244Z" fill="#fff3d9"/>
+      <path d="M0 263Q150 241 300 263" fill="none" stroke="#ffb590" strokeWidth="4"/>
+      {[-1,1].map(side => <g key={side} transform={`translate(${114 + 48*side} 218)`}>
+        <ellipse rx="19" ry="13" fill="url(#biteCream)" />
+        <path d="M-6 0v5M5-1v5" stroke="#e49c80" strokeWidth="2" />
+      </g>)}
+    </svg>
+  );
+}
 /** 광클대전 썸네일 — 실제 다크 게임 화면 미니어처. */
 function GwangclickScene({ locale }: PreviewProps): ReactNode {
   const ko = locale === "ko";
@@ -449,6 +528,7 @@ const SCENES: Record<string, (props: PreviewProps) => ReactNode> = {
   startrawl: StartrawlScene,
   summonpet: SummonpetScene,
   selectgear: SelectgearScene,
+  onebite: OneBiteScene,
   gwangclick: GwangclickScene,
   naengbiseo: NaengbiseoScene,
   geulkkumi: GeulkkumiScene,

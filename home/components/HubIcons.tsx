@@ -100,6 +100,15 @@ const badges: Record<string, [string, string, ReactNode]> = {
     <path fill="#ffc074" d="M46 18 28 28l8 8Z"/><path fill="#edffff" d="M18 46 28 28l8 8Z"/>
     <circle cx="32" cy="32" r="3" fill="#154668"/>
   </>],
+  onebite: ["#206074","#121d36", <>
+    <path d="M16 27C13 14 28 15 32 18c6-5 19-3 17 10C47 41 37 53 32 53S17 43 16 27" fill="#ff4260"/>
+    <path d="M32 17Q23 9 16 17l9 3-5 6 12-5 11 4-5-6 10-3Q39 11 32 17" fill="#91dfa8"/>
+    <path d="M32 17q-6-6-2-10 7 0 2 10" fill="#39bca4"/>
+    <path d="M7 26q2 14 12 11l-2-8Z M57 26q-2 14-12 11l2-8Z" fill="#fff4da"/>
+    <path d="M25 31v1m14-1v1m-10 3q3 4 6 0" stroke="#261837" strokeWidth="3" fill="none"/>
+    <path d="M28 41v1m8-2v1m-4 5v1" stroke="#ffe5a1" strokeWidth="2"/>
+    <path d="M52 7l1.6 4.4L58 13l-4.4 1.6L52 19l-1.6-4.4L46 13l4.4-1.6Z" fill="#ffdc7a"/>
+  </>],
   gwangclick: ["#31405c","#11172d", <>
     <path d="M11 22a23 23 0 0 1 41-2m1 22a23 23 0 0 1-41 2" fill="none" stroke="#53dfd1" strokeWidth="3"/>
     <path fill="#ffcc58" d="M38 9 16 35h14l-4 20 22-27H34Z"/>

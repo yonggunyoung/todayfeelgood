@@ -1,0 +1,18 @@
+diff --git a/dist/compiled/@next/font/dist/google/loader.js b/dist/compiled/@next/font/dist/google/loader.js
+--- a/dist/compiled/@next/font/dist/google/loader.js
++++ b/dist/compiled/@next/font/dist/google/loader.js
+@@ -109,7 +109,13 @@
+             if (fontFileBuffer == null) {
+                 (0, next_font_error_1.nextFontError)(`Failed to fetch \`${fontFamily}\` from Google Fonts.`);
+             }
+-            const ext = /\.(woff|woff2|eot|ttf|otf)$/.exec(googleFontFileUrl)[1];
++            // Google also serves WOFF files via extensionless /l/font?kit=... URLs.
++            const match = /\.(woff|woff2|eot|ttf|otf)$/.exec(googleFontFileUrl);
++            const signature = fontFileBuffer.toString('latin1', 0, 4);
++            const ext = match ? match[1] : signature === 'wOF2' ? 'woff2' : signature === 'wOFF' ? 'woff' : null;
++            if (!ext) {
++                (0, next_font_error_1.nextFontError)(`Unsupported font file received for ${fontFamily}.`);
++            }
+             // Emit font file to .next/static/media
+             const selfHostedFileUrl = emitFontFile(fontFileBuffer, ext, preloadFontFile, !!adjustFontFallbackMetrics);
+             return {

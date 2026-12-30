@@ -1,6 +1,6 @@
 // 광클대전 — 기본 플레이에 필요한 파일만 설치 시 내려받는다.
 const PREFIX = 'gwangclick-v';
-const VERSION = 35;
+const VERSION = 36;
 const CACHE = PREFIX + VERSION;
 const ASSETS = [
   './index.html', './privacy.html', './offline.html', './manifest.webmanifest',
@@ -41,6 +41,26 @@ async function loadOptional(request) {
   return response;
 }
 
+// 고지는 온라인에서 최신 문서부터 확인한다. 공유 주소나 계정 정보는 보내지 않는다.
+async function currentNotice(key) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5500);
+  try {
+    const response = await fetch(key, {
+      cache: 'no-store', credentials: 'omit', redirect: 'error',
+      referrerPolicy: 'no-referrer', signal: controller.signal,
+    });
+    if (response.ok && /text\/html/i.test(response.headers.get('content-type') || '')) return response;
+    return (await caches.match(key, { cacheName: CACHE })) || response;
+  } catch (error) {
+    const copy = await caches.match(key, { cacheName: CACHE });
+    if (copy) return copy;
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET' || !request.url.startsWith(scope) || request.headers.has('range')) return;
@@ -49,6 +69,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (request.mode === 'navigate') url.search = '';
   const key = url.href === scope ? new URL('index.html', scope).href : url.href;
+  if (key === new URL('privacy.html', scope).href) {
+    event.respondWith(currentNotice(key));
+    return;
+  }
   if (shell.has(key)) {
     event.respondWith(caches.match(key, { cacheName: CACHE }).then((hit) => hit || fetch(request)));
   } else if (optionalAsset.test(request.url.slice(scope.length))) {

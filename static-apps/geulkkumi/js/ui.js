@@ -42,7 +42,7 @@ export function toast(msg, kind) {
   root.appendChild(t);
   requestAnimationFrame(() => t.classList.add("show"));
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { t.classList.remove("show"); setTimeout(() => clear(root), 250); }, 1600);
+  toastTimer = setTimeout(() => { t.classList.remove("show"); setTimeout(() => t.remove(), 250); }, 1600);
 }
 
 // 클립보드 복사(+ 폴백) → 토스트 + 최근기록.
@@ -53,18 +53,27 @@ export async function copy(text, kind) {
     if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); ok = true; }
   } catch { /* 폴백 */ }
   if (!ok) {
+    const prev = document.activeElement;
+    const ta = el("textarea", { readonly: true, style: { position: "fixed", opacity: "0", top: "0", fontSize: "16px" } });
     try {
-      const ta = el("textarea", { style: { position: "fixed", opacity: "0", top: "0" } });
       ta.value = text; document.body.appendChild(ta); ta.focus(); ta.select();
-      ok = document.execCommand("copy"); ta.remove();
+      ok = document.execCommand("copy");
     } catch { ok = false; }
+    finally { ta.remove(); prev?.focus({ preventScroll: true }); }
   }
   if (ok) {
     addHistory(text, kind); toast("복사됐어요 ✓");
     // 토스 미니앱이면 가벼운 햅틱(주입돼 있을 때만 — 웹에선 존재하지 않아 무동작).
     try { window.__TOSS_HAPTIC__?.(); } catch { /* 부가 기능 */ }
   }
-  else toast("복사 실패 — 길게 눌러 직접 복사하세요", "warn");
+  else {
+    const hint = "아래 내용을 길게 누르거나 선택해 직접 복사하세요";
+    const field = el("textarea", { readonly: true, rows: 4, "aria-label": hint,
+      style: { width: "100%", fontSize: "16px", userSelect: "text", WebkitUserSelect: "text" } });
+    field.value = text;
+    openSheet(el("div", null, [el("p", null, hint), field]), "직접 복사");
+    field.focus(); field.select();
+  }
   return ok;
 }
 
@@ -73,7 +82,7 @@ const SHARE_URL = "https://ddukkit.com/geulkkumi/?utm_source=share&utm_medium=ap
 export async function share(text) {
   if (navigator.share) {
     try { await navigator.share({ text, url: SHARE_URL }); addHistory(text, "share"); return true; }
-    catch { /* 취소/미지원 → 폴백 */ }
+    catch (err) { if (err?.name === "AbortError") return false; }
   }
   return copy(text);
 }
@@ -82,10 +91,10 @@ export async function share(text) {
 export function copyChip(text, opts) {
   opts = opts || {};
   const kind = opts.kind || "text";
-  const chip = el("button.chip", { type: "button", title: "탭하면 복사", "aria-label": "복사: " + text });
-  const label = el("span.chip-text", { text: opts.label != null ? opts.label : text });
+  const chip = el("div.chip");
+  const label = el("button.chip-text", { type: "button", title: "탭하면 복사", "aria-label": "복사 " + text, text: opts.label != null ? opts.label : text });
   const star = el("button.chip-star", {
-    type: "button", title: "즐겨찾기", "aria-pressed": isFavorite(text) ? "true" : "false",
+    type: "button", title: "즐겨찾기", "aria-label": "즐겨찾기 " + text, "aria-pressed": isFavorite(text) ? "true" : "false",
     text: isFavorite(text) ? "★" : "☆",
     onclick: (e) => {
       e.stopPropagation();
@@ -96,8 +105,11 @@ export function copyChip(text, opts) {
     },
   });
   chip.append(label, star);
-  chip.addEventListener("click", () => {
-    copy(text, kind);
+  chip.addEventListener("click", async () => {
+    if (label.getAttribute("aria-busy") === "true") return;
+    label.setAttribute("aria-busy", "true");
+    try { if (!(await copy(text, kind))) return; }
+    finally { label.removeAttribute("aria-busy"); }
     chip.classList.add("copied"); // 그 자리 ✓ 피드백(토스트 보조)
     setTimeout(() => chip.classList.remove("copied"), 650);
   });
@@ -110,12 +122,35 @@ export function debounce(fn, ms) {
 }
 
 // 바텀시트 모달(#modal-root 필요). 배경/✕/Esc로 닫힘. close 함수 반환.
+let closeSheet;
 export function openSheet(node, title) {
   const root = document.getElementById("modal-root");
   if (!root) return () => {};
+  closeSheet?.();
   clear(root);
-  const onKey = (e) => { if (e.key === "Escape") close(); };
-  function close() { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; back.classList.remove("show"); setTimeout(() => clear(root), 220); }
+  const previous = document.activeElement;
+  const overflow = document.body.style.overflow;
+  function onKey(e) {
+    if (e.key === "Escape") { e.preventDefault(); close(); return; }
+    if (e.key !== "Tab") return;
+    const controls = [...sheet.querySelectorAll("a[href],button,input,textarea,select,[tabindex]")]
+      .filter(c => !c.disabled && c.tabIndex >= 0 && c.getClientRects().length);
+    const first = controls[0], last = controls[controls.length - 1];
+    if (!sheet.contains(document.activeElement) || document.activeElement === (e.shiftKey ? first : last)) {
+      e.preventDefault();
+      (e.shiftKey ? last : first)?.focus();
+    }
+  }
+  function close() {
+    if (closeSheet !== close) return;
+    closeSheet = null;
+    document.removeEventListener("keydown", onKey);
+    document.body.style.overflow = overflow;
+    back.classList.remove("show"); back.inert = true;
+    setTimeout(() => back.remove(), 220);
+    previous?.focus({ preventScroll: true });
+  }
+  closeSheet = close;
   const back = el("div.sheet-back", { onclick: (e) => { if (e.target === back) close(); } });
   const sheet = el("div.sheet", { role: "dialog", "aria-modal": "true", "aria-label": title || "" });
   sheet.append(
@@ -124,6 +159,7 @@ export function openSheet(node, title) {
   );
   back.append(sheet); root.append(back);
   document.addEventListener("keydown", onKey); document.body.style.overflow = "hidden";
-  requestAnimationFrame(() => back.classList.add("show"));
+  sheet.querySelector(".sheet-x").focus({ preventScroll: true });
+  requestAnimationFrame(() => { if (closeSheet === close) back.classList.add("show"); });
   return close;
 }

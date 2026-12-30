@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Chip, Mascot, Segmented, FeedbackWidget } from "@webapp/ui";
 import {
   FONT_FORMATS,
@@ -58,14 +58,44 @@ export default function KitStudio() {
   }, []);
 
   // 내 폰트 파일(.woff/.ttf) 올리기 → 미리보기·ZIP에 그대로 사용.
+  const readerRef = useRef<FileReader | null>(null);
+  const [reading, setReading] = useState(false);
+  const [colorStatus, setColorStatus] = useState("");
+  const [manualColor, setManualColor] = useState("");
+  useEffect(() => () => readerRef.current?.abort(), []);
+  useEffect(() => {
+    setColorStatus("");
+    setManualColor("");
+  }, [palette]);
+  const copyColor = async (value: string) => {
+    setManualColor("");
+    try {
+      await navigator.clipboard.writeText(value);
+      setColorStatus(value.includes(" ") ? "팔레트 색상 코드를 복사했어요." : value + " 복사 완료");
+    } catch {
+      setColorStatus("아래 색상 코드를 선택해 복사해 주세요.");
+      setManualColor(value);
+    }
+  };
   const onUploadFont = useCallback((file: File) => {
+    readerRef.current?.abort();
     const name = file.name.toLowerCase();
     const ext = name.endsWith(".ttf") ? "ttf" : name.endsWith(".woff") ? "woff" : null;
     if (!ext) {
       setError("woff 또는 ttf 파일만 올릴 수 있어요(폰트공방에서 받은 파일).");
       return;
     }
+    if (!file.size) {
+      setError("파일이 비어 있어요. 다른 폰트를 선택해 주세요.");
+      return;
+    }
     const reader = new FileReader();
+    readerRef.current = reader;
+    setReading(true);
+    reader.onloadend = () => {
+      if (readerRef.current === reader) setReading(false);
+    };
+    reader.onerror = () => setError("폰트 파일을 읽지 못했어요. 다시 선택해 주세요.");
     reader.onload = () => {
       const res = String(reader.result);
       const base64 = res.includes(",") ? res.slice(res.indexOf(",") + 1) : res;
@@ -96,6 +126,10 @@ export default function KitStudio() {
 
   // 무드/스크립트 변경 → 프리뷰 폰트 갱신(디바운스)
   useEffect(() => {
+    if (uploadFont) {
+      setBusyPreview(false);
+      return;
+    }
     const ctrl = new AbortController();
     setBusyPreview(true);
     setError(null);
@@ -118,7 +152,7 @@ export default function KitStudio() {
       clearTimeout(t);
       ctrl.abort();
     };
-  }, [fetchPreviewFont]);
+  }, [fetchPreviewFont, uploadFont]);
 
   // 시트(라이브 미리보기) 갱신 — 폰트/팔레트/브랜드 변경 시 재합성(워터마크 포함=무료 미리보기)
   useEffect(() => {
@@ -318,15 +352,16 @@ export default function KitStudio() {
             aria-label="내 폰트 파일 올리기"
             onChange={(e) => {
               const f = e.target.files?.[0];
+              e.currentTarget.value = "";
               if (f) onUploadFont(f);
             }}
           />
           {uploadFont && (
             <p className={styles.hint}>
-              ✅ 내 폰트 적용됨 (.{uploadFont.ext}){" "}
+              내 폰트 적용됨 (.{uploadFont.ext}){" "}
               <button
                 type="button"
-                onClick={() => setUploadFont(null)}
+                onClick={() => { readerRef.current?.abort(); setUploadFont(null); }}
                 style={{ marginLeft: 6, border: 0, background: "transparent", color: "var(--accent-ink-weak)", fontWeight: 600, cursor: "pointer" }}
               >
                 기본 글씨체로 ↺
@@ -363,11 +398,18 @@ export default function KitStudio() {
           {/* 생성된 조화 팔레트 칩 */}
           <div className={styles.paletteRow} aria-label="자동 생성 조화 팔레트">
             {palette.colors.map((c, i) => (
-              <span key={i} className={styles.paletteChip} style={{ background: c }} title={c}>
+              <button key={i} type="button" className={styles.paletteChip} style={{ background: c }}
+                title={c + " 복사"} aria-label={c + " 복사"} onClick={() => copyColor(c.toUpperCase())}>
                 <span className={styles.paletteHex}>{c.toUpperCase()}</span>
-              </span>
+              </button>
             ))}
           </div>
+          <button type="button" className={styles.copyAll} onClick={() => copyColor(palette.colors.join(" ").toUpperCase())}>
+            색상 코드 전체 복사
+          </button>
+          <p role="status" className={styles.hint}>{colorStatus || "색을 누르면 해당 코드만 복사해요."}</p>
+          {manualColor && <input className={styles.text} readOnly aria-label="색상 코드" value={manualColor}
+            onFocus={(e) => e.currentTarget.select()} onClick={(e) => e.currentTarget.select()} />}
         </div>
 
         <div className={styles.panel}>
@@ -411,7 +453,7 @@ export default function KitStudio() {
             type="button"
             className={`${styles.getBtn} ${styles.desktopGet}`}
             onClick={exportKit}
-            disabled={exporting}
+            disabled={exporting || reading || (!uploadFont && busyPreview)}
           >
             {getButtonLabel}
           </button>
@@ -437,7 +479,7 @@ export default function KitStudio() {
         type="button"
         className={`${styles.getBtn} ${styles.barGet}`}
         onClick={exportKit}
-        disabled={exporting}
+        disabled={exporting || reading || (!uploadFont && busyPreview)}
       >
         {getButtonLabel}
       </button>

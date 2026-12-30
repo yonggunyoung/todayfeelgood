@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ddukkit · Apps and games</title><meta name="description" content="Star the tools you use most. Find the web version, official stores and downloads for each app."><link rel="canonical" href="https://ddukkit.com/discover/en.html"><link rel="icon" href="marks/logo.svg"><link rel="apple-touch-icon" href="marks/icon-180.png"><link rel="manifest" href="en.webmanifest"><meta name="theme-color" content="#faf9f6"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="ddukkit · Apps and games"><meta property="og:url" content="https://ddukkit.com/discover/en.html"><meta property="og:description" content="Star the tools you use most. Find the web version, official stores and downloads for each app."><meta property="og:image" content="https://ddukkit.com/discover/marks/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US">
+<link rel="alternate" hreflang="ko" href="https://ddukkit.com/discover/ko.html">
+<link rel="alternate" hreflang="en" href="https://ddukkit.com/discover/en.html">
+<link rel="alternate" hreflang="ja" href="https://ddukkit.com/discover/ja.html">
+<link rel="alternate" hreflang="de" href="https://ddukkit.com/discover/de.html">
+<link rel="alternate" hreflang="pt-BR" href="https://ddukkit.com/discover/pt-br.html">
+<link rel="alternate" hreflang="x-default" href="https://ddukkit.com/discover/en.html">
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#faf9f6;--card:white;--ink:#211f38;--muted:#5b596b;--line:#e2dfdc;--violet:#5242c4;--wash:#f0edff}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1240px;padding:0 clamp(16px,4vw,48px);margin:auto}
+button,input,summary{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+button,summary{cursor:pointer}
+button{background:none;border:0;padding:0}
+header,.brand,nav,.intro,.controls,.filters,label,.head,.links,footer,button{display:flex;align-items:center}
+header,footer{flex-wrap:wrap;justify-content:space-between;gap:14px}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:24px;font-weight:780;letter-spacing:-1px;gap:9px}
+nav,.filters{flex-wrap:wrap;gap:3px}
+nav a,.filters button{padding:9px 12px;border-radius:22px;font-size:14px;min-height:42px;gap:4px;color:var(--muted);font-weight:550}
+nav a[aria-current],.filters button[aria-pressed=true]{color:var(--card);background:var(--ink)}
+.intro{padding:44px 0 28px;gap:24px;justify-content:space-between;align-items:baseline}
+.intro div{flex:1}
+h1,h2,p{margin:0;word-break:keep-all;overflow-wrap:anywhere}
+h1{font-size:clamp(30px,4vw,48px);line-height:1.16;letter-spacing:-.045em;font-weight:760;text-wrap:balance}
+.intro p{font-size:16px;max-width:680px;color:var(--muted);margin-top:13px}
+details{max-width:350px}
+summary{font-weight:650;font-size:15px;padding:8px 0;color:var(--violet)}
+details p{font-size:14px!important;margin-top:0!important}
+.controls{gap:12px;flex-wrap:wrap;margin:0 0 23px}
+label{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:0 14px;gap:9px;border-radius:13px;flex:1 1 250px;min-height:49px}
+label input{border:0;outline:none;color:var(--ink);min-width:0;flex:1;background:none}
+:focus-visible, label:focus-within{outline:3px solid #9181f8;outline-offset:3px}
+label input:focus-visible{outline:none}
+output{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;margin-left:auto}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+article{background:var(--card);padding:23px 23px 15px;border:1px solid var(--line);border-radius:21px;display:flex;flex-direction:column;scroll-margin-top:16px;box-shadow:0 3px 5px #28264404}
+article:target{outline:2px solid var(--violet);outline-offset:3px}
+.head{gap:13px}
+.head img{border-radius:25%;box-shadow:inset 0 0 0 1px #0001}
+.head div{flex:1;min-width:0}
+h2{letter-spacing:-.029em;line-height:1.25;font-size:20px}
+.head span,footer{font-size:13px;color:var(--muted)}
+.star{flex:none;justify-content:center;color:var(--muted);width:42px;height:42px;border-radius:50%;margin-right:-8px}
+.star svg{width:22px;height:22px}
+.star[aria-pressed=true] svg{fill:#ffc866;stroke:#986317}
+article p{margin:16px 0 22px;font-size:15px;color:var(--muted);flex:1}
+.links{gap:8px;flex-wrap:wrap}
+.links a, #reset{background:var(--wash);color:var(--violet);border-radius:10px;font-size:14px;font-weight:650;min-height:43px;display:flex;align-items:center;line-height:1.36;padding:9px 13px;overflow-wrap:anywhere;max-width:100%}
+.links a:first-child{color:var(--card);background:var(--violet)}
+.share{margin:13px 0 -4px;gap:7px;font-size:14px;color:var(--muted);min-height:40px;align-self:flex-start}
+.share svg{width:16px}
+footer{padding:20px 0 40px}
+footer a{color:var(--violet);font-weight:600}
+#empty{padding:48px 0;text-align:center}
+#reset{margin:16px auto}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--card);border-radius:12px;padding:13px 20px;max-width:90vw;width:max-content;box-shadow:0 6px 28px #0002}
+[hidden]{display:none!important}
+@media(hover:hover){.links a:hover,footer a:hover,summary:hover,.share:hover{text-decoration:underline;text-underline-offset:3px}.star:hover,nav a:not([aria-current]):hover,.filters button[aria-pressed=false]:hover{background:var(--wash);color:var(--violet)}}
+@media(max-width:990px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{display:block;padding:27px 0 14px}details{max-width:100%;margin-top:8px}label{flex-basis:100%}}
+@media(max-width:650px){header{padding:14px 0}nav a,.filters button{padding:8px 10px;font-size:13px}nav{margin-left:-8px}.grid{grid-template-columns:minmax(0,1fr);gap:12px}article{padding:19px 18px 11px}h2{font-size:19px}.head img{width:49px;height:49px}.intro p{font-size:15px}.filters{gap:1px}.controls{gap:7px;margin-bottom:15px}.head{gap:10px}.share{margin-top:8px}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#16161e;--card:#21212d;--ink:#f5f3ff;--muted:#c4c3d0;--line:#3c3a4b;--violet:#beb5ff;--wash:#353248}}
+
+#languages{display:none}
+@media(max-width:700px){
+ header{gap:5px}
+ nav:has(+ #languages){display:none}
+ #languages{display:block;max-width:50%;min-height:44px;border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;border:1px solid var(--line);padding:0 7px}
+ .intro{padding-top:19px}
+ .intro p{line-height:1.55}
+}
+</style></head><body><main><header><a class="brand" href="https://ddukkit.com/en"><img alt="" width="33" height="33" src="marks/logo.svg">ddukkit</a><nav>
+<a lang="ko" hreflang="ko" href="ko.html">한국어</a>
+<a lang="en" hreflang="en" href="en.html" aria-current="page">English</a>
+<a lang="ja" hreflang="ja" href="ja.html">日本語</a>
+<a lang="de" hreflang="de" href="de.html">Deutsch</a>
+<a lang="pt-BR" hreflang="pt-BR" href="pt-br.html">Português (Brasil)</a>
+</nav></header><section class="intro"><div><h1>15 apps in one place</h1><p>Star the tools you use most. Find the web version, official stores and downloads for each app.</p></div><details><summary>Add to home screen</summary><p>Install this directory or add it to your home screen from the browser menu. On iPhone, use Share in Safari. Opening web apps and downloading software requires an internet connection.</p></details></section><div class="controls" hidden><label><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"/></svg><input type="search" placeholder="Search by name or task" aria-label="Search by name or task" id="find" autocomplete="off"></label><div class="filters">
+<button data-kind="all" aria-pressed="true">All</button>
+<button data-kind="make" aria-pressed="false">Creative</button>
+<button data-kind="work" aria-pressed="false">Work</button>
+<button data-kind="daily" aria-pressed="false">Everyday</button>
+<button data-kind="play" aria-pressed="false">Games</button>
+<button data-kind="star" aria-pressed="false"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l3 6.3 7 1-5 4.9 1.2 6.9L12 18.4l-6.2 3.2 1.2-6.9-5-4.9 7-1z"/></svg>Favorites</button>
+</div><output id="total" aria-live="polite"></output></div><section class="grid">
+<article id="summonpet" data-group="play" data-names="summonpet 서몬펫 SummonPet" tabindex="-1"><div class="head"><img src="marks/summonpet.svg" alt="" width="55" height="55"><div><h2>SummonPet</h2><span>Free with paid options</span></div><button hidden class="star" aria-label="Favorites · SummonPet" aria-pressed="false" title="Favorites"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l3 6.3 7 1-5 4.9 1.2 6.9L12 18.4l-6.2 3.2 1.2-6.9-5-4.9 7-1z"/></svg></button></div><p>Turn your pet’s coat colors into a pixel companion that wanders across your screen.</p><div class="links">
+<a href="https://yonggunyoung.github.io/summonpet/play/">Try online</a>
+<a href="https://play.google.com/store/apps/details?id=com.mochinyang.app&amp;hl=en">Google Play</a>
+<a href="https://apps.apple.com/app/id6849752853">App Store</a>
+<a href="https://apps.microsoft.com/detail/9PBKJDJXRLZP">Windows</a>
+<a href="https://chromewebstore.google.com/detail/mdhfdokgolojifcjfmkmblfhicajmldk">Chrome</a>
+<a href="https://microsoftedge.microsoft.com/addons/detail/ogephgablpljanmbkflhjplngbgjjgno">Edge</a>
+<a href="https://yonggunyoung.github.io/summonpet/">Official site</a>
+</div><button hidden class="share" aria-label="Share · SummonPet"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2"/></svg>Share</button></article>
+<article id="files" data-group="work" data-names="files 파일금고 VaultFile Studio" tabindex="-1"><div class="head"><img src="marks/files.svg" alt="" width="55" height="55"><div><h2>VaultFile Studio</h2><span>Free with paid options</span></div><button hidden class="star" aria-label="Favorites · VaultFile Studio" aria-pressed="false" title="Favorites"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l3 6.3 7 1-5 4.9 1.2 6.9L12 18.4l-6.2 3.2 1.2-6.9-5-4.9 7-1z"/></svg></button></div><p>Shrink a PDF or remove location data from a photo. Your files stay in your browser.</p><div class="links">
+<a href="https://ddukkit.com/files/">Open web app</a>
+<a href="https://ddukkit.com/files/merge-pdf/">Merge PDFs</a>
+<a href="https://ddukkit.com/files/compress-pdf/">Compress PDF</a>
+<a href="https://ddukkit.com/files/compress-image/">Compress photos</a>
+</div><button hidden class="share" aria-label="Share · VaultFile Studio"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2"/></svg>Share</button></article>
+<article id="font" data-group="make" data-names="font 폰트공방 Font Workshop" tabindex="-1"><div class="head"><img src="marks/font.svg" alt="" width="55" height="55"><div><h2>Font Workshop</h2><span>Free</span></div><button hidden class="star" aria-label="Favorites · Font Workshop" aria-pressed="false" title="Favorites"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l3 6.3 7 1-5 4.9 1.2 6.9L12 18.4l-6.2 3.2 1.2-6.9-5-4.9 7-1z"/></svg></button></div><p>Draw the letters, preview a sample and turn your handwriting into a font.</p><div class="links">
+<a href="https://ddukkit.com/font/en">Open web app</a>
+<a href="https://ddukkit.com/font/en/studio">Start drawing</a>
+<a href="https://ddukkit.com/font/en/guide">Setup guide</a>
+</div><button hidden class="share" aria-label="Share · Font Workshop"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2"/></svg>Share</button></article>
+<article id="startrawl" data-group="play" data-names="startrawl 별그물 고양이단 Startrawl Cats" tabindex="-1"><div class="head"><img src="marks/startrawl.svg" alt="" width="55" height="55"><div><h2>Startrawl Cats</h2><span>Paid</span></div><button hidden class="star" aria-label="Favorites · Startrawl Cats" aria-pressed="false" title="Favorites"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l3 6.3 7 1-5 4.9 1.2 6.9L12 18.4l-6.2 3.2 1.2-6.9-5-4.9 7-1z"/></svg></button></div><p>Send your cats fishing across six planets and check the ship’s log for new catches.</p><div class="links">
+<a href="https://yonggunyoung.github.io/startrawl/">Official site</a>
+<a href="https://apps.microsoft.com/detail/9N88DHGT5CND">Microsoft Store</a>
+</div><button hidden class="share" aria-label="Share · Startrawl Cats"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2"/></svg>Share</button></article>
+<article id="naengbiseo" data-group="daily" data-names="naengbiseo 냉비서 Fridge Butler" tabindex="-1"><div class="head"><img src="marks/naengbiseo.svg" alt="" width="55" height="55"><div><h2>Fridge Butler</h2><span>Free</span></div><button hidden class="star" aria-label="Favorites · Fridge Butler" aria-pressed="false" title="Favorites"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l3 6.3 7 1-5 4.9 1.2 6.9L12 18.4l-6.2 3.2 1.2-6.9-5-4.9 7-1z"/></svg></button></div><p>Check what’s in the fridge and build a shopping list of just the missing ingredients.</p><div class="links">
+<a href="https://ddukkit.com/fridge/">Open web app</a>
+<a href="https://github.com/yonggunyoung/todayfeelgood/releases/download/ddukkit-offline-v1.1.0/ddukkit-fridge-offline.zip">Free offline edition</a>
+</div><button hidden class="share" aria-label="Share · Fridge Butler"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2"/></svg>Share</button></article>
+<article id="fleetai" data-group="work" data-names="fleetai FleetAI Console FleetAI Console" tabindex="-1"><div class="head"><img src="marks/fleetai.svg" alt="" width="55" height="55"><div><h2>FleetAI Console</h2><span>Free with paid options</span></div><button hidden class="star" aria-label="Favorites · FleetAI Console" aria-pressed="false" title="Favorites"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l3 6.3 7 1-5 4.9 1.2 6.9L12 18.4l-6.2 3.2 1.2-6.9-5-4.9 7-1z"/></svg></button></div><p>Check tasks across PCs from your phone and revisit failed jobs. Free for up to two PCs.</p><div class="links">
+<a href="https://yonggunyoung.github.io/fleetai-console/?lang=en">Official site</a>
+<a href="https://github.com/yonggunyoung/fleetai-console/releases/download/v1.0.6/FleetAI_Console_Portable_v1.0.6.zip">Windows ZIP</a>
+<a href="https://apps.microsoft.com/detail/9NDLZSFL340R">Microsoft Store</a>
+</div><button hidden class="share" aria-label="Share · FleetAI Console"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2"/></svg>Share</button></article>
+<article id="sticker" data-group="make" data-names="sticker 스티커공방 Sticker Workshop" tabindex="-1"><div class="head"><img src="marks/sticker.svg" alt="" width="55" height="55"><div><h2>Sticker Workshop</h2><span>Free</span></div><button hidden class="star" aria-label="Favorites · Sticker Workshop" aria-pressed="false" title="Favorites"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l3 6.3 7 1-5 4.9 1.2 6.9L12 18.4l-6.2 3.2 1.2-6.9-5-4.9 7-1z"/></svg></button></div><p>Pick the eyes, expression and colors to make your own character sticker.</p><div class="links">
+<a href="https://ddukkit.com/sticker">Open web app</a>
+</div><button hidden class="share" aria-label="Share · Sticker Workshop"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2"/></svg>Share</button></article>
+<article id="mood" data-group="daily" data-names="mood 오늘 기분 Today’s Mood" tabindex="-1"><div class="head"><img src="marks/mood.svg" alt="" width="55" height="55"><div><h2>Today’s Mood</h2><span>Free</span></div><button hidden class="star" aria-label="Favorites · Today’s Mood" aria-pressed="false" title="Favorites"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l3 6.3 7 1-5 4.9 1.2 6.9L12 18.4l-6.2 3.2 1.2-6.9-5-4.9 7-1z"/></svg></button></div><p>Record how you feel today and find a song that fits the moment.</p><div class="links">
+<a href="https://ddukkit.com/mood/">Open web app</a>
+<a href="https://github.com/yonggunyoung/todayfeelgood/releases/download/ddukkit-offline-v1.1.0/ddukkit-mood-offline.zip">Free offline edition</a>
+</div><button hidden class="share" aria-label="Share · Today’s Mood"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2"/></svg>Share</button></article>
+<article id="textmoji" data-group="make" data-names="textmoji 이모티콘공방 Emoticon Workshop" tabindex="-1"><div class="head"><img src="marks/textmoji.svg" alt="" width="55" height="55"><div><h2>Emoticon Workshop</h2><span>Free</span></div><button hidden class="star" aria-label="Favorites · Emoticon Workshop" aria-pressed="false" title="Favorites"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l3 6.3 7 1-5 4.9 1.2 6.9L12 18.4l-6.2 3.2 1.2-6.9-5-4.9 7-1z"/></svg></button></div><p>Save favorite text faces and copy your collection in one go.</p><div class="links">
+<a href="https://ddukkit.com/textmoji">Open web app</a>
+</div><button hidden class="share" aria-label="Share · Emoticon Workshop"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2"/></svg>Share</button></article>
+<article id="gwangclick" data-group="play" data-names="gwangclick 광클대전 Click Battle" tabindex="-1"><div class="head"><img src="marks/gwangclick.svg" alt="" width="55" height="55"><div><h2>Click Battle</h2><span>Free</span></div><button hidden class="star" aria-label="Favorites · Click Battle" aria-pressed="false" title="Favorites"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l3 6.3 7 1-5 4.9 1.2 6.9L12 18.4l-6.2 3.2 1.2-6.9-5-4.9 7-1z"/></svg></button></div><p>How fast can you tap? Try to beat your own score in practice mode.</p><div class="links">
+<a href="https://ddukkit.com/gwangclick/">Open web app</a>
+<a href="https://github.com/yonggunyoung/todayfeelgood/releases/download/ddukkit-offline-v1.1.0/ddukkit-gwangclick-offline.zip">Free offline edition</a>
+</div><button hidden class="share" aria-label="Share · Click Battle"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2"/></svg>Share</button></article>
+<article id="kit" data-group="make" data-names="kit 키트공방 Brand Kit Workshop" tabindex="-1"><div class="head"><img src="marks/kit.svg" alt="" width="55" height="55"><div><h2>Brand Kit Workshop</h2><span>Free</span></div><button hidden class="star" aria-label="Favorites · Brand Kit Workshop" aria-pressed="false" title="Favorites"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l3 6.3 7 1-5 4.9 1.2 6.9L12 18.4l-6.2 3.2 1.2-6.9-5-4.9 7-1z"/></svg></button></div><p>Choose your brand colors and copy the exact shades into your next design.</p><div class="links">
+<a href="https://ddukkit.com/kit">Open web app</a>
+</div><button hidden class="share" aria-label="Share · Brand Kit Workshop"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2"/></svg>Share</button></article>
+<article id="sign" data-group="make" data-names="sign 싸인공방 Signature Workshop" tabindex="-1"><div class="head"><img src="marks/sign.svg" alt="" width="55" height="55"><div><h2>Signature Workshop</h2><span>Free</span></div><button hidden class="star" aria-label="Favorites · Signature Workshop" aria-pressed="false" title="Favorites"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l3 6.3 7 1-5 4.9 1.2 6.9L12 18.4l-6.2 3.2 1.2-6.9-5-4.9 7-1z"/></svg></button></div><p>Compare lettering styles for your name and save your signature as a PNG.</p><div class="links">
+<a href="https://ddukkit.com/sign">Open web app</a>
+</div><button hidden class="share" aria-label="Share · Signature Workshop"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2"/></svg>Share</button></article>
+<article id="geulkkumi" data-group="make" data-names="geulkkumi 글꾸미 Geulkkumi" tabindex="-1"><div class="head"><img src="marks/geulkkumi.svg" alt="" width="55" height="55"><div><h2>Geulkkumi</h2><span>Free</span></div><button hidden class="star" aria-label="Favorites · Geulkkumi" aria-pressed="false" title="Favorites"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l3 6.3 7 1-5 4.9 1.2 6.9L12 18.4l-6.2 3.2 1.2-6.9-5-4.9 7-1z"/></svg></button></div><p>Design a nickname card for your profile or copy text art into a chat.</p><div class="links">
+<a href="https://ddukkit.com/geulkkumi/">Open web app</a>
+<a href="https://github.com/yonggunyoung/todayfeelgood/releases/download/ddukkit-offline-v1.1.0/ddukkit-geulkkumi-offline.zip">Free offline edition</a>
+</div><button hidden class="share" aria-label="Share · Geulkkumi"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2"/></svg>Share</button></article>
+<article id="selectgear" data-group="daily" data-names="selectgear 셀렉트기어 Select Gear" tabindex="-1"><div class="head"><img src="marks/selectgear.svg" alt="" width="55" height="55"><div><h2>Select Gear</h2><span>Free</span></div><button hidden class="star" aria-label="Favorites · Select Gear" aria-pressed="false" title="Favorites"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l3 6.3 7 1-5 4.9 1.2 6.9L12 18.4l-6.2 3.2 1.2-6.9-5-4.9 7-1z"/></svg></button></div><p>Compare trade-offs and dated price snapshots from Korean shops. Includes affiliate links.</p><div class="links">
+<a href="https://yonggunyoung.github.io/">Open web app</a>
+</div><button hidden class="share" aria-label="Share · Select Gear"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2"/></svg>Share</button></article>
+<article id="vaultfile-mcp" data-group="work" data-names="vaultfile-mcp VaultFile MCP VaultFile MCP" tabindex="-1"><div class="head"><img src="marks/vaultfile-mcp.svg" alt="" width="55" height="55"><div><h2>VaultFile MCP</h2><span>Free</span></div><button hidden class="star" aria-label="Favorites · VaultFile MCP" aria-pressed="false" title="Favorites"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l3 6.3 7 1-5 4.9 1.2 6.9L12 18.4l-6.2 3.2 1.2-6.9-5-4.9 7-1z"/></svg></button></div><p>Set up local file tools for an MCP client with a ready-to-copy configuration.</p><div class="links">
+<a href="https://ddukkit.com/files/mcp/">Setup guide</a>
+<a href="https://github.com/yonggunyoung/vaultfile-mcp">GitHub</a>
+</div><button hidden class="share" aria-label="Share · VaultFile MCP"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2"/></svg>Share</button></article>
+</section><div id="empty" hidden><p>No apps match this view.</p><button id="reset">Reset</button></div><footer><span id="notice">Favorites are saved in this browser.</span><a href="https://github.com/yonggunyoung/todayfeelgood/releases/tag/ddukkit-offline-v1.1.0">Free offline edition · ZIP</a></footer></main><div role="status" hidden id="toast"></div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Apps and games", "numberOfItems": 15, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SummonPet", "url": "https://ddukkit.com/discover/en.html#summonpet"}, {"@type": "ListItem", "position": 2, "name": "VaultFile Studio", "url": "https://ddukkit.com/discover/en.html#files"}, {"@type": "ListItem", "position": 3, "name": "Font Workshop", "url": "https://ddukkit.com/discover/en.html#font"}, {"@type": "ListItem", "position": 4, "name": "Startrawl Cats", "url": "https://ddukkit.com/discover/en.html#startrawl"}, {"@type": "ListItem", "position": 5, "name": "Fridge Butler", "url": "https://ddukkit.com/discover/en.html#naengbiseo"}, {"@type": "ListItem", "position": 6, "name": "FleetAI Console", "url": "https://ddukkit.com/discover/en.html#fleetai"}, {"@type": "ListItem", "position": 7, "name": "Sticker Workshop", "url": "https://ddukkit.com/discover/en.html#sticker"}, {"@type": "ListItem", "position": 8, "name": "Today’s Mood", "url": "https://ddukkit.com/discover/en.html#mood"}, {"@type": "ListItem", "position": 9, "name": "Emoticon Workshop", "url": "https://ddukkit.com/discover/en.html#textmoji"}, {"@type": "ListItem", "position": 10, "name": "Click Battle", "url": "https://ddukkit.com/discover/en.html#gwangclick"}, {"@type": "ListItem", "position": 11, "name": "Brand Kit Workshop", "url": "https://ddukkit.com/discover/en.html#kit"}, {"@type": "ListItem", "position": 12, "name": "Signature Workshop", "url": "https://ddukkit.com/discover/en.html#sign"}, {"@type": "ListItem", "position": 13, "name": "Geulkkumi", "url": "https://ddukkit.com/discover/en.html#geulkkumi"}, {"@type": "ListItem", "position": 14, "name": "Select Gear", "url": "https://ddukkit.com/discover/en.html#selectgear"}, {"@type": "ListItem", "position": 15, "name": "VaultFile MCP", "url": "https://ddukkit.com/discover/en.html#vaultfile-mcp"}]}</script><script>const copy=["Link copied", "Copy link", "Storage is unavailable. Favorites will last only for this tab."];
+(()=>{
+const all=Array.from(document.querySelectorAll('article'));
+const find=document.querySelector('#find'),filters=Array.from(document.querySelectorAll('.filters button'));
+const storageKey='ddukkit.discover.stars.v1';
+const stored=()=>{try{const list=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(list))return new Set(list.filter(id=>all.some(a=>a.id===id)))}catch{}return new Set()};
+let stars=stored(),kind='all',timer;
+function message(value){
+ const out=document.getElementById('toast');
+ clearTimeout(timer);out.textContent=value;out.hidden=false;timer=setTimeout(()=>out.hidden=true,2600);
+}
+function normalize(x){return x.normalize('NFKC').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'')}
+const keys=all.map(a=>normalize(a.dataset.names+a.innerText));
+function show(){
+ const query=find.value.trim().split(/\s+/).map(normalize);
+ let visible=0;
+ all.forEach((a,i)=>{
+   const favorite=stars.has(a.id);
+   a.querySelector('.star').setAttribute('aria-pressed',String(favorite));
+   a.hidden=!(kind==='all'||kind===a.dataset.group||(kind==='star'&&favorite))||!query.every(q=>keys[i].includes(q));
+   if(!a.hidden)visible++;
+ });
+ filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)));
+ document.getElementById('total').textContent=visible+' / '+all.length;
+ document.getElementById('empty').hidden=visible>0;
+}
+function reset(){kind='all';find.value='';show()}
+document.querySelector('.controls').hidden=false;
+filters.forEach(b=>b.onclick=()=>{kind=b.dataset.kind;show()});
+document.getElementById('reset').onclick=()=>{reset();find.focus()};
+find.addEventListener('input',show);
+window.addEventListener('storage',e=>{if(e.key===storageKey||!e.key){stars=stored();show()}});
+all.forEach(a=>{
+ const pin=a.querySelector('.star'),send=a.querySelector('.share');
+ pin.hidden=false;send.hidden=false;
+ pin.onclick=()=>{
+  if(stars.has(a.id))stars.delete(a.id);else stars.add(a.id);
+  try{localStorage.setItem(storageKey,JSON.stringify([...stars]))}catch{document.getElementById('notice').textContent=copy[2]}
+  show();
+  if(a.hidden){(all.find(p=>!p.hidden)?.querySelector('.star')||document.getElementById('reset')).focus()}
+ };
+ send.onclick=async()=>{
+  const url=document.querySelector('link[rel=canonical]').href+'#'+a.id;
+  if(navigator.share){try{await navigator.share({title:a.querySelector('h2').textContent,url});return}catch(error){if(error.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);message(copy[0])}catch{window.prompt(copy[1],url)}
+ };
+});
+function target(){
+ const item=all.find(a=>'#'+a.id===location.hash);
+ if(item){if(item.hidden)reset();item.scrollIntoView({block:'center'});item.focus({preventScroll:true})}
+}
+window.addEventListener('hashchange',target);
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(all.some(t=>'#'+t.id===location.hash))a.hash=location.hash}));
+const picker=document.createElement('select');
+picker.id='languages';picker.setAttribute('aria-label',['언어','Language','言語','Sprache','Idioma'][['ko','en','ja','de','pt-BR'].indexOf(document.documentElement.lang)]);
+for(const link of document.querySelectorAll('nav a')){
+ const option=new Option(link.textContent,link.href,false,link.hasAttribute('aria-current'));
+ option.lang=link.lang;picker.append(option);
+}
+picker.onchange=()=>{location.href=picker.value+(all.some(a=>'#'+a.id===location.hash)?location.hash:'')};
+document.querySelector('nav').after(picker);
+show();target();
+if('serviceWorker' in navigator && location.protocol==='https:' && location.hostname==='ddukkit.com')navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
+})();
+</script></body></html>

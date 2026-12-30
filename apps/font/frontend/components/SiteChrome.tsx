@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Mascot, ExitToHub } from "@webapp/ui";
+import { Mascot, ExitToHub, WorkshopActions } from "@webapp/ui";
 import styles from "./SiteChrome.module.css";
 
 const KO_SUB = "폰트공방";
@@ -30,16 +30,11 @@ export function SiteHeader({
             <span className={styles.sub}>{subtitle}</span>
           </span>
         </a>
-        {right ? (
-          <div className={styles.right}>
-            {right}
-            <ExitToHub />
-          </div>
-        ) : (
-          <div className={styles.right}>
-            <ExitToHub />
-          </div>
-        )}
+        <div className={styles.right}>
+          {right}
+          <WorkshopActions englishRoute />
+          <ExitToHub />
+        </div>
       </div>
     </header>
   );

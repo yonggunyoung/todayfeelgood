@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Mascot, ExitToHub } from "@webapp/ui";
+import { Mascot, ExitToHub, WorkshopActions } from "@webapp/ui";
 import { LangToggle } from "@webapp/i18n/client";
 import type { TextmojiDict } from "../lib/i18n";
 import styles from "./SiteChrome.module.css";
@@ -27,6 +27,7 @@ export function SiteHeader({
         <div className={styles.right}>
           {right}
           <LangToggle />
+          <WorkshopActions />
           <ExitToHub label={t.exitLabel} message={t.exitMessage} />
         </div>
       </div>

@@ -208,12 +208,13 @@ details.adv > summary::before { content: "⚙ "; }
   transition: transform .14s cubic-bezier(.34,1.56,.64,1), box-shadow .14s, border-color .14s;
 }
 .chip:active { transform: scale(.92) rotate(-1.5deg); border-color: var(--brand); box-shadow: var(--shadow-pop), var(--ring-hi); }
-.chip .chip-text { line-height: 1.15; word-break: break-all; text-align: center; }
+.chip .chip-text { min-width: 0; align-self: stretch; flex: 1; font: inherit; color: inherit; padding: 0; background: none; border: 0; line-height: 1.15; word-break: break-all; text-align: center; }
 .chip .chip-star {
-  position: absolute; top: -7px; right: -7px; width: 23px; height: 23px; border-radius: 50%;
+  position: absolute; top: -7px; right: -7px; width: 28px; height: 28px; border-radius: 50%;
   border: 1.5px solid var(--surface); background: var(--surface); color: var(--pink-ink);
   font-size: 12px; display: grid; place-items: center; box-shadow: var(--shadow-sm);
 }
+.chip.copied { border-color: var(--brand); background: var(--pink-soft); }
 .chip .chip-star[aria-pressed="true"] { background: var(--grad-brand); color: var(--on-brand); border-color: transparent; }
 .view-library .sym-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
 .view-library .sym-grid .chip { font-size: 15px; min-height: 56px; }

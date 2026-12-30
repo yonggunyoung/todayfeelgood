@@ -308,7 +308,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 <div id="app"></div>
 <!-- 영속 지구본 대기실(화면에 슬롯 없을 때 여기 보관 + 렌더 정지). 모든 장면 공용 단일 인스턴스(D13). -->
 <div id="gl-park" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden" aria-hidden="true"></div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
 /* ⚡ 광클대전 — 단독 실행 버전 (서버·빌드·백엔드 없이 파일 하나로 동작) */
@@ -365,8 +365,7 @@ function roomRid(){ var s='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',o=''; for(var i=0;i
 function enterRoom(c){ ROOM=c; ROOM.key='room_'+c.id; ROOM.bt=roomBt(c); try{history.replaceState(null,'',roomLink(c));}catch(e){} intro(); }
 function exitRoom(){ ROOM=null; try{history.replaceState(null,'',location.origin+location.pathname);}catch(e){} intro(); }
 function shareRoom(){ if(!ROOM)return; var url=roomLink(ROOM);
-  try{ if(navigator.share){ navigator.share({title:(LANG==='ko'?'친구 방 광클대전':'Gwangclick room'),text:ROOM.q,url:url}); return; } }catch(e){}
-  try{ navigator.clipboard.writeText(url).then(function(){toast(LANG==='ko'?'링크 복사됨! 친구에게 붙여넣기':'Link copied!');}); }catch(e){ toast(url); }
+  return shareOrCopy({title:(LANG==='ko'?'친구 방 광클대전':'Gwangclick room'),text:ROOM.q,url:url},url,LANG==='ko'?'링크를 복사했어요':'Link copied');
 }
 /* 방 만들기 화면 */
 function openRoomCreate(){
@@ -1014,10 +1013,14 @@ function shareResultCard(){
     x.fillText((LANG==='ko'?'내 기여 ':'My taps ')+comma(r.contrib)+(r.x2?' ⚡2X':'')+'  ·  '+r.title,W/2,840);
     x.font='600 38px system-ui,sans-serif'; x.fillStyle='rgba(255,255,255,.92)';
     x.fillText('ddukkit.com/gwangclick',W/2,W-64);
-    c.toBlob(function(blob){
+    c.toBlob(async function(blob){
       if(!blob){ toast(LANG==='ko'?'이미지 생성 실패':'Image failed'); return; }
-      var file=new File([blob],'gwangclick.png',{type:'image/png'});
-      try{ if(navigator.canShare&&navigator.canShare({files:[file]})){ navigator.share({files:[file],text:bt.q,title:(LANG==='ko'?'광클대전':'Gwangclick')}).catch(function(){}); return; } }catch(e){}
+      try{
+        var file=new File([blob],'gwangclick.png',{type:'image/png'});
+        if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+          await navigator.share({files:[file],text:bt.q,title:(LANG==='ko'?'광클대전':'Gwangclick')}); return;
+        }
+      }catch(e){if(e&&e.name==='AbortError')return;}
       var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='gwangclick.png'; document.body.appendChild(a); a.click();
       setTimeout(function(){ if(a.parentNode)a.parentNode.removeChild(a); URL.revokeObjectURL(a.href); },2000);
       toast(LANG==='ko'?'이미지를 저장했어요':'Image saved');
@@ -1056,16 +1059,26 @@ function updateRankDOM(){var lb=el('r-ranklbl'),v=el('r-rankval'),cr=el('r-contr
   if(lb)lb.textContent=rankLabel(R);if(v)v.innerHTML=rankValue(R);if(cr)cr.innerHTML=contribRankHTML(R);}
 
 /* ── 자랑/소환 ── */
+var shareBusy=false;
+async function shareOrCopy(payload,copyValue,copiedMessage){
+  if(shareBusy)return;
+  shareBusy=true;
+  try{
+    if(navigator.share){
+      try{await navigator.share(payload);return;}
+      catch(err){if(err&&err.name==='AbortError')return;}
+    }
+    try{await navigator.clipboard.writeText(copyValue);toast(copiedMessage);}
+    catch(err){window.prompt(LANG==='ko'?'아래 내용을 선택해 복사하세요':'Select and copy the text below',copyValue);}
+  }finally{shareBusy=false;}
+}
 var LAST=null;
 function SHARE(){
   if(!LAST)return;
   var link=location.href.split('?')[0];
   var rankPart=(LAST.rank!=null)?t(LAST.rankState==='real'?'shareRankReal':'shareRankEst',{n:comma(LAST.rank)}):'';
   var text=t('shareText',{name:LAST.me.name,q:LAST.bt.q,title:LAST.title,contrib:comma(LAST.contrib),x2:(LAST.x2?' ⚡2X':''),rank:rankPart});
-  if(navigator.share){navigator.share({title:t('appName'),text:text,url:link}).catch(function(){});return;}
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text+' '+link).then(function(){toast(t('shareCopied'));},function(){toast(t('shareScreenshot'));});
-  }else{toast(t('shareScreenshot'));}
+  return shareOrCopy({title:t('appName'),text:text,url:link},text+' '+link,t('shareCopied'));
 }
 
 function cleanup(){if(B){cancelAnimationFrame(B.raf);clearInterval(B.tick);B=null;}FX.list.length=0;document.body.classList.remove('playing');/*배틀 종료 시 스크롤 잠금 해제. 지구본은 부수지 않음(D13)*/}

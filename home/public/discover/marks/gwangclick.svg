@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs><linearGradient id="bg-gwangclick" gradientUnits="userSpaceOnUse" x1="10.1435935" y1="-5.8564065" x2="53.8564065" y2="69.8564065"><stop stop-color="#31405c"/><stop offset="1" stop-color="#11172d"/></linearGradient></defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg-gwangclick)"/>
+  <path d="M11 22a23 23 0 0 1 41-2m1 22a23 23 0 0 1-41 2" fill="none" stroke="#53dfd1" stroke-width="3"></path><path fill="#ffcc58" d="M38 9 16 35h14l-4 20 22-27H34Z"></path>
+</svg>

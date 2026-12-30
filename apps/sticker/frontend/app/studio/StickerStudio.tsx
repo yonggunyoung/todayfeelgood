@@ -38,6 +38,7 @@ function snapshot(src: HTMLCanvasElement): HTMLCanvasElement {
 
 export default function StickerStudio() {
   const canvasRef = useRef<SketchCanvasHandle>(null);
+  const [session, setSession] = useState(0);
   const [step, setStep] = useState(0); // 0~2 그리기, 3 결과
   const [layers, setLayers] = useState<Layers>({ base: null, eyes: null, mouth: null });
   const [bg, setBg] = useState<string | null>(null);
@@ -56,6 +57,10 @@ export default function StickerStudio() {
   const [busy, setBusy] = useState(false);
 
   const size = useMemo(() => SHARE_PRESETS.find((p) => p.id === presetId)?.size ?? 512, [presetId]);
+
+  const [rendered, setRendered] = useState("");
+  const settings = JSON.stringify([size, tintStrength, outlineScale, varyColor, fixedPaletteId, varyTemplate, fixedTemplateId, caption.trim()]);
+  const stale = rendered !== settings;
 
   const compositeBg = (list: (HTMLCanvasElement | null)[]) => {
     const c = document.createElement("canvas");
@@ -85,12 +90,19 @@ export default function StickerStudio() {
           caption: caption.trim() || undefined,
         };
         const chars: CharLayers = { base: lay.base!, eyes: lay.eyes!, mouth: lay.mouth! };
-        const { items: out } = generateSetFromLayers(chars, SRC, cfg);
-        setItems(out);
-        setBusy(false);
+        try {
+          const { items: out } = generateSetFromLayers(chars, SRC, cfg);
+          setItems(out);
+          setRendered(settings);
+        } catch {
+          setRendered("");
+          setError("표정을 만들지 못했어요. 크기를 줄여 다시 시도해 주세요.");
+        } finally {
+          setBusy(false);
+        }
       }, 16);
     },
-    [size, tintStrength, outlineScale, varyColor, fixedPaletteId, varyTemplate, fixedTemplateId, caption]
+    [size, tintStrength, outlineScale, varyColor, fixedPaletteId, varyTemplate, fixedTemplateId, caption, settings]
   );
 
   // "다음 / 표정 만들기" — 현재 단계 그림을 레이어로 캡처하고 진행.
@@ -105,9 +117,7 @@ export default function StickerStudio() {
     const next: Layers = { ...layers, [STEPS[step]!.key]: snap };
     setLayers(next);
     if (step < 2) {
-      const captured = [next.base, next.eyes, next.mouth].filter(Boolean) as HTMLCanvasElement[];
-      setBg(compositeBg(captured));
-      canvasRef.current?.clear();
+      setBg(compositeBg([next.base, next.eyes].slice(0, step + 1)));
       setStep(step + 1);
     } else {
       runGenerate(next, seed);
@@ -115,13 +125,28 @@ export default function StickerStudio() {
     }
   };
 
+  const back = () => {
+    if (step === 0 || busy) return;
+    const cv = canvasRef.current?.getCanvas();
+    if (cv && step < 3) setLayers({ ...layers, [STEPS[step]!.key]: snapshot(cv) });
+    const previous = step - 1;
+    setBg(previous ? compositeBg([layers.base, layers.eyes].slice(0, previous)) : null);
+    setStep(previous);
+    setItems([]);
+    setRendered("");
+    setError(null);
+  };
+
   const restart = () => {
+    if (busy || !window.confirm("그린 부위를 모두 지우고 처음부터 다시 시작할까요?")) return;
+    setRendered("");
     setLayers({ base: null, eyes: null, mouth: null });
     setBg(null);
     setItems([]);
     setError(null);
     setStep(0);
-    canvasRef.current?.clear();
+    // A new key also clears undo history when restarting on the first step.
+    setSession((n) => n + 1);
   };
 
   const onReroll = () => {
@@ -154,11 +179,12 @@ export default function StickerStudio() {
                   {cur.n} {cur.title} <span style={{ color: "var(--ink-faint)", fontWeight: 400 }}>· {step + 1}/3</span>
                 </h2>
                 <p className={styles.hint}>{cur.hint}</p>
-                <SketchCanvas ref={canvasRef} size={SRC} background={bg} />
+                <SketchCanvas key={session * 4 + step} initial={layers[cur.key]} ref={canvasRef} size={SRC} background={bg} />
                 <div className={styles.stepRow} style={{ marginTop: "var(--sp-4)" }}>
                   <button type="button" className={styles.primary} onClick={advance}>
-                    {step < 2 ? "다음 →" : `✨ 표정 ${MAX_STICKER_SET_SIZE}종 만들기`}
+                    {step < 2 ? "다음 →" : `표정 ${MAX_STICKER_SET_SIZE}종 만들기`}
                   </button>
+                  {step > 0 && <button type="button" className={styles.secondary} onClick={back}>이전 단계</button>}
                   <button type="button" className={styles.secondary} onClick={restart}>
                     처음부터
                   </button>
@@ -171,14 +197,15 @@ export default function StickerStudio() {
               </>
             ) : (
               <>
-                <h2 className={`display ${styles.panelTitle}`}>✅ 다 그렸어요</h2>
+                <h2 className={`display ${styles.panelTitle}`}>다 그렸어요</h2>
                 <p className={styles.hint}>내가 그린 눈·입을 표정마다 변형했어요. 색·템플릿을 바꾸면 다시 만들 수 있어요.</p>
                 {bg && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={compositeBg([layers.base, layers.eyes, layers.mouth])} alt="내 캐릭터" style={{ width: 160, height: 160, background: "#fff", borderRadius: 16, boxShadow: "var(--shadow-sm)" }} />
                 )}
                 <div className={styles.stepRow} style={{ marginTop: "var(--sp-4)" }}>
-                  <button type="button" className={styles.secondary} onClick={restart}>
+                  <button type="button" className={styles.secondary} onClick={back} disabled={busy}>그림 수정</button>
+                  <button type="button" className={styles.secondary} onClick={restart} disabled={busy}>
                     처음부터 다시
                   </button>
                 </div>
@@ -276,16 +303,18 @@ export default function StickerStudio() {
 
         {/* ── 오른쪽: 결과 ── */}
         <section className={styles.right} aria-label="표정 결과">
+          {step === 3 && error && <p className={styles.error} role="alert">{error}</p>}
+          {step === 3 && !busy && stale && !error && <p className={styles.hint} role="status">설정을 바꿨어요. 다시 만들면 새 설정으로 저장할 수 있어요.</p>}
           {step === 3 && (
             <div className={styles.actions}>
               <button type="button" className={styles.primary} onClick={regen} disabled={busy}>
                 {busy ? "만드는 중…" : "이 설정으로 다시 만들기"}
               </button>
               <button type="button" className={styles.dice} onClick={onReroll} disabled={busy} title="다른 색/템플릿 조합">
-                🎲 다른 조합
+                다른 조합
               </button>
               {items.length > 0 && (
-                <button type="button" className={styles.secondary} onClick={downloadAll}>
+                <button type="button" className={styles.secondary} onClick={downloadAll} disabled={busy || stale}>
                   전체 ZIP 챙기기
                 </button>
               )}
@@ -310,7 +339,7 @@ export default function StickerStudio() {
                       <img className={styles.cellImg} src={it.dataUrl} alt={`${it.label} 스티커`} />
                     </div>
                     <figcaption className={styles.cellCap}>{it.label}</figcaption>
-                    <button type="button" className={styles.cellDl} onClick={() => downloadOne(it)}>
+                    <button type="button" className={styles.cellDl} onClick={() => downloadOne(it)} disabled={busy || stale}>
                       PNG 받기
                     </button>
                   </figure>

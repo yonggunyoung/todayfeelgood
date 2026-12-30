@@ -15,8 +15,10 @@ export async function copyText(text: string): Promise<boolean> {
   } catch {
     // 폴백으로 진행
   }
+  if (typeof document === "undefined") return false;
+  const previous = document.activeElement;
+  const ta = document.createElement("textarea");
   try {
-    const ta = document.createElement("textarea");
     ta.value = text;
     ta.setAttribute("readonly", "");
     ta.style.position = "fixed";
@@ -25,10 +27,11 @@ export async function copyText(text: string): Promise<boolean> {
     document.body.appendChild(ta);
     ta.select();
     ta.setSelectionRange(0, ta.value.length);
-    const ok = document.execCommand("copy");
-    document.body.removeChild(ta);
-    return ok;
+    return document.execCommand("copy");
   } catch {
     return false;
+  } finally {
+    ta.remove();
+    if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
   }
 }

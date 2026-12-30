@@ -146,7 +146,6 @@ const PRO_STORAGE_KEY = "vf_pro_license_v1";
 
 /** Checks local Pro license status (supports Gumroad API-verified licenses & legacy checksum keys) */
 export function getProStatus() {
-  if (typeof localStorage === "undefined") return { active: false, plan: "free", key: "", provider: "" };
   try {
     const raw = localStorage.getItem(PRO_STORAGE_KEY);
     if (!raw) return { active: false, plan: "free", key: "", provider: "" };

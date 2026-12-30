@@ -29,7 +29,7 @@ function ProductCard({
   filesHref: string;
   liveLabel: string;
 }) {
-  const href = app.id === "files" ? filesHref : app.path;
+  const href = app.id === "files" ? filesHref : app.id === "font" && locale === "en" ? "/font/en" : app.path;
   const isExternal = /^https?:\/\//.test(href);
   const priceLabel = locale === "ko" ? app.priceKo ?? "무료" : app.priceEn ?? "Free";
 
@@ -204,6 +204,9 @@ export function HubView({ locale }: { locale: Locale }) {
     const href = a.id === "files" ? filesHref : a.id === "font" && !isKo ? "/font/en" : a.path;
     addTool(isKo ? a.nameKo : a.nameEn, href, [a.nameEn, a.nameKo, ...a.keywords]);
   }
+  const directory = isKo ? "/discover/ko.html" : "/discover/en.html";
+  addTool(isKo ? "앱과 게임 전체 보기" : "Apps and downloads", directory,
+    ["설치", "다운로드", "전체", "앱스토어", "즐겨찾기", "install", "Android", "iOS", "download", "favorites"]);
   const searchTools = [...toolMap.values()];
 
   const liveApps = APPS.filter((a) => !a.featured && a.status === "live");
@@ -237,7 +240,7 @@ export function HubView({ locale }: { locale: Locale }) {
         ? "고양이 선단을 이끌고 여섯 행성을 누비며 우주 물고기를 잡고 거래하는 오프라인 낚시 게임입니다."
         : "Captain a crew of cats, fish across six planets and trade your catch in this offline pixel game.",
       cta: isKo ? "게임 보기" : "View game",
-      platforms: isKo ? "Windows · iOS 심사 중" : "Windows · iOS in review",
+      platforms: "Windows",
     },
     {
       id: "fleetai",
@@ -261,9 +264,9 @@ export function HubView({ locale }: { locale: Locale }) {
       title: isKo ? "서몬펫" : "SummonPet",
       desc: isKo
         ? "바탕화면과 휴대폰, OBS 방송에 나만의 픽셀 반려동물을 불러오세요."
-        : "Bring your own pixel pet to your desktop, phone or OBS stream. One purchase, no subscription.",
+        : "Bring your own pixel pet to your desktop, phone or OBS stream. Try it in your browser.",
       cta: isKo ? "설치하기" : "Get the app",
-      platforms: "Windows · Chrome · Edge",
+      platforms: "Android · iOS · Windows · Chrome · Edge",
     },
     {
       id: "geulkkumi",
@@ -352,9 +355,10 @@ export function HubView({ locale }: { locale: Locale }) {
               <h2 className={styles.spotlightTitle}>
                 {isKo ? "대표 서비스" : "Featured apps"}
               </h2>
-              <span className={styles.spotlightSub}>
-                {isKo ? "설치 없는 웹앱부터 PC 게임과 원격 AI 도구까지" : "Browser tools, offline games and remote desktop apps"}
-              </span>
+              <a href={directory} className={styles.discoverLink}>
+                {isKo ? "앱 15개 전체 보기 · 설치" : "All 15 apps & downloads"}
+                <Glyph name="arrow" size={17} />
+              </a>
             </div>
             <div className={styles.spotlightGrid}>
               {spotlights.map((s) => (
@@ -472,7 +476,7 @@ export function HubView({ locale }: { locale: Locale }) {
             </HubCarousel>
             <a
               className={styles.offlineLink}
-              href="https://github.com/yonggunyoung/todayfeelgood/releases/tag/ddukkit-offline-v1.0.0"
+              href="https://github.com/yonggunyoung/todayfeelgood/releases/tag/ddukkit-offline-v1.1.0"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -548,6 +552,7 @@ export function HubView({ locale }: { locale: Locale }) {
           <footer className={styles.footer}>
             <p>{h.footer.copyright}</p>
             <nav className={styles.footerNav} aria-label={t.legal.navAria}>
+              <a href={directory}>{isKo ? "앱 설치와 즐겨찾기" : "Apps & favorites"}</a>
               <a href={isKo ? "/about" : "/en/guide"}>{isKo ? "스튜디오 소개" : "About & Guide"}</a>
               <span aria-hidden>·</span>
               <a href={isKo ? "/files/ko/vs/" : "/files/vs/"}>{isKo ? "타사 비교 (vs)" : "Compare (vs)"}</a>

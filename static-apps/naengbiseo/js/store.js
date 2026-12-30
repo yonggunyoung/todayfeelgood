@@ -64,9 +64,15 @@ export const bus = {
 };
 
 export function save(opts = {}) {
+  const previousUpdate = S.meta.updatedAt;
   S.meta.updatedAt = Date.now();
-  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* 용량 초과 등 — 무시 */ }
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch {
+    // 백업 교체는 기기 저장까지 성공해야 완료된다.
+    if (opts.requireLocal) { S.meta.updatedAt = previousUpdate; return false; }
+  }
   if (!opts.silent) bus.emit({ type: 'saved', fromSync: !!opts.fromSync });
+  if (opts.requireLocal) return true;
 }
 
 // 동기화 수신: 원격 상태로 교체 (보안상 기기 로컬 전용 값은 보존)

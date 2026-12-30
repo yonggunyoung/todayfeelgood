@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs><linearGradient id="bg-textmoji" gradientUnits="userSpaceOnUse" x1="10.1435935" y1="-5.8564065" x2="53.8564065" y2="69.8564065"><stop stop-color="#ff9b64"/><stop offset="1" stop-color="#ca5432"/></linearGradient></defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg-textmoji)"/>
+  <circle cx="16" cy="20" r="9" fill="#482b29"></circle><circle cx="48" cy="20" r="9" fill="#482b29"></circle><path fill="#fff1cf" d="M7 36c5-28 45-28 50 0q-25 32-50 0"></path><path fill="#482b29" d="M9 35q11-15 23-5 12-10 23 5L44 44Q32 31 20 44Z"></path><circle fill="#fff" cx="21" cy="34" r="2.4"></circle><circle fill="#fff" cx="43" cy="34" r="2.4"></circle><ellipse cx="32" cy="42" rx="5" ry="3" fill="#482b29"></ellipse>
+</svg>

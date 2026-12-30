@@ -118,7 +118,8 @@ const badges: Record<string, [string, string, ReactNode]> = {
 };
 
 export function HubBadge({ id }: { id: string }) {
-  const [top, bottom, drawing] = badges[id] ?? badges.kit!;
+  const key = id === "font" ? "handwriting" : id === "textmoji" ? "neogul" : id;
+  const [top, bottom, drawing] = badges[key] ?? badges.kit!;
   return (
     <svg viewBox="0 0 64 64" className={styles.badgeArt} aria-hidden="true" focusable="false"
       strokeLinejoin="round" strokeLinecap="round" style={{ background: `linear-gradient(150deg,${top},${bottom})` }}>

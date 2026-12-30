@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Mascot, ExitToHub } from "@webapp/ui";
+import { Mascot, ExitToHub, WorkshopActions } from "@webapp/ui";
 import styles from "./SiteChrome.module.css";
 
 /** "획 — 키트공방" 헤더. 획 로고→도구공방(/neogul), 나가기→뚝딱 홈(/). */
@@ -18,6 +18,7 @@ export function SiteHeader({ right }: { right?: ReactNode }) {
         </a>
         <div className={styles.right}>
           {right}
+          <WorkshopActions />
           <ExitToHub />
         </div>
       </div>

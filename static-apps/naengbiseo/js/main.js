@@ -508,9 +508,23 @@ function shareDecode(code) {
     return JSON.parse(decodeURIComponent(escape(atob(raw))));
   } catch { return null; }
 }
-async function copyText(t) {
-  try { await navigator.clipboard.writeText(t); toast('복사했어요 — 카톡 등으로 붙여넣어 공유하세요'); }
-  catch { prompt('아래 코드를 복사하세요', t); }
+async function copyText(t, message = '복사했어요 — 카톡 등으로 붙여넣어 공유하세요') {
+  try { await navigator.clipboard.writeText(t); }
+  catch { prompt('아래 내용을 선택해 직접 복사하세요', t); return false; }
+  toast(message);
+  return true;
+}
+let sharing = false;
+async function shareOrCopy(payload) {
+  if (sharing) return;
+  sharing = true;
+  try {
+    if (navigator.share) {
+      try { await navigator.share(payload); return; }
+      catch (err) { if (err?.name === 'AbortError') return; }
+    }
+    await copyText(payload.url ? `${payload.text}\n${payload.url}` : payload.text);
+  } finally { sharing = false; }
 }
 
 /* ── 상단바 ─────────────────────────────── */
@@ -1170,8 +1184,7 @@ UI.shareInvite = () => {
   track('invite_share', { ok: S.referral?.ok || 0 });
   const url = shareUrl(shareEncode('invite', { rid }));
   const text = '🧊 내 냉장고 구경할래? 냉비서로 냉장고 관리하고 레시피 추천받아요. 이 링크로 시작하면 우리 둘 다 선물 포인트 받아요 🎁';
-  if (navigator.share) navigator.share({ title: '냉비서 초대', text, url }).catch(() => copyText(`${text}\n${url}`));
-  else copyText(`${text}\n${url}`);
+  return shareOrCopy({ title: '냉비서 초대', text, url });
 };
 UI.sendRecipePicker = () => {
   const favs = (S.favs || []).map((id) => allRecipes(S).find((r) => r.id === id)).filter(Boolean);
@@ -1191,16 +1204,14 @@ UI.sendRecipe = (rid) => {
   const d = { ...r, id: undefined, mine: undefined, fav: undefined, photo: null }; // 사진 제외(용량) · 유튜브는 yt id 유지
   const url = shareUrl(shareEncode('recipe', d));
   const text = `🍳 [${r.title}] 레시피 보내요! 링크 누르면 냉비서에 바로 추가돼요 👇`;
-  if (navigator.share) navigator.share({ title: '냉비서 레시피', text, url }).catch(() => copyText(`${text}\n${url}`));
-  else copyText(`${text}\n${url}`);
+  return shareOrCopy({ title: '냉비서 레시피', text, url });
 };
 UI.notifyJoined = () => {
   refDefaults();
   const nid = ensureNid();
   const url = shareUrl(shareEncode('joined', { rid: S.referral.invitedBy, nid }));
   const text = `🎉 친구 초대로 냉비서 시작했어! 이 링크 누르면 너도 초대 보상 +${REF_INVITER}P 받아 👇`;
-  if (navigator.share) navigator.share({ title: '냉비서 가입 완료', text, url }).catch(() => copyText(`${text}\n${url}`));
-  else copyText(`${text}\n${url}`);
+  return shareOrCopy({ title: '냉비서 가입 완료', text, url });
 };
 function openInviteWelcome(first) {
   ensureNid();
@@ -1287,9 +1298,9 @@ function addPantryByName(rawName, { amount, unit, qty, price, location, silentTo
 UI.addPantryByName = (n) => { addPantryByName(n); renderQuickAddGrid(); };
 
 // 구버전 보정: 무게·부피 품목을 base(g·ml) 기준으로 환산 (idempotent — 이미 base면 그대로)
-function migratePantryUnits() {
+function migratePantryUnits(items = S.pantry) {
   let changed = false;
-  for (const p of S.pantry) {
+  for (const p of items) {
     if (p.qtyType === 'level') continue;
     const ing = findIng(p.name); if (!ing) continue;
     const bu = baseUnit(ing);
@@ -1298,7 +1309,7 @@ function migratePantryUnits() {
       p.unit = bu; changed = true;
     }
   }
-  if (changed) save({ silent: true });
+  if (changed && items === S.pantry) save({ silent: true });
 }
 
 /* ── 정밀 입고 폼: 재료 선택 후 수량·단위·위치·기한을 정확히 ── */
@@ -2874,8 +2885,7 @@ UI.shareRecipe = (id) => {
   const d = { ...r, photo: null }; // 사진은 용량상 제외 (유튜브 썸네일은 유지)
   const url = shareUrl(shareEncode('recipe', d));
   const text = `🧊 [${r.title}] 레시피 공유! 링크 누르면 냉비서에 바로 추가돼요 👇`;
-  if (navigator.share) navigator.share({ title: '냉비서 레시피', text, url }).catch(() => copyText(`${text}\n${url}`));
-  else copyText(`${text}\n${url}`);
+  return shareOrCopy({ title: '냉비서 레시피', text, url });
 };
 
 /* ── 맞춤 모드 만들기 ─────────────────────── */
@@ -2942,8 +2952,7 @@ UI.shareMode = (key) => {
   if (!m) return;
   const url = shareUrl(shareEncode('mode', { ...m, key: undefined }));
   const text = `🧊 [${m.emoji} ${m.label}] 모드 공유! 링크 누르면 냉비서에 바로 적용돼요 👇`;
-  if (navigator.share) navigator.share({ title: '냉비서 모드', text, url }).catch(() => copyText(`${text}\n${url}`));
-  else copyText(`${text}\n${url}`);
+  return shareOrCopy({ title: '냉비서 모드', text, url });
 };
 
 /* ── 공유 코드 가져오기 ───────────────────── */
@@ -3262,9 +3271,8 @@ UI.shopCoupangAll = () => {
   const items = S.shopping.filter((x) => !x.done);
   if (!items.length) return;
   // 쿠팡은 단일 검색어 — 첫 품목을 열고, 전체 목록은 클립보드에 복사해 이어서 검색
-  copyText(items.map((x) => x.name).join(' '));
+  copyText(items.map((x) => x.name).join(' '), '전체 목록을 복사했어요. 검색창에 붙여 넣어 보세요.');
   window.open(coupangUrl(items[0].name), '_blank');
-  toast('쿠팡을 열었어요 — 전체 목록은 복사돼 있어 검색창에 붙여 쓰면 돼요');
 };
 UI.shopAdd = () => {
   const v = $('#shop-new').value.trim();
@@ -3275,7 +3283,8 @@ UI.shopAdd = () => {
 };
 UI.copyShopList = () => {
   const items = S.shopping.filter((x) => !x.done);
-  copyText('🧺 장보기 목록\n' + items.map((x) => '· ' + x.name).join('\n'));
+  if (!items.length) { toast('남은 장보기 품목이 없어요'); return; }
+  return copyText('🧺 장보기 목록\n' + items.map((x) => '· ' + x.name).join('\n'));
 };
 UI.shopToggle = (id) => { const x = S.shopping.find((s2) => s2.id === id); if (x) { x.done = !x.done; save(); render(); } };
 UI.shopRemove = (id) => { S.shopping = S.shopping.filter((x) => x.id !== id); save(); render(); };
@@ -3465,6 +3474,7 @@ function renderSettings() {
     </div>` : ''}
 
     <div class="section-title"><h2>🗂️ 데이터</h2></div>
+    <p class="muted">가져오기 전에 현재 목록을 내보내세요. 연결 정보와 잠금 설정은 이 기기에 남아요.</p>
     <div class="btn-row" style="margin-top:0">
       <button class="btn" onclick="UI.exportData()">내보내기</button>
       <label class="btn">가져오기<input type="file" accept=".json" style="display:none" onchange="UI.importData(this)" /></label>
@@ -3520,9 +3530,7 @@ UI.famShare = () => {
   const code = S.settings.spaceCode;
   if (!code) { toast('먼저 가족 공유를 시작해 주세요'); return; }
   const text = `🧊 우리집 냉장고 같이 써요!\n냉비서 앱 → 설정 → "코드 입력"에 이 코드를 넣어주세요: ${code}\n앱: ${location.origin}${location.pathname}`;
-  if (navigator.share) navigator.share({ title: '냉비서 가족 공유', text }).catch(() => copyText(text));
-  else copyText(text);
-  toast('초대 메시지를 복사했어요 📋');
+  return shareOrCopy({ title: '냉비서 가족 공유', text });
 };
 UI.famJoin = async () => {
   const code = prompt('가족에게 받은 코드를 입력하세요 (예: 두부-x3k9)');
@@ -3537,24 +3545,79 @@ UI.famLeave = async () => {
   renderSettings(); renderTop();
   toast('가족 공유를 해제했어요');
 };
+// 기기 전용 연결 정보와 잠금 설정은 백업에서 읽거나 내보내지 않는다.
+function portableSettings(settings) {
+  const out = {};
+  for (const key of ['mode', 'startScreen', 'customModes']) {
+    if (settings[key] !== undefined) out[key] = settings[key];
+  }
+  return out;
+}
 UI.exportData = () => {
-  const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+  const data = { ...S, settings: portableSettings(S.settings) };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `naengbiseo-${today()}.json`;
-  a.click();
+  try { a.click(); } finally { setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 };
+function backupPreview(data) {
+  const record = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+  const named = x => record(x) && typeof x.name === 'string';
+  const checks = {
+    pantry: ['재고', named], leftovers: ['남은 음식', named], shopping: ['장보기', named],
+    myRecipes: ['내 레시피', x => record(x) && typeof x.title === 'string'
+      && Array.isArray(x.ingredients) && x.ingredients.every(record)
+      && (x.tags == null || Array.isArray(x.tags)) && (x.steps == null || Array.isArray(x.steps))],
+    favs: ['즐겨찾기', x => typeof x === 'string' || typeof x === 'number'],
+  };
+  if (!record(data)) return null;
+  const next = {}, summary = [];
+  for (const [key, [label, valid]] of Object.entries(checks)) {
+    if (!(key in data)) continue;
+    if (!Array.isArray(data[key]) || !data[key].every(valid)) return null;
+    next[key] = data[key];
+    summary.push(`${label} ${S[key].length}건 → ${next[key].length}건`);
+  }
+  if (!summary.length) return null;
+  if ('settings' in data) {
+    if (!record(data.settings)) return null;
+    const prefs = portableSettings(data.settings);
+    if ('customModes' in prefs && (!Array.isArray(prefs.customModes) || !prefs.customModes.every(record))) return null;
+    if (['mode', 'startScreen'].some(k => k in prefs && typeof prefs[k] !== 'string')) return null;
+    next.settings = { ...S.settings, ...prefs };
+    summary.push('모드와 시작 화면 설정');
+  }
+  if ('ledger' in data) {
+    if (!record(data.ledger) || !Object.values(data.ledger).every(Number.isFinite)) return null;
+    next.ledger = { ...S.ledger, ...data.ledger };
+    summary.push('절약 기록');
+  }
+  return { next, summary };
+}
 UI.importData = (input) => {
   const f = input.files?.[0];
   if (!f) return;
+  input.value = ''; // 같은 파일을 취소 후 다시 고를 수 있게 한다.
   const reader = new FileReader();
+  reader.onerror = () => toast('파일을 읽지 못했어요. 다시 선택해 주세요.');
   reader.onload = () => {
+    let preview;
     try {
-      const data = JSON.parse(reader.result);
-      for (const k of ['settings', 'pantry', 'leftovers', 'shopping', 'myRecipes', 'favs', 'ledger']) if (data[k]) S[k] = data[k];
-      migratePantryUnits(); // 구버전 내보내기(근/팩/병)도 g·ml 기준으로 보정
-      save(); render(); toast('데이터를 불러왔어요');
-    } catch { toast('파일을 읽을 수 없어요'); }
+      preview = backupPreview(JSON.parse(reader.result));
+      if (preview?.next.pantry) migratePantryUnits(preview.next.pantry);
+    } catch { preview = null; }
+    if (!preview) { toast('냉비서 백업 파일을 확인해 주세요. 기존 목록은 그대로예요.'); return; }
+    if (!confirm(`다음 항목을 백업 내용으로 바꿀까요?\n\n${preview.summary.join('\n')}\n\n이 작업은 되돌릴 수 없어요.`)) return;
+    const previous = {};
+    for (const key of Object.keys(preview.next)) previous[key] = S[key];
+    Object.assign(S, preview.next);
+    if (save({ requireLocal: true }) === false) {
+      Object.assign(S, previous);
+      toast('저장 공간을 확인해 주세요. 기존 목록은 그대로예요.');
+      return;
+    }
+    render(); toast('데이터를 불러왔어요');
   };
   reader.readAsText(f);
 };

@@ -226,8 +226,8 @@ body{background:var(--paper-2);color:var(--ink);font-family:var(--ui);font-weigh
 
 /* 공유 시트 */
 .sheet{position:fixed;inset:0;background:rgba(42,37,32,.5);display:flex;align-items:center;justify-content:center;z-index:70;padding:24px;animation:pop .25s var(--spring)}
-.sheet__box{background:var(--paper);border-radius:var(--r-lg);padding:16px;max-width:340px;width:100%;box-shadow:var(--sh-lg)}
-.sheet__img{width:100%;border-radius:var(--r-md);display:block;box-shadow:var(--el-1)}
+.sheet__box{max-height:95vh;max-height:95dvh;overflow-y:auto;background:var(--paper);border-radius:var(--r-lg);padding:16px;max-width:340px;width:100%;box-shadow:var(--sh-lg)}
+.sheet__img{width:auto;max-width:100%;max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px);margin:auto;border-radius:var(--r-md);display:block;box-shadow:var(--el-1)}
 .sheet__row{display:flex;gap:10px;margin-top:14px}
 .sheet__row .btn{flex:1;margin-top:0}
 

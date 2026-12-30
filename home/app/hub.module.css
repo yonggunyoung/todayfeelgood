@@ -727,3 +727,23 @@
   .grad { color:CanvasText; }
   .modeOn { border:2px solid ButtonText; }
 }
+.discoverLink {
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+  min-height:42px;
+  font-weight:650;
+  font-size:14px;
+  color:var(--accent-ink-weak);
+  padding:5px 12px;
+  background:var(--accent-weak);
+  border-radius:12px;
+  text-align:right;
+  line-height:1.4;
+  word-break:keep-all;
+}
+.discoverLink:hover { text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:520px) {
+  .spotlightHead { flex-wrap:wrap; gap:6px; }
+  .discoverLink { font-size:13px; padding:5px 9px; }
+}

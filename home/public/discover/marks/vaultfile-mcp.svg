@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs><linearGradient id="bg-vaultfile-mcp" gradientUnits="userSpaceOnUse" x1="10.1435935" y1="-5.8564065" x2="53.8564065" y2="69.8564065"><stop stop-color="#7d73ea"/><stop offset="1" stop-color="#47359f"/></linearGradient></defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg-vaultfile-mcp)"/>
+  <path d="M17 21v19l15 9 15-9V22L32 13ZM17 21l15 10 15-9M32 31v17" stroke="#ecebff" fill="none" stroke-width="3.5"></path><circle fill="#a4f1e0" cx="32" cy="31" r="5"></circle><circle fill="white" cx="17" cy="21" r="5"></circle><circle fill="white" cx="47" cy="22" r="5"></circle><circle fill="white" cx="32" cy="48" r="5"></circle>
+</svg>

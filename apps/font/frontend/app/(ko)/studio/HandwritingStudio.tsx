@@ -144,7 +144,19 @@ export default function HandwritingStudio({ locale = "ko" }: { locale?: Locale }
     });
   }, []);
 
-  const clearAll = useCallback(() => setGlyphMap({}), []);
+  // Keep one in-memory recovery point per alphabet. Redrawn letters take priority.
+  const [recovery, setRecovery] = useState<Partial<Record<FontScript, Record<string, GlyphStroke[]>>>>({});
+  const clearAll = () => {
+    setRecovery((prev) => ({ ...prev, [script]: script === "hangul" ? jamoMap : glyphMap }));
+    (script === "hangul" ? setJamoMap : setGlyphMap)({});
+  };
+  const restore = () => {
+    const saved = recovery[script];
+    if (!saved) return;
+    const update = script === "hangul" ? setJamoMap : setGlyphMap;
+    update((current) => ({ ...saved, ...current }));
+    setRecovery((prev) => ({ ...prev, [script]: undefined }));
+  };
 
   // ── 한글 자모 ──
   const drawnJamoChars = useMemo(
@@ -163,7 +175,6 @@ export default function HandwritingStudio({ locale = "ko" }: { locale?: Locale }
       return next;
     });
   }, []);
-  const clearAllJamo = useCallback(() => setJamoMap({}), []);
 
   // 손글씨 폰트 생성(프리뷰). 항상 woff로 가볍게.
   const generate = useCallback(
@@ -207,12 +218,23 @@ export default function HandwritingStudio({ locale = "ko" }: { locale?: Locale }
   // 그리드/다듬기 변경 시 디바운스 후 생성(그리기 모드 + 라틴 스크립트일 때만).
   // 한글은 문구 의존 합성이라 각 한글 컴포넌트가 자체 호출한다.
   useEffect(() => {
+    setLoading(false);
     if (mode !== "draw" || script !== "latin") return;
+    setError(null);
+    if (!glyphs.length) {
+      setPreviewFont(null);
+      setFilledChars([]);
+      return;
+    }
+    setLoading(true);
     if (debounceRef.current) clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(() => {
       void generate(glyphs, refine, autofill);
     }, DEBOUNCE_MS);
+    const sequence = reqIdRef;
     return () => {
+      // Invalidate an in-flight response before the next debounce starts.
+      sequence.current++;
       if (debounceRef.current) clearTimeout(debounceRef.current);
     };
   }, [glyphs, refine, autofill, mode, script, generate]);
@@ -488,7 +510,7 @@ export default function HandwritingStudio({ locale = "ko" }: { locale?: Locale }
                 <button
                   type="button"
                   className={styles.clearAllBtn}
-                  onClick={script === "hangul" ? clearAllJamo : clearAll}
+                  onClick={clearAll}
                   disabled={
                     script === "hangul"
                       ? jamoProgress === 0
@@ -497,6 +519,11 @@ export default function HandwritingStudio({ locale = "ko" }: { locale?: Locale }
                 >
                   {t.grid.clearAll}
                 </button>
+                {recovery[script] && (
+                  <button type="button" className={styles.clearAllBtn} onClick={restore} disabled={downloading}>
+                    {locale === "en" ? "Restore cleared letters" : "지운 글자 복구"}
+                  </button>
+                )}
               </div>
             </div>
 

@@ -83,24 +83,38 @@ function showModal(canvas, opts = {}) {
   const img = new Image(); img.className = 'sheet__img'; img.alt = label; img.src = canvas.toDataURL('image/png');
   const row = document.createElement('div'); row.className = 'sheet__row';
   const sh = document.createElement('button'); sh.type = 'button'; sh.className = 'btn btn--primary'; sh.style.marginTop = '0'; sh.textContent = '공유 · 저장';
-  sh.addEventListener('click', () => exportCard(canvas, opts));
+  const status = document.createElement('div'); status.setAttribute('role', 'status');
+  sh.addEventListener('click', async () => {
+    if (sh.disabled) return;
+    sh.disabled = true; status.textContent = '';
+    try { await exportCard(canvas, opts); }
+    catch { status.textContent = '카드를 길게 누르거나 마우스 오른쪽 버튼으로 저장해 주세요.'; }
+    finally { sh.disabled = false; }
+  });
   const close = document.createElement('button'); close.type = 'button'; close.className = 'btn btn--ghost'; close.style.marginTop = '0'; close.textContent = '닫기';
-  row.append(sh, close); box.append(img, row); ov.append(box); document.body.append(ov);
+  row.append(sh, close); box.append(img, status, row); ov.append(box); document.body.append(ov);
   const dlg = openDialog(ov, { label, onClose: dismiss, initialFocus: () => sh });
   function dismiss() { dlg.release(); ov.remove(); }
   close.addEventListener('click', dismiss);
   ov.addEventListener('click', (e) => { if (e.target === ov) dismiss(); });
 }
 
-function exportCard(canvas, opts = {}) {
+async function exportCard(canvas, opts = {}) {
   const filename = opts.filename || 'oneul-gibun.png';
   const text = opts.shareText || '오늘 내 기분 날씨, 구름이가 골라준 노래 ☁️ #오늘기분 #구름이';
-  canvas.toBlob(async (blob) => {
-    if (!blob) return;
-    const file = new File([blob], filename, { type: 'image/png' });
-    try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text }); return; } } catch (e) { /* 취소/미지원 → 저장 */ }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
-  }, 'image/png');
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+  if (!blob) throw new Error('PNG export failed');
+  try {
+    if (typeof File !== 'undefined' && navigator.share && navigator.canShare) {
+      const file = new File([blob], filename, { type: 'image/png' });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], text });
+        return;
+      }
+    }
+  } catch (e) { if (e?.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
+  try { a.click(); } finally { setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 }
 
 // ── 이번 주 플리 카드 ──

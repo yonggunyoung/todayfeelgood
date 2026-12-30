@@ -157,8 +157,7 @@ export const APPS: AppEntry[] = [
     "priceKo": "유료 ₩5,900 · MS Store",
     "priceEn": "Paid · MS Store Live",
     "platforms": [
-      "Windows",
-      "iOS 심사중"
+      "Windows"
     ],
     "status": "live",
     "featured": false,
@@ -166,7 +165,7 @@ export const APPS: AppEntry[] = [
     "color": "#0f294a",
     "nameKo": "별그물 고양이단 (Startrawl Cats)",
     "nameEn": "Startrawl Cats",
-    "descKo": "광고·구독·인터넷 0개! 6행성 100% 오프라인 도트 고양이 낚시 게임",
+    "descKo": "여섯 행성을 여행하는 고양이 선단의 오프라인 낚시 게임",
     "descEn": "Zero ads, zero subs — 100% offline 6-planet pixel cat fishing game",
     "keywords": [
       "게임",
@@ -197,9 +196,11 @@ export const APPS: AppEntry[] = [
     "priceEn": "Free · Pro $4.99+",
     "platforms": [
       "Windows",
+      "Android",
+      "iOS",
       "Chrome",
       "Edge",
-      "Android"
+      "Web"
     ],
     "status": "live",
     "featured": false,
@@ -526,9 +527,9 @@ export const APPS: AppEntry[] = [
     "emoji": "🧭",
     "color": "#0ea5e9",
     "nameKo": "셀렉트기어 (Select Gear)",
-    "nameEn": "Select Gear Diagnostics",
-    "descKo": "30초 맞춤 진단으로 프리미엄 기어 공식몰 실할인·단점 비교",
-    "descEn": "30-second gear diagnostic with verified pricing & cons comparison",
+    "nameEn": "Select Gear",
+    "descKo": "판매가 확인일과 제품별 장단점 비교 · 제휴 링크 포함",
+    "descEn": "Compare products and dated price snapshots. Includes affiliate links.",
     "keywords": [
       "셀렉트기어",
       "기어",

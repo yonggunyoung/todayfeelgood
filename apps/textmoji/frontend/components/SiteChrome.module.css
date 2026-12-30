@@ -72,3 +72,10 @@
   font-size: var(--text-caption);
   color: var(--ink-faint);
 }
+
+@media (max-width: 640px) {
+  .bar { flex-wrap: wrap; gap: var(--sp-2); }
+  .brand { flex: none; }
+  .sub { display: none; }
+  .right { gap: 6px; flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
+}

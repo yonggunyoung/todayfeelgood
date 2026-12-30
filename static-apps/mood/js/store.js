@@ -75,5 +75,5 @@ export function recordMood(state, moodId, now = new Date()) {
 // 브라우저 인스턴스(얇은 래퍼).
 export const store = {
   load() { try { return loadState(localStorage.getItem(KEY)); } catch { return emptyState(); } },
-  save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* 저장 실패 무시 */ } },
+  save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch { return false; } },
 };

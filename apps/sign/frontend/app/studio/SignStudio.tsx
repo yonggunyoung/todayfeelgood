@@ -123,12 +123,17 @@ export default function SignStudio() {
   // body 변형(무드/슬라이더/seed/script) 변경 시 디바운스 후 폰트 재요청
   const bodyKey = useMemo(() => familyFor(activeParams.body, activeParams.script), [activeParams]);
   useEffect(() => {
+    setError(null);
+    setLoading(hasName);
     if (!hasName) return; // 이름 없으면 굳이 엔진 호출 안 함
     if (debounceRef.current) clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(() => {
       void fetchFont(activeParams);
     }, DEBOUNCE_MS);
+    const sequence = reqIdRef;
     return () => {
+      // Invalidate an in-flight response before the next debounce starts.
+      sequence.current++;
       if (debounceRef.current) clearTimeout(debounceRef.current);
     };
     // bodyKey가 변형 본체를 대표(텍스트는 폰트에 영향 없음)
@@ -175,7 +180,7 @@ export default function SignStudio() {
   );
 
   const fileBase = useMemo(
-    () => `sign-${(name || "name").replace(/\s+/g, "-").slice(0, 16)}-s${selectedSeed}`,
+    () => `sign-${(name || "name").replace(/[\\/:*?"<>|\s]+/g, "-").slice(0, 16)}-s${selectedSeed}`,
     [name, selectedSeed]
   );
 
@@ -212,7 +217,28 @@ export default function SignStudio() {
     [activeParams, fontBase64, fontFamily, fileBase]
   );
 
-  const ready = hasName && !!fontBase64 && !loading;
+  const ready = hasName && !!fontBase64 && fontFamily === bodyKey && !loading;
+  const [copyStatus, setCopyStatus] = useState("");
+  useEffect(() => setCopyStatus(""), [previewSvg]);
+  const copyPng = async () => {
+    if (!ready || busyExport) return;
+    setBusyExport(true);
+    setCopyStatus("");
+    try {
+      if (!navigator.clipboard?.write || typeof ClipboardItem === "undefined") throw new Error();
+      // Start the clipboard write inside the user gesture, even while rasterizing.
+      const blob = svgToPng(previewSvg, 2).then(async (url) => {
+        if (!url.startsWith("data:image/png")) throw new Error();
+        return (await fetch(url)).blob();
+      });
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+      setCopyStatus("투명 PNG를 복사했어요. 문서에 붙여 넣어 보세요.");
+    } catch {
+      setCopyStatus("이미지를 복사할 수 없어요. 투명 PNG 버튼으로 저장해 주세요.");
+    } finally {
+      setBusyExport(false);
+    }
+  };
 
   return (
     <div className={`container ${styles.studio}`}>
@@ -358,6 +384,9 @@ export default function SignStudio() {
             {error && (
               <span className={styles.error} role="alert">
                 <Mascot mood="worried" size={24} still label="" /> {error}
+                {hasName && !ready && !loading && (
+                  <button type="button" onClick={() => void fetchFont(activeParams)}>다시 시도</button>
+                )}
               </span>
             )}
           </div>
@@ -392,7 +421,9 @@ export default function SignStudio() {
                 <Button onClick={exportSvg} disabled={!ready || busyExport}>
                   SVG
                 </Button>
+                <Button onClick={copyPng} disabled={!ready || busyExport}>PNG 복사</Button>
               </div>
+              {copyStatus && <p role="status">{copyStatus}</p>}
               <p className={styles.exportHint}>
                 투명 배경 PNG는 문서·이메일 서명에, SVG는 무한 확대·인쇄에 좋아요.
               </p>

@@ -226,7 +226,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 </head>
 <body>
 <div id="app"></div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
 /* ⚡ 광클대전 — 단독 실행 버전 (서버·빌드·백엔드 없이 파일 하나로 동작) */
@@ -609,15 +609,25 @@ function renderResult(){
 }
 
 /* ── 자랑/소환 ── */
+var shareBusy=false;
+async function shareOrCopy(payload,copyValue,copiedMessage){
+  if(shareBusy)return;
+  shareBusy=true;
+  try{
+    if(navigator.share){
+      try{await navigator.share(payload);return;}
+      catch(err){if(err&&err.name==='AbortError')return;}
+    }
+    try{await navigator.clipboard.writeText(copyValue);toast(copiedMessage);}
+    catch(err){window.prompt('아래 내용을 선택해 복사하세요',copyValue);}
+  }finally{shareBusy=false;}
+}
 var LAST=null;
 function SHARE(){
   if(!LAST)return;
   var link=location.href.split('?')[0];
   var text='⚡광클대전⚡ 나는 '+LAST.me.name+'!\n'+LAST.bt.q+' → '+LAST.title+'\n내 기여 '+comma(LAST.contrib)+(LAST.x2?' ⚡2X':'')+' · 예상 전국 '+comma(LAST.rank)+'위\n너는 어느 편? 참전해라 👉';
-  if(navigator.share){navigator.share({title:'광클대전',text:text,url:link}).catch(function(){});return;}
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text+' '+link).then(function(){toast('링크 복사 완료 — 단톡방에 뿌리기 📣');},function(){toast('스크린샷 해서 자랑해보세요 📸');});
-  }else{toast('스크린샷 해서 자랑해보세요 📸');}
+  return shareOrCopy({title:'광클대전',text:text,url:link},text+' '+link,'결과와 링크를 복사했어요');
 }
 
 function cleanup(){if(B){cancelAnimationFrame(B.raf);clearInterval(B.tick);B=null;}FX.list.length=0;}

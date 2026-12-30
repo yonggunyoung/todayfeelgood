@@ -22,7 +22,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     en: `${base}/en/${doc}`,
     "x-default": `${base}/${doc}`,
   });
+  const editions = ["ko", "en", "ja", "de", "pt-BR"];
+  const discover = (l: string) => base + "/discover/" + l.toLowerCase() + ".html";
   return [
+    ...editions.map((l) => ({
+      url: discover(l),
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+      alternates: { languages: {
+        ...Object.fromEntries(editions.map((key) => [key, discover(key)])),
+        "x-default": discover("en"),
+      } },
+    })),
     ...APPS.filter((a) => a.type === "next" && a.status === "live" && a.id !== "font").map((a) => ({
       url: base + a.path,
       changeFrequency: "weekly" as const,

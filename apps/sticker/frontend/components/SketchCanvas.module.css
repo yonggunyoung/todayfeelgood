@@ -95,3 +95,5 @@
   background: var(--accent-press);
   color: var(--accent-ink);
 }
+
+.toolBtn:disabled { opacity: .5; cursor: default; }

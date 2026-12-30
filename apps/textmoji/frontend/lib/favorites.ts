@@ -16,12 +16,13 @@ export function loadFavorites(): string[] {
   }
 }
 
-export function saveFavorites(list: string[]): void {
-  if (typeof window === "undefined") return;
+export function saveFavorites(list: string[]): boolean {
+  if (typeof window === "undefined") return false;
   try {
     window.localStorage.setItem(KEY, JSON.stringify(list.slice(0, 500)));
+    return true;
   } catch {
-    // 용량 초과 등 — 조용히 무시(즐겨찾기는 부가 기능)
+    return false;
   }
 }
 

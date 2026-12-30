@@ -64,18 +64,20 @@ const state = {
   subPath: document.documentElement.dataset.vfSubpath || "",
   baseRoot: document.documentElement.dataset.vfRoot || "/files",
   categoryFilter: "all",
-  searchQuery: "",
   queuedFiles: [],
   controlValues: {},
   exifReport: null,
   results: [],
   busy: false,
   errorMsg: "",
-  uploadedBytesObserved: 0,
+  revision: 0,
 };
 
 function initTheme() {
-  const saved = localStorage.getItem("ddukkit-theme") || localStorage.getItem("vf_theme") || localStorage.getItem("theme");
+  let saved;
+  try {
+    saved = localStorage.getItem("ddukkit-theme") || localStorage.getItem("vf_theme") || localStorage.getItem("theme");
+  } catch { /* System theme is available when storage is blocked. */ }
   const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
   const mode = saved || (prefersDark ? "dark" : "light");
   document.documentElement.setAttribute("data-theme", mode);
@@ -84,8 +86,10 @@ function initTheme() {
 function toggleTheme() {
   const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
   document.documentElement.setAttribute("data-theme", cur);
-  localStorage.setItem("vf_theme", cur);
-  localStorage.setItem("ddukkit-theme", cur);
+  try {
+    localStorage.setItem("vf_theme", cur);
+    localStorage.setItem("ddukkit-theme", cur);
+  } catch { /* Keep this tab’s selection. */ }
 }
 
 function formatBytes(bytes) {
@@ -231,6 +235,24 @@ async function executeToolEngine(tool, files, opts) {
   }
 }
 
+// Invalidate pending work before replacing or clearing a selection.
+function discardResults() {
+  state.revision++;
+  for (const result of state.results) URL.revokeObjectURL(result.url);
+  state.results = [];
+}
+
+function clearWorkspace(tool) {
+  discardResults();
+  state.queuedFiles = [];
+  state.exifReport = null;
+  state.errorMsg = "";
+  state.busy = false;
+  initControlDefaults(tool);
+  renderDynamicMount();
+  document.querySelector("#vf-interactive-mount [data-ctrl], #vf-browse-btn, #vf-run-now-btn")?.focus();
+}
+
 async function handleFilesSelected(fileList) {
   const incoming = Array.from(fileList || []);
   if (incoming.length === 0) return;
@@ -246,18 +268,22 @@ async function handleFilesSelected(fileList) {
     state.queuedFiles = incoming;
   }
 
-  state.results = [];
+  discardResults();
+  const revision = state.revision;
   state.exifReport = null;
 
   const tool = TOOLS.find((t) => t.slug === state.activeSlug);
   if (tool && (tool.slug === "remove-exif-metadata" || tool.slug === "workflow-pipeline") && state.queuedFiles[0]) {
+    state.busy = true;
+    renderDynamicMount();
     try {
-      state.exifReport = await inspectImageExif(state.queuedFiles[0]);
+      const report = await inspectImageExif(state.queuedFiles[0]);
+      if (revision !== state.revision) return;
+      state.exifReport = report;
     } catch {
-      state.exifReport = null;
+      if (revision !== state.revision) return;
     }
   }
-  renderDynamicMount();
   // Auto-execute immediately for frictionless 1-step UX!
   await runCurrentConversion();
 }
@@ -267,6 +293,8 @@ async function runCurrentConversion() {
   if (!tool) return;
   if (!tool.noFileNeeded && state.queuedFiles.length === 0) return;
 
+  discardResults();
+  const revision = state.revision;
   state.busy = true;
   state.errorMsg = "";
   renderDynamicMount();
@@ -274,6 +302,7 @@ async function runCurrentConversion() {
   const t0 = performance.now();
   try {
     const out = await executeToolEngine(tool, state.queuedFiles, state.controlValues);
+    if (revision !== state.revision) return;
     const elapsedMs = Math.max(1, Math.round(performance.now() - t0));
     state.results = out.map((item) => ({
       ...item,
@@ -287,22 +316,30 @@ async function runCurrentConversion() {
       elapsed_ms: elapsedMs,
     });
   } catch (err) {
-    state.errorMsg = err?.message || String(err);
+    if (revision === state.revision) state.errorMsg = err?.message || String(err);
   } finally {
-    state.busy = false;
-    renderDynamicMount();
+    if (revision === state.revision) {
+      state.busy = false;
+      renderDynamicMount();
+    }
   }
 }
 
 async function downloadAllAsZip() {
   if (!window.fflate || state.results.length === 0) return;
-  const map = {};
+  const revision = state.revision;
+  const map = Object.create(null);
   for (const r of state.results) {
     if (/\.zip$/i.test(r.name) && state.results.length === 1) {
       triggerBlobDownload(r.url, r.name);
       return;
     }
-    map[r.name] = new Uint8Array(await r.blob.arrayBuffer());
+    // File pickers can return the same name from different directories.
+    let name = r.name;
+    let index = 2;
+    while (Object.hasOwn(map, name)) name = r.name.replace(/(\.[^.]+)?$/, ` (${index++})$1`);
+    map[name] = new Uint8Array(await r.blob.arrayBuffer());
+    if (revision !== state.revision) return;
   }
   const zipped = window.fflate.zipSync(map, { level: 6 });
   const url = URL.createObjectURL(new Blob([zipped], { type: "application/zip" }));
@@ -327,7 +364,7 @@ async function chainResultToPipeline(resultIdx = 0) {
   const pipeTool = TOOLS.find((t) => t.slug === "workflow-pipeline");
   initControlDefaults(pipeTool);
   state.queuedFiles = [file];
-  state.results = [];
+  discardResults();
   window.history.pushState({}, "", localeHref(state.locale, "workflow-pipeline"));
   renderFullPageClientSwitch();
 }
@@ -508,17 +545,31 @@ function renderDynamicMount() {
          </div>`
       : "";
 
-  mount.innerHTML = `${controlsHtml}${dropzoneHtml}${exifHtml}${queueHtml}${errHtml}${resultsHtml}`;
+  const clearHtml = (tool.noFileNeeded || state.queuedFiles.length || state.results.length || state.errorMsg || state.busy)
+    ? `<div class="vf-clear-row"><button type="button" id="vf-clear-workspace" class="vf-secondary-btn">${esc((WORKSPACE_COPY[state.locale] || WORKSPACE_COPY.en)[3])}</button></div>`
+    : "";
+  mount.innerHTML = `${clearHtml}${controlsHtml}${dropzoneHtml}${exifHtml}${queueHtml}${errHtml}${resultsHtml}`;
 
-  // Bind control inputs
-  mount.querySelectorAll("[data-ctrl]").forEach((el) => {
+  document.getElementById("vf-clear-workspace")?.addEventListener("click", () => clearWorkspace(tool));
+
+  // Keep edits when focus moves between fields. Rebuilding on blur used to swallow
+  // the next click and could leave stale output visible after an edit.
+  mount.querySelectorAll("[data-ctrl]").forEach(el => {
+    el.autocomplete = "off";
+    el.spellcheck = false;
+    el.addEventListener("input", () => {
+      state.controlValues[el.dataset.ctrl] = el.type === "checkbox" ? el.checked : el.value;
+      if (state.results.length) {
+        discardResults();
+        mount.querySelector(".vf-results")?.remove();
+      }
+    });
     el.addEventListener("change", () => {
-      const k = el.getAttribute("data-ctrl");
-      state.controlValues[k] = el.type === "checkbox" ? el.checked : el.value;
-      if (state.queuedFiles.length > 0 || tool.noFileNeeded) {
+      if ((el.tagName === "SELECT" || el.type === "checkbox") && (state.queuedFiles.length || tool.noFileNeeded)) {
         runCurrentConversion();
       }
     });
+    if (state.busy) el.disabled = true;
   });
 
   const fileInput = document.getElementById("vf-file-input");
@@ -532,7 +583,15 @@ function renderDynamicMount() {
     });
   }
   if (dropzone && fileInput) {
-    dropzone.addEventListener("click", () => fileInput.click());
+    dropzone.addEventListener("click", e => {
+      if (e.target !== fileInput) fileInput.click();
+    });
+    dropzone.addEventListener("keydown", e => {
+      if (e.target === dropzone && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
     dropzone.addEventListener("dragover", (e) => {
       e.preventDefault();
       dropzone.classList.add("is-dragover");
@@ -601,50 +660,148 @@ function renderDynamicMount() {
   });
 }
 
-/** Client-side search & category filter on the Catalog Home page */
+// The finder keeps its query in the input only. No persisted searches or URL parameters.
+const WORKSPACE_COPY = {
+  en: ["Tools", "No matches. Try another format or reset the filters.", "Reset filters", "Clear workspace", "Search tools"],
+  ko: ["도구", "일치하는 도구가 없어요. 다른 형식을 검색하거나 필터를 초기화하세요.", "필터 초기화", "작업 비우기", "도구 검색"],
+  ja: ["ツール", "該当するツールがありません。別の形式を検索するか、絞り込みを解除してください。", "絞り込みを解除", "作業内容を消去", "ツールを検索"],
+  es: ["Herramientas", "Sin resultados. Prueba otro formato o quita los filtros.", "Quitar filtros", "Limpiar área de trabajo", "Buscar herramientas"],
+  de: ["Tools", "Keine Treffer. Anderes Format suchen oder Filter zurücksetzen.", "Filter zurücksetzen", "Arbeitsbereich leeren", "Tools suchen"],
+  pt: ["Ferramentas", "Sem resultados. Tente outro formato ou limpe os filtros.", "Limpar filtros", "Limpar área de trabalho", "Buscar ferramentas"],
+  it: ["Strumenti", "Nessun risultato. Prova un altro formato o azzera i filtri.", "Azzera filtri", "Svuota area di lavoro", "Cerca strumenti"],
+  fr: ["Outils", "Aucun résultat. Essayez un autre format ou effacez les filtres.", "Effacer les filtres", "Vider l’espace de travail", "Rechercher un outil"],
+  "zh-tw": ["工具", "找不到符合的工具。請嘗試其他格式或清除篩選條件。", "清除篩選", "清空工作區", "搜尋工具"],
+  pl: ["Narzędzia", "Brak wyników. Sprawdź inny format lub wyczyść filtry.", "Wyczyść filtry", "Wyczyść obszar roboczy", "Szukaj narzędzi"],
+};
+
+// Local action words supplement the English and Korean terms on static cards.
+const ACTION_TERMS = {
+  "merge-pdf": "합치 합병 結合 まとめる 合併 unir fusionar combinar zusammenfügen verbinden juntar unire fusionner połącz scal",
+  "split-pdf": "나누기 분리 分割 拆分 dividir trennen teilen separare dividere séparer fractionner podziel",
+  "compress": "압축 줄이기 圧縮 壓縮 comprimir reducir verkleinern komprimieren reduzir comprimere compresser réduire kompresja zmniejsz",
+  "image": "사진 그림 画像 写真 圖片 照片 imagen foto bild imagem immagine photo zdjęcie obraz",
+  "word-byte-token-counter": "文字数 字數 contar palabras wortzähler caractères liczenie słów",
+  "remove-exif-metadata": "위치정보 位置情報 位置資訊 datos ubicación standort metadaten localização métadonnées lokalizacja",
+  "qr-barcode-studio": "큐알 QRコード 二維碼 código codici code kod",
+};
+
+function normalizeSearch(text) {
+  return text.normalize("NFKC").toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC")
+    .replace(/([a-z0-9])(?=[\p{Script=Han}\p{Script=Hangul}\p{Script=Katakana}\p{Script=Hiragana}])|([\p{Script=Han}\p{Script=Hangul}\p{Script=Katakana}\p{Script=Hiragana}])(?=[a-z0-9])/gu, "$1$2 ")
+    .replace(/(\d)\s*k[ob]\b/g, "$1kb")
+    .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+
 function bindCatalogFiltering() {
-  const searchEl = document.getElementById("vf-catalog-search");
+  const input = document.getElementById("vf-catalog-search");
+  if (!input) return;
+  const [label, emptyText, resetText, , searchLabel] = WORKSPACE_COPY[state.locale] || WORKSPACE_COPY.en;
   const chips = document.querySelectorAll("[data-cat-filter]");
-  const cards = document.querySelectorAll("[data-tool-card]");
   const sections = document.querySelectorAll("[data-cat-section]");
-  if (!searchEl && chips.length === 0) return;
-
-  const applyFilter = () => {
-    const q = state.searchQuery.trim().toLowerCase();
-    cards.forEach((card) => {
-      const cat = card.getAttribute("data-cat") || "";
-      const hay = (card.getAttribute("data-search") || "").toLowerCase();
-      const catOk = state.categoryFilter === "all" || state.categoryFilter === cat;
-      const qOk = !q || hay.includes(q);
-      card.style.display = catOk && qOk ? "" : "none";
-    });
-    sections.forEach((sec) => {
-      const visible = sec.querySelectorAll('[data-tool-card]:not([style*="display: none"])').length;
-      sec.style.display = visible > 0 ? "" : "none";
-    });
-  };
-
-  searchEl?.addEventListener("input", () => {
-    state.searchQuery = searchEl.value;
-    applyFilter();
+  const cards = [...document.querySelectorAll("[data-tool-card]")].map(card => {
+    const slug = card.getAttribute("href").split("/").filter(Boolean).pop();
+    const tool = TOOLS.find(t => t.slug === slug);
+    const actions = [ACTION_TERMS[slug], slug.startsWith("compress-") ? ACTION_TERMS.compress : "",
+      tool?.accept?.includes("image/") ? ACTION_TERMS.image : ""];
+    const words = normalizeSearch([card.dataset.search, slug, tool?.accept, tool?.badge, ...actions].join(" "));
+    return { card, words, compact: words.replaceAll(" ", "") };
   });
+  input.setAttribute("aria-label", searchLabel);
+  input.placeholder = searchLabel + "   ·   PDF 100 KB, HEIC, EXIF";
+  const hint = document.createElement("kbd");
+  hint.textContent = /Mac/.test(navigator.platform) ? "⌘ K" : "Ctrl K";
+  input.after(hint);
+  const bar = document.createElement("div");
+  bar.className = "vf-filter-status";
+  const count = document.createElement("span");
+  count.setAttribute("role", "status");
+  const reset = document.createElement("button");
+  reset.type = "button";
+  reset.className = "vf-secondary-btn";
+  reset.textContent = resetText;
+  bar.append(count, reset);
+  document.querySelector(".vf-cat-bar").after(bar);
 
-  chips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      state.categoryFilter = chip.getAttribute("data-cat-filter") || "all";
-      chips.forEach((c) => c.classList.toggle("is-on", c === chip));
-      applyFilter();
-    });
-  });
-
-  // Cmd+K / Ctrl+K shortcut focuses tool search
-  window.addEventListener("keydown", (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-      if (searchEl) {
-        e.preventDefault();
-        searchEl.focus();
-      }
+  function applyFilter() {
+    const query = normalizeSearch(input.value);
+    const parts = query.split(" ");
+    let matches = 0;
+    for (const { card, words, compact } of cards) {
+      const categoryOK = state.categoryFilter === "all" || card.dataset.cat === state.categoryFilter;
+      card.hidden = !(categoryOK && parts.every(term => words.includes(term) || compact.includes(term)));
+      if (!card.hidden) matches++;
     }
+    sections.forEach(section => {
+      const visible = section.querySelectorAll("[data-tool-card]:not([hidden])").length;
+      section.hidden = !visible;
+      section.querySelector(".vf-count-pill").textContent = String(visible);
+    });
+    chips.forEach(chip => {
+      const selected = state.categoryFilter === chip.dataset.catFilter;
+      chip.classList.toggle("is-on", selected);
+      chip.setAttribute("aria-pressed", String(selected));
+    });
+    count.textContent = matches ? label + " " + matches + " / " + cards.length : emptyText;
+    reset.hidden = state.categoryFilter === "all" && !input.value;
+    bar.classList.toggle("is-empty", !matches);
+  }
+  function resetFilters() {
+    input.value = "";
+    state.categoryFilter = "all";
+    applyFilter();
+    input.focus();
+  }
+  reset.addEventListener("click", resetFilters);
+  chips.forEach(chip => chip.addEventListener("click", () => {
+    state.categoryFilter = chip.dataset.catFilter;
+    applyFilter();
+  }));
+  input.addEventListener("input", applyFilter);
+  input.addEventListener("keydown", event => {
+    if (event.isComposing || event.keyCode === 229) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      resetFilters();
+    } else if (event.key === "ArrowDown" || event.key === "Enter") {
+      event.preventDefault();
+      const results = document.querySelectorAll("[data-tool-card]:not([hidden])");
+      if (event.key === "Enter" && results.length === 1) results[0].click();
+      else (results[0] || reset).focus();
+    }
+  });
+  window.addEventListener("keydown", event => {
+    if (event.isComposing || document.getElementById("vf-pro-modal")) return;
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      input.focus();
+      input.select();
+    }
+  });
+  window.addEventListener("pageshow", applyFilter);
+  applyFilter();
+}
+
+function bindMcpCopyButtons() {
+  document.querySelectorAll("[data-copy-code]").forEach(button => {
+    const snippet = document.getElementById(button.dataset.copyCode);
+    if (!snippet) return;
+    button.hidden = false;
+    const status = button.nextElementSibling;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(snippet.textContent);
+        status.textContent = "Copied";
+      } catch {
+        snippet.focus();
+        const range = document.createRange();
+        range.selectNodeContents(snippet);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = "Text selected. Use Copy on your device.";
+      }
+    });
   });
 }
 
@@ -833,11 +990,11 @@ function openProModal() {
 
       <div style="padding-top:12px;border-top:1px solid var(--vf-border);">
         <label for="vf-license-input" style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">
-          ${pro.active ? `✅ Active License: ${esc(pro.key)}` : esc(copy.keyLabel)}
+          ${pro.active ? `✅ Active License · ••••${esc(pro.key.slice(-4))}` : esc(copy.keyLabel)}
         </label>
         ${!pro.active ? `<p style="margin:0 0 8px;font-size:11.5px;color:var(--vf-ink-faint);">${esc(copy.keyHelp)}</p>` : ""}
         <div style="display:flex;gap:8px;">
-          <input type="text" id="vf-license-input" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off" spellcheck="false"
+          <input type="password" id="vf-license-input" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off" spellcheck="false"
             style="flex:1;padding:9px 11px;border-radius:9px;border:1px solid var(--vf-border-strong);background:var(--vf-bg);color:var(--vf-ink);font-family:var(--vf-mono);font-size:12.5px;" />
           <button type="button" class="vf-dl-btn" id="vf-activate-key-btn">${esc(copy.activate)}</button>
           ${pro.active ? `<button type="button" class="vf-secondary-btn" id="vf-deactivate-key-btn">${esc(copy.reset)}</button>` : ""}
@@ -964,7 +1121,8 @@ function bootstrap() {
 
   // Global Ctrl+V clipboard file paste on tool pages
   window.addEventListener("paste", (e) => {
-    if (!state.activeSlug) return;
+    if (!state.activeSlug || !document.getElementById("vf-file-input") ||
+        e.target.closest?.("textarea,input,[contenteditable],#vf-pro-modal")) return;
     const files = e.clipboardData?.files;
     if (files && files.length > 0) {
       handleFilesSelected(files);
@@ -977,12 +1135,17 @@ function bootstrap() {
       initControlDefaults(tool);
       renderDynamicMount();
       document.getElementById("vf-try-sample-btn")?.addEventListener("click", async () => {
+        const revision = state.revision;
         try {
+          if (state.busy) return;
+          const activeTool = TOOLS.find(t => t.slug === state.activeSlug);
+          if (activeTool.noFileNeeded) return runCurrentConversion();
           state.busy = true;
           renderDynamicMount();
-          const sampleFiles = await createSampleFilesForTool(tool);
-          await handleFilesSelected(sampleFiles);
+          const sampleFiles = await createSampleFilesForTool(activeTool);
+          if (revision === state.revision) await handleFilesSelected(sampleFiles);
         } catch (err) {
+          if (revision !== state.revision) return;
           state.busy = false;
           state.errorMsg = err?.message || String(err);
           renderDynamicMount();
@@ -991,6 +1154,7 @@ function bootstrap() {
     }
   } else {
     bindCatalogFiltering();
+    bindMcpCopyButtons();
   }
 }
 

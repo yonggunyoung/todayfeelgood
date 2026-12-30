@@ -112,12 +112,17 @@
 /* 생성된 조화 팔레트 띠 */
 .paletteRow {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--sp-2);
   margin-top: var(--sp-4);
 }
 .paletteChip {
-  flex: 1;
-  height: 48px;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  border: none;
+  flex: 1 0 68px;
+  height: 64px;
   border-radius: var(--r-sm);
   display: flex;
   align-items: flex-end;
@@ -126,10 +131,27 @@
   box-shadow: var(--shadow-sm);
 }
 .paletteHex {
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   font-weight: var(--weight-semi);
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  background: var(--surface);
+  border-radius: 5px;
+  padding: 2px;
+  color: var(--ink);
+}
+.copyAll {
+  margin-top: 10px;
+  border: none;
+  padding: 0 14px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--r-pill);
+  min-height: var(--touch-min);
+}
+.paletteChip:focus-visible, .copyAll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* 받기 옵션 토글 */

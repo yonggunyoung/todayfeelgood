@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs><linearGradient id="bg-sign" gradientUnits="userSpaceOnUse" x1="10.1435935" y1="-5.8564065" x2="53.8564065" y2="69.8564065"><stop stop-color="#5279b5"/><stop offset="1" stop-color="#213c72"/></linearGradient></defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg-sign)"/>
+  <g transform="rotate(40 32 31)"><path fill="#ffe4a1" d="M24 23 20 37l12 19 12-19-4-14Z"></path><path d="M32 51V36" stroke="#172f59" stroke-width="2.5"></path><circle cx="32" cy="35" r="3.5" fill="#172f59"></circle><rect x="21" y="11" width="22" height="13" rx="3" fill="white"></rect></g>
+</svg>

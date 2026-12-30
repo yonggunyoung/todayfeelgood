@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs><linearGradient id="bg-fleetai" gradientUnits="userSpaceOnUse" x1="10.1435935" y1="-5.8564065" x2="53.8564065" y2="69.8564065"><stop stop-color="#4289fa"/><stop offset="1" stop-color="#2041a9"/></linearGradient></defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg-fleetai)"/>
+  <path fill="#b5d7ff" d="M25 41h10v6h7v3H17v-3h8Z"></path><rect x="8" y="13" width="44" height="31" rx="5" fill="#e7f5ff"></rect><rect x="11" y="16" width="38" height="23.5" rx="2.5" fill="#132e69"></rect><path d="m17 23 5 5-5 5m10 0h6" fill="none" stroke="#93e9ff" stroke-width="2.5"></path><rect x="37" y="24" width="19" height="31" rx="4" stroke="#173a92" stroke-width="2" fill="#90f1df"></rect><rect x="40" y="27" width="13" height="24" rx="2" fill="#153d8c"></rect><path d="m43 39 2.5 2.5L50 36" stroke="#72ffda" stroke-width="2.4" fill="none"></path>
+</svg>

@@ -20,6 +20,7 @@ export interface SketchCanvasHandle {
 
 interface Props {
   size?: number;
+  initial?: HTMLCanvasElement | null;
   /** 이전 단계 그림(흐리게 깔아 참조용으로 보여줌, 캡처엔 포함 안 됨). dataURL. */
   background?: string | null;
 }
@@ -31,12 +32,13 @@ const PEN_COLORS = ["#2b2a33", "#c0492b", "#46b39a", "#5b9bd5", "#f5c451", "#b65
  * background(이전 단계 합성 이미지)는 흐리게 깔아 "어디에 그릴지" 참조만 제공(캡처 제외).
  */
 const SketchCanvas = forwardRef<SketchCanvasHandle, Props>(function SketchCanvas(
-  { size = 360, background = null },
+  { size = 360, initial, background = null },
   ref
 ) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const drawing = useRef(false);
-  const dirty = useRef(false);
+  const drawing = useRef<number | null>(null);
+  const history = useRef<ImageData[]>([]);
+  const [canUndo, setCanUndo] = useState(false);
   const last = useRef<{ x: number; y: number } | null>(null);
   const lastMid = useRef<{ x: number; y: number } | null>(null);
   const [color, setColor] = useState(PEN_COLORS[0]!);
@@ -48,10 +50,28 @@ const SketchCanvas = forwardRef<SketchCanvasHandle, Props>(function SketchCanvas
   useEffect(() => {
     const ctx = getCtx();
     if (ctx) {
+      ctx.clearRect(0, 0, size, size);
+      if (initial) ctx.drawImage(initial, 0, 0);
+      history.current = [];
+      setCanUndo(false);
       ctx.lineJoin = "round";
       ctx.lineCap = "round";
     }
-  }, [getCtx]);
+  }, [getCtx, initial, size]);
+
+  const remember = useCallback((ctx: CanvasRenderingContext2D) => {
+    // Limit to about 6 MiB at the studio's 360px resolution.
+    if (history.current.length >= 12) history.current.shift();
+    history.current.push(ctx.getImageData(0, 0, size, size));
+    setCanUndo(true);
+  }, [size]);
+
+  const undo = () => {
+    if (drawing.current !== null) return;
+    const previous = history.current.pop();
+    if (previous) getCtx()?.putImageData(previous, 0, 0);
+    setCanUndo(history.current.length > 0);
+  };
 
   const pos = (e: React.PointerEvent) => {
     const cv = canvasRef.current!;
@@ -63,16 +83,18 @@ const SketchCanvas = forwardRef<SketchCanvasHandle, Props>(function SketchCanvas
   };
 
   const onPointerDown = (e: React.PointerEvent) => {
+    if (!e.isPrimary || e.button !== 0 || drawing.current !== null) return;
     e.preventDefault();
     (e.target as Element).setPointerCapture?.(e.pointerId);
-    drawing.current = true;
+    drawing.current = e.pointerId;
     last.current = pos(e);
     lastMid.current = last.current;
     const ctx = getCtx();
     if (ctx && last.current) {
+      remember(ctx);
       applyStroke(ctx);
       ctx.beginPath();
-      ctx.arc(last.current.x, last.current.y, width / 2, 0, Math.PI * 2);
+      ctx.arc(last.current.x, last.current.y, ctx.lineWidth / 2, 0, Math.PI * 2);
       if (eraser) {
         ctx.save();
         ctx.globalCompositeOperation = "destination-out";
@@ -83,7 +105,7 @@ const SketchCanvas = forwardRef<SketchCanvasHandle, Props>(function SketchCanvas
         ctx.fillStyle = color;
         ctx.fill();
       }
-      dirty.current = true;
+      ctx.globalCompositeOperation = "source-over";
     }
   };
 
@@ -95,7 +117,7 @@ const SketchCanvas = forwardRef<SketchCanvasHandle, Props>(function SketchCanvas
   };
 
   const onPointerMove = (e: React.PointerEvent) => {
-    if (!drawing.current) return;
+    if (drawing.current !== e.pointerId) return;
     const ctx = getCtx();
     if (!ctx || !last.current || !lastMid.current) return;
     const p = pos(e);
@@ -109,30 +131,46 @@ const SketchCanvas = forwardRef<SketchCanvasHandle, Props>(function SketchCanvas
     ctx.globalCompositeOperation = "source-over";
     last.current = p;
     lastMid.current = mid;
-    dirty.current = true;
   };
 
   const endStroke = (e: React.PointerEvent) => {
-    drawing.current = false;
+    if (drawing.current !== e.pointerId) return;
+    const ctx = getCtx();
+    if (ctx && lastMid.current && last.current) {
+      applyStroke(ctx);
+      ctx.beginPath();
+      ctx.moveTo(lastMid.current.x, lastMid.current.y);
+      ctx.lineTo(last.current.x, last.current.y);
+      ctx.stroke();
+      ctx.globalCompositeOperation = "source-over";
+    }
+    drawing.current = null;
     last.current = null;
-    (e.target as Element).releasePointerCapture?.(e.pointerId);
+    lastMid.current = null;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
   };
 
   const clear = useCallback(() => {
     const cv = canvasRef.current;
     const ctx = getCtx();
-    if (cv && ctx) ctx.clearRect(0, 0, cv.width, cv.height);
-    dirty.current = false;
-  }, [getCtx]);
+    if (cv && ctx && drawing.current === null) {
+      remember(ctx);
+      ctx.clearRect(0, 0, cv.width, cv.height);
+    }
+  }, [getCtx, remember]);
 
   useImperativeHandle(
     ref,
     () => ({
       getCanvas: () => canvasRef.current,
-      isDirty: () => dirty.current,
+      isDirty: () => {
+        const data = getCtx()?.getImageData(0, 0, size, size).data;
+        if (data) for (let i = 3; i < data.length; i += 4) if (data[i]) return true;
+        return false;
+      },
       clear,
     }),
-    [clear]
+    [clear, getCtx, size]
   );
 
   return (
@@ -158,7 +196,7 @@ const SketchCanvas = forwardRef<SketchCanvasHandle, Props>(function SketchCanvas
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={endStroke}
-          onPointerLeave={endStroke}
+          onLostPointerCapture={endStroke}
           onPointerCancel={endStroke}
         />
       </div>
@@ -201,6 +239,9 @@ const SketchCanvas = forwardRef<SketchCanvasHandle, Props>(function SketchCanvas
             onClick={() => setEraser((v) => !v)}
           >
             지우개
+          </button>
+          <button type="button" className={styles.toolBtn} onClick={undo} disabled={!canUndo}>
+            실행 취소
           </button>
           <button type="button" className={styles.toolBtn} onClick={clear}>
             이 단계 지우기

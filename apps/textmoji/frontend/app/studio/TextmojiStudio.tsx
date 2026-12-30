@@ -87,11 +87,14 @@ export default function TextmojiStudio({
   // 공통
   const [query, setQuery] = useState("");
   const [favs, setFavs] = useState<string[]>([]);
+  const manualDialog = useRef<HTMLDialogElement>(null);
+  const manualText = useRef<HTMLTextAreaElement>(null);
   const [toast, setToast] = useState("");
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     setFavs(loadFavorites());
+    return () => { if (toastTimer.current) clearTimeout(toastTimer.current); };
   }, []);
 
   // ── 카오모지 목록 ──
@@ -184,18 +187,31 @@ export default function TextmojiStudio({
   const onCopy = useCallback(
     async (text: string) => {
       const ok = await copyText(text);
-      showToast(ok ? t.toastCopied : t.toastCopyFail);
+      if (ok) {
+        showToast(t.toastCopied);
+      } else if (manualDialog.current && manualText.current) {
+        manualText.current.value = text;
+        manualDialog.current.showModal();
+        manualText.current.focus();
+        manualText.current.select();
+      } else {
+        showToast(t.toastCopyFail);
+      }
     },
     [showToast, t.toastCopied, t.toastCopyFail]
   );
 
   const onToggleFav = useCallback((text: string) => {
-    setFavs((prev) => {
-      const next = toggleFavorite(prev, text);
-      saveFavorites(next);
-      return next;
-    });
-  }, []);
+    const next = toggleFavorite(favs, text);
+    if (next.length > 500 && next.length > favs.length) {
+      showToast(en ? "Remove a favorite first. Limit 500." : "즐겨찾기 500개를 채웠어요. 하나를 해제해 주세요.");
+      return;
+    }
+    setFavs(next);
+    if (!saveFavorites(next)) {
+      showToast(en ? "Changes only last until you leave this page." : "이 페이지를 나가면 변경 내용이 사라져요.");
+    }
+  }, [en, favs, showToast]);
 
   const reroll = useCallback(() => {
     setShowGenerated(true);
@@ -404,6 +420,11 @@ export default function TextmojiStudio({
 
       {/* ── 본문 ── */}
       <div className={styles.gridScroll}>
+        {tab === "fav" && favs.length > 0 && (
+          <button type="button" className={styles.copyList} onClick={() => onCopy(favs.join("\n"))}>
+            {en ? "Copy all favorites" : "즐겨찾기 전체 복사"}
+          </button>
+        )}
         {tab === "all" && mode === "decorate" ? (
           <div className={styles.fontList}>
             <p className={styles.decoHint}>{t.decoHint}</p>
@@ -532,6 +553,16 @@ export default function TextmojiStudio({
         </button>
       </nav>
 
+      <dialog className={styles.manual} ref={manualDialog} aria-label={en ? "Copy manually" : "직접 복사"}
+        onClose={() => { if (manualText.current) manualText.current.value = ""; }}>
+        <label>
+          {en ? "Press and hold or use the copy shortcut." : "길게 누르거나 복사 단축키를 사용하세요."}
+          <textarea readOnly rows={4} ref={manualText} onFocus={(e) => e.currentTarget.select()} />
+        </label>
+        <button type="button" className={styles.copyList} onClick={() => manualDialog.current?.close()}>
+          {en ? "Close" : "닫기"}
+        </button>
+      </dialog>
       <div className={styles.toastWrap} aria-live="polite" aria-atomic="true">
         {toast ? <div className={styles.toast}>{toast}</div> : null}
       </div>

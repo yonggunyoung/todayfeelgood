@@ -146,15 +146,14 @@ a {
 }
 
 .vf-logo-shield {
-  width: 32px;
-  height: 32px;
+  background: url("../icon.svg") center / contain no-repeat;
+  color: transparent;
+  font-size: 0;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
   border-radius: 9px;
-  background: linear-gradient(135deg, #10b981 0%, #059669 52%, #4f46e5 100%);
-  display: grid;
-  place-items: center;
-  color: #fff;
-  font-size: 16px;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+  display: inline-block;
 }
 
 .vf-brand-sub {
@@ -244,8 +243,8 @@ a {
 /* ── Hero Section (Catalog View) ── */
 .vf-hero {
   text-align: center;
-  padding: 44px 12px 26px;
-  max-width: 840px;
+  padding: 36px 12px 16px;
+  max-width: 930px;
   margin: 0 auto;
 }
 
@@ -266,7 +265,9 @@ a {
 
 .vf-hero h1 {
   margin: 0 0 14px;
-  font-size: clamp(28px, 4.4vw, 48px);
+  font-size: clamp(26px, 3.4vw, 40px);
+  text-wrap: balance;
+  word-break: keep-all;
   line-height: 1.12;
   letter-spacing: -0.035em;
   font-weight: 850;
@@ -288,7 +289,7 @@ a {
 .vf-search-input {
   width: 100%;
   padding: 15px 18px 15px 46px;
-  font-size: 15px;
+  font-size: 16px;
   font-family: inherit;
   color: var(--vf-ink);
   background: var(--vf-surface);
@@ -308,6 +309,7 @@ a {
   transform: translateY(-50%);
   color: var(--vf-ink-faint);
   pointer-events: none;
+  display: flex;
 }
 
 /* Category Filter Tabs */
@@ -316,10 +318,11 @@ a {
   gap: 8px;
   justify-content: center;
   flex-wrap: wrap;
-  margin-bottom: 28px;
+  margin-bottom: 8px;
 }
 .vf-cat-chip {
   padding: 8px 14px;
+  min-height: 40px;
   border-radius: 999px;
   border: 1px solid var(--vf-border);
   background: var(--vf-surface);
@@ -367,7 +370,7 @@ a {
 
 .vf-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 272px), 1fr));
   gap: 14px;
 }
 
@@ -514,7 +517,7 @@ a {
 /* Pre-Drop Visible Settings Bar (Fixes ezpzfile's hidden controls weakness!) */
 .vf-controls-panel {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
   gap: 12px;
   padding: 16px;
   margin-bottom: 18px;
@@ -1074,3 +1077,135 @@ a {
   flex-wrap: wrap;
   gap: 12px;
 }
+
+/* Catalog results and workbench actions */
+.vf-card[hidden] { display: none; }
+.vf-filter-status, .vf-clear-row, .vf-copy-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.vf-filter-status {
+  justify-content: center;
+  min-height: 42px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--vf-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.vf-filter-status.is-empty {
+  padding: 20px;
+  margin-top: 16px;
+  background: var(--vf-surface);
+  border-radius: var(--vf-radius-md);
+  border: 1px dashed var(--vf-border-strong);
+}
+.vf-clear-row { justify-content: flex-end; margin-bottom: 12px; }
+.vf-container :focus-visible {
+  outline: 3px solid var(--vf-indigo-hover);
+  outline-offset: 3px;
+  scroll-margin-block: 120px 24px;
+}
+.vf-container { overflow-wrap: anywhere; }
+.vf-modal { max-height: calc(100dvh - 32px); overflow: auto; min-width: 0; }
+#vf-license-input, .vf-field, .vf-info-card, .vf-result-meta, .vf-card { min-width: 0; }
+.vf-field input, .vf-file-chip { max-width: 100%; }
+.vf-file-chip small { flex-shrink: 0; white-space: nowrap; }
+.vf-sample-btn, .vf-partner-cta { white-space: normal; }
+
+
+/* Keep examples readable and selectable without horizontal page scrolling. */
+.vf-install-intro { max-width: 76ch; }
+.vf-install-intro h1 { margin: 10px 0; font-size: clamp(26px, 4vw, 36px); }
+.vf-install-intro p, .vf-install-method p, .vf-install-check {
+  color: var(--vf-ink-soft);
+  line-height: 1.6;
+  margin: 8px 0;
+}
+.vf-install-intro a, .vf-mcp-link {
+  color: var(--vf-indigo-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.vf-install-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 370px), 1fr));
+  gap: 18px;
+  margin: 24px 0;
+}
+.vf-install-method {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid var(--vf-border-strong);
+  border-radius: var(--vf-radius-md);
+  font-size: 15px;
+  min-width: 0;
+}
+.vf-install-method h2 { margin: 0; font-size: 19px; }
+.vf-install-method pre {
+  font-size: 13px;
+  line-height: 1.6;
+  max-height: none;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.vf-copy-row { font-weight: 600; color: var(--vf-ink-soft); }
+.vf-copy-row button { background: var(--vf-ink); color: var(--vf-bg); min-height: 44px; }
+.vf-install-check { border-inline-start: 3px solid var(--vf-emerald); padding-inline-start: 14px; }
+
+@media (max-width: 850px) {
+  .vf-nav { position: static; flex-wrap: wrap; justify-content: center; }
+  .vf-nav-right { justify-content: center; }
+  .vf-telemetry { display: none; }
+  .vf-container :focus-visible { scroll-margin-block: 24px; }
+}
+@media (max-width: 600px) {
+  .vf-container { padding: 0 12px 40px; }
+  .vf-nav { padding: 10px; gap: 8px; }
+  .vf-brand-group, .vf-nav-right { width: 100%; justify-content: space-between; }
+  .vf-nav-right { gap: 6px; }
+  .vf-nav-right .vf-icon-btn { width: 42px; height: 42px; }
+  .vf-select-lang { flex: 1; min-width: 0; padding-inline: 6px; }
+  .vf-pro-btn { padding-inline: 8px; }
+  .vf-select-lang, .vf-pro-btn, .vf-cat-chip, .vf-secondary-btn, .vf-sample-btn, .vf-dl-btn {
+    min-height: 44px;
+  }
+  .vf-hero { padding: 22px 0 8px; }
+  .vf-hero-badge { font-size: 12px; margin-bottom: 12px; }
+  .vf-hero h1 { line-height: 1.25; margin-bottom: 10px; }
+  .vf-hero p { font-size: 14px; margin-bottom: 16px; text-wrap: pretty; }
+  .vf-search-box { margin-bottom: 14px; }
+  .vf-cat-bar {
+    overflow-x: auto;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    padding: 6px 4px;
+    overscroll-behavior-inline: contain;
+  }
+  .vf-cat-chip { flex: none; }
+  .vf-modal { padding: 16px; }
+  .vf-pricing-cards { grid-template-columns: 1fr; }
+  .vf-tool-shell, .vf-info-card, .vf-queue, .vf-results, .vf-controls-panel { padding: 14px; }
+  .vf-tool-title-wrap { gap: 10px; }
+  .vf-tool-big-icon { width: 38px; height: 38px; font-size: 20px; }
+  .vf-dropzone { padding: 24px 12px; }
+  .vf-field :is(input, select, textarea) { font-size: 16px; }
+}
+
+.vf-search-box kbd {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--vf-surface-2);
+  color: var(--vf-ink-soft);
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--vf-border-strong);
+  font-size: 12px;
+  pointer-events: none;
+}
+.vf-search-input:not(:placeholder-shown) + kbd { display: none; }
+@media (max-width: 600px) { .vf-search-box kbd { display: none; } }

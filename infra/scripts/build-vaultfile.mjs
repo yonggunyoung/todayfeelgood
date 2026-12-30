@@ -1,14 +1,9 @@
 #!/usr/bin/env node
 /**
  * VaultFile SSG Pre-Renderer & SEO/GEO Asset Builder
- * Generates:
- *  - 6 localized catalog hubs (/files/, /files/ko/, /files/ja/, /files/es/, /files/de/, /files/pt/)
- *  - 36 x 6 = 216 static pre-rendered tool pages with full unique <title>, <meta>, 7 hreflang links,
- *    and 4 JSON-LD blocks (WebApplication, FAQPage, HowTo, BreadcrumbList)
- *  - /files/licenses/index.html (Open-source MIT/Apache attributions & Zero-Upload security architecture)
- *  - /files/sitemap.xml (223 URLs with xhtml:link alternates)
- *  - /files/llms.txt (Generative Engine Optimization manifest for ChatGPT, Perplexity, Claude, Gemini)
- *  - /files/icon.svg, /files/manifest.webmanifest, /files/og.png (1200x630), /files/icon-180.png, /files/icon-512.png
+ * Run with --hubs to refresh just the localized catalogs, MCP and global directory.
+ * The default build also refreshes the tool, guide, comparison and license pages,
+ * discovery files, feeds, manifest and icons.
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -27,6 +22,11 @@ const outRoot = resolve(repoRoot, "static-apps", "files");
 const SITE_ORIGIN = "https://ddukkit.com";
 const APP_BASE = "/files";
 const ASSET_VER = "20261228v1";
+const HUB_VER = "20261230v1";
+const MCP_REPO = "https://github.com/yonggunyoung/vaultfile-mcp";
+const MCP_REVISION = "2bfaa0d1f707839d6c9d28e215e9772f63d76fa9";
+const MCP_ARGS = ["-y", `--package=${MCP_REPO}/archive/${MCP_REVISION}.tar.gz`, "vaultfile-mcp"];
+const MCP_COMMAND = `claude mcp add vaultfile -- npx ${MCP_ARGS.join(" ")}`;
 const LOCALE_KEYS = Object.keys(LOCALES); // 10 locales
 
 function esc(s) {
@@ -234,7 +234,7 @@ ${buildHreflangTags("")}
   <link rel="icon" href="${rel}/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="${rel}/icon-180.png" />
   <link rel="manifest" href="${rel}/manifest.webmanifest" />
-  <link rel="stylesheet" href="${rel}/css/styles.css?v=${ASSET_VER}" />
+  <link rel="stylesheet" href="${rel}/css/styles.css?v=${HUB_VER}" />
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 ${renderGaScript()}
 </head>
@@ -249,11 +249,11 @@ ${renderSharedNav(loc, rel)}
       <p>${esc(loc.heroSub)}</p>
 
       <div class="vf-search-box">
-        <span class="vf-search-icon" aria-hidden="true">🔍</span>
-        <input id="vf-catalog-search" type="search" class="vf-search-input" placeholder="${esc(loc.searchPlaceholder)}" aria-label="Search tools" />
+        <span class="vf-search-icon" aria-hidden="true"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></span>
+        <input id="vf-catalog-search" type="search" class="vf-search-input" placeholder="${esc(loc.searchPlaceholder)}" autocomplete="off" spellcheck="false" aria-label="${esc(loc.searchPlaceholder)}" aria-keyshortcuts="Control+K Meta+K" />
       </div>
 
-      <div class="vf-cat-bar" role="tablist" aria-label="Tool Categories">
+      <div class="vf-cat-bar" role="group" aria-label="Tool Categories">
         <button type="button" class="vf-cat-chip is-on" data-cat-filter="all">${esc(loc.allTools)}</button>
         ${CATEGORIES.map(
           (c) => `<button type="button" class="vf-cat-chip" data-cat-filter="${c.id}">${c.icon} ${esc(isKo ? c.nameKo : c.nameEn)}</button>`
@@ -289,7 +289,7 @@ ${categorySections}
 ${renderSharedFooter(loc)}
   </div>
   <script defer src="${rel}/vendor/fflate.min.js"></script>
-  <script type="module" src="${rel}/js/app.js?v=${ASSET_VER}"></script>
+  <script type="module" src="${rel}/js/app.js?v=${HUB_VER}"></script>
 </body>
 </html>`;
 }
@@ -630,6 +630,21 @@ ${renderSharedFooter(loc)}
 }
 
 function renderMcpPage() {
+  const config = JSON.stringify({ mcpServers: { vaultfile: { command: "npx", args: MCP_ARGS } } }, null, 2);
+  const setups = [
+    ["command", "Claude Code", "Run this command in your project’s terminal.", MCP_COMMAND],
+    ["config", "Cursor, Antigravity or Windsurf", "Open your client’s MCP settings. If you already have an mcpServers object, add only the vaultfile entry to keep your other servers.", config],
+  ].map(([id, title, help, snippet]) => `
+          <section class="vf-install-method">
+            <h2>${title}</h2>
+            <p>${help}</p>
+            <pre id="vf-${id}" class="vf-code-preview" tabindex="0"><code>${esc(snippet)}</code></pre>
+            <div class="vf-copy-row">
+              <button type="button" class="vf-secondary-btn" data-copy-code="vf-${id}" hidden>Copy ${id === "config" ? "JSON" : "command"}</button>
+              <span role="status"></span>
+            </div>
+          </section>`).join("");
+
   const loc = LOCALES.en;
   return `<!DOCTYPE html>
 <html lang="en" data-vf-locale="en" data-vf-tool="" data-vf-root="${APP_BASE}">
@@ -642,7 +657,7 @@ function renderMcpPage() {
   <meta property="og:title" content="VaultFile MCP Server for AI Coding Agents" />
   <meta property="og:image" content="${SITE_ORIGIN}${APP_BASE}/og.png" />
   <link rel="icon" href="../icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../css/styles.css?v=${ASSET_VER}" />
+  <link rel="stylesheet" href="../css/styles.css?v=${HUB_VER}" />
 ${renderGaScript()}
 </head>
 <body>
@@ -651,53 +666,31 @@ ${renderGaScript()}
 ${renderSharedNav(loc, "..")}
     <main class="vf-workbench">
       <div class="vf-tool-shell">
-        <span class="vf-card-badge">🤖 MODEL CONTEXT PROTOCOL (MCP)</span>
-        <h1 style="margin:12px 0 10px;">VaultFile MCP — Local Privacy & File Utilities for AI Agents</h1>
-        <p style="color:var(--vf-ink-soft);max-width:760px;">
-          Give <strong>Claude Code</strong>, <strong>Cursor</strong>, <strong>Google Antigravity</strong>, and <strong>Windsurf</strong>
-          instant access to zero-upload local file & privacy primitives — zero npm dependencies, MIT open source (<code>v1.1.3</code>), 100% local Node.js 20+.
-        </p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px;font-size:13px;">
-          <a class="vf-secondary-btn" href="${APP_BASE}/">🇺🇸 English (52 Tools)</a>
-          <a class="vf-secondary-btn" href="${APP_BASE}/ja/">🇯🇵 日本語 (52種・送信0バイト)</a>
-          <a class="vf-secondary-btn" href="${APP_BASE}/ko/">🇰🇷 한국어 (52종)</a>
-          <a class="vf-secondary-btn" href="${APP_BASE}/zh-tw/">🇹🇼 繁體中文</a>
-          <a class="vf-secondary-btn" href="${APP_BASE}/de/">🇩🇪 Deutsch (DSGVO)</a>
-          <a class="vf-secondary-btn" href="${APP_BASE}/fr/">🇫🇷 Français (RGPD)</a>
+        <header class="vf-install-intro">
+          <span class="vf-card-badge">MCP · v1.1.3 · MIT</span>
+          <h1>Set up VaultFile MCP</h1>
+          <p>Run five file tools locally from your coding assistant. You’ll need Node.js 20 or newer and npm. Choose the setup method for your client.</p>
+          <p>The first launch downloads a <a href="${MCP_REPO}/tree/${MCP_REVISION}" rel="noopener" target="_blank">pinned revision from GitHub</a>. The server reads local files and returns results to your assistant. Check your client’s sharing settings before using sensitive data.</p>
+        </header>
+        <div class="vf-install-grid">${setups}
         </div>
-
-        <pre class="vf-code-preview" style="margin:18px 0;"># 1-Command Claude Code Install (v1.1.3 commit-pinned tarball — npm 10+ verified, no local git required)
-claude mcp add vaultfile -- npx -y --package=https://github.com/yonggunyoung/vaultfile-mcp/archive/2bfaa0d1f707839d6c9d28e215e9772f63d76fa9.tar.gz vaultfile-mcp
-
-// Cursor / Google Antigravity / Windsurf mcp_config.json
-{
-  "mcpServers": {
-    "vaultfile": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "--package=https://github.com/yonggunyoung/vaultfile-mcp/archive/2bfaa0d1f707839d6c9d28e215e9772f63d76fa9.tar.gz",
-        "vaultfile-mcp"
-      ]
-    }
-  }
-}</pre>
+        <p class="vf-install-check"><strong>Check your setup</strong> — Reopen your client and check for five tools under <code>vaultfile</code>. Try <code>redact_pii</code> with <code>test@example.com</code> before using your own files. If the server is missing, check that your client can find <code>npx</code>.</p>
 
         <div class="vf-seo-grid">
           <div class="vf-info-card">
-            <h2>5 Built-In Local Agent Tools (Read-Only · Zero Network)</h2>
+            <h2>Five MCP tools and their browser versions</h2>
             <ul class="vf-steps-list">
-              <li><code>redact_pii</code> — Read-only local text or <code>filePath</code> scrubbing (returns <code>redactedText</code> without altering original file) for emails, SSNs, Luhn credit cards, Mod-97 EU IBANs & AWS/OpenAI/Stripe/GitHub keys.</li>
-              <li><code>hash_file_checksum</code> — Instant SHA-256, SHA-512 & MD5 verification on local binaries.</li>
-              <li><code>parse_ofx_to_csv</code> — Convert bank OFX/QFX/QBO statements (single-pass XML entity decode) to QuickBooks/Xero CSV.</li>
-              <li><code>shift_subtitles</code> — Convert SRT ↔ VTT ↔ TXT and shift timestamps by ±ms.</li>
-              <li><code>create_ics_invite</code> — Generate RFC 5545 TEXT-escaped calendar invite payloads.</li>
+              <li><a class="vf-mcp-link" href="${APP_BASE}/pii-text-redactor/"><code>redact_pii</code></a> — Read-only local text or <code>filePath</code> scrubbing (returns <code>redactedText</code> without altering original file) for emails, SSNs, Luhn credit cards, Mod-97 EU IBANs & AWS/OpenAI/Stripe/GitHub keys.</li>
+              <li><a class="vf-mcp-link" href="${APP_BASE}/file-hash-checksum/"><code>hash_file_checksum</code></a> — Instant SHA-256, SHA-512 & MD5 verification on local binaries.</li>
+              <li><a class="vf-mcp-link" href="${APP_BASE}/bank-statement-csv-cleaner/"><code>parse_ofx_to_csv</code></a> — Convert bank OFX/QFX/QBO statements (single-pass XML entity decode) to QuickBooks/Xero CSV.</li>
+              <li><a class="vf-mcp-link" href="${APP_BASE}/subtitle-srt-vtt-converter/"><code>shift_subtitles</code></a> — Convert SRT ↔ VTT ↔ TXT and shift timestamps by ±ms.</li>
+              <li><a class="vf-mcp-link" href="${APP_BASE}/ics-calendar-generator/"><code>create_ics_invite</code></a> — Generate RFC 5545 TEXT-escaped calendar invite payloads.</li>
             </ul>
           </div>
           <div class="vf-info-card">
-            <h2>Open Source & Browser Companion</h2>
+            <h2>Open source and browser tools</h2>
             <p style="color:var(--vf-ink-soft);font-size:14px;">
-              Standalone MIT open-source repo: <code>github.com/yonggunyoung/vaultfile-mcp</code> (<code>v1.1.3</code>).
+              VaultFile MCP is available on GitHub under the MIT license.
               Need visual PDF diffing, EXIF inspection, MP4-to-GIF, offline JWT/Diff, or 1-click batch pipelines? Use our ${TOOLS.length} browser tools directly.
             </p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
@@ -712,7 +705,7 @@ claude mcp add vaultfile -- npx -y --package=https://github.com/yonggunyoung/vau
     </main>
 ${renderSharedFooter(loc)}
   </div>
-  <script type="module" src="../js/app.js?v=${ASSET_VER}"></script>
+  <script type="module" src="../js/app.js?v=${HUB_VER}"></script>
 </body>
 </html>`;
 }
@@ -1355,7 +1348,7 @@ ${renderSharedNav(loc, "..")}
       <ul style="margin-top:10px;padding-left:20px;line-height:1.8;">
         <li><strong>0-Byte Upload Proof:</strong> Open any tool (e.g., <a href="/files/pii-text-redactor/">AI PII Scrubber</a> or <a href="/files/compress-pdf-to-100kb/">Compress PDF to 100KB</a>), open DevTools → Network → check <em>Offline</em>, then click <em>⚡ Try Instant Sample</em>. Everything still completes locally in RAM.</li>
         <li><strong>Flagship Tools Rarely Found Free Offline:</strong> Visual 2-PDF Contract Diff (<code>/files/pdf-compare-diff/</code>), ChatGPT/Claude Prompt PII &amp; API Key Scrubber (<code>/files/pii-text-redactor/</code>), Bank OFX/QBO → QuickBooks CSV (<code>/files/bank-statement-csv-cleaner/</code>), Lossless iPhone GPS EXIF Scrubber (<code>/files/remove-exif-metadata/</code>), MP4 → Pure-JS GIF89a (<code>/files/video-to-gif-webp/</code>), 1-Click Multi-Step Workflow Pipeline (<code>/files/workflow-pipeline/</code>).</li>
-        <li><strong>Open-Source MCP Server for AI Agents:</strong> <code>claude mcp add vaultfile -- npx -y github:yonggunyoung/vaultfile-mcp</code> (<a href="https://github.com/yonggunyoung/vaultfile-mcp" target="_blank" rel="noopener noreferrer">GitHub MIT Repo</a> · <a href="/files/mcp/">MCP Docs</a>).</li>
+        <li><strong>Open-Source MCP Server for AI Agents:</strong> <code>${esc(MCP_COMMAND)}</code> (<a href="https://github.com/yonggunyoung/vaultfile-mcp" target="_blank" rel="noopener noreferrer">GitHub MIT Repo</a> · <a href="/files/mcp/">MCP Docs</a>).</li>
         <li><strong>Official Visual Assets:</strong> <a href="https://ddukkit.com/files/og.png">1200×630 OG Banner PNG</a> · <a href="https://ddukkit.com/files/icon-512.png">512×512 App Icon PNG</a> · <a href="https://ddukkit.com/files/llms.txt">llms.txt (AI Search Manifest)</a> · Press Contact: <a href="mailto:${MONETIZE_CONFIG.contactEmail}">${MONETIZE_CONFIG.contactEmail}</a>.</li>
       </ul>
     </section>
@@ -1367,6 +1360,14 @@ ${renderSharedFooter(loc)}
 }
 
 function buildAll() {
+  if (process.argv.includes("--hubs")) {
+    for (const lc of LOCALE_KEYS) {
+      writeFileEnsureDir(resolve(outRoot, LOCALES[lc].prefix.slice(1), "index.html"), renderCatalogPage(lc));
+    }
+    writeFileEnsureDir(resolve(outRoot, "mcp", "index.html"), renderMcpPage());
+    writeFileEnsureDir(resolve(outRoot, "global-hub", "index.html"), renderGlobalHubPage());
+    return;
+  }
   mkdirSync(outRoot, { recursive: true });
 
   // 1. SVG Favicon & Web App Manifest

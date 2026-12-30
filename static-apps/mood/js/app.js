@@ -87,11 +87,12 @@ function renderHome() {
 
 function pick(moodId) {
   state = recordMood(state, moodId);
-  store.save(state);
   const froze = state.frozeToday;
-  if (froze) { state.frozeToday = false; store.save(state); }
+  if (froze) state.frozeToday = false;
+  const saved = store.save(state);
   renderHome();
-  if (froze) toast('프리즈로 연속 기록을 지켰어요');
+  if (!saved) toast('저장 공간을 확인해 주세요. 앱을 닫기 전에 더보기에서 기록을 내보내세요.', 6000);
+  else if (froze) toast('프리즈로 연속 기록을 지켰어요');
   // 전국 집계에 내 1표 반영 후, 갱신된 분포로 홈 게이지를 다시 그린다(설정됐을 때만).
   if (nationEnabled()) reportMood(moodId).then(() => fetchNation()).then((d) => { if (d && document.querySelector('.v-home')) renderHome(); });
 }
@@ -226,11 +227,12 @@ function renderMore() {
 }
 function exportData() {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'oneul-gibun-data.json'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'oneul-gibun-data.json';
+  try { a.click(); } finally { setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 }
 function resetData() {
   if (!confirm('모든 기분 기록을 삭제할까요? 되돌릴 수 없어요.')) return;
-  try { localStorage.removeItem('oneulgibun:state'); } catch (e) {}
+  try { localStorage.removeItem('oneulgibun:state'); } catch { toast('기록을 삭제하지 못했어요. 기기 저장 권한을 확인해 주세요.', 4500); return; }
   state = store.load(); toast('기록을 초기화했어요'); router();
 }
 // ── 테마(다크/라이트/시스템) ──
@@ -243,10 +245,11 @@ function applyTheme() {
   if (mc) mc.setAttribute('content', dark ? '#1C1922' : '#FBF6EE');
 }
 function setTheme(pref) { try { localStorage.setItem(THEME_KEY, pref); } catch (e) {} applyTheme(); }
-function toast(msg) {
+function toast(msg, duration = 2400) {
   const t = document.createElement('div'); t.textContent = msg;
-  t.style.cssText = 'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:600;z-index:80;box-shadow:var(--sh-lg)';
-  document.body.appendChild(t); setTimeout(() => t.remove(), 1900);
+  t.setAttribute('role', 'status');
+  t.style.cssText = 'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--ink);color:var(--paper);width:max-content;max-width:88vw;line-height:1.6;text-align:center;padding:11px 18px;border-radius:22px;font-size:13px;font-weight:600;z-index:80;box-shadow:var(--sh-lg)';
+  document.body.appendChild(t); setTimeout(() => t.remove(), duration);
 }
 function maybeIosHint(el) {
   if (!el) return;

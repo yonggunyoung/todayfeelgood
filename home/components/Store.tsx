@@ -82,14 +82,31 @@ export function Store({locale}:{locale:"ko"|"en"}){
    try{const x=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(x)?x.filter(i=>find(i)):[]}catch{return []}
   }
   setSaved(read("dd-saved"));setRecent(read("dd-recent"));
-  function update(){
-   if(document.hidden)return;
-   fetch("/api/onebite/chart",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(active&&d?.counts){setCounts(d.counts);setChart("ok")}}).catch(()=>{if(active)setChart("offline")})
+  let fetching=false;
+  const controller=new AbortController();
+  async function update(){
+   if(fetching||!active)return;
+   fetching=true;
+   const request=new AbortController();
+   const abort=()=>request.abort();
+   controller.signal.addEventListener("abort",abort,{once:true});
+   const timeout=setTimeout(abort,9000);
+   try{
+    const response=await fetch("/api/onebite/chart",{cache:"no-store",signal:request.signal});
+    if(!response.ok) throw Error("chart unavailable");
+    const data=await response.json();
+    if(!data?.counts || typeof data.counts!=="object" || Array.isArray(data.counts)) throw Error("missing chart");
+    if(active){setCounts(data.counts);setChart("ok")}
+   }catch{if(active)setChart("offline")}
+   finally{clearTimeout(timeout);controller.signal.removeEventListener("abort",abort);fetching=false}
   }
-  update();const timer=setInterval(update,60000);
+  function refresh(){if(!document.hidden)void update()}
+  void update();const timer=setInterval(refresh,60000);
+  document.addEventListener("visibilitychange",refresh);
+  window.addEventListener("pageshow",refresh);
   function shortcuts(e:KeyboardEvent){if(e.key==="/"&&!dlg.current?.open&&document.activeElement!==search.current){e.preventDefault();search.current?.focus()}}
   window.addEventListener("keydown",shortcuts);window.addEventListener("popstate",restore);
-  return ()=>{active=false;clearInterval(timer);window.removeEventListener("keydown",shortcuts);window.removeEventListener("popstate",restore)}
+  return ()=>{active=false;controller.abort();clearInterval(timer);document.removeEventListener("visibilitychange",refresh);window.removeEventListener("pageshow",refresh);window.removeEventListener("keydown",shortcuts);window.removeEventListener("popstate",restore)}
  },[]);
  useEffect(()=>{
   const d=dlg.current;if(!d)return;

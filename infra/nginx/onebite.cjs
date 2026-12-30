@@ -361,6 +361,38 @@ const users=new Map(),rooms=new Map(),rates=new Map();
 const key=()=>randomBytes(20).toString('hex'),alphabet='BCDFGHJKLMNPQRSTVWXYZ23456789';
 const code=()=>Array.from({length:6},()=>alphabet[randomInt(alphabet.length)]).join('');
 function digest(x){return createHash('sha256').update(x).digest('hex')}
+// Store chart: same-day launches and outbound purchase clicks share one vote.
+// Keep only a per-day, per-app digest. Never persist a visitor ID or an IP.
+const appIds = new Set([
+ 'files','fleetai','vaultfile-mcp','startrawl','summonpet','onebite','gwangclick','font',
+ 'textmoji','sticker','sign','kit','geulkkumi','naengbiseo','mood','selectgear'
+]);
+const storeDay = now=>Math.floor((now+9*3600000)/86400000); // Asia/Seoul
+db.exec('CREATE TABLE IF NOT EXISTS store_opens (day INTEGER NOT NULL, app TEXT NOT NULL, device BLOB NOT NULL, PRIMARY KEY(day,app,device)) WITHOUT ROWID');
+const addOpen=db.prepare('INSERT OR IGNORE INTO store_opens(day,app,device) VALUES(?,?,?)');
+const countOpens=db.prepare('SELECT app, count(*) AS n FROM store_opens WHERE day BETWEEN ? AND ? GROUP BY app');
+const expireOpens=db.prepare('DELETE FROM store_opens WHERE day<?');
+let activeDay,openCounts;
+function chart(now){
+ const day=storeDay(now);
+ if(day!==activeDay){
+  expireOpens.run(day-6);
+  const counts=Object.fromEntries(Array.from(appIds,id=>[id,0]));
+  for(const row of countOpens.all(day-6,day))if(appIds.has(row.app))counts[row.app]=row.n;
+  openCounts=counts;activeDay=day
+ }
+ return {counts:openCounts,days:7}
+}
+chart(Date.now());
+setInterval(()=>chart(Date.now()),3600000).unref();
+function trackOpen(body){
+ const {id,visitor}=body;
+ if(!appIds.has(id)||typeof visitor!=='string'||!/^[0-9a-f]{32}$/i.test(visitor))return false;
+ chart(Date.now());
+ const device=createHash('sha256').update(activeDay+':'+id+':'+visitor.toLowerCase()).digest();
+ if(addOpen.run(activeDay,id,device).changes)openCounts[id]++;
+ return true
+}
 function label(id){return ['달빛','몰래','졸린','용감한','바삭한','반짝','살금','날쌘'][parseInt(id[0],16)%8]+['모카','토리','버터','찹쌀','치즈','앵두','마롱','자몽'][parseInt(id[1],16)%8]+id.slice(2,5).toUpperCase()}
 function board(n,mode){return list.all(n,mode)}
 function update(r,now){
@@ -447,16 +479,23 @@ const server=createServer(async(req,res)=>{
   res.writeHead(200,{'Content-Length':fs.statSync(file).size,'Content-Type':mime[name.split('.').pop()]||'application/octet-stream'});fs.createReadStream(file).pipe(res);return
  }
  if(url===api+'health')return respond({ok:true});
+ if(url===api+'chart'&&req.method==='GET')return respond(chart(Date.now()));
  const act=url.slice(api.length);
- if(!url.startsWith(api)||!['join','sync','board','leave'].includes(act)||req.method!=='POST')return respond({},404);
+ if(!url.startsWith(api)||!['join','sync','board','leave','open'].includes(act)||req.method!=='POST')return respond({},404);
  if(req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host)return respond({},403);
  if(!/^application\/json/.test(req.headers['content-type']||''))return respond({},415);
  const now=Date.now(),ip=req.headers['x-real-ip']||req.socket.remoteAddress;
- let q=rates.get(ip);if(!q||now-q.at>10000){q={at:now,total:0,joins:0};rates.set(ip,q)}
+ let q=rates.get(ip);if(!q||now-q.at>10000){q={at:now,total:0,joins:0,opens:0};rates.set(ip,q)}
+ if(act==='open'){
+  if(req.headers['sec-fetch-site']==='cross-site')return respond({},403);
+  if(!/^application\/json\s*(?:;|$)/i.test(req.headers['content-type']||''))return respond({},415);
+  if(++q.opens>60)return respond({error:'busy'},429)
+ }
  if(++q.total>1800||(act==='join'&&++q.joins>24))return respond({error:'busy'},429);
  let raw='';for await(const b of req){raw+=b;if(raw.length>8192)return respond({},413)}
  const body=JSON.parse(raw);
  if(!body||typeof body!=='object')return respond({},400);
+ if(act==='open')return trackOpen(body)?respond({ok:true}):respond({error:'invalid'},400);
  respond(handle(act,body,now,ip))
  }catch(e){if(!(e instanceof SyntaxError))console.error(e.message);respond({error:'invalid'},400)}
 });

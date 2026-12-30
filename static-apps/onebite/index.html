@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한입만! | 케이크 도둑단 · DDUKKIT</title>
+<meta name="theme-color" content="#32172a"><meta name="description" content="고양이가 깨기 전에 딸기를 훔쳐라! 친구들과 함께 생크림 터널을 뚫고, 딸기를 던지고, 흔적을 지우는 1~4인 협동 게임.">
+<link rel="canonical" href="https://ddukkit.com/onebite/"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta property="og:title" content="한입만! · 자정의 케이크 도둑단"><meta property="og:description" content="딸기를 훔치고 생크림으로 흔적을 숨겨요. 링크 하나로 함께하는 1~4인 협동 작전."><meta property="og:image" content="https://ddukkit.com/onebite/social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website"><meta property="og:url" content="https://ddukkit.com/onebite/"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="Bite.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bite;src:url('Bite.woff2') format('woff2');font-weight:700 950;font-display:swap}
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#230f21;overflow:hidden;font:800 16px Bite,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#fff7dc;user-select:none;overscroll-behavior:none}body{display:grid;place-content:center;background:radial-gradient(#592538,#1c1020);height:100dvh}
+main{width:min(100vw,177.77778vh);width:min(calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right)),177.77778dvh);aspect-ratio:16/9;position:relative;isolation:isolate;background:#48192b}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;-webkit-touch-callout:none}
+#ui{z-index:1}#boot{z-index:4;position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#9e2441,#36162b 72%);white-space:pre-wrap;font-weight:900;font-size:clamp(13px,1.6vw,35px);text-align:center}
+#boot[hidden]{display:none}#boot b{display:block;font-size:clamp(50px,9vw,150px);letter-spacing:-.07em;transform:rotate(-6deg);color:#fff3c4;text-shadow:0 .06em #ed3752,0 .13em #25111f}
+#boot small{display:block;padding-top:1.2em;color:#fff0cc;letter-spacing:.12em}progress{display:block;margin:3em auto 0;width:80%;height:.7em;border:0;accent-color:#ffce53}
+dialog{margin:auto;padding:clamp(16px,3vw,34px);border:4px solid #401a2b;border-radius:30px;background:#fff1d5;color:#421a2a;width:min(620px,94vw);max-height:95dvh;box-shadow:0 6px #c46948,0 11px #31152c;font-size:clamp(14px,2.5vh,19px);overscroll-behavior:contain}
+dialog::backdrop{background:#1e0d20c9;backdrop-filter:blur(5px)}dialog h2{font-size:1.8em;color:#c32949;line-height:1.1;letter-spacing:-.045em;padding-right:44px}#shut{position:absolute;top:12px;right:15px;font-size:1.35em;border-radius:50%;width:40px;height:40px;min-height:0;padding:0;color:#53253b;background:#f7d8ad}
+button,input,select,a#story{font:inherit;font-weight:900;cursor:pointer;color:#fff5df;background:#dc254b;border:2px solid #48152b;box-shadow:0 3px #48152b;border-radius:14px;min-height:44px;padding:9px 13px;letter-spacing:-.02em;touch-action:manipulation}
+button:hover,a#story:hover{filter:brightness(1.09)}button:active{transform:translateY(2px);box-shadow:none}input,select,button.quiet{background:#fff9ec;color:#48152b}
+.pair,form,.switch{display:flex;margin:1.1em 0 .5em;gap:10px}form input{min-width:0;flex:1;user-select:text;text-transform:uppercase}.pair button,.switch button{flex:1}.switch select{max-width:46%}
+.sugar,a#story{background:#ffbf44;color:#421a2a}a#story{display:block;text-align:center;text-decoration:none;margin-top:1em}
+.bigline{font-weight:900;font-size:1.17em;margin-top:1.2em}
+p{line-height:1.56;margin-top:.8em;font-family:'Malgun Gothic',sans-serif;font-size:.92em;word-break:keep-all}
+.line{display:grid;grid-template-columns:29px 1fr 64px 80px;align-items:center;gap:5px;min-height:51px;border-top:2px dotted #d49f84;font-size:.92em}
+.line span:first-child{font-weight:900;text-align:center}.line span:nth-child(3){font-size:.87em;text-align:right;color:#814252}.line span:last-child{text-align:right;font-size:1.17em;color:#c12f48}.line.mine{background:#ffda80}.scores{margin-top:19px;max-height:50dvh;overflow:auto}.empty{text-align:center;padding:2em 0}.rotate{display:none}
+@media(orientation:portrait) and (max-width:1024px){.rotate{display:block;position:fixed;bottom:10%;text-align:center;width:100%;color:#ffdb8e;font-size:clamp(15px,4vw,22px);line-height:1.6}.rotate small{color:#ffedda}}
+@media(max-height:490px){dialog{padding:14px 24px}dialog h2{font-size:1.5em}.bigline,form,.pair,.switch{margin-top:13px}.scores{max-height:39dvh}}
+</style>
+<script>
+window.adsbygoogle=window.adsbygoogle||[];
+window.adConfig=window.adBreak=function(o){window.adsbygoogle.push(o)};
+if(location.hostname==='ddukkit.com'&&!/Toss|AppsInToss/i.test(navigator.userAgent)){
+ const script=document.createElement('script');script.crossOrigin='anonymous';script.async=true;
+ script.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9828999554814217';document.head.append(script);
+ window.adConfig({preloadAdBreaks:'on',sound:'off',onReady:()=>{window.h5Ready=true}})
+}
+</script>
+</head>
+<body><main><canvas id="field" width="1600" height="900"></canvas><canvas id="ui" width="1600" height="900" aria-label="한입만! 케이크 도둑단"></canvas>
+<div id="boot"><div><b>한입만!</b><progress id="loadbar" max="1" value="0"></progress><small>자정의 제과점 문을 여는 중</small></div></div></main>
+<div class="rotate">휴대폰을 가로로 돌려 주세요<br><small>왼손으로 이동하고 오른손으로 둘러보세요</small></div>
+<dialog id="panel"><h2 id="panelTitle"></h2><button id="shut" aria-label="닫기">×</button><div id="panelBody"></div></dialog>
+<script>
+function failure(e){const a=document.getElementById('boot');a.hidden=false;a.textContent='게임을 시작하지 못했어요. Chrome 또는 Safari에서 다시 열어 주세요.\n'+String(e).slice(0,120)}
+window.addEventListener('error',e=>{if(e.filename?.includes('play.js')&&!document.getElementById('boot').hidden)failure(e.message)});
+</script><script src="play.js?v=5"></script></body></html>

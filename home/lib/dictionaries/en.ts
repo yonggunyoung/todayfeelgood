@@ -238,16 +238,20 @@ export const en: typeof ko = {
       linkLabel: "Privacy Policy",
       seoTitle: "Privacy Policy",
       seoDescription:
-        "ddukkit (ddukkit.com) Privacy Policy — zero-upload local processing, cookies, third-party tools such as Google AdSense and Analytics, your choices, and how to contact us.",
+        "The ddukkit (ddukkit.com) Privacy Policy explains browser storage, data sent to servers, rankings, cookies, third-party services, your choices, and how to contact us.",
       title: "Privacy Policy",
-      updated: "December 25, 2026",
+      updated: "December 30, 2026",
       intro:
-        "ddukkit (ddukkit.com, operated by SummonPet Studio, the “Service”) respects your privacy and complies with applicable laws. The Service has no sign-up or login, and everything you process or create — VaultFile 52 file tools, fonts, stickers, signatures, dot art, and text emoticons — runs locally in your browser and is not stored on our servers. This policy explains what information the Service handles and how.",
+        "ddukkit (ddukkit.com, operated by SummonPet Studio, the “Service”) respects your privacy and complies with applicable laws. Some features run in your browser, while others send information to a server. You can use the workshops without signing in. Fridge Butler offers optional sign-in to sync your data.",
       sections: [
         {
           heading: "1. What we collect and how",
           body: [
-            "The Service does not ask for or store direct personal information such as your name, contact details, or account. The letters and drawings you make on the canvas, and any text you enter, are processed only momentarily to generate fonts and images, and are not retained on our servers after the result is returned to you.",
+            "Sticker editing and copying text emoticons take place in your browser. Font Workshop, Brand Kit Workshop, and Signature Workshop send typeface settings to a server to preview or generate fonts. Depending on the feature, Font Workshop also sends handwriting strokes and text for composing Hangul. Handwriting image links contain the text, strokes for the letters used, and design settings. Anyone with the link can view the content.",
+            "VaultFile processes files for conversion in your browser. Pro purchases take place on Gumroad. To activate a license, the Service sends the key you enter to Gumroad through our server. Your browser stores the activation status.",
+            "Fridge Butler saves your fridge records on your device. When you sign in with Google, the app receives your account ID, name, email address, and profile photo URL through Firebase Authentication. Account backup and family sharing store data such as your inventory, shopping list, saved recipes, and settings in Firebase’s Cloud Firestore. Devices using the same family code can view and edit these records.",
+            "The store saves your favorites and recent selections in your browser. Selecting a launch, install, or purchase link sends the app ID and a random identifier stored in your browser to the server. The server hashes the identifier with the app ID and date to count one selection per browser identifier per app per day in Korea Standard Time. The seven-day chart measures link selections. It does not indicate completed purchases or installations.",
+            "One Bite! connects to the game server by default, including in solo play. Your browser sends a separate random identifier and game controls to the server. In co-op, players in the same room see the generated aliases and game state. The public leaderboard shows the aliases, scores, and peak combos for the top 30 entries in each stage and mode. The public leaderboard data also includes completion times. Practice results are saved only on your device.",
             "As part of normal web server operation, access logs (IP address, browser type, time of access, and requested path) may be recorded automatically. These are standard server records used to keep the Service stable and to prevent abuse.",
             "For advertising and analytics, the third-party tools described below may collect some information via cookies (see sections 2 and 3).",
           ],
@@ -270,7 +274,8 @@ export const en: typeof ko = {
         {
           heading: "4. Retention",
           body: [
-            "Content you submit for generation is discarded immediately after processing and is not retained. Server access logs are kept only as long as needed for operational and security purposes, then deleted.",
+            "The store chart database records the date, app ID, and a hash used to avoid duplicate counts. One Bite! stores the best result for each stage and mode on the server, along with a hashed player or team identifier, aliases, and the time the result was recorded.",
+            "Server access logs are kept only as long as needed for operational and security purposes, then deleted.",
             "Information collected by third-party tools (Google) is retained and used according to those vendors’ own policies.",
           ],
         },
@@ -278,12 +283,13 @@ export const en: typeof ko = {
           heading: "5. Sharing and processors",
           body: [
             "We do not sell or arbitrarily share your personal information with third parties. Advertising and analytics cookie collection is carried out through the Google services above, and each vendor’s privacy policy (https://policies.google.com/privacy) also applies.",
+            "When you request AI analysis in Fridge Butler, it sends receipt or ingredient photos or a YouTube video URL to Google Gemini or Anthropic Claude, depending on the configuration. Voice commands use browser speech recognition. Enabling notifications sends a Firebase messaging token and any configured family code to the notification server.",
           ],
         },
         {
           heading: "6. Your choices",
           body: [
-            "Because the Service does not store identifiable personal information, there is no separate stored data to access, correct, or delete. For advertising and analytics cookies, you remain in control through the opt-out methods in sections 2 and 3 and your browser’s cookie settings.",
+            "Clearing site data in your browser removes locally saved items such as lists and game identifiers. It does not erase leaderboard records or synced Fridge Butler data on the server. You can manage advertising and analytics cookies through the options in sections 2 and 3 and your browser’s cookie settings.",
             "For any privacy-related questions or requests, please use the contact below.",
           ],
         },

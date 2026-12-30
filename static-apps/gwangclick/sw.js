@@ -1,6 +1,6 @@
 // 광클대전 — 기본 플레이에 필요한 파일만 설치 시 내려받는다.
 const PREFIX = 'gwangclick-v';
-const VERSION = 33;
+const VERSION = 35;
 const CACHE = PREFIX + VERSION;
 const ASSETS = [
   './index.html', './privacy.html', './offline.html', './manifest.webmanifest',

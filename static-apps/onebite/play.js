@@ -22,6 +22,11 @@ layout(location=5) in vec2 tex;
 uniform vec4 place;
 uniform vec2 spin;
 uniform mat3 basis;
+uniform mat3 swivel;
+uniform vec3 gripPivot;
+uniform vec4 gaze;
+uniform int beaconStart;
+uniform ivec2 toque;
 uniform bool animate;
 uniform vec4 rows[144];
 uniform int kind;
@@ -50,15 +55,22 @@ void main(){
  uv=tex;pebble=0.;
  if(animate){p=deform(vec4(p,1.));n=deform(vec4(n,0.));}
  if(kind==5){
-   // The cat's head, toque and whiskers move together above the collar.
-   float head=smoothstep(5.9,7.0,p.z);
-   float breath=sin(clockT*2.13);
-   mat2 tilt=rot((.031*breath+.018*sin(clockT*.71))*head);
-   mat2 turn=rot((.072*sin(clockT*.94)+.024*sin(clockT*1.88))*head);
-   p.z-=8.65;p.yz=tilt*p.yz;p.xy=turn*p.xy;p.z+=8.65+.066*head*breath;
-   n.yz=tilt*n.yz;n.xy=turn*n.xy;
+   // The brim and the crown would otherwise appear long before the ears.
+   if(gl_VertexID>=toque.x&&gl_VertexID<toque.y){gl_Position=vec4(2.,2.,2.,1.);return;}
+   if(gl_VertexID>=beaconStart){
+    p=gripPivot+swivel*(p-gripPivot);n=swivel*n;
+   }else{
+    // The head, hat and whiskers move as one above the scarf.
+    float head=smoothstep(5.9,7.0,p.z);
+    float breath=sin(clockT*2.13),rest=1.-gaze.z;
+    mat2 tilt=rot((.031*breath+.018*sin(clockT*.71))*head*(.32+.68*rest));
+    mat2 turn=rot((gaze.x+rest*(.072*sin(clockT*.94)+.024*sin(clockT*1.88)))*head);
+    mat2 nod=rot((gaze.y+.008*breath*gaze.w)*head);
+    p.z-=8.65;p.yz=tilt*p.yz;p.xz=nod*p.xz;p.xy=turn*p.xy;p.z+=8.65+.066*head*breath;
+    n.yz=tilt*n.yz;n.xz=nod*n.xz;n.xy=turn*n.xy;
+   }
  }
- if((kind==4||kind==7)&&bindingInfo.x>12.5){
+ if((kind==6||kind==7)&&bindingInfo.x>12.5){
    if(bindingInfo.x<13.5){
      float flap=sin(clockT*18.+place.z);
      mat2 a=rot(sign(p.y)*(.37*flap-.04));
@@ -88,6 +100,9 @@ uniform highp sampler2DShadow shadowMap;
 uniform vec4 tone;
 uniform vec4 viewfx;
 uniform vec4 lightSpot;
+uniform vec2 beamDir;
+uniform vec3 beamSource;
+uniform int bands;
 uniform float clockT;
 ${camera}
 out vec4 frag;
@@ -105,7 +120,10 @@ vec3 dessert(vec3 p, vec3 n){
  float spots=hsh(floor(p*114.));
  vec3 crust=vec3(1.,.865,.73),berry=vec3(.94,.19,.235),cake=vec3(1.,.668,.34);
  if(flavor>.5&&flavor<1.5){crust=vec3(.61,.332,.255);berry=vec3(.98,.631,.238);cake=vec3(.78,.47,.305);}
- if(flavor>1.5){crust=vec3(.791,.89,.52);berry=vec3(.915,.225,.341);cake=vec3(.725,.76,.365);}
+ if(flavor>1.5&&flavor<2.5){crust=vec3(.791,.89,.52);berry=vec3(.915,.225,.341);cake=vec3(.725,.76,.365);}
+ if(flavor>2.5&&flavor<3.5){crust=vec3(.75,.704,.995);berry=vec3(.38,.217,.641);cake=vec3(.796,.593,.834);}
+ if(flavor>3.5&&flavor<4.5){crust=vec3(1.,.935,.572);berry=vec3(1.,.563,.068);cake=vec3(1.,.795,.309);}
+ if(flavor>4.5){crust=vec3(.376,.348,.405);berry=vec3(.164,.138,.2);cake=vec3(.553,.482,.526);}
  float V=abs(layer-.42);
  vec3 col=mix(cake,vec3(1.,.91,.755),smoothstep(.251,.289,V));
  if(V>.38&&V<.485)col=berry;
@@ -121,7 +139,18 @@ vec3 dessert(vec3 p, vec3 n){
  vec3 frost=crust*(.979+.025*ridge);
  float a=atan(p.y,p.x);
  float band=p.z+.17*cos(a*20.);
- vec3 piping=flavor<.5?vec3(.999,.415,.502):flavor<1.5?vec3(1.,.76,.47):vec3(.988,.864,.672);
+ vec3 sugar=vec3(1.,.914,.768);
+ vec3 piping=flavor<.5?vec3(.999,.415,.502):flavor<1.5?vec3(1.,.76,.47):flavor<2.5?vec3(.988,.864,.672):
+   flavor<3.5?vec3(.458,.332,.784):flavor<4.5?vec3(.948,.543,.117):vec3(1.,.784,.516);
+ if(flavor>4.5){
+  // Toasted sesame seeds, staggered on the dark outer frosting.
+  vec2 row=vec2(a*23.87324,p.z*6.);
+  row.x+=.5*mod(floor(row.y),2.);
+  vec2 seed=fract(row)-.5;
+  float speck=length(vec2(2.4*seed.x+.61*seed.y,seed.y));
+  float key=hsh(vec3(floor(row),5.));
+  frost=mix(frost,key>.86?sugar:berry,step(.68,key)*(1.-smoothstep(.14,.24,speck)));
+ }
  // Scalloped piped buttercream ribbon, candied hearts and sugar pearls.
  float ribbon=min(abs(band-3.82)-.063,abs(band-3.64)-.022);
  frost=mix(frost,piping*(.86+.21*smoothstep(3.76,3.875,band)),1.-smoothstep(-.012,.009,ribbon));
@@ -130,11 +159,27 @@ vec3 dessert(vec3 p, vec3 n){
  heart.y-=.155*sqrt(abs(heart.x)*5.)-.058;
  float jam=length(heart);
  float seal=length(uvp*vec2(2.12,1.));
- vec3 sugar=vec3(1.,.914,.768);
  frost=mix(frost,piping*.926,1.-smoothstep(.012,.029,abs(seal-.308)));
  frost=mix(frost,sugar,1.-smoothstep(.009,.023,abs(seal-.284)));
- frost=mix(frost,piping*(.87+.28*clamp(heart.y*3.+.5,0.,1.)),1.-smoothstep(.159,.174,jam));
- frost+=.25*(1.-smoothstep(.016,.042,length(heart-vec2(-.072,.071))));
+ if(flavor<2.5){
+  frost=mix(frost,piping*(.87+.28*clamp(heart.y*3.+.5,0.,1.)),1.-smoothstep(.159,.174,jam));
+  frost+=.25*(1.-smoothstep(.016,.042,length(heart-vec2(-.072,.071))));
+ }else{
+  vec2 m=uvp*vec2(2.12,1.);
+  if(flavor<3.5){
+   float fruit=min(length(m-vec2(0.,.089)),length(vec2(abs(m.x)-.09,m.y+.059)));
+   frost=mix(frost,berry+vec3(.199,.225,.29)*(1.-smoothstep(.025,.092,fruit)),1.-smoothstep(.092,.112,fruit));
+   frost+=.34*(1.-smoothstep(.01,.032,length(vec2(abs(m.x-.029)-.09,m.y+.019))));
+  }else if(flavor<4.5){
+   float pith=abs(sin(atan(m.y,m.x)*4.))*seal;
+   vec3 pulp=mix(sugar,piping,smoothstep(.008,.024,pith)*(1.-smoothstep(.183,.199,seal)));
+   frost=mix(frost,pulp,1.-smoothstep(.21,.228,seal));
+  }else{
+   float grain=length(vec2(2.1*(abs(m.x)-.102+.22*m.y),m.y));
+   frost=mix(frost,sugar,1.-smoothstep(.117,.14,grain));
+   frost=mix(frost,piping,1.-smoothstep(.038,.055,length(m-vec2(0.,.133))));
+  }
+ }
  vec2 drop=vec2(fract(a*12.732395+.5)-.5,p.z-3.025-.106*cos(a*20.))*vec2(.53,1.);
  float pearl=length(drop);
  if(abs(uvp.x)>.15)frost=mix(frost,sugar*(.88+drop.y*2.),1.-smoothstep(.052,.066,pearl));
@@ -146,6 +191,47 @@ vec3 dessert(vec3 p, vec3 n){
  col*=.969+.048*spots;
  return col;
 }
+// Distance from the camera ray to the finite shaft between the lens and
+// the actual spot. Clamp the ray to the visible surface to avoid x-ray light.
+float shaft(vec3 ray,float depth){
+ vec3 axis=vec3(lightSpot.xy,.03)-beamSource;
+ vec3 toLens=beamSource-eye;
+ float a=dot(ray,axis),b=dot(ray,toLens);
+ float u=clamp((a*b-dot(toLens,axis))/max(.001,dot(axis,axis)-a*a),0.,1.);
+ float d=clamp(b+u*a,0.,depth);
+ u=clamp(dot(d*ray-toLens,axis)/max(.001,dot(axis,axis)),0.,1.);
+ float radius=mix(.87,lightSpot.z,u);
+ float radial=length(d*ray-toLens-u*axis)/radius;
+ return (1.-smoothstep(.12,1.,radial))*(.21-.101*u)*smoothstep(.02,.71,d);
+}
+vec3 searchLight(vec3 o,vec3 p,vec3 ray,float depth){
+ bool preview=lightSpot.w<0.;
+ vec2 offset=p.xy-lightSpot.xy;
+ float r=length(offset),radius=lightSpot.z;
+ float aa=clamp(fwidth(r),.009,.099);
+ float pulse=.5+.5*sin(clockT*7.);
+ if(!preview)o+=vec3(1.,.79,.38)*shaft(ray,depth);
+ if(p.z>3.5||r>radius+.53)return o;
+ float ring=1.-smoothstep(.04,.07+aa,abs(r-radius));
+ float floorMask=1.-smoothstep(.12,.42,p.z);
+ float inside=1.-smoothstep(radius-aa,radius+aa,r);
+ vec3 trim=preview?vec3(1.,.64,.185):vec3(1.,.29,.056);
+ if(preview){
+  ring*=smoothstep(-.29,.03,cos(20.*atan(offset.y,offset.x)-clockT*2.));
+  o+=inside*floorMask*vec3(.098,.049,.003)*(.6+pulse);
+ }else{
+  o+=inside*(.56+.44*(1.-r/radius))*vec3(.512,.387,.131)*(1.-smoothstep(.08,3.45,p.z));
+ }
+ // Cream-coloured chevrons mark the leading edge, even on curved paths.
+ float x=dot(offset,beamDir),y=abs(dot(offset,vec2(-beamDir.y,beamDir.x)));
+ float tip=x+.79*y;
+ float v=min(abs(tip-.48*radius),abs(tip-.68*radius));
+ float arrows=(1.-smoothstep(.044,.067+aa,v))*(1.-smoothstep(.21,.29,y/radius))*step(.5,dot(beamDir,beamDir));
+ float strength=abs(lightSpot.w)*floorMask;
+ o=mix(o,trim,strength*ring);
+ o+=strength*(vec3(.44,.371,.17)*ring+trim*.17*(1.-smoothstep(.0,.36,abs(r-radius))));
+ return mix(o,vec3(1.45,1.19,.66),strength*arrows*(.82+.18*pulse));
+}
 void main(){
  if(pass==1){frag=vec4(1.);return;}
  vec3 p=worldPos;
@@ -154,6 +240,26 @@ void main(){
  vec3 c=base*tone.rgb;
  if(kind==2)c=abs(finish.y-.919)<.002?tone.rgb:base;
  if(kind==1)c=dessert(local,N);
+ if(kind==6||kind==7){
+   // Tint the fruit skin only. Keep the leaves, raised eyes, wings and
+   // seed highlights readable when the destination colours change.
+   float skin=step(.52,base.r)*(1.-step(.31,base.g))*step(.3,finish.x);
+   c=mix(base,tone.rgb*(.27+.77*base.r),skin);
+ }
+ if(kind==8){
+   float glaze=step(.6,base.r)*step(.18,base.g)*(1.-step(.55,base.g))*step(base.g,base.b);
+   c=mix(base,tone.rgb*(.49+.52*base.r),glaze);
+ }
+ if(kind==9){
+   // Keep the brass lip, ivory inlay and whipped cream untinted. Each
+   // enamel body gets one to three rings as a second, non-colour cue.
+   float enamel=step(.16,base.g-base.r);
+   float line=abs(local.z-.26);
+   if(bands>1)line=min(line,abs(local.z-.48));
+   if(bands>2)line=min(line,abs(local.z-.70));
+   vec3 paint=mix(tone.rgb*(.82+.41*base.r),vec3(1.,.941,.779),1.-smoothstep(.023,.038,line));
+   c=mix(base,paint,enamel);
+ }
  vec3 L=normalize(vec3(-.499,-.416,.76));
  float nl=dot(N,L),depth=length(eye-p);
  float shadow=1.;
@@ -188,7 +294,7 @@ void main(){
  vec3 o=c*(lit+finish.z*.84)*ao;
  o+=vec3(1.,.866,.592)*spec*(1.-finish.x)*.53*shadow;
  o+=rim*lightMix*(.44+.51*max(0.,N.z));
- if(kind==2||kind==5||kind==7||kind==4){
+ if(kind==2||kind==5||kind==7||kind==4||kind==6){
    // Cool moon fill opposite the amber bakehouse key. Satin and fur catch
    // a broad edge highlight without whitening the eyes or losing dark cloth.
    float edge=max(dot(N,vec3(.23,.67,.69)),0.);
@@ -208,9 +314,22 @@ void main(){
    float fog=smoothstep(15.,66.,depth);
    o=mix(o,vec3(.069,.129,.237),.498*fog);
    o+=.046*vec3(.9,.49,.16)*max(0.,1.-depth/27.);
-   float cone=1.-smoothstep(1.32,2.43,distance(p.xy,lightSpot.xy));
-   o+=lightSpot.w*cone*vec3(.61,.42,.19)*(1.-smoothstep(3.,6.,p.z));
-   o*=1.-.086*viewfx.x;
+   o*=1.-vec3(.22,.19,.087)*viewfx.x;
+   if(lightSpot.w!=0.)o=searchLight(o,p,-V,depth);
+ }
+ if(kind==5&&viewfx.w>0.){
+   // Keep the peeking silhouette behind the counter. Preserve the two
+   // vitreous highlights while narrowing the pupils against the amber iris.
+   if(p.z<.008)discard;
+   vec2 pupil=vec2(abs(local.y)-1.37,local.z-8.5);
+   float socket=(1.-smoothstep(.84,1.06,length(pupil)))*(1.-smoothstep(-2.49,-2.14,local.x));
+   float iris=smoothstep(.065,.109,finish.z)*(1.-smoothstep(.27,.338,finish.z));
+   float glass=(1.-smoothstep(.14,.162,finish.x))*smoothstep(.09,.31,abs(pupil.x)+.23*pupil.y*pupil.y);
+   float alarm=.78+.22*sin(8.*clockT);
+   o*=mix(vec3(1.),vec3(.77,.78,.889),viewfx.w);
+   vec3 amber=vec3(1.09,.474,.033)*(.76+.21*alarm);
+   o=mix(o,amber,socket*glass*.87);
+   o+=socket*iris*vec3(.43,.221,.014)*alarm;
  }
  o=mix(o,vec3(1.,.916,.62),tone.w);
  float vignette=pow(max(0.,dot(-V,fw)),1.42);
@@ -242,7 +361,7 @@ void main(){
       return u;
     }
     function init(){
-      settings.near=program(MESH,PAINT,['rows','place','basis','animate','kind','lightSpot','tone','clockT','viewfx','shadowMap']);
+      settings.near=program(MESH,PAINT,['rows','place','basis','animate','kind','lightSpot','beamDir','beamSource','gaze','beaconStart','toque','swivel','gripPivot','bands','tone','clockT','viewfx','shadowMap']);
 
       gl.enable(gl.DEPTH_TEST);
       gl.depthFunc(gl.LEQUAL);
@@ -332,6 +451,23 @@ void main(){
       gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,triangles,gl.STATIC_DRAW);
       gl.bindVertexArray(null);
       const m={vao,vb,ib,count,clips,stride,pose:new Float32Array(bones*12),short:triangles instanceof Uint16Array};
+      if(name==='Nap'||name==='Chef'){
+        // Chef.cjs emits paw() directly before beacon(). The latter is the
+        // contiguous final group on the positive Y side in both poses.
+        const xyz=new Float32Array(vertices.buffer,vertices.byteOffset,vertices.byteLength/4);
+        const step=compact?6:17;
+        m.beaconStart=nv;
+        while(m.beaconStart>0&&xyz[(m.beaconStart-1)*step+1]>2.8)m.beaconStart--;
+        // The toque is a separate group between muzzle() and baker().
+        // Detect it by its high crown, not a hard-coded vertex count.
+        let crown=0;
+        while(crown<nv&&xyz[crown*step+2]<14)crown++;
+        m.hatStart=m.hatEnd=crown;
+        if(crown<nv){
+          while(m.hatStart>0&&xyz[(m.hatStart-1)*step+2]>9.8)m.hatStart--;
+          while(m.hatEnd<nv&&xyz[m.hatEnd*step+2]>9.8)m.hatEnd++;
+        }
+      }
       models.set(name,m);
       return m;
     }
@@ -385,8 +521,15 @@ void main(){
      gl.uniform3fv(u.up,view.up);
      gl.uniform1f(u.lens,1/Math.tan((view.fov||80)*Math.PI/360));
      gl.uniform1f(u.asp,w/h);
-     gl.uniform4f(u.viewfx,view.watch||0,0,view.flavor||0,0);gl.uniform1f(u.clockT,view.t);
+     gl.uniform4f(u.viewfx,view.watch||0,0,view.flavor||0,view.bareHead?.01+.99*view.peek:0);gl.uniform1f(u.clockT,view.t);
      gl.uniform1i(u.shadowMap,1);gl.uniform4fv(u.lightSpot,view.spot||[0,0,0,0]);
+     gl.uniform2fv(u.beamDir,view.beamDir);
+     if(view.source){
+       gl.uniform3fv(u.beamSource,view.source);
+       gl.uniform4fv(u.gaze,view.gaze);
+       gl.uniform3fv(u.gripPivot,view.grip);
+       gl.uniformMatrix3fv(u.swivel,false,view.swivel);
+     }
 
      // Reuse the bakehouse shadow map until a static caster changes or the
      // cake is carved. Moving characters and fluttering fruit are lit separately.
@@ -407,6 +550,11 @@ void main(){
        gl.uniformMatrix3fv(u.basis,false,o.basis||[c,s,0,-s,c,0,0,0,1]);
        gl.uniform4f(u.place,...o.pos,o.scale??1);gl.uniform1i(u.kind,o.kind||0);
        gl.uniform4f(u.tone,...(o.color||[1,1,1]),o.flash||0);
+       if(o.kind===5){
+         gl.uniform1i(u.beaconStart,m.beaconStart);
+         gl.uniform2i(u.toque,view.bareHead?m.hatStart:0,view.bareHead?m.hatEnd:0);
+       }
+       if(o.kind===9)gl.uniform1i(u.bands,o.bands);
        skin(u,m,o.clip||0,o.time||0);
        gl.bindVertexArray(m.vao);gl.drawElements(gl.TRIANGLES,o.count||m.count,m.short?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT,(m.short?2:4)*(o.start||0));
       }
@@ -637,8 +785,13 @@ function render(tag){
   ring(.002,.167,1765,1586,.011);ring(.015,.088,700,416,.018);
   rub(.001,.028,.124,712,2971,.592,.061);break;
  case 'flutter':
+  // Two damped chest sounds. The upper transients survive small phone speakers.
   ring(.004,.259,151,69,.058,.023,.004);
-  ring(.118,.199,119,51,.034,.013,.009);rub(.004,.139,.073,84,331,.369,.088);break;
+  ring(.006,.097,288,143,.029,.021,.003);
+  ring(.118,.199,119,51,.034,.013,.009);
+  ring(.121,.092,246,162,.025,.014,.005);
+  rub(.004,.139,.073,84,331,.369,.088);
+  rub(.119,.097,.043,116,388,.256,.081);break;
  }
  // Preserve sharp attacks while limiting particularly dense grain clusters.
  let dc=0;
@@ -650,7 +803,7 @@ function render(tag){
  return a
 }
 
-let ac,scene,room,insideFilter,limiter,monitor,bgGain,purr;
+let ac,scene,room,insideFilter,limiter,monitor,bgGain,purr,heart,sweep,airLoop;
 let motion=0,danger=0,alert=0,inside=false,silent=false;
 let nextPaw=0,nextSnooze=0,nextTick=0,nextPulse=0,footSide=-1,lastBg=-1;
 const refs=new Map(),played=new Map(),active=new Set();
@@ -662,7 +815,7 @@ function sound(name){
 }
 function ahead(){
  if(!window.requestIdleCallback)return;
- const todo=['breath','scoop','fill','meow','caught','foot','warn','berry','lose','win','sonar','bank'];
+ const todo=['breath','scoop','fill','meow','caught','foot','warn','berry','lose','win','sonar','bank','flutter'];
  function task(budget){
   if(!ac||ac.state==='closed')return;
   if(budget.timeRemaining()>8||budget.didTimeout)sound(todo.shift());
@@ -695,9 +848,51 @@ function warmKitchen(){
  bgGain=ac.createGain();bgGain.gain.value=.047;
  bed.connect(bgGain);bgGain.connect(scene);bed.start()
 }
+// A continuous, crossfaded wash follows the beam. Its apparent width and
+// brightness depend on the listener's distance, independent of frame rate.
+function beamNoise(){
+ const rate=16000,size=rate*2,overlap=1536;
+ const buffer=ac.createBuffer(1,size,rate),samples=buffer.getChannelData(0);
+ let fast=0,slow=0;
+ for(let i=0;i<size+overlap;i++){
+  const r=air();fast+=.71*(r-fast);slow+=.081*(r-slow);
+  const v=fast-slow;
+  if(i<size)samples[i]=v;else samples[i-size]=mix(v,samples[i-size],ease((i-size)/overlap))
+ }
+ return buffer
+}
+function moveBeam(now,proximity,bearing,duck){
+ if(!sweep){
+  const src=ac.createBufferSource(),filter=ac.createBiquadFilter(),gain=ac.createGain();
+  const pan=ac.createStereoPanner?ac.createStereoPanner():null;
+  src.buffer=airLoop||(airLoop=beamNoise());src.loop=true;
+  filter.type='lowpass';filter.Q.value=.62;gain.gain.value=0;
+  src.connect(filter);filter.connect(gain);
+  if(pan){gain.connect(pan);pan.connect(scene)}else gain.connect(scene);
+  src.onended=()=>{src.disconnect();filter.disconnect();gain.disconnect();pan?.disconnect()};
+  src.start();sweep={src,filter,gain,pan,at:-1}
+ }
+ if(now-sweep.at<.025)return;
+ sweep.at=now;
+ const near=ease(proximity);
+ sweep.gain.gain.setTargetAtTime((.028+.116*near)*(duck?.58:1),now,.047);
+ sweep.filter.frequency.setTargetAtTime((476+1880*near)*(duck?.66:1),now,.042);
+ sweep.pan?.pan.setTargetAtTime(clip(bearing,-1,1)*.88,now,.033)
+}
+function stopBeam(){
+ if(!sweep)return;
+ sweep.gain.gain.setTargetAtTime(0,ac.currentTime,.019);
+ sweep.src.stop(ac.currentTime+.114);sweep=null
+}
+function settle(){
+ stopBeam();
+ if(heart){heart.gain.setTargetAtTime(0,ac.currentTime,.022);heart=null}
+ nextPulse=0
+}
 function refresh(){
  if(!monitor)return;
  const off=silent||document.hidden;
+ if(off)settle();
  monitor.gain.setTargetAtTime(off?0:.861,ac.currentTime,.018)
 }
 function unlock(){
@@ -749,6 +944,7 @@ function cue(name,amount=1,bearing=0,pitch=1){
  src.playbackRate.value=pitch+spread*air();
  level.gain.value=clip(amount,0,1.72);
  if(name==='breath')purr=level;
+ if(name==='flutter')heart=level;
  src.connect(level);
  const output=clearSounds.has(name)?limiter:scene;
  const channel=ac.createStereoPanner?ac.createStereoPanner():null;
@@ -760,7 +956,8 @@ function cue(name,amount=1,bearing=0,pitch=1){
  src.onended=()=>{
   active.delete(src);
   src.disconnect();level.disconnect();if(channel)channel.disconnect();
-  if(level===purr)purr=null
+  if(level===purr)purr=null;
+  if(level===heart)heart=null
  };
  src.start(ac.currentTime+.001)
 }
@@ -778,7 +975,7 @@ window.audioState=function(state){
  if(now-lastBg>.088){
   lastBg=now;
   insideFilter.frequency.setTargetAtTime(inside?924:17200,now,.032);
-  bgGain.gain.setTargetAtTime(.076-.029*danger,now,.173)
+  bgGain.gain.setTargetAtTime(.076-.036*max(danger,alert),now,.173)
  }
  if(motion>.051){
   if(now>=nextPaw){
@@ -787,7 +984,7 @@ window.audioState=function(state){
    nextPaw=now+(.383-.205*motion)*(1+.048*air())
   }
  }else nextPaw=now+.037;
- if(alert>.18){
+ if(alert||danger){
   stopSnooze();nextSnooze=now+.41
  }else if(now>=nextSnooze){
   cue('breath',.64-.22*alert,.096+.081*air());
@@ -797,11 +994,14 @@ window.audioState=function(state){
   cue('clock',.096+.21*danger,(nextTick%2>1?1:-1)*.501);
   nextTick=now+(danger>.18?.625-.358*danger:.995)
  }
- if(danger>.098){
-  if(now>=nextPulse){
-   cue('flutter',.153+danger*.713);nextPulse=now+.96-.542*danger
-  }
- }else nextPulse=now
+ if(!alert&&!danger){settle();return}
+ const near=take(state.near);
+ if(alert)moveBeam(now,near,Number(state.bearing)||0,state.duck);else stopBeam();
+ if(now>=nextPulse){
+  const urgency=alert?(state.duck?.29:.56+.44*near):danger;
+  cue('flutter',(.24+.76*urgency)*(state.spotted?.54:1),0,.972+.085*urgency);
+  nextPulse=now+mix(.842,.381,urgency)
+ }
 };
 })();
 
@@ -842,24 +1042,100 @@ function camera(pos,yaw,pitch,fov=81){
 }
 
 const names=['버터','민트','자몽','모카'],accents=['#ffce63','#83e6bb','#ff8b85','#c6aaed'],dyes=[[.96,.52,.16],[.14,.74,.56],[.96,.19,.31],[.48,.27,.81]];
-const draw=window.bakeView(bg,data),zero=[0,0,0],tin=[-12.72,1.72,1.08];
-const chapters=['딸기 생크림','솔티드 초콜릿','말차 산딸기'],smells=['설탕','딸기','초코'];
+const draw=window.bakeView(bg,data),zero=[0,0,0];
+const smells=['설탕','딸기','초코'];
+// One source for local play, the renderer and the room simulation.
+const tins=[
+ {name:'딸기',ink:'#ff8694',tint:[1,.26,.38]},
+ {name:'민트',ink:'#77f4d4',tint:[.18,.92,.76]},
+ {name:'레몬',ink:'#ffda64',tint:[1,.76,.15]}
+];
+const counter=(i,x,y)=>({...tins[i],pos:[x,y,1.08]});
+// Each layout includes an extra berry for a party of three or four.
+// Interior tunnels never break the rim. They are replayed as ordinary cuts.
+const nights=[
+ {title:'딸기 생크림',brief:'파고, 배달하고, 덮기',goal:2,
+  bins:[counter(0,-12.72,1.72)],
+  layout:[[-4.53,0,0],[-1.84,1.73,0],[.68,-2.85,0]],
+  first:25,nap:19,noise:.08,carryRate:1,bell:6,eyes:4.8,radius:2.12,limit:7},
+ {title:'솔티드 초콜릿',brief:'팔수록 빨리 깨요',goal:3,
+  bins:[counter(0,-10.4,6.8),counter(1,-9.6,-8.2)],
+  layout:[[-4.71,.52,0],[-3,-3.37,1],[-.8,3.66,0],[1.54,-2.67,1]],
+  first:24,nap:19,noise:.66,carryRate:1,bell:5.8,eyes:5.1,radius:2.2,limit:6},
+ {title:'말차 산딸기',brief:'들고 있으면 더 빨리 깨요',goal:4,
+  bins:[counter(0,-11.3,-5.1),counter(1,10.6,6.5)],
+  layout:[[-4.56,-.7,0],[3.85,2.68,1],[-1.75,-2.3,0],[2.92,-1.66,1],[.36,4.63,1]],
+  first:25,nap:20,noise:.18,carryRate:2.25,bell:5.6,eyes:5.4,radius:2.32,limit:5},
+ {title:'블루베리',brief:'세 갈래 굴과 왕복 수색',goal:4,
+  bins:[counter(0,-12.1,3.3),counter(1,5.6,-11.4),counter(2,6.5,10.8)],
+  layout:[[-4.62,0,0],[2.4,-4.11,1],[2.52,4.12,2],[-2.41,2.68,2],[2.84,.27,1]],
+  tunnels:[[[-3.65,0],[0,0],[1.9,-3.28]],[[0,0],[1.9,3.28]]],
+  first:23,nap:18,noise:.27,carryRate:1,bell:5.4,eyes:6.4,radius:2.46,limit:5},
+ {title:'레몬 타르트',brief:'고리 모양 굴과 한 바퀴 수색',goal:5,
+  bins:[counter(0,-6.4,-10.6),counter(1,12.26,-2.15),counter(2,-3.12,12.13)],
+  layout:[[-4.3,-.58,0],[.2,-4.42,0],[4.18,-1.5,1],[3.56,2.57,1],[-1.54,4.2,2],[-3.55,2.44,2]],
+  tunnels:[Array.from({length:17},(_,j)=>[3.55*cos(j*PI/8),3.55*sin(j*PI/8)])],
+  first:23,nap:18,noise:.28,carryRate:1.4,bell:5.2,eyes:7.4,radius:2.68,limit:4},
+ {title:'흑임자 무스',brief:'소리 난 곳을 추적해요',goal:5,
+  bins:[counter(0,-9.32,8.54),counter(1,11.7,4.14),counter(2,-2.26,-12.38)],
+  layout:[[-4.34,1.02,0],[-1.28,-4.48,2],[3.96,2.2,1],[-1.21,4.34,0],[3.31,-2.66,2],[1.45,1.81,1]],
+  tunnels:[[[-3.38,1.01],[2.4,1.01],[2.4,-2.38]],[[-1.28,-3.6],[-1.28,3.6]]],
+  first:22,nap:17,noise:.55,carryRate:1.65,bell:5,eyes:6.2,radius:2.72,limit:4}
+];
+const chapters=nights.map(v=>v.title);
+const route=(n=g.night)=>nights[n]||nights[0];
+const bins=()=>route().bins,binFor=b=>bins()[b?.bin]||bins()[0];
+const sleepTime=(round=g.round)=>round?max(12,route().nap-(round-1)*.65):route().first;
+function tunnelCuts(lines=[]){
+ const ops=[];
+ for(const line of lines){
+  for(let j=1;j<line.length;j++){
+   const [x,y]=line[j-1],[u,v]=line[j],n=ceil(hypot(u-x,v-y)/.79);
+   for(let i=j===1?0:1;i<=n;i++){
+    ops.push([0,Math.round(100*lerp(x,u,i/n)),Math.round(100*lerp(y,v,i/n)),113,116])
+   }
+  }
+ }
+ return ops
+}
+// Target is frozen when the alarm starts. The preview and the exposure check
+// follow exactly the same path, including a change of direction mid-search.
+function lamp(ahead=0){
+ const u=clamp(((g.stage==='eyes'?route().eyes-g.left:0)+ahead)/route().eyes);
+ const dir=g.round%2?-1:1;
+ let angle=PI,rad=10.55;
+ switch(g.night){
+  case 0:angle+=dir*(u-.5)*2.22;break;
+  case 1:angle+=dir*(u-.5)*2.94;rad-=1.25*sin(PI*u);break;
+  case 2:angle+=g.round%2?-.13:PI+.27;angle+=dir*(u-.5)*3.16;break;
+  case 3:angle+=(g.round%3)*TAU/3-dir*1.22*cos(PI*2*u);rad+=1.05*cos(PI*u);break;
+  case 4:angle+=dir*TAU*u+g.round*.8;rad+=1.18*sin(3*TAU*u);break;
+  case 5:angle=g.focus+dir*(u<.6?-1.64+2.65*u/.6:1.01-1.6*(u-.6)/.4);rad=9.2+2.3*cos(PI*u)**2;break;
+ }
+ return [rad*cos(angle),rad*sin(angle),0]
+}
+
 const rest=()=>({x:-10.65,y:0,yaw:0,pitch:.02,h:0,move:0,duck:false,act:0,type:'',a:0,tool:0,swing:0});
 let me=rest(),id=0,peers=new Map(),net=false,boss=!net,room='',token='',conn='',quit=false;
 let held=new Set(),t=0,dt=0,paused=false,guide=false,mute=false,sens=.87,looked=false;
 let px=0,py=0,left=false,right=false,moveS=0,vy=0,walk=0,shake=0,glare=0,flash=0,clock0=0;
 let hint='',until=0,kick=0,inRoom=false,view,hover=false,oldGen=-1,lastEvt=0;
 let parts=[],pops=[],btns=[],phaseAt=0,delay=0,arm=0,grip=0,gripMode=0,wet=0,scanAt=0,scan=0,dash=0,splash=0,scoreCard=0,cooldown={},lastDab={},cached=null,lookUnlock=0,shotTimer=0;
-let completed=0,best=[0,0,0],vol=1;
-try{completed=clamp(+localStorage.getItem('bite.progress.v1')||0,0,3);best=JSON.parse(localStorage.getItem('bite.high.1')||'[0,0,0]')}catch{}
+let completed=0,best=chapters.map(()=>0),vol=1;
+try{
+ completed=clamp(Math.trunc(+localStorage.getItem('bite.progress.v1'))||0,0,chapters.length);
+ const saved=JSON.parse(localStorage.getItem('bite.high.1')||'[]');
+ best=chapters.map((_,i)=>Number.isSafeInteger(saved?.[i])&&saved[i]>0?saved[i]:0)
+}catch{}
 function save(){
  try{localStorage.setItem('bite.progress.v1',completed);localStorage.setItem('bite.high.1',JSON.stringify(best))}catch{}
 }
 const tell=(s,d=1.85)=>{hint=s;until=t+d};
-const game=()=>({score:0,combo:0,comboUntil:0,peak:0,bonus:0,mult:1,beats:[],scoops:0,patches:0,seq:0,n:0,scene:'lobby',time:0,night:0,saved:0,goal:2,berries:[],lives:3,alert:0,stage:'sleep',left:17,round:0,danger:[],seen:{},log:[],end:'',ops:[],crumbs:0,money:0,level:0,icing:0,checks:0,shut:0,shots:0,fills:0,repaired:0,hole:0,stats:[0,0,0,0]});
+const game=()=>({score:0,combo:0,comboUntil:0,peak:0,bonus:0,mult:1,beats:[],scoops:0,patches:0,seq:0,n:0,scene:'lobby',time:0,night:0,saved:0,goal:2,berries:[],lives:3,alert:0,stage:'sleep',left:17,round:0,danger:[],exposure:[0,0,0,0],focus:PI,noiseAt:PI,seen:{},log:[],end:'',ops:[],crumbs:0,money:0,level:0,icing:0,checks:0,shut:0,shots:0,fills:0,repaired:0,hole:0,stats:[0,0,0,0]});
 let g=game(),trace=[],trRev=-1,replay=0,ending=0;
 const players=()=>[...peers].map(([i,p])=>({i,p})).sort((a,b)=>a.i-b.i);
-const spawn=i=>{let a=[0,-.34,.34,.65][i]||0;return {x:-cos(a)*13.07,y:-sin(a)*13.07,yaw:a,pitch:.04}};
+// Guests start in the clear lane between the 7 m cake and the delivery tins.
+const spawn=i=>{const a=[0,-.34,.34,.65][i]||0,r=i?9.85:13.07;return {x:-cos(a)*r,y:-sin(a)*r,yaw:a,pitch:.04}};
 function respawn(){
  Object.assign(me,spawn(id),{h:0,move:0,duck:false,swing:0,tool:0});held.clear();vy=0;left=right=false;dash=delay=0;arm=0;shotTimer=0;scan=4.3;scanAt=0;wet=0;grip=gripMode=0
 }
@@ -887,8 +1163,9 @@ function sync(){
  if(trRev!==cake.revision){trace=cake.inspect();trRev=cake.revision}
 }
 function onEnter(){
- rankingStatus='';clearTouch();
- oldGen=g.n;requests=[];cake.reset();replay=0;sync();respawn();guide=false;paused=false;phaseAt=t;lastEvt=g.time>2?g.seq:0;parts=[];pops=[];until=0;cooldown={};lastDab={};cached=null;looked=false;ending=0;left=right=pen=firstClick=false;tip=1;lockTurn=null;shiftEase=0;look()
+ rankingStatus='';clearTouch();aimChoice=null;
+ if(remote()){cake.reset();replay=0;sync()}
+ oldGen=g.n;requests=[];respawn();guide=false;paused=false;phaseAt=t;lastEvt=g.time>2?g.seq:0;parts=[];pops=[];until=0;cooldown={};lastDab={};cached=null;looked=false;ending=0;left=right=pen=firstClick=false;tip=1;lockTurn=null;shiftEase=0;look()
 }
 function begin(n=g.night){
  if(!boss){tell('방장이 출발하면 같이 들어가요.');return}
@@ -898,13 +1175,14 @@ function begin(n=g.night){
  initMatch(n);onEnter();fx('upgrade')
 }
 function initMatch(n){
- let prev=g;g=game();g.n=prev.n+1;g.scene='play';g.night=clamp(n,0,2);
- g.goal=2+g.night+(peers.size>2?1:0);g.left=23-g.night*2;g.lives=3;g.level=0;
- const rnd=()=>random()-.5;
- const layout=[[-4.53,0],n===0?[-1.84,1.73]:[-1.72+rnd(),(random()<.5?-1:1)*(2.1+rnd())],[1.4+rnd(),-2.4+rnd()],[3.3+rnd(),1.2+rnd()],[.2+rnd(),4.58+rnd()]];
- g.berries=layout.slice(0,g.goal).map(([x,y],i)=>({i,pos:[x,y,1.14],owner:-1,home:[x,y,1.14],vel:null,lock:0,seen:false}));
+ let prev=g;g=game();g.n=prev.n+1;g.scene='play';g.night=Number.isInteger(n)?clamp(n,0,chapters.length-1):0;
+ const r=route();
+ g.goal=r.goal+(peers.size>2?1:0);g.left=sleepTime();
+ g.ops=tunnelCuts(r.tunnels);
+ g.berries=r.layout.slice(0,g.goal).map(([x,y,bin],i)=>({i,bin,pos:[x,y,1.14],owner:-1,home:[x,y,1.14],vel:null,lock:0,seen:false}));
  for(let {i,p} of players())g.seen[i]=p.act;
- g.level=0
+ cake.reset();replay=0;sync();g.hole=trace.length;
+ for(const b of g.berries)b.seen=cake.density(...b.home)>.03
 }
 function finish(ok){
  if(!started())return;
@@ -914,7 +1192,7 @@ function finish(ok){
 }
 function lobby(){
  if(remote()){if(net){command('lobby');return}leaveOnline();return}
- if(!boss)return;let n=g.n,night=g.night;g=game();g.n=n;g.night=night;cake.reset();replay=0;sync();guide=paused=false;releaseLook()
+ if(!boss)return;trial=false;let n=g.n,night=min(completed,g.night);g=game();g.n=n;g.night=night;cake.reset();replay=0;sync();guide=paused=false;releaseLook()
 }
 const started=()=>g.scene==='play',eye=p=>vec(p,(p.duck?.81:1.28)+p.h),forward=p=>heading(p.yaw,p.pitch);
 const diff=(a,b)=>hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]),carry=i=>g.berries.find(b=>b.owner===i);
@@ -1022,9 +1300,13 @@ const cake=pastry();
 
 
 const G=(x,y,z)=>[x,y,z];
-const favor=n=>n===1?18:14, limit=()=>[7,5,4][g.night], scuffed=()=>g.hole>limit();
-const lamp=()=>{const u=clamp(1-g.left/4.25),a=PI-1.21+u*2.42+(g.round%2?.38:-.29);return [10*cos(a),10*sin(a),0]};
-const isLit=p=>g.stage==='eyes'&&!p.duck&&hypot(p.x-lamp()[0],p.y-lamp()[1])<2.18;
+const favor=n=>n===1?18:14, limit=()=>route().limit, scuffed=()=>g.hole>limit();
+const isLit=p=>{
+ if(g.stage!=='eyes'||p.duck)return false;
+ const [x,y]=lamp();
+ return hypot(p.x-x,p.y-y)<route().radius
+};
+const victoryReady=()=>g.saved>=g.goal&&!scuffed()&&!g.danger.length;
 function cleanSight(a,b){
  const u=sub(b,a),d=hypot(...u);
  if(d<.28)return true;
@@ -1076,21 +1358,28 @@ function beat(who,base,label){
  g.score+=pts;g.beats.push({at:g.time,pts,label,combo:g.combo,who});if(g.beats.length>6)g.beats.shift();
  ev('beat',who,pts,g.combo)
 }
-function saveBerry(i,b){
- b.owner=-2;b.vel=null;b.pos=[...tin];g.saved++;g.money+=8;g.stats[i]++;ev('bank',i,b.i);beat(i,b.velBonus?850:700,b.velBonus?'장거리 슛':'배달 성공');
+function saveBerry(i,b,index){
+ const match=bins().length>1&&index===b.bin;
+ b.owner=-2;b.vel=null;b.delivered=index;b.pos=[...bins()[index].pos];
+ g.saved++;g.money+=8;g.stats[i]++;ev('bank',i,b.i);
+ const label=b.velBonus?'장거리 슛':'배달 성공';
+ beat(i,(b.velBonus?850:700)+(match?100:0),match?'색 맞춤!':label);
  if(g.saved>=g.goal){
-  if(!scuffed())finish(true);else ev('close')
+  if(victoryReady())finish(true);else if(scuffed())ev('close')
  }
 }
 function toss(i,p,b){
  const o=eye(p),v=forward(p);
- let target=tin,best=cleanSight(o,tin)?max(.82,dot(norm(sub(tin,o)),v)):.82,to=-2;
+ let target=null,best=.72,to=-2;
+ for(const {pos} of bins()){
+  const h=dot(norm(sub(pos,o)),v);
+  if(h>best&&cleanSight(o,pos)){best=h;target=pos}
+ }
  for(let {i:k,p:r} of players()){
   if(k===i||carry(k))continue;let h=dot(norm(sub(eye(r),o)),v);
-  if(h>best&&cleanSight(o,eye(r))){best=h;target=eye(r);to=k}
+  if(h>max(.82,best)&&cleanSight(o,eye(r))){best=h;target=eye(r);to=k}
  }
- if(to===-2&&(dot(norm(sub(tin,o)),v)<.72||!cleanSight(o,tin)))target=null;
- b.owner=-1;b.pos=[...o];b.lock=g.time+.48;b.last=i;b.long=diff(o,tin)>=6;
+ b.owner=-1;b.pos=[...o];b.lock=g.time+.48;b.last=i;b.from=[...o];
  const a=target?sub(target,o):null,flight=a?max(.25,hypot(...a)/14):0;
  b.vel=a?add(mul(a,1/flight),[0,0,6*flight]):add(mul(v,8),[0,0,2.1]);
  ev('toss',i,to)
@@ -1123,10 +1412,13 @@ function perform(i,p){
  if(fill){
    lastDab[i]=shot;g.fills++;ev('fill',i,shot,m);if(old>g.hole&&g.patches<g.goal*3){g.patches++;beat(i,65,'크림 마감')}
    if(old>limit()&&!scuffed()){g.repaired++;g.money+=1;ev('closed',i)}
-   if(g.saved>=g.goal&&!scuffed())finish(true)
+   if(victoryReady())finish(true)
  }else{
    lastDab[i]=null;g.shots++;if(vol>26&&g.scoops<g.goal*8){g.scoops++;beat(i,20+5*max(0,min(4,floor(vol/216))),'한입!')}
-   if(g.stage==='sleep')g.left=max(.01,g.left-[.09,.72,.32][g.night]);
+   if(g.stage==='sleep'){
+    g.noiseAt=atan2(p.y,p.x);
+    g.left=max(.01,g.left-route().noise)
+   }
    let dollars=clamp(floor(vol/216),0,4);
    g.money+=dollars;g.crumbs+=dollars;
    ev('scoop',i,shot,dollars);
@@ -1137,7 +1429,9 @@ function berryMove(b){
  if(b.owner===-2)return;
  let p=peers.get(b.owner);
  if(b.owner>=0&&p){
-  b.pos=add(eye(p),[0,0,.63]);if(diff(eye(p),tin)<2.28)saveBerry(b.owner,b);
+  b.pos=add(eye(p),[0,0,.63]);
+  const index=bins().findIndex(box=>diff(eye(p),box.pos)<2.28);
+  if(index!==-1)saveBerry(b.owner,b,index);
   return
  }
  if(b.owner>=0){b.owner=-1;b.pos=[...b.home];b.vel=null;b.seen=cake.density(...b.home)>.02}
@@ -1145,7 +1439,8 @@ function berryMove(b){
   const n=ceil(dt/.022)||1,h=dt/n;
   for(let k=0;k<n;k++){
    b.vel[2]-=12*h;let dst=add(b.pos,mul(b.vel,h));
-   if(diff(dst,tin)<1.49){b.velBonus=b.long;saveBerry(b.last,b);return}
+   const index=bins().findIndex(box=>diff(dst,box.pos)<1.49);
+   if(index!==-1){b.velBonus=diff(b.from,bins()[index].pos)>=6;saveBerry(b.last,b,index);return}
    if(cake.density(...dst)<.22||hypot(dst[0],dst[1])>14.35||dst[2]<.56){
     if(dst[2]<.56)b.pos[2]=.57;
     b.vel=null;break
@@ -1165,7 +1460,9 @@ function berryMove(b){
 }
 function authority(){
  if(!boss||!started())return;
- g.time+=dt;if(g.time>g.comboUntil){g.combo=0;g.mult=1}g.left-=dt*(g.night===2&&g.stage==='sleep'&&g.berries.some(b=>b.owner>=0)?2.85:1);
+ g.time+=dt;if(g.time>=600){finish(false);return}
+ if(g.time>g.comboUntil){g.combo=0;g.mult=1}
+ g.left-=dt*(g.stage==='sleep'&&g.berries.some(b=>b.owner>=0)?route().carryRate:1);
  for(let {i,p} of players())if(i!==id&&p.act>(g.seen[i]||0)){
   if(Array.isArray(p.req)){for(const q of p.req.slice(0,8))if(q&&Number.isFinite(q.act)&&Number.isFinite(q.yaw)&&Number.isFinite(q.pitch))perform(i,{...p,act:q.act,type:q.type,a:q.a,pitch:q.pitch,yaw:q.yaw})}
   else perform(i,p)
@@ -1174,15 +1471,21 @@ function authority(){
  for(let b of g.berries)berryMove(b);
  if(!started())return;
  if(g.stage==='eyes'){
-  for(let {i,p} of players())if(isLit(p)&&!g.danger.includes(i)){g.danger.push(i);ev('spotted',i)}
+  for(let {i,p} of players()){
+   g.exposure[i]=isLit(p)?g.exposure[i]+dt:0;
+   if(g.exposure[i]+1e-8>=.35&&!g.danger.includes(i)){
+    g.danger.push(i);ev('spotted',i)
+   }
+  }
  }
  if(g.left>0)return;
- if(g.stage==='sleep'){g.stage='bell';g.left=5.5;ev('warn')}
- else if(g.stage==='bell'){g.stage='eyes';g.left=4.25;g.danger=[];ev('look')}
+ if(g.stage==='sleep'){g.focus=g.noiseAt;g.stage='bell';g.left=route().bell;ev('warn')}
+ else if(g.stage==='bell'){g.stage='eyes';g.left=route().eyes;g.danger=[];g.exposure.fill(0);ev('look')}
  else {
   if(scuffed()||g.danger.length){g.lives--;g.combo=0;g.comboUntil=0;g.mult=1;ev('caught',g.danger[0]??-1,scuffed()?1:0);if(!g.lives){finish(false);return}}
   else{g.checks++;g.money+=6;if(g.checks<=3)beat(-1,95,'들키지 않았다!');ev('relief')}
-  g.stage='sleep';g.left=max(11,18-g.night*2-g.round*.65);g.round++;g.danger=[]
+  g.stage='sleep';g.round++;g.left=sleepTime();g.danger=[];g.exposure.fill(0);
+  if(victoryReady())finish(true)
  }
 }
 function spray(pos,c,n=9){
@@ -1196,16 +1499,20 @@ function events(){
  for(const [n,k,i,a,b] of g.log){
   if(n<=lastEvt)continue;lastEvt=n;
   const own=i===id;
-  if(k==='beat'){fx('click',a>100?.66:.36,0,1.05+min(10,b)*.075);if(own&&a>=170)navigator.vibrate?.(18)}else if(k==='scoop'||k==='fill'){
+  if(k==='beat'){fx('click',a>100?.66:.36,0,1.05+min(10,b)*.075);if(own&&a>=170&&touchDevice&&!mute&&!paused&&!guide&&!document.hidden&&!quietPastry.matches)navigator.vibrate?.(18)}else if(k==='scoop'||k==='fill'){
    let fill=k==='fill';fx(k,own?.93:.52);
    spray(a,fill?[[1,1,1],[1,.88,.77],[1,.48,.58],[.55,.3,.23]][b]:[1,.65,.31],fill?4:11);
    if(own){
     shake=fill?.04:.136;arm=1;
     if(!fill&&b)pops.push({a,age:0,v:'+'+b})
    }
-  }else if(k==='berry'||k==='pass'){fx('berry');tell(own?'딸기 확보! 과자 통으로 옮기세요.':names[i]+'가 딸기를 들었어요.',1.4);if(own)flash=.42}
-  else if(k==='reveal'){fx('sonar');tell('딸기 발견! 가까이 다가가세요.',1.4)}
-  else if(k==='bank'){fx('bank');spray(tin,[1,.44,.47],18);tell(names[i]+' 배달 성공!  설탕 +8',1.55)}
+  }else if(k==='berry'||k==='pass'){
+   fx('berry');const option=bins().length>1?'아무 통에 넣어도 돼요!  '+binFor(g.berries[a]).name+' 통은 +100점':'딸기 확보! 딸기 통으로 옮기세요.';
+   tell(own?option:names[i]+'가 딸기를 들었어요.',2.15);
+   if(own){aimChoice=null;flash=quietPastry.matches?.12:.42;scan=4}
+  }
+  else if(k==='reveal'){fx('sonar');tell('딸기 발견!',1.1)}
+  else if(k==='bank'){const box=bins()[g.berries[a].delivered]||binFor(g.berries[a]);fx('bank');spray(box.pos,box.tint,18);tell(box.name+' 통 배달 성공!  설탕 +8',1.55);scan=4}
   else if(k==='close'){tell('배달 완료! 생크림으로 입구만 막으면 성공',3.2);scan=6}
   else if(k==='toss'){fx('dash',.65)}
   else if(k==='closed'){fx('relief',.6);tell('감쪽같이 덮었어요!',1.18)}
@@ -1214,15 +1521,15 @@ function events(){
   else if(k==='stuck'&&own)tell('한 걸음 물러나서 막으세요.',.88);
   else if(k==='up'){fx('upgrade');tell((a===1?'큰 숟가락':'왕깍지')+' 강화! 팀 전원 적용')}
   else if(k==='ping'){fx('sonar');scan=5}
-  else if(k==='warn'){fx('warn');scan=5.9}
+  else if(k==='warn'){fx('warn');scan=route().bell+.35}
   else if(k==='look')fx('meow');
-  else if(k==='spotted'&&own){glare=.78;tell('불빛에 들켰어요!',1.2)}
-  else if(k==='caught'){fx('caught');glare=.59;shake=.5;tell(a?'파낸 자국을 들켰어요!':'불빛에 걸렸어요!')}
+  else if(k==='spotted'&&own){glare=quietPastry.matches?.2:.7;tell('불빛에 들켰어요!',1.2)}
+  else if(k==='caught'){fx('caught');glare=quietPastry.matches?.17:.59;shake=quietPastry.matches?0:.5;tell(a?'파낸 자국을 들켰어요!':'불빛에 걸렸어요!')}
   else if(k==='relief'){fx('relief');tell('무사 통과!  설탕 +6')}
   else if(k==='rescue'&&own){respawn();tell('접시로 돌아왔어요.')}
   else if(k==='win'||k==='lose'){
    phaseAt=t;releaseLook();paused=guide=false;clearTouch();fx(k);ending=1;
-   if(k==='win'){completed=max(completed,g.night+1);best[g.night]=max(best[g.night],g.score);save()}
+   if(k==='win'&&!trial){completed=max(completed,g.night+1);best[g.night]=max(best[g.night],g.score);save()}
   }
  }
  for(let v of parts){
@@ -1243,7 +1550,14 @@ function mouse(e){
  px=1600*(e.clientX-r.left)/r.width;py=900*(e.clientY-r.top)/r.height
 }
 function resume(){paused=guide=askReset=false;look()}
+let aimChoice=null;
+const aimedBin=b=>aimChoice&&aimChoice.berry===b?.i?bins()[aimChoice.index]:binFor(b);
 function turn(){
+ const fruit=carry(id);
+ if(fruit){
+  const repeat=aimChoice?.berry===fruit.i&&t-aimChoice.time<1.55;
+  aimChoice={berry:fruit.i,index:repeat?(aimChoice.index+1)%bins().length:fruit.bin,time:t}
+ }
  let b=goalPoint();
  if(b){
   const [x,y,z]=sub(b,eye(me)),ya=atan2(y,x);
@@ -1252,11 +1566,11 @@ function turn(){
  }
 }
 function goalPoint(){
- if(carry(id))return tin;
- if(g.saved>=g.goal)return nearest(me);
+ if(carry(id))return aimedBin(carry(id)).pos;
+ if(g.saved>=g.goal||(scuffed()&&g.stage!=='sleep'))return nearest(me);
  let best=1e3,b=null;
  for(let v of g.berries)if(v.owner===-1){let d=diff(eye(me),v.pos);if(d<best){best=d;b=v.pos}}
- return b||nearest(me)||tin
+ return b||nearest(me)||binFor(g.berries.find(v=>v.owner>=0)).pos
 }
 function askTool(type){
  if(!scene()||shotTimer>.001)return;
@@ -1306,8 +1620,8 @@ addEventListener('keydown',e=>{
  }
  if(guide||paused)return;
  if(!started()){
-  if(k==='Enter')begin(g.scene==='result'&&g.end==='win'&&g.night<2?g.night+1:g.night);
-  if(g.scene==='lobby'&&boss&&k.startsWith('Digit'))g.night=clamp(+k.slice(-1)-1,0,min(2,completed));
+  if(k==='Enter')begin(g.scene==='result'&&g.end==='win'&&g.night<chapters.length-1?g.night+1:g.night);
+  if(g.scene==='lobby'&&boss&&/^Digit[1-6]$/.test(k)&&+k.slice(-1)-1<=completed)g.night=+k.slice(-1)-1;
   return
  }
  if(k==='Tab')turn();
@@ -1327,7 +1641,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>held.delete(e.code));
 addEventListener('blur',()=>{held.clear();left=right=false;if(started()&&!net&&!guide){paused=true;releaseLook()}});
 function free(x,y,z,c){
- if(hypot(x,y)>14.42||hypot(x-tin[0],y-tin[1])<1.33)return false;
+ if(hypot(x,y)>14.42||bins().some(({pos})=>hypot(x-pos[0],y-pos[1])<1.33))return false;
  if(hypot(x,y)>8.38)return true;
  return cake.density(x,y,z+.47)>.131&&cake.density(x,y,z+.79)>.228&&cake.density(x,y,z+(c?.94:1.39))>.173
 }
@@ -1390,7 +1704,8 @@ function hands(items){
  let item={name:fill?'Icing':'Spoon',pos:add(v.pos,offset),basis,kind:4};
  let off=camVec(-.033+.012*moveS,-.05-bob,.027+h*.37+.023*arm);
  items.push({name:'Paw',basis:[...v.forward,...v.right,...v.up],kind:4,pos:add(v.pos,off)});
- if(carry(id))items.push({name:'Berry',pos:add(add(v.pos,off),camVec(.92,-.491,-.137+.012*sin(t*4))),yaw:me.yaw-.32+.09*sin(t*4),kind:4,scale:.322});
+ const heldFruit=carry(id);
+ if(heldFruit)items.push({name:'Berry',pos:add(add(v.pos,off),camVec(.92,-.491,-.137+.012*sin(t*4))),yaw:me.yaw-.32+.09*sin(t*4),kind:6,color:binFor(heldFruit).tint,scale:.322});
  items.push(item);
  if(!fill&&arm>.1){
   let O=item.pos,M=basis;
@@ -1398,33 +1713,137 @@ function hands(items){
   items.push({name:'Flake',pos:tip,kind:4,scale:.088*smooth(arm*2),color:[1.15,.695,.347]})
  }
 }
+// The original beacon is modelled in Chef.cjs along this axis, with the
+// hand 3.135 units behind the lens. Turn it about the grip, not the origin.
+const beamAxis=norm([-.949,-.185,-.255]),beamGrip=add([-4.85,4.8,5.95],mul(beamAxis,-3.135));
+function beamBasis(axis){
+ const yaw=atan2(axis[1],axis[0]),pitch=atan2(axis[2],hypot(axis[0],axis[1]));
+ return [axis,heading(yaw+PI/2,0),heading(yaw,pitch+PI/2)]
+}
+const beamRest=beamBasis(beamAxis);
+const turnXY=([x,y,z],a)=>[x*cos(a)-y*sin(a),x*sin(a)+y*cos(a),z];
+const glazes=[[1,.32,.45],[.45,.19,.15],[.58,.74,.26],[.39,.34,.81],[1,.7,.126],[.28,.245,.32]];
+const shortestTurn=(from,to)=>atan2(sin(to-from),cos(to-from));
+// Keep clear of the mixer, scales, jars and stacked macarons at the rim.
+const rimProps=[[-16.19,7.62,3.15],[15.51,8.4,3.2],
+ ...[-.026,-.209,.774,2.428,3.37,3.564,5.355,-.712,3.059,4.451,5.019,4.008,5.827]
+  .map(a=>[17.8*cos(a),17.8*sin(a),1.64])];
+function choosePeek(side){
+ // Pick a line past the cake, near a screen edge. Re-evaluate only while
+ // hidden, so looking away won't drag the cat around the counter.
+ const [x,y]=view.pos,tan=Math.tan(view.fov*PI/360);
+ let best=Infinity,angle=0;
+ for(let i=0;i<128;i++){
+  const a=TAU*i/128,px=19.4*cos(a),py=19.4*sin(a),u=px-x,v=py-y;
+  const depth=u*cos(me.yaw)+v*sin(me.yaw);
+  if(depth<=.01)continue;
+  const sx=(v*cos(me.yaw)-u*sin(me.yaw))/(depth*tan);
+  const q=clamp(-(x*u+y*v)/(u*u+v*v));
+  const clearance=hypot(x+u*q,y+v*q);
+  const block=max(0,min(7.85,hypot(x,y))-clearance);
+  let cost=abs(abs(sx)-.62)+.87*(sx*side<0)+17*max(0,abs(sx)-.83)
+   +1.85*block+.52*max(0,11-depth);
+  for(const [hx,hy,r] of rimProps){
+   const s=clamp(((hx-x)*u+(hy-y)*v)/(u*u+v*v));
+   const gap=hypot(x+s*u-hx,y+s*v-hy);
+   cost+=.66*max(0,r+1.4-gap)
+  }
+  if(cost<best){best=cost;angle=a}
+ }
+ return angle
+}
+let chefPose;
+function chef(items,cover){
+ const searching=!cover&&g.stage==='eyes',warning=!cover&&g.stage==='bell';
+ const rule=route(),L=lamp(),next=lamp(.12);
+ const q=warning?clamp(1-g.left/rule.bell):0;
+ const first=smooth((q-.04)/.12)*(1-smooth((q-.275)/.095));
+ const second=smooth((q-.5)/.147);
+ const crouch=smooth((q-.835)/.055)*(1-smooth((q-.89)/.11));
+ const elapsed=searching?max(0,rule.eyes-g.left):0;
+ const jump=smooth(elapsed/.27),bounce=jump*(1-smooth((elapsed-.27)/.28));
+ if(!chefPose||cover||chefPose.match!==g.n){
+  chefPose={match:g.n,beat:-1,angle:PI/2,yaw:0,focus:L,dir:[0,0],sink:1}
+ }
+ const k=chefPose;
+ if(warning||searching){
+  const beat=2*g.round+Number(searching||q>=.445);
+  if(k.beat!==beat){
+   k.beat=beat;
+   k.angle=choosePeek((beat+g.round+g.night)%2?1:-1);
+   k.yaw=atan2(19.4*sin(k.angle)-me.y,19.4*cos(k.angle)-me.x)
+  }
+  k.focus=L;
+  const d=norm(sub(next,L));
+  if(hypot(d[0],d[1])>.01)k.dir=d.slice(0,2);
+  k.sink=searching?0:1
+ }else k.sink=clamp(k.sink+dt/.59);
+ // The ears crest the rim first. A shorter first peek, a full retreat,
+ // then a second stare and a little dip before the sudden upward spring.
+ const returning=!cover&&!warning&&!searching&&k.sink<1;
+ const up=searching?jump:returning?1-smooth(k.sink):0;
+ const breath=.07*sin(t*2.13);
+ const z=warning?-13.35+6.03*first+7.69*second-.92*crouch:
+  searching?lerp(-5.66,-.65,jump)+.71*bounce:lerp(-.65,-13.35,smooth(k.sink));
+ const radius=19.4-.85*up;
+ const pos=cover?[4.4,4.95,3.05+.075*sin(t*2.15)]:[radius*cos(k.angle),radius*sin(k.angle),z+breath];
+ view.catPos=pos;
+ view.peek=cover?0:smooth((pos[2]+9.12)/2.15);
+ view.beamDir=k.dir;
+ view.spot=[L[0],L[1],rule.radius,searching?1:warning?-.65-.35*second:0];
+ view.watch=searching?1:warning?.18+.22*view.peek+.13*second:.18*up;
+ if(!cover&&!searching&&!returning&&(!warning||z<-12.98))return;
+ const target=sub(k.focus,pos),range=hypot(target[0],target[1]);
+ const bearing=atan2(-target[1],-target[0]);
+ const player=atan2(pos[1]-me.y,pos[0]-me.x);
+ const aimWeight=searching||returning?1:smooth((q-.865)/.135);
+ const headYaw=player+shortestTurn(player,bearing)*aimWeight;
+ const body=headYaw+clamp(5.3/range-.16,.03,.47)*aimWeight;
+ k.yaw+=shortestTurn(k.yaw,body)*(1-Math.exp(-dt*7.3));
+ const yaw=cover?.271:k.yaw;
+ const lookDown=atan2(8.95+pos[2]-view.pos[2],hypot(pos[0]-me.x,pos[1]-me.y));
+ const pitch=clamp(lerp(lookDown,atan2(8.95+pos[2],range),aimWeight)-.189,-.25,.49);
+ view.gaze=cover?[0,0,0,0]:[clamp(shortestTurn(yaw,headYaw),-.69,.69),pitch,1,+searching];
+ view.bareHead=!cover;
+ const aim=norm(sub(turnXY(target,-yaw),beamGrip));
+ const axis=norm(add(mul(beamAxis,1-aimWeight),mul(aim,aimWeight)));
+ const swivel=beamBasis(axis);
+ // Column-major product of the new frame and transpose of the rest frame.
+ view.swivel=[0,1,2].flatMap(i=>[0,1,2].map(j=>swivel.reduce((s,b,n)=>s+b[j]*beamRest[n][i],0)));
+ view.grip=beamGrip;
+ view.source=add(pos,turnXY(add(beamGrip,mul(axis,3.135)),yaw));
+ items.push({name:cover&&g.end==='win'?'Nap':'Chef',kind:5,pos,yaw,scale:cover?.74:1,noCast:true})
+}
 function render(){
  view=cameraNow();view.flavor=g.night;view.rebuild=cake.mesh();
- const cover=!started(),alert=g.stage==='eyes',warning=g.stage==='bell',win=g.end==='win';
- const L=lamp();view.spot=[L[0],L[1],0,alert?1:0];view.watch=alert?1:0;
- const items=[{name:'Sky',pos:zero,kind:3},{name:'Bakery',pos:zero},{name:'Cake',pos:zero,kind:1,scale:cover?.75:1},{name:'Crown',pos:zero,scale:cover?.75:1,color:[[1,1,1],[.94,.8,.71],[.86,1,.74]][g.night]}];
- // The chef leans over the counter and follows the mice around its rim.
- let catPos=cover?[4.4,4.95,3.05+.075*sin(t*2.15)]:[3.48+.22*sin(t*.67),14.86,.15+.109*sin(t*2.56)+(alert?.54:warning?.52*smooth(1-g.left/5.5):0)];
- let yaw=cover?.271:.837+.153*sin(t*.61);
- items.push({name:alert||cover&&!win||warning&&g.left<1.23?'Chef':'Nap',kind:5,pos:catPos,yaw,scale:cover?.74:1,noCast:true});
+ const cover=!started();
+ const items=[{name:'Sky',pos:zero,kind:3},{name:'Bakery',pos:zero},{name:'Cake',pos:zero,kind:1,scale:cover?.75:1},{name:'Crown',pos:zero,kind:8,scale:cover?.75:1,color:glazes[g.night]}];
+ chef(items,cover);
  if(cover){
   items.push({name:'Mouse',pos:[-10.35,-.22,1.29],yaw:-.21+.08*sin(t),kind:2,color:dyes[id],time:t,scale:1.52});
-  items.push({name:'Berry',kind:7,pos:[-9.72,1.23+.061*sin(t*1.21),2.78+.084*sin(t*2.5)],yaw:.26+sin(t*1.48)*.16,scale:1.23})
+  items.push({name:'Berry',kind:7,color:[1,.154,.31],pos:[-9.72,1.23+.061*sin(t*1.21),2.78+.084*sin(t*2.5)],yaw:.26+sin(t*1.48)*.16,scale:1.23})
  }else{
-  items.push({name:'Tin',pos:[tin[0],tin[1],.045]});
+  const stops=bins(),loads=stops.map(()=>0);
+  stops.forEach(({pos,tint},i)=>items.push({name:'Tin',kind:9,pos:[pos[0],pos[1],.045],color:tint,bands:i+1}));
   for(let {i,p} of players()){
    if(i===id)continue;
    items.push({name:'Mouse',pos:vec(p,.086+p.h),yaw:p.yaw+PI,kind:2,color:dyes[i],clip:p.duck?2:p.swing>0?3:p.move>0?1:0,time:p.swing>0&&!p.duck?.52-p.swing:t+i*.47});
   }
   for(let f of g.berries){
    if(f.owner===id)continue;
+   const bin=binFor(f),color=bin.tint;
    if(f.owner===-2){
-    let a=f.i*2.39;
-    items.push({name:'Berry',kind:7,pos:add(tin,[cos(a)*.58,sin(a)*.58,.21+sin(t*2+f.i)*.051]),scale:.75,yaw:PI+a*.21});continue
+    // Slot order is local to a tin, independent of the berry's global id.
+    const stop=stops[f.delivered]?f.delivered:f.bin||0;
+    const placed=stops[stop].pos;
+    const slot=loads[stop]++,a=atan2(placed[1],placed[0])+(slot-2)*TAU/5;
+    const r=slot<5?.64:0,z=slot<5?.21:.69;
+    const p=add(placed,[cos(a)*r,sin(a)*r,z+.041*sin(t*2+f.i)]);
+    items.push({name:'Berry',kind:7,color,pos:p,scale:.73,yaw:atan2(p[1],p[0])});continue
    }
    if(f.owner<0&&!f.seen&&cake.density(...f.pos)<-.52)continue;
    let p=add(f.pos,[0,0,.077*sin(t*3+f.i)]);
-   items.push({name:'Berry',kind:7,pos:p,scale:f.owner>=0?.86:1.07,yaw:atan2(p[1]-me.y,p[0]-me.x)+.15*sin(2.1*t+f.i)})
+   items.push({name:'Berry',kind:7,color,pos:p,scale:f.owner>=0?.86:1.07,yaw:atan2(p[1]-me.y,p[0]-me.x)+.15*sin(2.1*t+f.i)})
   }
   for(let a of parts)items.push({name:'Flake',pos:a.p,yaw:t*7+a.p[0],color:a.color,scale:a.rad*clamp((.69-a.age)*4),noCast:true});
   if(g.time>.44)hands(items)
@@ -1593,38 +2012,54 @@ function logo(){
 }
 function sliceIcon(x,y,i){
  ctx.save();ctx.translate(x,y);ctx.rotate(-.12);
- const [cream,filling,sponge]=[['#fff2d5','#e64456','#ffbd6b'],['#975340','#f2c28b','#62343a'],['#d3e991','#ff5c69','#659452']][i];
+ const [cream,filling,sponge]=[
+  ['#fff2d5','#e64456','#ffbd6b'],['#975340','#f2c28b','#62343a'],['#d3e991','#ff5c69','#659452'],
+  ['#c9bdff','#6852ae','#9574bf'],['#fff7a9','#fffccd','#f1a632'],['#c6bec1','#faf3df','#5f5568']
+ ][i];
  deco('M-24 -4L3 -18Q23 -16 25 -4L25 17L-24 14Z',sponge,ink,3);
  deco('M-23 5L24 7V11L-23 9Z',filling);
  deco('M-24 -5L4 -19Q24 -18 25 -4V3Q20 11 17 2L-6 0Q-11 11 -15 0L-24 -1Z',cream,ink,2);
  if(i===1){box(0,-25,16,15,'#56313a',3,'#d79b6a',1);stroke(8,-24,8,-12,'#d79b6a',1)}
+ else if(i===3){for(const [u,v] of [[2,-18],[11,-14]]){disk(u,v,7,'#5e5294',ink,1.5);disk(u-2,v-3,1.8,'#eac7ff')}}
+ else if(i===4){disk(5,-16,10,'#ffda46',vellum,2);for(let a=0;a<TAU;a+=PI/3)stroke(5,-16,5+9*cos(a),-16+9*sin(a),vellum,1.4)}
+ else if(i===5){for(const [u,v] of [[-10,-6],[-3,-10],[2,-6],[7,-11],[13,-8]])stroke(u,v,u+2,v-2,ink,2.8)}
  else fruit(6,-17,11);
  ctx.restore()
 }
+function shareOrPractice(x,y,w,h,size,final){
+ button(x,y,w,h,offlineFile?'밤 연습':final?'기록 공유':'공유',()=>shareGame(),final?1:2,size,true,offlineFile?'play':'send')
+}
 function bottomNav(final=false){
- button(60,771,186,78,'세계 랭킹',()=>openBoard(),2,26,true,'cup');
+ button(60,771,186,78,offlineFile?'내 기록':leaderboardName,()=>openBoard(),2,26,true,'cup');
  if(final)button(257,771,143,78,'수첩',()=>{guide=true;howLan=false},2,26,true,'book');
- else button(257,771,143,78,'공유',()=>shareGame(),2,26,true,'send');
+ else shareOrPractice(257,771,143,78,25,false);
  if(net&&final&&!boss)button(413,771,187,78,'방 나가기',()=>leaveOnline(),2,25,true,'back');
  else if(final)button(413,771,187,78,'첫 화면',lobby,2,26,boss,'home');
  else button(413,771,187,78,'조작법',()=>{guide=true;howLan=false},2,26,true,'book')
 }
 function lobbyUI(){
  veil();logo();
- text('고양이가 깨기 전에 딸기를 훔쳐라!',328,325,30,vellum,'center',551,900,5);
+ text('딸기를 모두 배달하고 입구를 덮어라!',328,320,29,vellum,'center',550,900,5);
  let night=g.night;
- for(let i=0;i<3;i++){
-  const x=60+184*i,cur=night===i,locked=i>completed&&boss;
-  const enter=addBtn(x,369,172,100,()=>{g.night=i},!locked&&boss);
-  let y=369-(enter?3:0);
-  box(x,y+4,172,100,cur?'#b5633c':ink,20,ink,3);
-  box(x,y,172,100,cur?drench(y,100,'#fff8dc','#ffdec3'):'#381f39db',20,cur||enter?gold:'#b4868f',cur?4:2);
-  if(locked)insignia('lock',x+86,y+33,37,'#bc93a1');else sliceIcon(x+86,y+38,i);
-  text(['첫째 밤','둘째 밤','셋째 밤'][i],x+86,y+73,25,cur?ink:locked?'#c19eac':vellum,'center',153,850,0,'impact');
-  if(cur)twinkle(x+149,y+19,11,cran)
+ for(let i=0;i<chapters.length;i++){
+  const x=60+92*i,cur=night===i,locked=i>completed&&boss;
+  const enter=addBtn(x,357,80,97,()=>{
+   if(locked)tell(chapters[i]+'  ·  '+i+'번째 밤을 깨면 열려요.',2.3);
+   else g.night=i
+  },boss);
+  let y=357-(enter?3:0);
+  box(x,y+4,80,97,cur?'#b5633c':ink,17,ink,3);
+  box(x,y,80,97,cur?drench(y,97,'#fff8dc','#ffdec3'):'#381f39db',17,cur||enter?gold:'#b4868f',cur?4:2);
+  ctx.save();if(locked)ctx.globalAlpha=.58;sliceIcon(x+40,y+36,i);ctx.restore();
+  text('0'+(i+1),x+(locked?28:40),y+74,25,cur?ink:locked?'#dcc1cc':vellum,'center',41,900,0,'number');
+  if(locked)insignia('lock',x+57,y+73,23,'#efc6c9');
+  else if(i<completed)twinkle(x+67,y+14,9,cur?cran:gold)
  }
- text(chapters[night],64,513,29,vellum,'left',241);
- text(best[night]?'최고 '+best[night].toLocaleString()+'점':['파고, 꺼내고, 덮기','파면 소리가 나요','딸기를 들면 조심!'][night],596,513,24,gold,'right',284);
+ const plan=route(night);
+ text(chapters[night],64,489,29,vellum,'left',241);
+ text(plan.brief,596,489,24,gold,'right',284);
+ text('딸기 '+(plan.goal+(peers.size>2?1:0))+'개   ·   과자 통 '+plan.bins.length+'곳',64,525,21,peach,'left',256);
+ text(best[night]?'최고 '+best[night].toLocaleString()+'점':night===chapters.length-1?'마지막 밤':'한 판에 기회 3번',596,525,21,peach,'right',258);
  button(60,557,540,91,boss?(net?'함께 출발':'혼자 시작'):'방장이 준비 중이에요',()=>begin(g.night),0,37,boss,'play');
  if(net){
   button(60,666,540,80,'초대 주소 복사',invite,1,31,!!room,'send');
@@ -1633,7 +2068,7 @@ function lobbyUI(){
   text('오늘의 공범',682,72,26,vellum);text(p.length+' / 4',961,72,26,gold,'right');
   p.forEach(({i},k)=>text((i+1)+'P    '+names[i]+(i===id?'    ·    나':'')+(i===id&&boss?'    방장':''),684,124+k*49,25,accents[i],'left',286));
   button(1332,36,224,71,'방 나가기',()=>leaveOnline(),2,28,true,'back')
- }else button(60,666,540,80,'함께 하기',()=>openOnline(),1,32,true,'team');
+ }else button(60,666,540,80,offlineFile?'협동 안내':'함께 하기',()=>openOnline(),1,32,true,'team');
  bottomNav();
  text('DDUKKIT',1548,852,27,vellum,'right',190,900,4,'number')
 }
@@ -1646,7 +2081,7 @@ function booklet(){
  text(howLan?'공범 초대장':'도둑 수첩',364,143,45,pine,'left',432);
  button(1020,100,294,76,howLan?'조작법':'친구와 하기',()=>howLan=!howLan,2,28);
  const list=howLan?[
- ['01    함께 하기','첫 화면에서 함께 하기를 누르고 방을 열어요.'],
+ ['01    함께 하기',offlineFile?'협동판의 Start.cmd를 실행한 뒤 함께 하기를 누르세요.':'첫 화면에서 함께 하기를 누르고 방을 열어요.'],
  ['02    주소 복사','초대 주소를 복사해 함께할 친구에게 보내세요.'],
  ['03    입장','친구가 주소를 열고 입장하면 이름이 떠요.'],
  ['04    출발','다 모이면 방장이 함께 출발을 눌러요.'],
@@ -1656,21 +2091,24 @@ function booklet(){
  ]:touchDevice?[
  ['왼손  /  오른손','왼쪽 스틱으로 이동하고, 화면을 밀어 둘러봐요.'],
  ['파기  /  덮기','길게 눌러 굴을 파거나 크림으로 구멍을 덮어요.'],
- ['조준  /  탐색','목표를 바라보거나 숨겨진 딸기의 위치를 찾아요.'],
- ['던져','딸기는 다가가면 들어요. 과자 통을 보고 던지세요.'],
- ['웅크리기','고양이가 눈을 뜨면 엎드려서 빛을 피해요.'],
+ ['조준  /  탐색','조준은 목표 보기, 탐색은 숨은 딸기 찾기예요.'],
+ ['던져','조준을 연달아 누르면 통이 바뀌어요. 골라서 던지세요.'],
+ ['납작','빛이 닿기 전에 눌러 엎드려요. 다시 누르면 일어나요.'],
  ['도구 강화','설탕을 모아 왼쪽 위에서 숟가락과 깍지를 키워요.'],
- ['연속 득점','쉬지 않고 파고 옮기면 콤보가 이어져요.']
+ ['배달 보너스','통을 바꾸면 흰 테두리가 따라가요. 별 표시는 보너스 통이에요.']
  ]:[
  ['W A S D   /   마우스','이동과 시점 조절. 방향키로도 둘러볼 수 있어요.'],
  ['좌클릭  /  우클릭','길게 눌러 굴 파기와 크림 짜기. 키보드는 F와 G예요.'],
- ['Q   /   Tab','냄새로 위치를 공유해요. Tab은 다음 목표를 봐요.'],
- ['E   /   R','딸기를 던져요. 빈손일 땐 R로 접시에 돌아와요.'],
+ ['Q   /   Tab','Q로 위치 공유. Tab으로 조준하고 연달아 누르면 통이 바뀌어요.'],
+ ['E   /   R','E로 원하는 통이나 친구에게 던져요. 빈손일 때 R로 복귀해요.'],
  ['Shift   /   Space','빛이 다가오면 Shift로 엎드려요. Space는 점프예요.'],
  ['1   /   2   /   C','도구 강화, C로 크림 펜, 휠로 색을 바꿔요.'],
  ['P   /   M   /   H','메뉴와 감도  ·  음소거  ·  수첩']
  ];
- list.forEach(([k,s],j)=>{let h=248+j*66;stroke(271,h-33,1324,h-33,'#dbbb9f',1.5);text(k,278,h,26,'#a2313e','left',258,900);text(s,565,h,26,ink,'left',764,650)});
+ box(266,192,1068,92,'#f9dec1',15);
+ text('10분 안에 전부 배달하고 입구를 덮으면 성공! 둘째 밤부터 같은 색 통에 넣으면 +100점',800,219,25,pine,'center',1031);
+ text('빛에 들키거나 수색이 끝날 때 입구가 열려 있으면 기회가 하나 줄어요. 세 번이면 실패!',800,258,23,'#992545','center',1031);
+ list.forEach(([k,s],j)=>{let h=320+j*57;if(j)stroke(271,h-28,1324,h-28,'#dbbb9f',1.5);text(k,278,h,26,'#a2313e','left',258,900);text(s,565,h,26,ink,'left',764,650)});
  button(603,723,394,76,touchDevice?'닫기':'닫기    H',()=>{howLan=false;resume()},0,29)
 }
 function results(){
@@ -1678,10 +2116,11 @@ function results(){
  ctx.save();ctx.translate(60,49);
  box(0,7,540,464,ink,27);box(0,0,540,459,vellum,24,ink,4);
  for(let j=0;j<20;j++)disk(15+j*26.8,452,12.8,vellum);
- text('ONE BITE   /   '+chapters[g.night],31,45,25,cran,'left',313,900);
+ text((trial?'연습   /   ':'ONE BITE   /   ')+chapters[g.night],31,45,25,cran,'left',313,900);
  text((g.final||0).toFixed(1)+'초',509,46,25,pine,'right');
  rule(35,78,470,'#b97562');
- text(win?'완전 범죄!':'들켰다!',29,133,53,ink,'left',360,900);
+ const finale=win&&g.night===chapters.length-1,timedOut=!win&&g.time>=600;
+ text(win?(trial?'연습 성공!':finale?'여섯 밤 성공!':'완전 범죄!'):timedOut?'시간 초과!':'들켰다!',29,133,53,ink,'left',360,900);
  ctx.save();ctx.translate(457,152);ctx.rotate(-.21);
  disk(0,0,54,'#fffaf000',win?cran:'#875169',4);disk(0,0,46,'#fffaf000',win?cran:'#875169',1.8);
  text(win?'성공':'실패',0,1,33,win?cran:'#875169','center',88);ctx.restore();
@@ -1696,44 +2135,61 @@ function results(){
   if(x>45&&x<591&&y>40&&y<538)continue;
   twinkle(x,y,8+w*.16,[gold,coral,mint][j%3])
  }
- const status=typeof rankingStatus==='string'&&rankingStatus?rankingStatus:win?'흔적까지 말끔히 지웠어요!':'입구를 덮고 고양이의 불빛을 피해요.';
+ const status=trial?'연습 점수와 진행 상황은 저장되지 않아요.':win?(rankingStatus||(finale?'모든 케이크를 털었어요!':'흔적까지 말끔히 지웠어요!')):
+  timedOut?'10분 안에 배달과 입구 마감을 끝내세요.':scuffed()?'수색이 끝나기 전에 금빛 자국을 덮으세요.':'불빛이 다가오면 미리 엎드리세요.';
  text(status,330,533,23,win?gold:peach,'center',558,850,4);
- let next=win&&g.night<2;
- button(60,557,540,91,boss?(next?'다음 밤으로':'다시 도전'):'방장이 준비 중이에요',()=>begin(next?g.night+1:g.night),0,34,boss,'play');
+ let next=win&&g.night<chapters.length-1;
+ const retry=trial?'다시 연습':'다시 도전',advance=trial?'다음 밤 연습':'다음 밤으로';
+ button(60,557,540,91,boss?(next?advance:retry):'방장이 준비 중이에요',()=>begin(next?g.night+1:g.night),0,34,boss,'play');
  if(next&&boss){
-  button(60,666,259,80,'다시 도전',()=>begin(g.night),1,28,true);
-  button(340,666,260,80,'기록 공유',()=>shareGame(),1,28,true,'send')
- }else button(60,666,540,80,'기록 공유',()=>shareGame(),1,31,true,'send');
+  button(60,666,259,80,retry,()=>begin(g.night),1,28,true);
+  shareOrPractice(340,666,260,80,28,true)
+ }else shareOrPractice(60,666,540,80,31,true);
  bottomNav(true)
 }
+// Keep the objective clear of the search dial, team names and thumb controls.
+function clearForPin(x,y){
+ if(y<233||y>645||x<115||x>1485)return false;
+ if(g.stage!=='sleep'&&x<410&&y>400&&y<575)return false;
+ if(y<417&&(x>1120||x<(net?317:touchDevice?493:115)))return false;
+ if(touchDevice&&y>485&&(x<535||x>1050))return false;
+ return true
+}
 function pin(pos,s,col=peach,off=false,r=16){
- let u=sub(pos,view.pos),x=dot(u,view.right),d=dot(u,view.forward),l=screen(pos);
- let edge=!l||l.x<77||l.x>1523||l.y<152||l.y>707;
+ let x=dot(sub(pos,view.pos),view.right),l=screen(pos);
+ let edge=!l||!clearForPin(l.x,l.y);
  if(edge){
   if(!off)return;
-  let side=x>=0?1:-1,y=clamp(l?.y||437,225,652),a=800+side*692;
-  tag((side<0?'‹  ':'')+s+(side>0?'  ›':''),a,y,196,col,19);return
+  let side=x>=0?1:-1,a=side<0&&g.stage!=='sleep'?419:800+side*(touchDevice?550:665);
+  if(l&&l.x>622&&l.x<978){
+   const above=l.y<450;
+   tag((above?'↑  ':'↓  ')+s,800,above?261:623,220,col,23)
+  }else tag((side<0?'‹  ':'')+s+(side>0?'  ›':''),a,443,225,col,23);
+  return
  }
  const a=clamp(l.x,107,1493),b=l.y;
  ctx.beginPath();ctx.strokeStyle=col;ctx.lineWidth=2.4;ctx.arc(a,b,r+2*sin(t*5),0,TAU);ctx.stroke();
  disk(a,b,4,col,ink,1.4);
  if(s){
-  let w=clamp(s.length*15.8+26,103,282),dy=b-r-41;
+  let w=clamp(s.length*18+26,129,220),dy=b-r-41;
+  if(!clearForPin(a,dy))dy=clearForPin(a,b+r+41)?b+r+41:b;
   if(abs(a-800)<w*.58&&dy>380&&dy<508){dy=b<511?340:555}
-  tag(s,a,dy,w,col,18)}
+  tag(s,a,dy,w,col,22)}
 }
 function worldHud(){
  if(glare||flash){
   let c=glare?'#ff422e':'#ffb848',gr=ctx.createRadialGradient(800,450,236,800,450,825);gr.addColorStop(0,c+'00');gr.addColorStop(1,c);
   ctx.globalAlpha=max(glare,flash);box(0,0,1600,900,gr);ctx.globalAlpha=1
  }
- const c=carry(id),p=goalPoint(),show=scan>0||g.shots<3||c||g.saved===g.goal;
- const close=g.saved>=g.goal,bell=g.stage!=='sleep';
+ const c=carry(id),target=c&&aimedBin(c),close=g.saved>=g.goal,bell=g.stage!=='sleep';
+ const patching=!c&&scuffed()&&(close||bell);
+ const p=target?target.pos:patching?nearest(me):goalPoint(),show=c||patching||!bell&&(scan>0||g.shots<3);
  if(p&&show){
-  const s=diff(eye(me),p),label=c?'과자 통':close?'열린 구멍':g.berries.some(b=>b.owner===-1)?'딸기':'입구';
-  if(s>.94&&(c||close||cake.density(...p)<.01||!cleanSight(eye(me),p)))pin(p,label+'  '+s.toFixed(1)+'m',c?mint:close?gold:'#fff2cb',true,18)
+  const match=c&&bins().length>1&&target===binFor(c);
+  const s=diff(eye(me),p),label=c?target.name+' 통'+(match?' +100':''):patching?'열린 입구':g.berries.some(b=>b.owner===-1)?'딸기':'입구';
+  if(s>.94&&(c||patching||cake.density(...p)<.01||!cleanSight(eye(me),p)))pin(p,label+'  '+s.toFixed(1)+'m',c?target.ink:patching?gold:'#fff2cb',true,18)
  }
- if(scan>0&&g.shots>1&&!c)for(let b of g.berries)if(b.owner===-1&&p!==b.pos&&!b.seen)pin(b.pos,'',coral,false,10);
+ if(!bell&&scan>0&&g.shots>1&&!c)for(let b of g.berries)if(b.owner===-1&&p!==b.pos&&!b.seen)pin(b.pos,'',coral,false,10);
  if(scuffed()&&(bell||scan>0&&g.time>5.2||close||right)&&!c){
   let last=[];
   for(let q of trace){
@@ -1744,10 +2200,9 @@ function worldHud(){
    disk(l.x,l.y,r,'#ffd857cd',ink,1.4);disk(l.x,l.y,r*.4,'#fffbdf')
   }
  }
- if(!c&&g.berries.some(b=>b.owner>=0)&&scan>0)pin(tin,'과자 통',mint);
  for(let {i,p} of players()){
   if(i===id)continue;let l=screen(vec(p,p.h+(p.duck?1.45:2.04)));
-  if(l&&l.y>140&&l.y<700&&l.d>1.4)tag(names[i]+(carry(i)?'  ·  운반 중':''),l.x,l.y,carry(i)?148:92,accents[i],18)
+  if(l&&clearForPin(l.x,l.y)&&l.d>1.4&&(!show||abs(l.x-800)>250&&abs(l.y-443)>55))tag(names[i],l.x,l.y,158,accents[i],18)
  }
  for(let k of pops){
   let p=screen(k.a);if(p&&p.d>.46){ctx.globalAlpha=clamp((.7-k.age)*3);insignia('sugar',p.x-91,p.y-40-k.age*125,32);text(k.v,p.x-71,p.y-40-k.age*125,25,gold,'left',65,800,5);ctx.globalAlpha=1}
@@ -1822,45 +2277,141 @@ function upgradeStrip(){
   text(maxed?'완성':cost+'개',x+w-14,y+h/2,mobile?25:22,rich?mint:peach,'right',70)
  }
 }
+// A heading-up plate. Only the light's swept circle is hazardous.
+function searchDial(berry){
+ const warning=g.stage==='bell',watch=g.stage==='eyes',search=warning||watch;
+ if(!search&&!berry)return;
+ const side=search&&!net&&!touchDevice&&(chefOnScreen()?.x||0)>1100;
+ const x=side?222:1338,y=278,k=4.95,s=sin(me.yaw),c=cos(me.yaw);
+ const point=([a,b])=>[x+k*(b*c-a*s),y-k*(a*c+b*s)];
+ const destination=berry&&aimedBin(berry),bonus=berry&&bins().length>1&&binFor(berry);
+ const tone=search?(warning?gold:coral):destination.ink;
+ disk(x,y,99,shade,tone,2.5);
+ disk(x,y,73,'#f5c89318','#ebcb934d',2);
+ disk(x,y,35,'#90505cbd','#ffde9db0',2);
+ if(search){
+  const [u,v]=point(lamp()),r=k*route().radius;
+  const [a,b]=point(view.catPos||[3.48,14.86,0]);
+  const scale=min(1,82/(hypot(a-x,b-y)||1));
+  const catX=x+(a-x)*scale,catY=y+(b-y)*scale;
+  stroke(catX,catY,u,v,'#ffe69958',2);
+  const future=warning?route().eyes:min(1.5,g.left),steps=warning?30:12;
+  for(let i=1;i<=steps;i++){
+   const [dx,dy]=point(lamp(future*i/steps));
+   disk(dx,dy,2,warning?'#ffdb83a0':'#ffe797b3')
+  }
+  const [nx,ny]=point(lamp(min(.37,future)));
+  if(hypot(nx-u,ny-v)>2){
+   ctx.save();ctx.translate(u,v);ctx.rotate(atan2(ny-v,nx-u));
+   ctx.translate(r+6,0);deco('M-4 -5L4 0L-4 5Z',gold,ink,1.2);ctx.restore()
+  }
+  disk(u,v,r,warning?'#ffcb5a47':'#ff5639be',warning?gold:'#ffb283',2.5);
+  disk(u,v,3,'#fff5c6');insignia('cat',catX,catY,29,tone)
+ }
+ // The white ring follows the choice, the star stays on the matching tin.
+ for(const dest of bins()){
+  const [a,b]=point(dest.pos),matched=dest===bonus,selected=dest===destination;
+  disk(a,b,matched||selected?9:5,dest.ink,ink,2);
+  if(selected)disk(a,b,12,'#0000',vellum,2);
+  if(matched)twinkle(a,b,8,ink)
+ }
+ for(const {p,i} of players()){
+  const [a,b]=point([p.x,p.y]);
+  if(i!==id)disk(a,b,4.7,accents[i],ink,1.7)
+ }
+ const [a,b]=point([me.x,me.y]);
+ ctx.save();ctx.translate(a,b);
+ deco('M0 -11L8 7L0 4L-8 7Z',me.duck?mint:'white',ink,2.5);
+ ctx.restore();
+ const label=search?(warning?'수색 예고':me.duck?'엎드림':'수색 중'):bonus?bonus.name+' 통 +100':destination.name+' 통';
+ box(x-91,y+96,182,37,shade,17,tone,1.5);
+ if(!search&&bonus)twinkle(x-68,y+115,10,bonus.ink);
+ text(label,x+(!search&&bonus?10:0),y+115,21,search?(me.duck?mint:tone):(bonus||destination).ink,'center',143)
+}
 function statusUI(){
  const c=carry(id),done=g.saved===g.goal,mobile=touchDevice;
- let bell=g.stage==='bell',watch=g.stage==='eyes',calm=!bell&&!watch;
+ const plan=route(),target=c&&aimedBin(c),open=scuffed();
+ const bell=g.stage==='bell',watch=g.stage==='eyes',calm=!bell&&!watch;
+ const spotted=watch&&g.danger.length>0,lit=watch&&isLit(me);
+ const rate=calm&&g.berries.some(b=>b.owner>=0)?plan.carryRate:1;
  worldHud();
  box(29,28,361,136,shade,27,'#efb482',2.2);
  box(47,45,55,46,cran,13);text('0'+(g.night+1),74,69,24,vellum,'center',50,900,0,'number');
  text(chapters[g.night],116,69,25,vellum,'left',176);
  text(g.saved+'/'+g.goal,366,69,29,peach,'right',79,900,0,'number');
- for(let j=0;j<g.goal;j++)fruit(68+39*j,124,18,j<g.saved);
+ for(let j=0;j<g.goal;j++)fruit(68+min(39,190/(g.goal-1))*j,124,18,j<g.saved);
  insignia('sugar',292,125,34);text(g.money.toLocaleString(),371,124,28,gold,'right',60,900,0,'number');
- if(net)players().filter(q=>q.i!==id).forEach(({i},k)=>{tag(names[i]+(carry(i)?'  ·  운반 중':''),123,(mobile?291:207)+49*k,182,accents[i],22)});
+ if(net)players().filter(q=>q.i!==id).forEach(({i},k)=>{
+  tag(names[i]+(carry(i)?'  ·  운반 중':''),159,(mobile?291:207)+49*k,256,accents[i],20)
+ });
  const color=calm?mint:bell?gold:coral;
  box(1210,28,361,136,shade,27,calm?'#efb482':color,2.2);
  insignia('cat',1255,67,47,color);
- text(calm?(g.night===2&&g.berries.some(b=>b.owner>=0)?'딸기 소란!':g.night===1?'살살 파세요':'제빵사 낮잠'):bell?'곧 일어나요!':'손전등 수색',1292,68,25,color,'left',154);
- text(ceil(g.left)+'초',1548,68,31,vellum,'right',87);
+ const state=calm?(rate>1?'빨리 깨요!':plan.noise>.5?'살살 파세요':'고양이 낮잠'):bell?'곧 일어나요!':'고양이 수색';
+ text(state,1292,68,25,color,'left',154);
+ text(ceil(max(0,g.left)/rate)+'초',1548,68,31,vellum,'right',87);
  for(let i=0;i<3;i++)insignia('heart',1255+42*i,119,35,i<g.lives?'#ff5672':'#82516a');
- text(!scuffed()?'흔적 없음':'구멍 노출',1547,121,25,scuffed()?coral:mint,'right');
- bar(1244,149,293,7,g.left/(calm?(g.round===0?23-g.night*2:max(11,18-g.night*2-(g.round-1)*.65)):bell?5.5:4.25),color);
+ text(open?'입구 열림':'입구 안전',1547,121,25,open?coral:mint,'right',153);
+ bar(1244,149,293,7,g.left/(calm?sleepTime():bell?plan.bell:plan.eyes),color);
+ if(g.time>=540)tag('남은 시간 '+ceil(max(0,600-g.time))+'초',498,69,180,g.time>=580?coral:gold,23);
+ if(trial)tag('연습  ·  기록 미저장',1102,69,187,peach,20);
  sugarScore();
- if(!calm||done&&scuffed()){
-  let s=watch?(me.duck?'납작 엎드렸어요':mobile?'빛을 피해 웅크리세요!':'빛을 피해요!   Shift로 엎드리기'):scuffed()?(mobile?'금색 자국에 덮기를 누르세요':'우클릭으로 금빛 자국 덮기'):'조용히 기다려요…';
-  if(done&&scuffed())s='마지막 흔적까지 크림으로 덮으세요';
-  tag(s,800,183,484,color,25)
+ searchDial(c);
+ const duck=mobile?'납작':'Shift',patch=mobile?'덮기':'우클릭';
+ if(!calm){
+  const exposed=clamp((g.exposure?.[id]||0)/.35);
+  let warning=bell?'고양이가 곧 일어나요!':me.duck?'엎드려서 불빛을 피하고 있어요':'고양이가 수색 중이에요!';
+  if(open)warning='수색이 끝나기 전에 입구를 덮으세요!';
+  if(lit)warning='빛이 닿았어요! 지금 엎드리세요!';
+  if(spotted)warning=(g.danger.includes(id)?'들켰어요!':'친구가 들켰어요!')+'  ·  수색 후 기회가 하나 줄어요';
+  tag(warning,800,185,598,spotted||lit?coral:watch&&me.duck&&!open?mint:gold,26);
+  if(lit&&!spotted){
+   ctx.beginPath();ctx.arc(800,450,40,-PI/2,TAU*max(.04,exposed)-PI/2);
+   ctx.lineWidth=6;ctx.strokeStyle=coral;ctx.stroke()
+  }
+ }else if(c&&bins().length>1&&t>=until){
+  tag('원하는 통에 배달하세요  ·  같은 색 통은 +100점',800,185,603,peach,25)
+ }else if(done&&open){
+  tag('배달 완료!  금빛 자국을 덮으면 성공',800,185,514,gold,26)
+ }else if(g.time<5.5&&!c){
+  tag('딸기 '+g.goal+'개 배달 후 입구 덮기  ·  세 번 들키면 실패',800,185,606,peach,25)
  }
- let task=c?(mobile?'던져  ·  과자 통으로!':'E  ·  과자 통에 던지기'):done?(mobile?'노란 자국에 덮기를 꾹':'노란 자국에 우클릭 꾹'):g.shots===0?(mobile?'파기를 길게 눌러 보세요':'좌클릭으로 케이크 파기'):(mobile?'파기를 누르며 전진':'좌클릭으로 파고 W로 전진');
+ let task=g.shots===0?(mobile?'파기를 길게 눌러 보세요':'좌클릭으로 케이크 파기'):(mobile?'파기를 누르며 전진':'좌클릭으로 파고 W로 전진');
+ const patchTask=pen?(mobile?'펜을 눌러 굵은 크림으로 전환':'C로 굵은 크림으로 전환'):'금빛 자국에 '+patch+' 꾹';
  if(!mobile&&!document.pointerLockElement&&!looked&&net&&!boss)task='화면 클릭으로 시점 고정';
- else if(c&&!cleanSight(eye(me),tin))task=mobile?'파기를 눌러 길을 내세요':'앞이 막히면 좌클릭으로 파기';
- else if(c&&dot(norm(sub(tin,eye(me))),forward(me))<.72)task=mobile?'조준을 눌러 과자 통 보기':'Tab으로 과자 통 조준';
- else if(g.berries.some(b=>b.seen&&b.owner===-1&&diff(b.pos,eye(me))<10)&&!c)task=mobile?'딸기를 향해 전진!':'W로 다가가 딸기 줍기';
- if(t<until&&hint)text(hint,800,693,30,vellum,'center',mobile?620:910,900,7);
- if(pen){tag('장식용 '+smells[tip-1]+' 펜   ·   '+(mobile?'펜을 눌러 모드 전환':'C로 복구용 전환'),800,746,422,peach,21)}
+ else if(!calm){
+  if(watch&&!me.duck&&!spotted)task=duck+' 눌러 엎드리기';
+  else if(open)task=patchTask;
+  else if(!me.duck&&!spotted)task='빛이 오기 전에 '+duck+' 눌러 숨기';
+  else task='수색이 끝날 때까지 기다리세요'
+ }
+ else if(c){
+  const bin=target.name+' 통';
+  if(!cleanSight(eye(me),target.pos))task=bin+'까지 길을 파거나 돌아가세요';
+  else if(dot(norm(sub(target.pos,eye(me))),forward(me))<.72)task=mobile?'조준을 눌러 '+bin+' 보기':'Tab으로 '+bin+' 조준';
+  else task=bin+'에 넣기  ·  '+(mobile?'던져':'E로 던지기')
+ }else if(open&&(done||!g.berries.some(b=>b.owner===-1))){
+  task=patchTask
+ }else if(done)task='수색이 끝날 때까지 기다리세요';
+ else if(!g.berries.some(b=>b.owner===-1))task='친구가 딸기를 옮기고 있어요';
+ else{
+  const goal=goalPoint(),berry=g.berries.find(b=>b.owner===-1&&b.pos===goal);
+  if(berry?.seen&&diff(berry.pos,eye(me))<10){
+   task=cleanSight(eye(me),berry.pos)&&cake.density(...berry.pos)>.015?
+    (mobile?'딸기를 향해 전진!':'W로 다가가 딸기 줍기'):(mobile?'딸기 앞을 길게 눌러 파세요':'좌클릭으로 딸기 앞까지 파기')
+  }
+ }
+ if(t<until&&hint&&(calm||!/(파기|전진|다가가|파세요|길을 내)/.test(hint)))text(hint,800,693,30,vellum,'center',mobile?620:910,900,7);
+ const multi=calm&&c&&bins().length>1;
+ if(pen)tag('장식용 '+smells[tip-1]+' 펜   ·   '+(mobile?'펜을 눌러 모드 전환':'C로 복구용 전환'),800,746,422,peach,21);
+ else if(multi&&mobile)tag('조준을 연달아 눌러 통 바꾸기',800,746,399,peach,22);
  box(mobile?588:535,782,mobile?424:530,mobile?74:92,shade,23,'#efb482b0',1.8);
- text(task,800,mobile?820:810,29,c?gold:vellum,'center',mobile?399:497,850);
- if(!mobile)text('Tab  목표 보기    ·    Q  냄새 '+(scanAt>t?ceil(scanAt-t)+'초':'추적')+'    ·    H  조작법',800,850,20,peach,'center',490,650);
+ text(task,800,mobile?820:810,29,calm&&c?target.ink:vellum,'center',mobile?399:497,850);
+ if(!mobile)text(multi?'Tab  통 조준    ·    연달아 누르면 통 바꾸기':'Tab  목표 보기    ·    Q  냄새 '+(scanAt>t?ceil(scanAt-t)+'초':'추적')+'    ·    H  조작법',800,850,20,peach,'center',490,650);
  upgradeStrip();
  if(!mobile){
   box(1295,782,272,92,shade,20);
-  text('좌클릭    파기',1319,809,21,vellum);
+  text(calm?'좌클릭    파기':'Shift    엎드리기',1319,809,21,vellum);
   text('우클릭    '+(pen?'그리기':'덮기'),1319,845,21,vellum);
   text('C   펜',1544,845,20,pen?mint:peach,'right')
  }
@@ -1886,9 +2437,61 @@ function interfaceFrame(){
  fg.style.cursor=hover?'pointer':'default'
 }
 
+// The warning must be legible even with the camera inside a dark tunnel.
+// The whiskers and eyes appear only as a peripheral HUD signal while the
+// chef is peeking. Use the same timing as the model, never turn the camera.
+function chefOnScreen(){
+ if(!view.catPos||!view.peek)return null;
+ const eyes=add(view.catPos,[0,0,8.55]),p=screen(eyes);
+ return p&&p.x>40&&p.x<1560&&p.y>32&&p.y<810&&cleanSight(view.pos,eyes)?p:null
+}
+function peekSignal(){
+ if(!scene()||g.stage==='sleep')return;
+ const warn=g.stage==='bell',plan=route(),calm=quietPastry.matches;
+ const [a,b]=lamp(),range=hypot(a-me.x,b-me.y);
+ const near=warn?1-g.left/plan.bell:clamp(1-(range-plan.radius)/7);
+ const strength=warn?.11+.2*near:me.duck?.16:.26+.27*near;
+ const edge=ctx.createRadialGradient(800,455,270,800,455,913);
+ edge.addColorStop(0,'#210d2600');
+ edge.addColorStop(.52,'#210d2626');
+ edge.addColorStop(1,warn?'#250a38':'#720624');
+ ctx.save();ctx.globalAlpha=strength;ctx.fillStyle=edge;ctx.fillRect(0,0,1600,900);ctx.restore();
+ const show=warn?(view.peek||0):clamp(1-(plan.eyes-g.left)/.74);
+ if(show<.015||chefOnScreen())return;
+ ctx.save();
+ ctx.beginPath();ctx.rect(0,421,300,127);ctx.clip();
+ ctx.globalAlpha=calm?.84:clamp(3*show);
+ ctx.translate(123,calm?502:502+104*(1-show));
+ ctx.rotate(-.067);
+ const dark='#201328',rim=warn?'#f5aa6d':'#ff8560';
+ deco('M-113 68Q-126 30 -99 2L-96 -64Q-95 -70 -85 -63L-45 -37Q-13 -49 40 -37L81 -66Q90 -72 93 -60L99 -4Q120 14 115 68Z',drench(-61,115,'#483052','#160f24'),rim,4);
+ for(const side of [-1,1]){
+  ctx.save();ctx.scale(side,1);
+  deco('M58 -34L83 -52L85 -12Z','#ab515d');
+  deco('M64 -32L80 -45L83 -22Z','#f79781');
+  stroke(74,23,133,13,peach,2.3);stroke(77,31,134,35,peach,2.3);
+  const glow=ctx.createRadialGradient(47,3,8,47,3,45);
+  glow.addColorStop(0,'#ff9f40bc');glow.addColorStop(1,'#ff5d2200');
+  disk(47,3,45,glow);
+  ctx.translate(48,4);ctx.rotate(-.26);
+  ctx.scale(1,calm?1:.4+.6*smooth((show-.3)/.7));
+  deco('M-34 1Q-8 -23 31 -15Q26 22 0 21Q-20 21 -34 1Z',drench(-15,37,'#f16827','#fff487'),dark,3);
+  const gaze=side*(calm?0:5*sin(g.left*2.9));
+  ctx.translate(gaze,1);
+  deco('M0 -15Q13 0 0 19Q-12 0 0 -15Z','#261128');
+  disk(-6,-6,4,'#fffae0');ctx.restore()
+ }
+ deco('M-10 23Q0 19 10 23Q10 27 0 32Q-10 27 -10 23Z','#f08d88');
+ ctx.restore();
+ stroke(0,548,254,548,rim,3)
+}
+
 
 // DDUKKIT room and high-score service. Guests have a device pseudonym, never a real name.
 const modal=get('panel'),panelBody=get('panelBody'),remote=()=>!!token;
+const offlineFile=location.protocol==='file:'||location.protocol==='blob:';
+const leaderboardName=location.hostname==='ddukkit.com'?'세계 랭킹':'서버 랭킹';
+let trial=false;
 let practice=false,rankingStatus='',who='',connecting=false,roomVersion=0,flushing=false,nextPoll,cmd=null,lastSync=0,special=false;
 let profile='';
 try{profile=localStorage.getItem('onebite-guest')||''}catch{}
@@ -1927,6 +2530,10 @@ function leaveOnline(){
 addEventListener('pagehide',detach);
 addEventListener('pageshow',e=>{if(e.persisted)leaveOnline()});
 function openOnline(invite=''){
+ if(offlineFile){
+  display('친구와 함께하기','<div class="bigline">협동판은 방장이 서버를 먼저 열어요.</div><p>이 파일에서는 혼자 여섯 밤을 모두 즐길 수 있어요.</p><p>친구와 하려면 협동판 압축을 풀고 Windows에서 Start.cmd를 실행하세요. 같은 네트워크에서 방장이 만든 초대 링크로 최대 4명까지 함께할 수 있어요.</p>');
+  return
+ }
  display('공범 모집', '<div class="bigline">친구와 생크림 한 판</div><p>방을 만들고 초대 주소를 보내세요. 4명까지 함께할 수 있어요.</p><div class="pair"><button id="create">친구 방 만들기</button><button class="sugar" id="quick">공개 방 찾기</button></div><form id="byCode"><input id="code" spellcheck="false" autocomplete="off" maxlength="6" placeholder="방 코드 6자리" aria-label="방 코드" required><button>입장</button></form><p id="why">공개 방이 비어 있으면 첫 방장이 돼요. 모두 모이면 방장이 시작하세요.</p>');
  get('code').value=typeof invite==='string'?invite:'';
  get('create').onclick=()=>joinMatch('private');
@@ -1975,7 +2582,7 @@ function applyUpdate(s){
   if(modal.open)modal.close();onEnter();fx('upgrade')
  }else if(g.scene==='lobby'&&prev.scene!=='lobby'){cake.reset();replay=0;releaseLook();paused=guide=false;phaseAt=t}
  if(g.scene==='result'&&prev.scene!=='result'){
-  rankingStatus=s.place?'최고 기록  세계 '+s.place+'위  ·  '+who:g.end==='win'?'완료한 판만 순위에 반영돼요.':'다시 도전해 보세요.';
+  rankingStatus=s.place?leaderboardName+'  '+s.place+'위  ·  '+who:g.end==='win'?'완료한 판만 순위에 반영돼요.':'다시 도전해 보세요.';
   releaseLook();paused=guide=false
  }
  if(g.scene==='play'&&!enter){
@@ -2004,8 +2611,13 @@ async function flush(){
 }
 let boardTicket=0;
 function openBoard(){
+ if(offlineFile){
+  display('내 기록','<p>이 브라우저에서 성공한 밤의 최고 점수예요. 연습 기록은 포함되지 않아요.</p>'+
+   chapters.map((v,i)=>'<div class="line"><span>0'+(i+1)+'</span><span>'+v+'</span><span>'+(i>completed?'잠김':'')+'</span><span>'+(best[i]?best[i].toLocaleString()+'점':'—')+'</span></div>').join(''));
+  return
+ }
  let mode=peers.size>1?'team':'solo',night=g.night;
- display('세계 랭킹','<div class="switch"><button id="one">개인</button><button id="many">협동</button><select id="stage" aria-label="케이크">'+chapters.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')+'</select></div><div class="scores" id="scores"></div><p id="meta"></p>');
+ display(leaderboardName,'<div class="switch"><button id="one">개인</button><button id="many">협동</button><select id="stage" aria-label="케이크">'+chapters.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')+'</select></div><div class="scores" id="scores"></div><p id="meta"></p>');
  get('stage').value=night;
  async function redraw(){
   const v=++boardTicket,ul=get('scores'),meta=get('meta');
@@ -2031,6 +2643,13 @@ function openBoard(){
  modal.addEventListener('close',()=>clearInterval(pulse),{once:true})
 }
 async function shareGame(){
+ if(offlineFile){
+  display('밤 연습','<p>원하는 밤을 골라 먼저 해 보세요. 기록과 해금에는 영향을 주지 않아요.</p><div class="practice">'+chapters.map((v,i)=>'<button data-level="'+i+'">0'+(i+1)+'  '+v+'<small>'+route(i).brief+'</small></button>').join('')+'</div>');
+  panelBody.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
+   const night=Number(btn.dataset.level);modal.close();trial=true;begin(night)
+  });
+  return
+ }
  const challenge=g.scene==='result'&&g.score>0;
  const url=siteUrl();url.searchParams.set('utm_source','share');
  const msg=challenge?chapters[g.night]+'에서 '+g.score.toLocaleString('ko-KR')+'점! 내 기록 깰 수 있어?':'고양이가 눈뜨기 전에 딸기를 훔쳐라. 오늘 밤 같이 털래?';
@@ -2187,10 +2806,34 @@ function rewardFrame(){
   const a=k*4.03+t,d=42+125*(1-kick);twinkle(800+cos(a)*d,450+sin(a)*d*.7,kick*9,gold)
  }
 }
-const query=new URL(location.href).searchParams,challengeGoal=clamp(parseInt(query.get('target'),10)||0,0,999999),challengeNight=clamp(parseInt(query.get('cake'),10)||0,0,2);
+const query=new URL(location.href).searchParams,challengeGoal=clamp(parseInt(query.get('target'),10)||0,0,999999),challengeNight=clamp(parseInt(query.get('cake'),10)||0,0,chapters.length-1);
 if(challengeGoal)g.night=min(completed,challengeNight);
 
+
 let slow=0,slowN=0;
+let lastAlarm='';
+function listenForCat(){
+ const play=started(),watch=play&&g.stage==='eyes',bell=play&&g.stage==='bell';
+ const muted=mute||(!net&&(paused||guide)),spotted=watch&&g.danger.includes(id);
+ let near=0,bearing=0;
+ if(watch){
+  const [x,y]=lamp(),dx=x-me.x,dy=y-me.y,d=hypot(dx,dy);
+  near=clamp(1-(d-route().radius)/9);
+  // Project onto the camera's right axis. Center a pass directly overhead.
+  bearing=(dy*cos(me.yaw)-dx*sin(me.yaw))/max(d,1.05)
+ }
+ window.audioState?.({
+  moving:play&&!paused&&!guide?moveS:0,awake:+watch,near,bearing,duck:me.duck,spotted,
+  warning:bell?.15+.85*smooth(1-g.left/route().bell):0,
+  muted,inside:play&&hypot(me.x,me.y)<6.86
+ });
+ // One tap at the warning and one on confirmed detection, never every heartbeat.
+ const alarm=bell?'bell':spotted?'seen':'';
+ if(alarm&&alarm!==lastAlarm&&touchDevice&&!muted&&!paused&&!guide&&!document.hidden&&!quietPastry.matches){
+  try{navigator.vibrate?.(bell?15:34)}catch{}
+ }
+ lastAlarm=alarm
+}
 function loop(ms){
  const elapsed=clock0?(ms-clock0)*.001:.016;
  dt=clamp(elapsed,0,.112);clock0=ms;t+=dt;
@@ -2200,8 +2843,8 @@ function loop(ms){
  sync();
  if(started()&&(!(paused||guide)||net)){drive();if(!remote())authority()}
  events();
- window.audioState?.({moving:started()&&!paused?moveS:0,awake:g.stage==='eyes'?1:0,warning:g.stage==='bell'?1:0,muted:mute||paused&&!net,inside:started()&&hypot(me.x,me.y)<6.86});
- render();interfaceFrame();touchFrame();rewardFrame();get('boot').hidden=true;
+ listenForCat();
+ render();interfaceFrame();peekSignal();touchFrame();rewardFrame();get('boot').hidden=true;
  requestAnimationFrame(loop)
 }
 function start(){launchPortal();requestAnimationFrame(loop)}

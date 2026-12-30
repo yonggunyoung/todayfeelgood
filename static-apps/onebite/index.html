@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>한입만! | 케이크 도둑단 · DDUKKIT</title>
+<title>한입만! | 여섯 밤의 제과점 · DDUKKIT</title>
 <meta name="theme-color" content="#32172a"><meta name="description" content="고양이가 깨기 전에 딸기를 훔쳐라! 친구들과 함께 생크림 터널을 뚫고, 딸기를 던지고, 흔적을 지우는 1~4인 협동 게임.">
 <link rel="canonical" href="https://ddukkit.com/onebite/"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <meta property="og:title" content="한입만! · 자정의 케이크 도둑단"><meta property="og:description" content="딸기를 훔치고 생크림으로 흔적을 숨겨요. 링크 하나로 함께하는 1~4인 협동 작전."><meta property="og:image" content="https://ddukkit.com/onebite/social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website"><meta property="og:url" content="https://ddukkit.com/onebite/"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="Bite.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Bite.woff2?v=6" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Bite;src:url('Bite.woff2') format('woff2');font-weight:700 950;font-display:swap}
+@font-face{font-family:Bite;src:url('Bite.woff2?v=6') format('woff2');font-weight:700 950;font-display:swap}
 *{box-sizing:border-box;margin:0}html,body{height:100%;background:#230f21;overflow:hidden;font:800 16px Bite,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#fff7dc;user-select:none;overscroll-behavior:none}body{display:grid;place-content:center;background:radial-gradient(#592538,#1c1020);height:100dvh}
 main{width:min(100vw,177.77778vh);width:min(calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right)),177.77778dvh);aspect-ratio:16/9;position:relative;isolation:isolate;background:#48192b}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;-webkit-touch-callout:none}
@@ -25,6 +25,7 @@ p{line-height:1.56;margin-top:.8em;font-family:'Malgun Gothic',sans-serif;font-s
 .line span:first-child{font-weight:900;text-align:center}.line span:nth-child(3){font-size:.87em;text-align:right;color:#814252}.line span:last-child{text-align:right;font-size:1.17em;color:#c12f48}.line.mine{background:#ffda80}.scores{margin-top:19px;max-height:50dvh;overflow:auto}.empty{text-align:center;padding:2em 0}.rotate{display:none}
 @media(orientation:portrait) and (max-width:1024px){.rotate{display:block;position:fixed;bottom:10%;text-align:center;width:100%;color:#ffdb8e;font-size:clamp(15px,4vw,22px);line-height:1.6}.rotate small{color:#ffedda}}
 @media(max-height:490px){dialog{padding:14px 24px}dialog h2{font-size:1.5em}.bigline,form,.pair,.switch{margin-top:13px}.scores{max-height:39dvh}}
+.practice{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1em 0 7px}.practice button{background:#49253f;border:2px solid #351328;padding:13px 5px}.practice button:hover,.practice button:focus-visible{background:#c3234b}.practice small{display:block;color:#ffdf98;margin-top:.4em;font-size:.75em}
 </style>
 <script>
 window.adsbygoogle=window.adsbygoogle||[];
@@ -43,4 +44,5 @@ if(location.hostname==='ddukkit.com'&&!/Toss|AppsInToss/i.test(navigator.userAge
 <script>
 function failure(e){const a=document.getElementById('boot');a.hidden=false;a.textContent='게임을 시작하지 못했어요. Chrome 또는 Safari에서 다시 열어 주세요.\n'+String(e).slice(0,120)}
 window.addEventListener('error',e=>{if(e.filename?.includes('play.js')&&!document.getElementById('boot').hidden)failure(e.message)});
-</script><script src="play.js?v=5"></script></body></html>
+</script>
+<script src="play.js?v=6"></script></body></html>

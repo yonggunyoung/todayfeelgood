@@ -3,7 +3,7 @@
   "short_name": "키트공방",
   "description": "브랜드 글꼴과 색상표를 골라 ZIP으로 다운로드",
   "lang": "ko",
-  "id": "./studio",
+  "id": "/kit/studio",
   "start_url": "./studio",
   "scope": "./",
   "display": "standalone",

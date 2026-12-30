@@ -31,7 +31,7 @@ self.addEventListener('notificationclick', (e) => {
 });
 
 const PREFIX = 'naengbiseo-v';
-const VERSION = 90;
+const VERSION = 91;
 const CACHE = PREFIX + VERSION;
 const ASSETS = [
   './index.html', './arcade.html', './js/arcade.js', './css/styles.css', './manifest.webmanifest', './icon.svg',

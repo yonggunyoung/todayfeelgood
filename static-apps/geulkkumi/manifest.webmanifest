@@ -4,6 +4,7 @@
   "description": "텍스트를 멋글씨로, 사진·그림을 도트·문자 아트로. 특수문자·이모티콘·텍대 DB 내장. 복사해서 어디든 붙여넣기.",
   "lang": "ko",
   "dir": "ltr",
+  "id": "/geulkkumi/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

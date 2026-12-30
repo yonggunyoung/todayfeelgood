@@ -1,6 +1,6 @@
 // 오늘 기분 — 정적 앱 셸. 파일이 바뀌면 VERSION을 올린다.
 const PREFIX = 'oneulgibun-v';
-const VERSION = 21;
+const VERSION = 22;
 const CACHE = PREFIX + VERSION;
 const ASSETS = [
   './index.html', './privacy.html', './admin.html',

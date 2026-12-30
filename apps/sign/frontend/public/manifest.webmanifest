@@ -3,7 +3,7 @@
   "short_name": "싸인공방",
   "description": "내 이름으로 서명을 디자인하고 PNG·SVG로 저장",
   "lang": "ko",
-  "id": "./studio",
+  "id": "/sign/studio",
   "start_url": "./studio",
   "scope": "./",
   "display": "standalone",

@@ -3,7 +3,7 @@
   "short_name": "스티커공방",
   "description": "내 그림에 표정을 더해 투명 PNG 세트로 저장",
   "lang": "ko",
-  "id": "./studio",
+  "id": "/sticker/studio",
   "start_url": "./studio",
   "scope": "./",
   "display": "standalone",

@@ -1389,6 +1389,7 @@ function buildAll() {
     name: "VaultFile — Zero-Upload File Studio",
     short_name: "VaultFile",
     description: "52 private browser-based PDF, Image, EXIF, Audio, GIF, Diff, JWT & Crypto tools that never upload your files.",
+    id: "/files/",
     start_url: "/files/",
     scope: "/files/",
     display: "standalone",

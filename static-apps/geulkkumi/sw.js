@@ -1,6 +1,6 @@
 // 글꾸미 — 공유 문구는 브라우저에서만 처리하고 정적 앱 셸만 저장한다.
 const PREFIX = 'geulkkumi-v';
-const VERSION = 11;
+const VERSION = 12;
 const CACHE = PREFIX + VERSION;
 const ASSETS = [
   "./index.html", "./privacy.html", "./manifest.webmanifest", "./icon.svg", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./mascot.svg", "./og.svg", "./og.png",

@@ -194,6 +194,8 @@ services:
     image: node:22-alpine
     working_dir: /app
     command: ["node", "onebite.cjs"]
+    labels:
+      com.ddukkit.onebite.revision: "82de0a9be496"
     environment:
       PORT: "3006"
       LISTEN: "0.0.0.0"

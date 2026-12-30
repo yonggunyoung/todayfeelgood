@@ -229,6 +229,48 @@ export const APPS: AppEntry[] = [
     ]
   },
   {
+    "id": "onebite",
+    "path": "/onebite/",
+    "type": "static",
+    "category": "game",
+    "pricing": "free",
+    "priceKo": "무료 · 1~4인",
+    "priceEn": "Free · 1–4 players",
+    "platforms": [
+      "PC",
+      "Mobile"
+    ],
+    "status": "live",
+    "featured": false,
+    "emoji": "🍓",
+    "color": "#173946",
+    "nameKo": "한입만!",
+    "nameEn": "One Bite!",
+    "descKo": "고양이가 깨기 전에 딸기를 훔치고 크림으로 흔적을 지워요.",
+    "descEn": "Steal strawberries and frost over the evidence before the cat wakes.",
+    "keywords": [
+      "한입만",
+      "한 입만",
+      "딸기",
+      "케이크",
+      "게임",
+      "협동",
+      "멀티플레이",
+      "고양이",
+      "생쥐",
+      "세계 랭킹",
+      "onebite",
+      "one bite",
+      "game",
+      "co-op",
+      "multiplayer",
+      "strawberry",
+      "cake",
+      "heist",
+      "leaderboard"
+    ]
+  },
+  {
     "id": "gwangclick",
     "path": "/gwangclick",
     "type": "static",

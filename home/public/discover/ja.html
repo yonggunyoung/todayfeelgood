@@ -156,7 +156,7 @@ const all=Array.from(document.querySelectorAll('article'));
 const find=document.querySelector('#find'),filters=Array.from(document.querySelectorAll('.filters button'));
 const storageKey='ddukkit.discover.stars.v1';
 const stored=()=>{try{const list=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(list))return new Set(list.filter(id=>all.some(a=>a.id===id)))}catch{}return new Set()};
-let stars=stored(),kind='all',timer;
+let sharing=false,stars=stored(),kind='all',timer;
 function message(value){
  const out=document.getElementById('toast');
  clearTimeout(timer);out.textContent=value;out.hidden=false;timer=setTimeout(()=>out.hidden=true,2600);
@@ -192,9 +192,13 @@ all.forEach(a=>{
   if(a.hidden){(all.find(p=>!p.hidden)?.querySelector('.star')||document.getElementById('reset')).focus()}
  };
  send.onclick=async()=>{
+  if(sharing)return;
+  sharing=true;
+  try{
   const url=document.querySelector('link[rel=canonical]').href+'#'+a.id;
-  if(navigator.share){try{await navigator.share({title:a.querySelector('h2').textContent,url});return}catch(error){if(error.name==='AbortError')return}}
+  if(navigator.share){try{await navigator.share({title:a.querySelector('h2').textContent,url});return}catch(error){if(error.name==='AbortError'||error.name==='InvalidStateError')return}}
   try{await navigator.clipboard.writeText(url);message(copy[0])}catch{window.prompt(copy[1],url)}
+  }finally{sharing=false}
  };
 });
 function target(){

@@ -1,6 +1,6 @@
 // 오늘 기분 — 정적 앱 셸. 파일이 바뀌면 VERSION을 올린다.
 const PREFIX = 'oneulgibun-v';
-const VERSION = 24;
+const VERSION = 25;
 const CACHE = PREFIX + VERSION;
 const ASSETS = [
   './index.html', './privacy.html', './admin.html',
@@ -29,6 +29,26 @@ self.addEventListener('activate', (event) => {
   }))).then(() => self.clients.claim()));
 });
 
+// 고지는 온라인에서 최신 문서부터 확인한다. 공유 주소나 계정 정보는 보내지 않는다.
+async function currentNotice(key) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5500);
+  try {
+    const response = await fetch(key, {
+      cache: 'no-store', credentials: 'omit', redirect: 'error',
+      referrerPolicy: 'no-referrer', signal: controller.signal,
+    });
+    if (response.ok && /text\/html/i.test(response.headers.get('content-type') || '')) return response;
+    return (await caches.match(key, { cacheName: CACHE })) || response;
+  } catch (error) {
+    const copy = await caches.match(key, { cacheName: CACHE });
+    if (copy) return copy;
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET' || !request.url.startsWith(scope) || request.headers.has('range')) return;
@@ -37,6 +57,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (request.mode === 'navigate') url.search = '';
   const key = url.href === scope ? new URL('index.html', scope).href : url.href;
+  if (key === new URL('privacy.html', scope).href) {
+    event.respondWith(currentNotice(key));
+    return;
+  }
   if (!shell.has(key)) return;
   event.respondWith(caches.match(key, { cacheName: CACHE }).then((hit) => hit || fetch(request)));
 });

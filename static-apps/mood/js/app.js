@@ -221,9 +221,9 @@ function renderMore() {
   item('<path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>', '음악 성향 테스트',
     taste ? `나의 타입: ${tasteName(taste)} · 다시 하기` : '5문항이면 끝 · 나의 구름이 타입', () => openQuiz({ onClose: router }));
   item('<path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zM12 8v4M12 16h.01"/>', '마음이 많이 힘들 땐', '자살예방상담 1393 (24시간)', null, 'tel:1393');
-  item('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/>', '개인정보처리방침', '내 기분은 내 폰에 · 익명 집계', null, './privacy.html');
+  item('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/>', '개인정보처리방침', '기기 저장과 전국 집계 안내', null, './privacy.html');
   item('<circle cx="12" cy="12" r="3.2"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M17.7 6.3l-1.4 1.4M7.7 16.3l-1.4 1.4"/>', '음악 관리 (관리자)', '곡 카탈로그 · 유튜브 임베드 관리', null, './admin.html');
-  item('<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>', '데이터 초기화', '모든 기록 삭제', resetData);
+  item('<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>', '데이터 초기화', '이 기기의 기분 일지 삭제', resetData);
 }
 function exportData() {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -231,9 +231,9 @@ function exportData() {
   try { a.click(); } finally { setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 }
 function resetData() {
-  if (!confirm('모든 기분 기록을 삭제할까요? 되돌릴 수 없어요.')) return;
+  if (!confirm('이 브라우저의 기분 일지를 삭제할까요? 되돌릴 수 없어요. 날짜별 집계 확인용 기분 값과 설정, 전국 합계는 남아요.')) return;
   try { localStorage.removeItem('oneulgibun:state'); } catch { toast('기록을 삭제하지 못했어요. 기기 저장 권한을 확인해 주세요.', 4500); return; }
-  state = store.load(); toast('기록을 초기화했어요'); router();
+  state = store.load(); toast('기분 일지를 지웠어요'); router();
 }
 // ── 테마(다크/라이트/시스템) ──
 function resolveDark(pref) { return pref === 'dark' || (pref !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches); }
@@ -266,7 +266,7 @@ function maybeIosHint(el) {
 const STEPS = [
   ['happy', '안녕, 나는 구름이예요', '내 기분이 곧 구름이의 날씨가 돼요.<br>하루 한 번 톡 누르면, 딱 맞는 노래를 골라드릴게요.'],
   ['flutter', '오늘의 하늘, 같이 만들어요', '내 한 톨이 모여 전국 기분 날씨가 돼요.<br>기분 카드로 오늘을 자랑할 수도 있어요.'],
-  ['calm', '기록은 내 폰에만', '개인 기록은 이 기기에만 저장돼요.<br>전국 통계는 익명으로만 모아요.'],
+  ['calm', '내 기록과 전국 집계', '기분 일지는 이 기기에 저장돼요.<br>기분을 고르면 날짜와 기분이 전국 집계에 자동 반영돼요.'],
 ];
 function showOnboarding() {
   let i = 0, dlg = null;

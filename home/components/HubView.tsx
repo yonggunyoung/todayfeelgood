@@ -1,71 +1,16 @@
-import { htmlLang, siteUrl, webApplicationJsonLd } from "@webapp/seo";
-import { AdSlot } from "@webapp/ui";
 import type { Locale } from "../lib/i18n";
 import { getDictionary, homePath, neogulPath, legalPath, guidePath } from "../lib/i18n";
-import { APPS, type AppEntry } from "../lib/appsRegistry";
-import { LanguageToggle } from "./LanguageToggle";
-import { ThemeToggle } from "./ThemeToggle";
-import { HubCarousel } from "./HubCarousel";
-import { HubMenu } from "./HubMenu";
-import { HubSearch } from "./HubSearch";
-import { AppThumb } from "./AppMarks";
-import { Glyph, HubBadge, HubLogo, type GlyphName } from "./HubIcons";
-import styles from "../app/hub.module.css";
+import { AdSlot } from "@webapp/ui";
+import { htmlLang, siteUrl, webApplicationJsonLd } from "@webapp/seo";
+import { Glyph, type GlyphName } from "./HubIcons";
+import { Store } from "./Store";
+import styles from "./Store.module.css";
 
-function priceBadgeClass(pricing?: AppEntry["pricing"]): string {
-  if (pricing === "paid") return styles.pricePaid ?? "";
-  if (pricing === "freemium") return styles.priceFreemium ?? "";
-  return styles.priceFree ?? "";
-}
-
-function ProductCard({
-  app,
-  locale,
-  filesHref,
-  liveLabel,
-}: {
-  app: AppEntry;
-  locale: Locale;
-  filesHref: string;
-  liveLabel: string;
-}) {
-  const href = app.id === "files" ? filesHref : app.id === "font" && locale === "en" ? "/font/en" : app.path;
-  const isExternal = /^https?:\/\//.test(href);
-  const priceLabel = locale === "ko" ? app.priceKo ?? "무료" : app.priceEn ?? "Free";
-
-  return (
-    <a
-      className={`${styles.card} ${styles.cardLive}`}
-      href={href}
-      target={isExternal ? "_blank" : undefined}
-      rel={isExternal ? "noopener noreferrer" : undefined}
-      data-card
-    >
-      <AppThumb app={app} locale={locale} liveLabel={liveLabel} />
-      <div className={styles.foot}>
-        <span className={styles.appicon}><HubBadge id={app.id} /></span>
-        <div className={styles.meta}>
-          <b>{locale === "ko" ? app.nameKo : app.nameEn}</b>
-          <span>{locale === "ko" ? app.descKo : app.descEn}</span>
-          <div className={styles.priceRow}>
-            <span className={priceBadgeClass(app.pricing)}>{priceLabel}</span>
-            {app.platforms && app.platforms.length > 0 ? (
-              <span className={styles.platTag}>{app.platforms.slice(0, 2).join(" · ")}</span>
-            ) : null}
-          </div>
-        </div>
-      </div>
-    </a>
-  );
-}
-
-/** 통합 스튜디오 허브 홈 — 대형 6대 바로가기 런처 + 3대 카테고리 + 애드센스 승인 친화 심층 콘텐츠/FAQ. */
 export function HubView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const h = t.hub;
   const isKo = locale === "ko";
   const neogul = neogulPath(locale);
-  const filesHref = isKo ? "/files/ko/" : "/files/";
   const base = siteUrl();
 
   const homeFaqs = isKo
@@ -114,7 +59,7 @@ export function HubView({ locale }: { locale: Locale }) {
         },
         {
           q: "Where can I download Startrawl Cats, SummonPet, and FleetAI Console?",
-          a: "Click any flagship spotlight card at the top of this page to jump directly to Microsoft Store, Chrome/Edge extensions, or our official product & Gumroad Pro pages.",
+          a: "Select the app and choose a platform on its detail page. Check the final price in the official store.",
         },
         {
           q: "How can I contact the studio for support or partnership inquiries?",
@@ -187,389 +132,29 @@ export function HubView({ locale }: { locale: Locale }) {
         { icon: "scale", label: "VaultFile vs iLovePDF / Smallpdf", href: "/files/vs/", kws: ["ilovepdf alternative", "smallpdf alternative", "zero upload comparison"] },
         { icon: "book", label: "10-Language Zero-Upload Guides", href: "/files/guides/", kws: ["pdf compression guide", "exif guide", "privacy playbook"] },
       ];
-
-  const toolMap = new Map<string, { name: string; href: string; keywords: string[] }>();
-  function addTool(name: string, href: string, keywords: string[]) {
-    const existing = toolMap.get(href);
-    toolMap.set(href, {
-      name: existing?.name ?? name,
-      href,
-      keywords: Array.from(new Set([...(existing?.keywords ?? []), name, ...keywords])),
-    });
-  }
-  for (const x of h.search.tools) addTool(x.name, x.href, x.keywords);
-  for (const k of keywordQuickLinks) addTool(k.label, k.href, k.kws);
-  for (const a of APPS) {
-    if (a.status !== "live") continue;
-    const href = a.id === "files" ? filesHref : a.id === "font" && !isKo ? "/font/en" : a.path;
-    addTool(isKo ? a.nameKo : a.nameEn, href, [a.nameEn, a.nameKo, ...a.keywords]);
-  }
-  const directory = isKo ? "/discover/ko.html" : "/discover/en.html";
-  addTool(isKo ? "앱과 게임 전체 보기" : "Apps and downloads", directory,
-    ["설치", "다운로드", "전체", "앱스토어", "즐겨찾기", "install", "Android", "iOS", "download", "favorites"]);
-  const searchTools = [...toolMap.values()];
-
-  const liveApps = APPS.filter((a) => !a.featured && a.status === "live");
-  const utilityApps = liveApps.filter((a) => (a.category ?? "webapp") === "utility");
-  const gameApps = liveApps.filter((a) => a.category === "game");
-  const webApps = liveApps.filter((a) => (a.category ?? "webapp") === "webapp");
-
-  // 최상단 초대형 바로가기 6대 플래그십 카드 데이터
-  const spotlights = [
-    {
-      id: "files",
-      href: filesHref,
-      external: false,
-      pricing: "freemium" as const,
-      price: isKo ? "52종 무료 · Pro $29" : "52 Free Tools · Pro $29",
-      title: isKo ? "파일금고" : "VaultFile Studio",
-      desc: isKo
-        ? "PDF 압축부터 계약서 비교, 사진 위치 정보 삭제까지 내 기기에서 처리합니다."
-        : "Compress PDFs, compare contracts, and remove photo locations without uploading your files.",
-      cta: isKo ? "52종 도구 바로 실행" : "Open tools",
-      platforms: isKo ? "웹 · 10개 언어" : "Web · 10 languages",
-    },
-    {
-      id: "startrawl",
-      href: "https://yonggunyoung.github.io/startrawl/",
-      external: true,
-      pricing: "paid" as const,
-      price: isKo ? "₩5,900 · Microsoft Store" : "Paid · MS Store Live",
-      title: isKo ? "별그물 고양이단" : "Startrawl Cats",
-      desc: isKo
-        ? "고양이 선단을 이끌고 여섯 행성을 누비며 우주 물고기를 잡고 거래하는 오프라인 낚시 게임입니다."
-        : "Captain a crew of cats, fish across six planets and trade your catch in this offline pixel game.",
-      cta: isKo ? "게임 보기" : "View game",
-      platforms: "Windows",
-    },
-    {
-      id: "fleetai",
-      href: "https://yonggunyoung.github.io/fleetai-console/",
-      external: true,
-      pricing: "freemium" as const,
-      price: isKo ? "PC 2대 무료 · Pro 평생 $29.99" : "Free (2 PCs) · Pro $29.99",
-      title: "FleetAI Console",
-      desc: isKo
-        ? "휴대폰에서 여러 Windows PC와 AI 코딩 도구를 제어하세요. 원격 화면은 30fps를 지원합니다."
-        : "Control your Windows PCs and AI coding tools from your phone with a 30fps remote desktop.",
-      cta: isKo ? "다운로드" : "Download",
-      platforms: isKo ? "Windows · 모바일 웹" : "Windows · Mobile web",
-    },
-    {
-      id: "summonpet",
-      href: "https://yonggunyoung.github.io/summonpet/",
-      external: true,
-      pricing: "freemium" as const,
-      price: isKo ? "무료 · Pro ₩6,300~" : "Free · Pro $4.99+",
-      title: isKo ? "서몬펫" : "SummonPet",
-      desc: isKo
-        ? "바탕화면과 휴대폰, OBS 방송에 나만의 픽셀 반려동물을 불러오세요."
-        : "Bring your own pixel pet to your desktop, phone or OBS stream. Try it in your browser.",
-      cta: isKo ? "설치하기" : "Get the app",
-      platforms: "Android · iOS · Windows · Chrome · Edge",
-    },
-    {
-      id: "geulkkumi",
-      href: isKo ? "/k/insta-font" : "/k/fancy-text-en",
-      external: false,
-      pricing: "free" as const,
-      price: isKo ? "무료 · 바로 복사" : "Free · 1-Tap Copy & Combiner",
-      title: isKo ? "인스타 폰트와 이모티콘" : "Fonts & Kaomoji",
-      desc: isKo
-        ? "글씨체 40종과 카오모지 300여 개, 특수문자를 조합하고 프로필에 어떻게 보일지 확인하세요."
-        : "Mix 40+ text styles, 300+ kaomoji and symbols, then preview your profile before copying.",
-      cta: isKo ? "꾸미기" : "Start styling",
-      platforms: "iOS · Android · Web",
-    },
-    {
-      id: "handwriting",
-      href: isKo ? "/k/handwriting-font" : "/k/handwriting-font-en",
-      external: false,
-      pricing: "free" as const,
-      price: isKo ? "무료 · TTF 및 WOFF" : "Free · Real TTF & WOFF",
-      title: isKo ? "손글씨 폰트공방" : "Handwriting Workshop",
-      desc: isKo
-        ? "손가락이나 마우스로 한글 자모와 영문을 그려 직접 설치할 수 있는 글꼴 파일을 만드세요."
-        : "Draw Korean and Latin letters with a finger or mouse and download your own installable font.",
-      cta: isKo ? "폰트 만들기" : "Create a font",
-      platforms: "TTF · WOFF",
-    },
-  ];
-
-  return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className={styles.hub}>
-        <div className="container">
-          {/* ── 상단 바 ── */}
-          <nav className={styles.nav} aria-label={h.nav.apps}>
-            <a className={styles.brand} href={homePath(locale)}>
-              <HubLogo />
-              {h.brand}
-            </a>
-            <HubMenu label={isKo ? "메뉴" : "Menu"}>
-              <a href="#spotlight">{isKo ? "대표 서비스" : "Flagship"}</a>
-              <a href="#utilities">{isKo ? "유틸·원격" : "Utilities"}</a>
-              <a href="#games">{isKo ? "게임" : "Games"}</a>
-              <a href="#webapps">{isKo ? "웹앱" : "Web Apps"}</a>
-              <a href={isKo ? "/stories" : "/files/guides/"}>{isKo ? "가이드·읽을거리" : "Guides"}</a>
-            </HubMenu>
-            <div className={styles.navright}>
-              <LanguageToggle
-                current={locale}
-                hrefKo={homePath("ko")}
-                hrefEn={homePath("en")}
-                label={t.langToggle.label}
-                koLabel={t.langToggle.ko}
-                enLabel={t.langToggle.en}
-              />
-              <ThemeToggle labels={{ toLight: h.theme.toLight, toDark: h.theme.toDark }} />
-              <a className={styles.navCta} href="#partner">
-                {h.nav.partnerCta}
-              </a>
-            </div>
-          </nav>
-
-          {/* ── 히어로(중앙) ── */}
-          <header className={styles.hero}>
-            <span className={styles.kick}>DDUKKIT × SUMMONPET STUDIO</span>
-            <h1 className={`display ${styles.title}`}>
-              {h.hero.titleA}
-              <br />
-              <span className={styles.grad}>{h.hero.titleB}</span>
-            </h1>
-            <p className={styles.lede}>{isKo
-              ? "파일을 압축하고 내 손글씨로 폰트를 만들어 보세요. 잠깐 쉴 때는 고양이 선단과 우주로 낚시를 떠나도 좋아요."
-              : "Shrink a PDF, turn your handwriting into a font, or take a break and go fishing in space with a crew of cats."}</p>
-            <HubSearch
-              locale={locale}
-              placeholder={isKo ? "PDF 압축, 손글씨, 서몬펫" : "PDF, fonts, SummonPet"}
-              tools={searchTools}
-              labels={{ feature: h.search.feature, web: h.search.web, webGo: h.search.webGo }}
-            />
-          </header>
-
-          {/* ── 최상단 초대형 바로가기 6대 플래그십 벤토 그리드 ── */}
-          <section id="spotlight" className={styles.spotlightWrap} aria-label={isKo ? "대표 서비스 바로가기" : "Flagship Quick Launcher"}>
-            <div className={styles.spotlightHead}>
-              <h2 className={styles.spotlightTitle}>
-                {isKo ? "대표 서비스" : "Featured apps"}
-              </h2>
-              <a href={directory} className={styles.discoverLink}>
-                {isKo ? "앱 15개 전체 보기 · 설치" : "All 15 apps & downloads"}
-                <Glyph name="arrow" size={17} />
-              </a>
-            </div>
-            <div className={styles.spotlightGrid}>
-              {spotlights.map((s) => (
-                <a
-                  key={s.id}
-                  href={s.href}
-                  target={s.external ? "_blank" : undefined}
-                  rel={s.external ? "noopener noreferrer" : undefined}
-                  className={styles.spotCard}
-                >
-                  <div className={styles.spotTop}>
-                    <span className={styles.spotIcon}>
-                      <HubBadge id={s.id} />
-                    </span>
-                    <div className={styles.spotBody}>
-                      <h3>{s.title}</h3>
-                      <span className={priceBadgeClass(s.pricing)}>{s.price}</span>
-                    </div>
-                  </div>
-                  <p className={styles.spotDescription}>{s.desc}</p>
-                  <div className={styles.spotFoot}>
-                    <span className={styles.platTag}>{s.platforms}</span>
-                    <span className={styles.spotCta}>{s.cta}<Glyph name={s.external ? "external" : "arrow"} size={16} /></span>
-                  </div>
-                </a>
-              ))}
-            </div>
-
-            {/* 인기 세부 키워드 원클릭 바로가기 바 */}
-            <div className={styles.kwStrip}>
-              <div className={styles.kwStripLabel}>
-                {isKo ? "자주 쓰는 도구 · 가입 없이 무료" : "Popular tools · Free without sign-up"}
-              </div>
-              <div className={styles.kwChips}>
-                {keywordQuickLinks.map((k) => (
-                  <a key={k.href} href={k.href} className={styles.kwChip}>
-                    <Glyph name={k.icon} size={16} />{k.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* ── Shelf 1: 원격 · AI · 파일 프로 유틸리티 ── */}
-          <section id="utilities" aria-label={isKo ? "원격 · AI · 파일 프로 유틸리티" : "Remote, AI & File Utilities"}>
-            <HubCarousel
-              title={isKo ? "원격 · AI · 파일 프로 유틸리티" : "Remote, AI & File Utilities"}
-              sub={isKo ? "서버 업로드 0% 파일금고 52종(733페이지) · 30fps 멀티PC 원격 · 로컬 MCP · 기어 진단" : "Zero-upload 52 file tools (733 pages), 30fps remote desktop + AI fleet & open-source MCP"}
-              prevLabel={h.apps.prev}
-              nextLabel={h.apps.next}
-            >
-              {utilityApps.map((a) => (
-                <ProductCard key={a.id} app={a} locale={locale} filesHref={filesHref} liveLabel={h.apps.live} />
-              ))}
-            </HubCarousel>
-          </section>
-
-          {/* ── Shelf 2: 유료 & 인디 게임 (SummonPet Studio) ── */}
-          <section id="games" aria-label={isKo ? "직접 제작한 유료 & 인디 게임" : "Games by SummonPet Studio"}>
-            <HubCarousel
-              title={isKo ? "유료 & 인디 게임 (SummonPet Studio)" : "Paid & Indie Games (SummonPet Studio)"}
-              sub={isKo ? "광고·구독 없는 오프라인 도트 게임, 데스크톱 펫 & 웹 미니게임" : "Zero-ad offline pixel games, desktop pets & instant browser games"}
-              prevLabel={h.apps.prev}
-              nextLabel={h.apps.next}
-            >
-              {gameApps.map((a) => (
-                <ProductCard key={a.id} app={a} locale={locale} filesHref={filesHref} liveLabel={h.apps.live} />
-              ))}
-            </HubCarousel>
-          </section>
-
-          {/* ── Shelf 3: 설치 없는 창작 · 생활 웹앱 ── */}
-          <section id="webapps" aria-label={h.apps.sectionTitle}>
-            <HubCarousel
-              title={isKo ? "설치 없는 창작 · 생활 웹앱" : "Instant Browser Web Apps"}
-              sub={h.apps.sectionSub}
-              prevLabel={h.apps.prev}
-              nextLabel={h.apps.next}
-            >
-              {/* 서비스 중 — 너굴이의 작은 도구 공방 */}
-              <a className={`${styles.card} ${styles.cardLive}`} href={neogul} data-card>
-                <div className={`${styles.thumb} ${styles.thumbCraft}`}>
-                  <span className={styles.eyebrow}>{h.apps.neogul.eyebrow}</span>
-                  <span className={styles.badge}>{h.apps.live}</span>
-                  <span className={styles.craftPortrait}><HubBadge id="neogul" /></span>
-                  <div className={styles.specimen}>
-                    <div className={styles.specimenWord}>{h.apps.neogul.sampleWord}</div>
-                    <div className={styles.chips}>
-                      {h.apps.neogul.chips.map((c) => (
-                        <span key={c} className={styles.chip}>
-                          {c}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                <div className={styles.foot}>
-                  <span className={styles.appicon}>
-                    <HubBadge id="neogul" />
-                  </span>
-                  <div className={styles.meta}>
-                    <b>{h.apps.neogul.name}</b>
-                    <span>{h.apps.neogul.desc}</span>
-                    <div className={styles.priceRow}>
-                      <span className={styles.priceFree}>{isKo ? "무료" : "Free"}</span>
-                      <span className={styles.platTag}>Web</span>
-                    </div>
-                  </div>
-                </div>
-              </a>
-
-              {webApps.map((a) => (
-                <ProductCard key={a.id} app={a} locale={locale} filesHref={filesHref} liveLabel={h.apps.live} />
-              ))}
-            </HubCarousel>
-            <a
-              className={styles.offlineLink}
-              href="https://github.com/yonggunyoung/todayfeelgood/releases/tag/ddukkit-offline-v1.1.0"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Glyph name="download" />
-              {isKo ? "오프라인 앱 4종 무료 다운로드 (ZIP)" : "Download 4 free offline apps (ZIP)"}
-              <Glyph name="external" size={15} />
-            </a>
-          </section>
-
-          {/* ── 스튜디오 철학 · 로컬 보안 아키텍처 & FAQ (검색 노출 및 애드센스 고품질 원본 본문) ── */}
-          <section className={styles.editorialSection} aria-label={isKo ? "뚝딱 스튜디오 소개 및 자주 묻는 질문" : "About DDUkkit Studio & FAQ"}>
-            <h2>{isKo ? "왜 뚝딱(ddukkit.com)의 도구와 게임은 다른가요?" : "Why DDUkkit Tools & Games Are Built Differently"}</h2>
-            <p className={styles.editorialLead}>
-              {isKo
-                ? "뚝딱(ddukkit.com)과 SummonPet Studio는 무거운 회원가입, 강제 구독 결제, 개인정보를 수집하는 외부 클라우드 업로드를 철저히 배제합니다. 브라우저에서 바로 동작하는 52종 무업로드 파일 스튜디오(VaultFile · 10개국 733페이지), 손글씨 폰트·특수문자·카오모지 공방부터 비행기 모드에서도 쾌적하게 돌아가는 오프라인 유료 도트 게임과 자체 호스팅 원격 데스크톱까지, 사용자가 온전히 소유하고 통제할 수 있는 실용 소프트웨어를 직접 설계·운영합니다."
-                : "DDUkkit × SummonPet Studio builds practical web utilities, offline games, and self-hosted remote tools without forced signups, recurring subscription traps, or silent cloud file uploads. From 52 zero-upload browser file engines (VaultFile · 733 pages across 10 languages) and handwriting TTF font makers to offline pixel games and 30fps self-hosted remote desktop software, every tool is crafted for speed, privacy, and transparent ownership."}
-            </p>
-            <div className={styles.editorialGrid}>
-              <div className={styles.editorialBox}>
-                <h3><Glyph name="lock" />{isKo ? "서버 전송 0바이트 프라이버시 설계" : "Verifiable 0-Byte Upload Privacy"}</h3>
-                <p>
-                  {isKo
-                    ? "여권·계약서 PDF, 아이폰 GPS 사진, 은행 QBO/OFX 거래내역, ChatGPT 프롬프트 개인정보까지 모든 변환이 사용자 기기 RAM 안에서 완결됩니다."
-                    : "Passports, legal PDFs, iPhone GPS photos, bank QBO statements, and AI prompts are processed strictly in local browser memory — verifiable in DevTools Offline Mode."}
-                </p>
-              </div>
-              <div className={styles.editorialBox}>
-                <h3><Glyph name="pen" />{isKo ? "아이폰·카톡 깨짐 없는 폰트·이모티콘" : "Zero-Breakage Fonts & Kaomoji"}</h3>
-                <p>
-                  {isKo
-                    ? "내 손글씨를 직접 TTF/WOFF 폰트로 굽는 폰트공방과, iOS·안드로이드·인스타·게임 닉네임 호환성을 검증한 40종 인싸폰트·300+ 카오모지 조합함을 무료 제공합니다."
-                    : "Create real installable TTF/WOFF fonts from your own handwriting, or copy 40+ Unicode styles, 300+ iOS-safe kaomojis, and invisible characters with a live bio preview."}
-                </p>
-              </div>
-              <div className={styles.editorialBox}>
-                <h3><Glyph name="game" />{isKo ? "구독 없는 오프라인 게임 & 원격 유틸" : "Buy-Once Games & Self-Hosted Remote"}</h3>
-                <p>
-                  {isKo
-                    ? "30초 강제 광고 없는 상용 도트 게임(별그물 고양이단·서몬펫)과 월 구독 없는 30fps 원격·멀티PC AI 허브(FleetAI Console)를 투명한 가격으로 제공합니다."
-                    : "Enjoy zero-ad offline pixel games (Startrawl Cats, SummonPet) and zero-subscription 30fps multi-PC remote desktop + AI hub (FleetAI Console)."}
-                </p>
-              </div>
-            </div>
-
-            <h2 style={{ fontSize: 19, marginBottom: 14 }}>
-              {isKo ? "자주 묻는 질문 (FAQ)" : "Frequently Asked Questions"}
-            </h2>
-            <div className={styles.homeFaqList}>
-              {homeFaqs.map((item, idx) => (
-                <details key={idx} className={styles.homeFaqItem} open={idx < 2}>
-                  <summary>{item.q}</summary>
-                  <p>{item.a}</p>
-                </details>
-              ))}
-            </div>
-          </section>
-
-          {/* ── 제휴/입점 ── */}
-          <section id="partner" className={styles.partner}>
-            <div className={styles.partnerText}>
-              <h2 className={`display ${styles.partnerTitle}`}>{h.partner.title}</h2>
-              <p className={styles.partnerBody}>{h.partner.body}</p>
-            </div>
-            <a className={styles.pbtn} href={`mailto:${h.partner.email}?subject=${encodeURIComponent(h.partner.cta)}`}>
-              {h.partner.cta} →
-            </a>
-          </section>
-
-          {/* 광고(웹 전용) — env 설정 시에만 노출. 작업 화면이 아닌 랜딩 하단. */}
-          <AdSlot />
-
-          {/* ── 푸터 ── */}
-          <footer className={styles.footer}>
-            <p>{h.footer.copyright}</p>
-            <nav className={styles.footerNav} aria-label={t.legal.navAria}>
-              <a href={directory}>{isKo ? "앱 설치와 즐겨찾기" : "Apps & favorites"}</a>
-              <a href={isKo ? "/about" : "/en/guide"}>{isKo ? "스튜디오 소개" : "About & Guide"}</a>
-              <span aria-hidden>·</span>
-              <a href={isKo ? "/files/ko/vs/" : "/files/vs/"}>{isKo ? "타사 비교 (vs)" : "Compare (vs)"}</a>
-              <span aria-hidden>·</span>
-              <a href={isKo ? "/files/ko/guides/" : "/files/guides/"}>{isKo ? "파일금고 가이드" : "VaultFile Guides"}</a>
-              <span aria-hidden>·</span>
-              <a href={isKo ? "/stories" : "/files/global-hub/"}>{isKo ? "읽을거리" : "Global Hub"}</a>
-              <span aria-hidden>·</span>
-              <a href={guidePath(locale)}>{t.guide.linkLabel}</a>
-              <span aria-hidden>·</span>
-              <a href={legalPath(locale, "privacy")}>{h.footer.privacy}</a>
-              <span aria-hidden>·</span>
-              <a href={legalPath(locale, "terms")}>{h.footer.terms}</a>
-            </nav>
-          </footer>
-        </div>
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    <Store locale={locale}/>
+    <div className={styles.extra}>
+      <div className={styles.bottom}>
+        <AdSlot/>
+        <details><summary>{isKo?"공방과 도구 바로가기":"More tools and workshops"}</summary>
+          <nav>{keywordQuickLinks.map(k=><a key={k.href} href={k.href}><Glyph name={k.icon} size={16}/>{k.label}</a>)}</nav>
+        </details>
+        <details><summary>{isKo?"자주 묻는 질문":"Frequently asked questions"}</summary>
+          {homeFaqs.map(x=><div key={x.q}><b>{x.q}</b><p>{x.a}</p></div>)}
+        </details>
+        <nav aria-label={t.legal.navAria}>
+          <a href={isKo?"/discover/ko.html":"/discover/en.html"}>{isKo?"앱 설치와 즐겨찾기":"Apps & favorites"}</a>
+          <a href={neogul}>{isKo?"도구 공방":"Workshops"}</a>
+          <a href="https://github.com/yonggunyoung/todayfeelgood/releases/tag/ddukkit-offline-v1.1.0">{isKo?"오프라인 무료판 4종":"Free offline apps"}</a>
+          <a href={isKo?"/about":"/en/guide"}>{isKo?"스튜디오 소개":"About"}</a>
+          <a href={isKo?"/stories":"/files/global-hub/"}>{isKo?"읽을거리":"Global hub"}</a>
+          <a href={guidePath(locale)}>{t.guide.linkLabel}</a>
+          <a href={legalPath(locale,"privacy")}>{h.footer.privacy}</a>
+          <a href={legalPath(locale,"terms")}>{h.footer.terms}</a>
+        </nav>
       </div>
-    </>
-  );
+    </div>
+  </>;
 }

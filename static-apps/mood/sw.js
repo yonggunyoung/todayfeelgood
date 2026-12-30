@@ -1,12 +1,12 @@
 // 오늘 기분 — 정적 앱 셸. 파일이 바뀌면 VERSION을 올린다.
 const PREFIX = 'oneulgibun-v';
-const VERSION = 25;
+const VERSION = 26;
 const CACHE = PREFIX + VERSION;
 const ASSETS = [
   './index.html', './privacy.html', './admin.html',
   './css/styles.css',
   './js/theme-init.js',
-  './js/app.js', './js/store.js', './js/recommend.js', './js/mascot.js', './js/share.js', './js/views.js', './js/quiz.js', './js/catalog.js', './js/a11y.js', './js/admin.js',
+  './js/app.js?v=3104d6b', './js/store.js', './js/recommend.js', './js/mascot.js', './js/share.js', './js/views.js', './js/quiz.js', './js/catalog.js', './js/a11y.js', './js/admin.js',
   './js/nation-remote.js', './js/firebase-config.js', './js/mymusic.js',
   './js/data/moods.js', './js/data/songs.js', './js/data/nation.js',
   './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
@@ -57,6 +57,12 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (request.mode === 'navigate') url.search = '';
   const key = url.href === scope ? new URL('index.html', scope).href : url.href;
+  // 이전 HTML도 새 안내와 동일한 오프라인 진입 파일을 쓴다.
+  if (key === new URL('js/app.js', scope).href) {
+    const entry = new URL('js/app.js?v=3104d6b', scope).href;
+    event.respondWith(caches.match(entry, { cacheName: CACHE }).then((hit) => hit || fetch(entry)));
+    return;
+  }
   if (key === new URL('privacy.html', scope).href) {
     event.respondWith(currentNotice(key));
     return;

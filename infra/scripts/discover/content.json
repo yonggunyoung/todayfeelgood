@@ -100,6 +100,17 @@
       "Guarde suas carinhas favoritas e copie todas de uma vez."
     ],
     [
+      "onebite",
+      "play",
+      "One Bite!",
+      "한입만!",
+      "사흘 밤의 딸기 도둑질. 친구에게 초대 링크를 보내고 함께 세계 랭킹에 도전해요.",
+      "Share a room link and steal strawberries for three nights. Chase the global high score with up to four players.",
+      "3晩かけてイチゴを盗もう。招待リンクで友だちと合流して、最大4人で世界ランキングに挑戦。",
+      "Drei Nächte auf Erdbeerjagd. Lade Freunde per Link ein und knackt zu viert den Weltrekord.",
+      "Três noites de roubo de morangos. Convide amigos pelo link e dispute o ranking mundial em até quatro pessoas."
+    ],
+    [
       "gwangclick",
       "play",
       "Click Battle",
@@ -170,7 +181,7 @@
     [
       "한국어",
       "앱과 게임 찾기",
-      "15개 앱을 한곳에서",
+      "16개 앱을 한곳에서",
       "웹에서 바로 열거나 공식 스토어에서 설치하세요. 자주 쓰는 앱은 별표로 모아 두세요.",
       "이름이나 용도 검색",
       "전체",
@@ -203,7 +214,7 @@
     [
       "English",
       "Apps and games",
-      "15 apps in one place",
+      "16 apps in one place",
       "Star the tools you use most. Find the web version, official stores and downloads for each app.",
       "Search by name or task",
       "All",
@@ -236,7 +247,7 @@
     [
       "日本語",
       "アプリとゲームを探す",
-      "15本のアプリをひとまとめに",
+      "16本のアプリをひとまとめに",
       "よく使うツールには星を付けておこう。各アプリのウェブ版や公式ストア、ダウンロード先を選べます。",
       "名前や用途で検索",
       "すべて",
@@ -269,7 +280,7 @@
     [
       "Deutsch",
       "Apps und Spiele",
-      "15 Apps an einem Ort",
+      "16 Apps an einem Ort",
       "Markiere häufig genutzte Apps mit einem Stern. Hier findest du Webversionen, offizielle Stores und Downloads.",
       "Name oder Funktion suchen",
       "Alle",
@@ -302,7 +313,7 @@
     [
       "Português (Brasil)",
       "Apps e jogos",
-      "15 apps em um só lugar",
+      "16 apps em um só lugar",
       "Marque seus favoritos com uma estrela. Encontre a versão web, as lojas oficiais e os downloads de cada app.",
       "Busque por nome ou função",
       "Todos",

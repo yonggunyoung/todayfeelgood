@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  next@14.2.35:
+    hash: dbbeabc4f602df69ae2edd8a31f09b727499c29adc161e4f5e0525ca8ec41857
+    path: packages/patches/next@14.2.35.patch
+
 importers:
 
   .: {}
@@ -24,7 +29,7 @@ importers:
         version: link:../../../packages/ui
       next:
         specifier: ^14.2.5
-        version: 14.2.35(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 14.2.35(patch_hash=dbbeabc4f602df69ae2edd8a31f09b727499c29adc161e4f5e0525ca8ec41857)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react:
         specifier: ^18.3.1
         version: 18.3.1
@@ -64,7 +69,7 @@ importers:
         version: link:../../../packages/ui
       next:
         specifier: ^14.2.5
-        version: 14.2.35(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 14.2.35(patch_hash=dbbeabc4f602df69ae2edd8a31f09b727499c29adc161e4f5e0525ca8ec41857)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react:
         specifier: ^18.3.1
         version: 18.3.1
@@ -104,7 +109,7 @@ importers:
         version: link:../../../packages/ui
       next:
         specifier: ^14.2.5
-        version: 14.2.35(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 14.2.35(patch_hash=dbbeabc4f602df69ae2edd8a31f09b727499c29adc161e4f5e0525ca8ec41857)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react:
         specifier: ^18.3.1
         version: 18.3.1
@@ -141,7 +146,7 @@ importers:
         version: link:../../../packages/ui
       next:
         specifier: ^14.2.5
-        version: 14.2.35(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 14.2.35(patch_hash=dbbeabc4f602df69ae2edd8a31f09b727499c29adc161e4f5e0525ca8ec41857)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react:
         specifier: ^18.3.1
         version: 18.3.1
@@ -181,7 +186,7 @@ importers:
         version: link:../../../packages/ui
       next:
         specifier: ^14.2.5
-        version: 14.2.35(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 14.2.35(patch_hash=dbbeabc4f602df69ae2edd8a31f09b727499c29adc161e4f5e0525ca8ec41857)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react:
         specifier: ^18.3.1
         version: 18.3.1
@@ -218,7 +223,7 @@ importers:
         version: link:../packages/ui
       next:
         specifier: ^14.2.5
-        version: 14.2.35(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 14.2.35(patch_hash=dbbeabc4f602df69ae2edd8a31f09b727499c29adc161e4f5e0525ca8ec41857)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react:
         specifier: ^18.3.1
         version: 18.3.1
@@ -256,7 +261,7 @@ importers:
         version: 18.3.30
       next:
         specifier: ^14.2.5
-        version: 14.2.35(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 14.2.35(patch_hash=dbbeabc4f602df69ae2edd8a31f09b727499c29adc161e4f5e0525ca8ec41857)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react:
         specifier: ^18.3.1
         version: 18.3.1
@@ -265,7 +270,7 @@ importers:
     dependencies:
       next:
         specifier: '>=14'
-        version: 14.2.35(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 14.2.35(patch_hash=dbbeabc4f602df69ae2edd8a31f09b727499c29adc161e4f5e0525ca8ec41857)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
 
   packages/ui:
     dependencies:
@@ -282,6 +287,8 @@ importers:
       react:
         specifier: ^18.3.1
         version: 18.3.1
+
+  packages/vaultfile-mcp: {}
 
 packages:
 
@@ -3011,7 +3018,7 @@ snapshots:
 
   natural-compare@1.4.0: {}
 
-  next@14.2.35(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+  next@14.2.35(patch_hash=dbbeabc4f602df69ae2edd8a31f09b727499c29adc161e4f5e0525ca8ec41857)(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
     dependencies:
       '@next/env': 14.2.35
       '@swc/helpers': 0.5.5

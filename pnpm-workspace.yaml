@@ -2,3 +2,6 @@ packages:
   - "apps/*/frontend"
   - "home"
   - "packages/*"
+
+patchedDependencies:
+  next@14.2.35: packages/patches/next@14.2.35.patch

@@ -1,3 +1,19 @@
+# 뚝딱 · ddukkit
+
+손글씨로 내 글꼴을 만들고, 사진 속 반려동물을 픽셀 친구로 만나 보세요. **앱과 게임 15종**을 기기와 용도에 맞춰 고를 수 있습니다.
+
+[한국어](https://ddukkit.com/discover/ko.html) · [English](https://ddukkit.com/discover/en.html) · [日本語](https://ddukkit.com/discover/ja.html) · [Deutsch](https://ddukkit.com/discover/de.html) · [Português do Brasil](https://ddukkit.com/discover/pt-br.html)
+
+**[무료 오프라인 앱 4종 받기 · ZIP](https://github.com/yonggunyoung/todayfeelgood/releases/download/ddukkit-offline-v1.1.0/ddukkit-pocket-v1.1.0.zip)** · [개별 다운로드와 업데이트 안내](https://github.com/yonggunyoung/todayfeelgood/releases/tag/ddukkit-offline-v1.1.0)
+
+냉비서, 글꾸미, 광클대전 연습 모드, 오늘 기분을 설치 없이 쓸 수 있습니다. 새 폴더에 압축을 풀고 `index.html`을 연 다음 **저장한 앱 열기**를 누르세요. 다른 11종을 열려면 인터넷 연결이 필요합니다.
+
+**[파일금고 · VaultFile 도구 52종](https://ddukkit.com/files/ko/)** · [PDF 합치기](https://ddukkit.com/files/ko/merge-pdf/)와 [사진 압축](https://ddukkit.com/files/ko/compress-image/)을 파일 업로드 없이 브라우저에서 처리하세요.
+
+**English** · [Explore 15 apps and games](https://ddukkit.com/discover/en.html) or [open 52 browser tools](https://ddukkit.com/files/). For the four offline apps, unzip the pack above, open `en.html` and choose **Open offline**.
+
+---
+
 # 🧊 냉비서 — 내 냉장고 비서
 
 **영수증 한 장으로 냉장고를 등록하고, 내 목표에 맞는 "오늘 뭐 해먹지"를 추천받고, 요리 완료 한 번이면 재고가 알아서 줄어드는 앱.**

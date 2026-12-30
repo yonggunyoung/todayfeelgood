@@ -8,13 +8,85 @@ const clamp=(x,a=0,b=1)=>min(b,max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,dist=(a,b)=>hyp
 const p3=(x,y,z)=>[x,y,z],add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul=(v,k)=>[v[0]*k,v[1]*k,v[2]*k],sub=(a,b)=>add(a,mul(b,-1)),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],norm=a=>mul(a,1/(hypot(...a)||1)),vec=(a,z=0)=>[a.x,a.y,z],smooth=n=>clamp(n)*clamp(n)*(3-2*clamp(n));
 const heading=(yaw,pitch)=>[cos(yaw)*cos(pitch),sin(yaw)*cos(pitch),sin(pitch)];
 
-const tin=[-12.72,1.72,1.08];let peers=new Map(),dt=0,id=-1,boss=true,cooldown={},lastDab={};
+let peers=new Map(),dt=0,id=-1,boss=true,cooldown={},lastDab={};
+// One source for local play, the renderer and the room simulation.
+const tins=[
+ {name:'딸기',ink:'#ff8694',tint:[1,.26,.38]},
+ {name:'민트',ink:'#77f4d4',tint:[.18,.92,.76]},
+ {name:'레몬',ink:'#ffda64',tint:[1,.76,.15]}
+];
+const counter=(i,x,y)=>({...tins[i],pos:[x,y,1.08]});
+// Each layout includes an extra berry for a party of three or four.
+// Interior tunnels never break the rim. They are replayed as ordinary cuts.
+const nights=[
+ {title:'딸기 생크림',brief:'파고, 배달하고, 덮기',goal:2,
+  bins:[counter(0,-12.72,1.72)],
+  layout:[[-4.53,0,0],[-1.84,1.73,0],[.68,-2.85,0]],
+  first:25,nap:19,noise:.08,carryRate:1,bell:6,eyes:4.8,radius:2.12,limit:7},
+ {title:'솔티드 초콜릿',brief:'팔수록 빨리 깨요',goal:3,
+  bins:[counter(0,-10.4,6.8),counter(1,-9.6,-8.2)],
+  layout:[[-4.71,.52,0],[-3,-3.37,1],[-.8,3.66,0],[1.54,-2.67,1]],
+  first:24,nap:19,noise:.66,carryRate:1,bell:5.8,eyes:5.1,radius:2.2,limit:6},
+ {title:'말차 산딸기',brief:'들고 있으면 더 빨리 깨요',goal:4,
+  bins:[counter(0,-11.3,-5.1),counter(1,10.6,6.5)],
+  layout:[[-4.56,-.7,0],[3.85,2.68,1],[-1.75,-2.3,0],[2.92,-1.66,1],[.36,4.63,1]],
+  first:25,nap:20,noise:.18,carryRate:2.25,bell:5.6,eyes:5.4,radius:2.32,limit:5},
+ {title:'블루베리',brief:'세 갈래 굴과 왕복 수색',goal:4,
+  bins:[counter(0,-12.1,3.3),counter(1,5.6,-11.4),counter(2,6.5,10.8)],
+  layout:[[-4.62,0,0],[2.4,-4.11,1],[2.52,4.12,2],[-2.41,2.68,2],[2.84,.27,1]],
+  tunnels:[[[-3.65,0],[0,0],[1.9,-3.28]],[[0,0],[1.9,3.28]]],
+  first:23,nap:18,noise:.27,carryRate:1,bell:5.4,eyes:6.4,radius:2.46,limit:5},
+ {title:'레몬 타르트',brief:'고리 모양 굴과 한 바퀴 수색',goal:5,
+  bins:[counter(0,-6.4,-10.6),counter(1,12.26,-2.15),counter(2,-3.12,12.13)],
+  layout:[[-4.3,-.58,0],[.2,-4.42,0],[4.18,-1.5,1],[3.56,2.57,1],[-1.54,4.2,2],[-3.55,2.44,2]],
+  tunnels:[Array.from({length:17},(_,j)=>[3.55*cos(j*PI/8),3.55*sin(j*PI/8)])],
+  first:23,nap:18,noise:.28,carryRate:1.4,bell:5.2,eyes:7.4,radius:2.68,limit:4},
+ {title:'흑임자 무스',brief:'소리 난 곳을 추적해요',goal:5,
+  bins:[counter(0,-9.32,8.54),counter(1,11.7,4.14),counter(2,-2.26,-12.38)],
+  layout:[[-4.34,1.02,0],[-1.28,-4.48,2],[3.96,2.2,1],[-1.21,4.34,0],[3.31,-2.66,2],[1.45,1.81,1]],
+  tunnels:[[[-3.38,1.01],[2.4,1.01],[2.4,-2.38]],[[-1.28,-3.6],[-1.28,3.6]]],
+  first:22,nap:17,noise:.55,carryRate:1.65,bell:5,eyes:6.2,radius:2.72,limit:4}
+];
+const chapters=nights.map(v=>v.title);
+const route=(n=g.night)=>nights[n]||nights[0];
+const bins=()=>route().bins,binFor=b=>bins()[b?.bin]||bins()[0];
+const sleepTime=(round=g.round)=>round?max(12,route().nap-(round-1)*.65):route().first;
+function tunnelCuts(lines=[]){
+ const ops=[];
+ for(const line of lines){
+  for(let j=1;j<line.length;j++){
+   const [x,y]=line[j-1],[u,v]=line[j],n=ceil(hypot(u-x,v-y)/.79);
+   for(let i=j===1?0:1;i<=n;i++){
+    ops.push([0,Math.round(100*lerp(x,u,i/n)),Math.round(100*lerp(y,v,i/n)),113,116])
+   }
+  }
+ }
+ return ops
+}
+// Target is frozen when the alarm starts. The preview and the exposure check
+// follow exactly the same path, including a change of direction mid-search.
+function lamp(ahead=0){
+ const u=clamp(((g.stage==='eyes'?route().eyes-g.left:0)+ahead)/route().eyes);
+ const dir=g.round%2?-1:1;
+ let angle=PI,rad=10.55;
+ switch(g.night){
+  case 0:angle+=dir*(u-.5)*2.22;break;
+  case 1:angle+=dir*(u-.5)*2.94;rad-=1.25*sin(PI*u);break;
+  case 2:angle+=g.round%2?-.13:PI+.27;angle+=dir*(u-.5)*3.16;break;
+  case 3:angle+=(g.round%3)*TAU/3-dir*1.22*cos(PI*2*u);rad+=1.05*cos(PI*u);break;
+  case 4:angle+=dir*TAU*u+g.round*.8;rad+=1.18*sin(3*TAU*u);break;
+  case 5:angle=g.focus+dir*(u<.6?-1.64+2.65*u/.6:1.01-1.6*(u-.6)/.4);rad=9.2+2.3*cos(PI*u)**2;break;
+ }
+ return [rad*cos(angle),rad*sin(angle),0]
+}
+
 const rest=()=>({x:-10.65,y:0,yaw:0,pitch:.02,h:0,move:0,duck:false,act:0,type:'',a:0,tool:0,swing:0});
 
-const game=()=>({score:0,combo:0,comboUntil:0,peak:0,bonus:0,mult:1,beats:[],scoops:0,patches:0,seq:0,n:0,scene:'lobby',time:0,night:0,saved:0,goal:2,berries:[],lives:3,alert:0,stage:'sleep',left:17,round:0,danger:[],seen:{},log:[],end:'',ops:[],crumbs:0,money:0,level:0,icing:0,checks:0,shut:0,shots:0,fills:0,repaired:0,hole:0,stats:[0,0,0,0]});
+const game=()=>({score:0,combo:0,comboUntil:0,peak:0,bonus:0,mult:1,beats:[],scoops:0,patches:0,seq:0,n:0,scene:'lobby',time:0,night:0,saved:0,goal:2,berries:[],lives:3,alert:0,stage:'sleep',left:17,round:0,danger:[],exposure:[0,0,0,0],focus:PI,noiseAt:PI,seen:{},log:[],end:'',ops:[],crumbs:0,money:0,level:0,icing:0,checks:0,shut:0,shots:0,fills:0,repaired:0,hole:0,stats:[0,0,0,0]});
 let g=game(),trace=[],trRev=-1,replay=0,ending=0;
 const players=()=>[...peers].map(([i,p])=>({i,p})).sort((a,b)=>a.i-b.i);
-const spawn=i=>{let a=[0,-.34,.34,.65][i]||0;return {x:-cos(a)*13.07,y:-sin(a)*13.07,yaw:a,pitch:.04}};
+// Guests start in the clear lane between the 7 m cake and the delivery tins.
+const spawn=i=>{const a=[0,-.34,.34,.65][i]||0,r=i?9.85:13.07;return {x:-cos(a)*r,y:-sin(a)*r,yaw:a,pitch:.04}};
 
 const ev=(type,who=-1,a=0,b=0,c=0)=>{g.log.push([++g.seq,type,who,a,b,c]);if(g.log.length>30)g.log.shift()};
 
@@ -24,13 +96,14 @@ function sync(){
 }
 
 function initMatch(n){
- let prev=g;g=game();g.n=prev.n+1;g.scene='play';g.night=clamp(n,0,2);
- g.goal=2+g.night+(peers.size>2?1:0);g.left=23-g.night*2;g.lives=3;g.level=0;
- const rnd=()=>random()-.5;
- const layout=[[-4.53,0],n===0?[-1.84,1.73]:[-1.72+rnd(),(random()<.5?-1:1)*(2.1+rnd())],[1.4+rnd(),-2.4+rnd()],[3.3+rnd(),1.2+rnd()],[.2+rnd(),4.58+rnd()]];
- g.berries=layout.slice(0,g.goal).map(([x,y],i)=>({i,pos:[x,y,1.14],owner:-1,home:[x,y,1.14],vel:null,lock:0,seen:false}));
+ let prev=g;g=game();g.n=prev.n+1;g.scene='play';g.night=Number.isInteger(n)?clamp(n,0,chapters.length-1):0;
+ const r=route();
+ g.goal=r.goal+(peers.size>2?1:0);g.left=sleepTime();
+ g.ops=tunnelCuts(r.tunnels);
+ g.berries=r.layout.slice(0,g.goal).map(([x,y,bin],i)=>({i,bin,pos:[x,y,1.14],owner:-1,home:[x,y,1.14],vel:null,lock:0,seen:false}));
  for(let {i,p} of players())g.seen[i]=p.act;
- g.level=0
+ cake.reset();replay=0;sync();g.hole=trace.length;
+ for(const b of g.berries)b.seen=cake.density(...b.home)>.03
 }
 function finish(ok){
  if(!started())return;
@@ -144,16 +217,20 @@ function pastry(){
 const cake=pastry();
 
 function free(x,y,z,c){
- if(hypot(x,y)>14.42||hypot(x-tin[0],y-tin[1])<1.33)return false;
+ if(hypot(x,y)>14.42||bins().some(({pos})=>hypot(x-pos[0],y-pos[1])<1.33))return false;
  if(hypot(x,y)>8.38)return true;
  return cake.density(x,y,z+.47)>.131&&cake.density(x,y,z+.79)>.228&&cake.density(x,y,z+(c?.94:1.39))>.173
 }
 
 
 const G=(x,y,z)=>[x,y,z];
-const favor=n=>n===1?18:14, limit=()=>[7,5,4][g.night], scuffed=()=>g.hole>limit();
-const lamp=()=>{const u=clamp(1-g.left/4.25),a=PI-1.21+u*2.42+(g.round%2?.38:-.29);return [10*cos(a),10*sin(a),0]};
-const isLit=p=>g.stage==='eyes'&&!p.duck&&hypot(p.x-lamp()[0],p.y-lamp()[1])<2.18;
+const favor=n=>n===1?18:14, limit=()=>route().limit, scuffed=()=>g.hole>limit();
+const isLit=p=>{
+ if(g.stage!=='eyes'||p.duck)return false;
+ const [x,y]=lamp();
+ return hypot(p.x-x,p.y-y)<route().radius
+};
+const victoryReady=()=>g.saved>=g.goal&&!scuffed()&&!g.danger.length;
 function cleanSight(a,b){
  const u=sub(b,a),d=hypot(...u);
  if(d<.28)return true;
@@ -205,21 +282,28 @@ function beat(who,base,label){
  g.score+=pts;g.beats.push({at:g.time,pts,label,combo:g.combo,who});if(g.beats.length>6)g.beats.shift();
  ev('beat',who,pts,g.combo)
 }
-function saveBerry(i,b){
- b.owner=-2;b.vel=null;b.pos=[...tin];g.saved++;g.money+=8;g.stats[i]++;ev('bank',i,b.i);beat(i,b.velBonus?850:700,b.velBonus?'장거리 슛':'배달 성공');
+function saveBerry(i,b,index){
+ const match=bins().length>1&&index===b.bin;
+ b.owner=-2;b.vel=null;b.delivered=index;b.pos=[...bins()[index].pos];
+ g.saved++;g.money+=8;g.stats[i]++;ev('bank',i,b.i);
+ const label=b.velBonus?'장거리 슛':'배달 성공';
+ beat(i,(b.velBonus?850:700)+(match?100:0),match?'색 맞춤!':label);
  if(g.saved>=g.goal){
-  if(!scuffed())finish(true);else ev('close')
+  if(victoryReady())finish(true);else if(scuffed())ev('close')
  }
 }
 function toss(i,p,b){
  const o=eye(p),v=forward(p);
- let target=tin,best=cleanSight(o,tin)?max(.82,dot(norm(sub(tin,o)),v)):.82,to=-2;
+ let target=null,best=.72,to=-2;
+ for(const {pos} of bins()){
+  const h=dot(norm(sub(pos,o)),v);
+  if(h>best&&cleanSight(o,pos)){best=h;target=pos}
+ }
  for(let {i:k,p:r} of players()){
   if(k===i||carry(k))continue;let h=dot(norm(sub(eye(r),o)),v);
-  if(h>best&&cleanSight(o,eye(r))){best=h;target=eye(r);to=k}
+  if(h>max(.82,best)&&cleanSight(o,eye(r))){best=h;target=eye(r);to=k}
  }
- if(to===-2&&(dot(norm(sub(tin,o)),v)<.72||!cleanSight(o,tin)))target=null;
- b.owner=-1;b.pos=[...o];b.lock=g.time+.48;b.last=i;b.long=diff(o,tin)>=6;
+ b.owner=-1;b.pos=[...o];b.lock=g.time+.48;b.last=i;b.from=[...o];
  const a=target?sub(target,o):null,flight=a?max(.25,hypot(...a)/14):0;
  b.vel=a?add(mul(a,1/flight),[0,0,6*flight]):add(mul(v,8),[0,0,2.1]);
  ev('toss',i,to)
@@ -252,10 +336,13 @@ function perform(i,p){
  if(fill){
    lastDab[i]=shot;g.fills++;ev('fill',i,shot,m);if(old>g.hole&&g.patches<g.goal*3){g.patches++;beat(i,65,'크림 마감')}
    if(old>limit()&&!scuffed()){g.repaired++;g.money+=1;ev('closed',i)}
-   if(g.saved>=g.goal&&!scuffed())finish(true)
+   if(victoryReady())finish(true)
  }else{
    lastDab[i]=null;g.shots++;if(vol>26&&g.scoops<g.goal*8){g.scoops++;beat(i,20+5*max(0,min(4,floor(vol/216))),'한입!')}
-   if(g.stage==='sleep')g.left=max(.01,g.left-[.09,.72,.32][g.night]);
+   if(g.stage==='sleep'){
+    g.noiseAt=atan2(p.y,p.x);
+    g.left=max(.01,g.left-route().noise)
+   }
    let dollars=clamp(floor(vol/216),0,4);
    g.money+=dollars;g.crumbs+=dollars;
    ev('scoop',i,shot,dollars);
@@ -266,7 +353,9 @@ function berryMove(b){
  if(b.owner===-2)return;
  let p=peers.get(b.owner);
  if(b.owner>=0&&p){
-  b.pos=add(eye(p),[0,0,.63]);if(diff(eye(p),tin)<2.28)saveBerry(b.owner,b);
+  b.pos=add(eye(p),[0,0,.63]);
+  const index=bins().findIndex(box=>diff(eye(p),box.pos)<2.28);
+  if(index!==-1)saveBerry(b.owner,b,index);
   return
  }
  if(b.owner>=0){b.owner=-1;b.pos=[...b.home];b.vel=null;b.seen=cake.density(...b.home)>.02}
@@ -274,7 +363,8 @@ function berryMove(b){
   const n=ceil(dt/.022)||1,h=dt/n;
   for(let k=0;k<n;k++){
    b.vel[2]-=12*h;let dst=add(b.pos,mul(b.vel,h));
-   if(diff(dst,tin)<1.49){b.velBonus=b.long;saveBerry(b.last,b);return}
+   const index=bins().findIndex(box=>diff(dst,box.pos)<1.49);
+   if(index!==-1){b.velBonus=diff(b.from,bins()[index].pos)>=6;saveBerry(b.last,b,index);return}
    if(cake.density(...dst)<.22||hypot(dst[0],dst[1])>14.35||dst[2]<.56){
     if(dst[2]<.56)b.pos[2]=.57;
     b.vel=null;break
@@ -294,7 +384,9 @@ function berryMove(b){
 }
 function authority(){
  if(!boss||!started())return;
- g.time+=dt;if(g.time>g.comboUntil){g.combo=0;g.mult=1}g.left-=dt*(g.night===2&&g.stage==='sleep'&&g.berries.some(b=>b.owner>=0)?2.85:1);
+ g.time+=dt;if(g.time>=600){finish(false);return}
+ if(g.time>g.comboUntil){g.combo=0;g.mult=1}
+ g.left-=dt*(g.stage==='sleep'&&g.berries.some(b=>b.owner>=0)?route().carryRate:1);
  for(let {i,p} of players())if(i!==id&&p.act>(g.seen[i]||0)){
   if(Array.isArray(p.req)){for(const q of p.req.slice(0,8))if(q&&Number.isFinite(q.act)&&Number.isFinite(q.yaw)&&Number.isFinite(q.pitch))perform(i,{...p,act:q.act,type:q.type,a:q.a,pitch:q.pitch,yaw:q.yaw})}
   else perform(i,p)
@@ -303,15 +395,21 @@ function authority(){
  for(let b of g.berries)berryMove(b);
  if(!started())return;
  if(g.stage==='eyes'){
-  for(let {i,p} of players())if(isLit(p)&&!g.danger.includes(i)){g.danger.push(i);ev('spotted',i)}
+  for(let {i,p} of players()){
+   g.exposure[i]=isLit(p)?g.exposure[i]+dt:0;
+   if(g.exposure[i]+1e-8>=.35&&!g.danger.includes(i)){
+    g.danger.push(i);ev('spotted',i)
+   }
+  }
  }
  if(g.left>0)return;
- if(g.stage==='sleep'){g.stage='bell';g.left=5.5;ev('warn')}
- else if(g.stage==='bell'){g.stage='eyes';g.left=4.25;g.danger=[];ev('look')}
+ if(g.stage==='sleep'){g.focus=g.noiseAt;g.stage='bell';g.left=route().bell;ev('warn')}
+ else if(g.stage==='bell'){g.stage='eyes';g.left=route().eyes;g.danger=[];g.exposure.fill(0);ev('look')}
  else {
   if(scuffed()||g.danger.length){g.lives--;g.combo=0;g.comboUntil=0;g.mult=1;ev('caught',g.danger[0]??-1,scuffed()?1:0);if(!g.lives){finish(false);return}}
   else{g.checks++;g.money+=6;if(g.checks<=3)beat(-1,95,'들키지 않았다!');ev('relief')}
-  g.stage='sleep';g.left=max(11,18-g.night*2-g.round*.65);g.round++;g.danger=[]
+  g.stage='sleep';g.round++;g.left=sleepTime();g.danger=[];g.exposure.fill(0);
+  if(victoryReady())finish(true)
  }
 }
 
@@ -320,7 +418,7 @@ function authority(){
  function start(n){
   if(started())return;
   for(const i of peers.keys())reset(i);
-  cake.reset();replay=0;cooldown={};lastDab={};sync();initMatch(n);
+  cooldown={};lastDab={};initMatch(n);
   for(const a of active.values())a.when=0;
  }
  function input(i,m){
@@ -430,7 +528,7 @@ function start(r,n,now){
  r.team={uid:digest(members.map(x=>x.uid).sort().join(':')),mode:size===1?'solo':'team',tag:members.map(x=>x.tag).join(' · ')};
  r.sim.start(n)
 }
-const stage=n=>[0,1,2].includes(n)?n:0;
+const stage=n=>Number.isInteger(n)&&n>=0&&n<6?n:0;
 function handle(action,m,now,ip){
  if(action==='board')return {rows:board(stage(m.night),m.mode==='team'?'team':'solo'),online:users.size};
  if(action==='join'){

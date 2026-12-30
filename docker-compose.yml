@@ -190,6 +190,24 @@ services:
     networks: [webapp]
 
   # ── nginx 리버스프록시 (유일하게 호스트 포트 공개) ──
+  onebite:
+    image: node:22-alpine
+    working_dir: /app
+    command: ["node", "onebite.cjs"]
+    environment:
+      PORT: "3006"
+      LISTEN: "0.0.0.0"
+      DATA_DIR: /scores
+    volumes:
+      - ./infra/nginx/onebite.cjs:/app/onebite.cjs:ro
+      - onebite-data:/scores
+    expose: ["3006"]
+    restart: unless-stopped
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    networks: [webapp]
+
   nginx:
     image: nginx:1.27-alpine
     ports:
@@ -220,3 +238,6 @@ services:
 networks:
   webapp:
     driver: bridge
+
+volumes:
+  onebite-data:

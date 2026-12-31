@@ -8,11 +8,13 @@
  */
 
 import { TOOLS, LOCALES } from "../../static-apps/files/js/catalog.js";
+import { COMPETITORS } from "../../static-apps/files/js/comparisons-data.js";
 import { EDITORIAL_GUIDES } from "../../static-apps/files/js/guides-data.js";
 
 const HOST = "ddukkit.com";
 const KEY = "d4f8e2a91c6b40739e5a12c8b0f74e31";
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
+const LOCALE_KEYS = Object.keys(LOCALES);
 
 const ROOT_URLS = [
   `https://${HOST}/`,
@@ -24,6 +26,8 @@ const ROOT_URLS = [
   `https://${HOST}/en/guide`,
   `https://${HOST}/font`,
   `https://${HOST}/textmoji`,
+  `https://${HOST}/gwangclick/`,
+  `https://${HOST}/fridge/`,
   `https://${HOST}/geulkkumi/`,
   `https://${HOST}/k/insta-font`,
   `https://${HOST}/k/kaomoji`,
@@ -46,29 +50,24 @@ const ROOT_URLS = [
 ];
 
 const urls = [
-  ...ROOT_URLS,
-  ...Object.values(LOCALES).map((l) => `https://${HOST}/files${l.prefix}/`),
-  `https://${HOST}/files/global-hub/`,
-  ...Object.keys(LOCALES).map((lc) => `https://${HOST}/files/feeds/${lc}.xml`),
-  `https://${HOST}/files/guides/`,
-  `https://${HOST}/files/ko/guides/`,
-  `https://${HOST}/files/mcp/`,
-  `https://${HOST}/files/licenses/`,
-  ...EDITORIAL_GUIDES.flatMap((g) => [
-    `https://${HOST}/files/guides/${g.slug}/`,
-    `https://${HOST}/files/ko/guides/${g.slug}/`,
-  ]),
-  ...TOOLS.flatMap((t) => [
-    `https://${HOST}/files/${t.slug}/`,
-    `https://${HOST}/files/ko/${t.slug}/`,
-    ...(t.featured ? [
-      `https://${HOST}/files/ja/${t.slug}/`,
-      `https://${HOST}/files/it/${t.slug}/`,
-      `https://${HOST}/files/fr/${t.slug}/`,
-      `https://${HOST}/files/de/${t.slug}/`,
-      `https://${HOST}/files/zh-tw/${t.slug}/`,
-      `https://${HOST}/files/pl/${t.slug}/`,
-    ] : []),
+  ...new Set([
+    ...ROOT_URLS,
+    `https://${HOST}/files/global-hub/`,
+    `https://${HOST}/files/mcp/`,
+    `https://${HOST}/files/licenses/`,
+    ...LOCALE_KEYS.map((lc) => `https://${HOST}/files${LOCALES[lc].prefix}/`),
+    ...LOCALE_KEYS.map((lc) => `https://${HOST}/files/feeds/${lc}.xml`),
+    ...LOCALE_KEYS.map((lc) => `https://${HOST}/files${LOCALES[lc].prefix}/vs/`),
+    ...COMPETITORS.flatMap((c) =>
+      LOCALE_KEYS.map((lc) => `https://${HOST}/files${LOCALES[lc].prefix}/vs/${c.slug}/`)
+    ),
+    ...LOCALE_KEYS.map((lc) => `https://${HOST}/files${LOCALES[lc].prefix}/guides/`),
+    ...EDITORIAL_GUIDES.flatMap((g) =>
+      LOCALE_KEYS.map((lc) => `https://${HOST}/files${LOCALES[lc].prefix}/guides/${g.slug}/`)
+    ),
+    ...TOOLS.flatMap((t) =>
+      LOCALE_KEYS.map((lc) => `https://${HOST}/files${LOCALES[lc].prefix}/${t.slug}/`)
+    ),
   ]),
 ];
 

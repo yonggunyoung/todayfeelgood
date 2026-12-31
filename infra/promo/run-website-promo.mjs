@@ -100,13 +100,13 @@ function generateNativePacks(db) {
 
 ## 1. GIGAZINE / 窓の杜 / MOONGIFT ニュースタレコミ (언론 제보 메일 — 복붙 발송)
 - **宛先 / Form**: GIGAZINE (https://gigazine.net/news/about/) · 窓の杜 (https://forest.watch.impress.co.jp/)
-- **件名**: 【無料・サーバー送信0バイト】契約書PDF100KB圧縮・ChatGPT個人情報マスク・EXIF削除など48種のツールが完全オフラインで動くWebアプリ「VaultFile」
+- **件名**: 【無料・サーバー送信0バイト】契約書PDF100KB圧縮・ChatGPT個人情報マスク・EXIF削除・Diff・JWTなど52種のツールが完全オフラインで動くWebアプリ「VaultFile」
 - **本文**:
 \`\`\`
 編集部ご担当者様
 
 いつも有益な記事を拝読しております。
-個人情報や社外秘ファイルを外部サーバーへ一切アップロードせず、ブラウザ内のローカルメモリだけで48種類の処理が完結する無料Webツール「VaultFile（ddukkit）」を公開いたしましたので情報提供させていただきます。
+個人情報や社外秘ファイルを外部サーバーへ一切アップロードせず、ブラウザ内のローカルメモリだけで52種類の処理が完結する無料Webツール「VaultFile（ddukkit）」を公開いたしましたので情報提供させていただきます。
 
 ■ URL（日本語対応・登録不要・透かしなし）
 https://ddukkit.com/files/ja/
@@ -129,7 +129,7 @@ https://ddukkit.com/files/global-hub/
 1. **1편 (PDF 100KB)**: \`【完全無料・サーバー送信0】申請用PDFを「100KB以下」に安全圧縮する方法｜契約書や履歴書を海外サーバーに上げない新常識\` → 링크: \`https://ddukkit.com/files/ja/compress-pdf-to-100kb/\`
 2. **2편 (ChatGPT 개인정보 마스킹)**: \`ChatGPTに社外秘を貼る前に1秒で個人情報・APIキーを自動マスクする無料ローカルツール「VaultFile」\` → 링크: \`https://ddukkit.com/files/ja/pii-text-redactor/\`
 3. **3편 (아이폰 GPS EXIF 삭제)**: \`SNSやフリマに載せる写真、自宅のGPS座標が入っていませんか？画質劣化ゼロ・完全ローカルでEXIFを削除する方法\` → 링크: \`https://ddukkit.com/files/ja/remove-exif-metadata/\`
-4. **4편 (Qiita / Zenn 개발자용)**: \`サーバー送信0バイトの48種Webツール＋ゼロ依存ローカルMCPサーバー（vaultfile-mcp）をWebAssembly/Pure JSで作った設計メモ\` → 링크: \`https://ddukkit.com/files/mcp/\`
+4. **4편 (Qiita / Zenn 개발자용)**: \`サーバー送信0バイトの52種Webツール＋ゼロ依存ローカルMCPサーバー（vaultfile-mcp）をWebAssembly/Pure JSで作った設計メモ\` → 링크: \`https://ddukkit.com/files/mcp/\`
 `;
   writeBoth("01_JP_NOTE_SERIES_AND_PRESS.md", jpPack);
 
@@ -138,7 +138,7 @@ https://ddukkit.com/files/global-hub/
 
 ## 1. 免費資源網路社群 (free.com.tw) & 電腦玩物 (playpcesor.com) 推薦投稿信 (번체중문 복붙)
 - **提交頁**: https://free.com.tw/contact/ | https://www.playpcesor.com/
-- **主旨**: 【免費工具推薦】VaultFile：免註冊、檔案絕不上傳雲端的 48 款瀏覽器本機 PDF / 圖片 / 隱私遮罩工具（完整繁體中文）
+- **主旨**: 【免費工具推薦】VaultFile：免註冊、檔案絕不上傳雲端的 52 款瀏覽器本機 PDF / 圖片 / Diff / JWT / 隱私遮罩工具（完整繁體中文・733 頁）
 - **內文**:
 \`\`\`
 您好，長期追蹤貴站介紹的各種實用免費資源，受益良多！
@@ -164,35 +164,35 @@ https://ddukkit.com/files/global-hub/
   const euPack = `# 🇪🇺 유럽 프라이버시(DSGVO·RGPD·GDPR·RODO) 킹메이커 제보 팩 — DE · FR · IT · PL
 
 ## 1. 🇩🇪 독일 Caschys Blog / Deskmodder.de / Heise Download 제보 원고
-- **Form**: https://stadt-bremerhaven.de/kontakt/ | https://www.heise.de/download/vorschlagen | https://www.deskmodder.de/blog/kontakt/
-- **Betreff**: Tipp: VaultFile – 48 kostenlose PDF-, Bild- & Datenschutz-Tools 100% lokal im Browser (0 Bytes Upload, DSGVO-sicher)
+- **Form / Email**: https://stadt-bremerhaven.de/impressum/ | newstips@heise.de | https://www.deskmodder.de/blog/kontakt/
+- **Betreff**: Tipp: VaultFile – 52 kostenlose PDF-, Bild-, Diff-, JWT- & Datenschutz-Tools 100% lokal im Browser (0 Bytes Upload, DSGVO-sicher)
 \`\`\`
 Hallo Redaktion,
-kurzer Tool-Tipp für Datenschutz-Fans: Mit VaultFile (https://ddukkit.com/files/de/) gibt es ab sofort 48 kostenlose Datei-Tools (PDF exakt auf 100KB/200KB komprimieren, visueller PDF-Vertragsvergleich, EXIF-GPS verlustfrei entfernen, ChatGPT-PII/API-Key-Schwärzung, HEIC-Konverter, MP4-zu-GIF, Bank-OFX/QBO-zu-CSV), die zu 100% lokal im Arbeitsspeicher des Browsers laufen.
+kurzer Tool-Tipp für Datenschutz-Fans: Mit VaultFile (https://ddukkit.com/files/de/) gibt es ab sofort 52 kostenlose Datei-Tools (PDF exakt auf 100KB/200KB komprimieren, visueller PDF-Vertragsvergleich, EXIF-GPS verlustfrei entfernen, ChatGPT-PII/API-Key-Schwärzung, Offline-Diff/JWT, HEIC-Konverter, MP4-zu-GIF, Bank-OFX/QBO-zu-CSV), die zu 100% lokal im Arbeitsspeicher des Browsers laufen.
 Verifizierbar in 10 Sekunden: Seite laden, im Browser-DevTools auf „Offline“ schalten und „Mit Beispieldatei testen“ klicken — 0 Bytes verlassen das Gerät.
-Zusätzlich gibt es einen Open-Source-MCP-Server (MIT) für Claude/Cursor: https://github.com/yonggunyoung/vaultfile-mcp
+Zusätzlich gibt es einen Open-Source-MCP-Server (MIT, v1.1.3) für Claude/Cursor: https://github.com/yonggunyoung/vaultfile-mcp
 Reviewer-Infos: https://ddukkit.com/files/global-hub/
 Viele Grüße, DDUkkit Studio (contact@ddukkit.com)
 \`\`\`
 
 ## 2. 🇫🇷 프랑스 Korben.info / Framalibre / Siècle Digital 제보 원고
-- **Form**: https://korben.info/contact | https://framalibre.org/ | https://siecledigital.fr/contact/
-- **Objet**: Découverte outil : VaultFile — 48 outils PDF, EXIF & confidentialité IA 100% locaux dans le navigateur (0 octet envoyé, RGPD)
+- **Form / Email**: korben@korben.info | https://framalibre.org/ | https://siecledigital.fr/contact/
+- **Objet**: Découverte outil : VaultFile — 52 outils PDF, EXIF, Diff, JWT & confidentialité IA 100% locaux dans le navigateur (0 octet envoyé, RGPD)
 \`\`\`
 Bonjour Korben / l'équipe,
 Je partage un outil web gratuit et respectueux de la vie privée qui devrait plaire à vos lecteurs : VaultFile (https://ddukkit.com/files/fr/).
-Il rassemble 48 utilitaires (compression PDF au Ko près 100Ko/200Ko, diff visuel de 2 contrats PDF, suppression GPS EXIF sans perte, anonymisation PII/clés API avant ChatGPT, MP4 vers GIF en pur JS, pipeline multi-étapes) exécutés à 100% en local dans le navigateur (0 octet uploadé, vérifiable en mode hors-ligne dans DevTools).
-Un serveur MCP open-source (licence MIT) est également disponible pour Claude Code et Cursor : https://github.com/yonggunyoung/vaultfile-mcp
+Il rassemble 52 utilitaires (compression PDF au Ko près 100Ko/200Ko, diff visuel de 2 contrats PDF, suppression GPS EXIF sans perte, anonymisation PII/clés API avant ChatGPT, décodeur JWT & Diff hors ligne, MP4 vers GIF en pur JS, pipeline multi-étapes) exécutés à 100% en local dans le navigateur (0 octet uploadé, vérifiable en mode hors-ligne dans DevTools).
+Un serveur MCP open-source (licence MIT, v1.1.3) est également disponible pour Claude Code et Cursor : https://github.com/yonggunyoung/vaultfile-mcp
 Kit média / vérification : https://ddukkit.com/files/global-hub/
 Bien cordialement, contact@ddukkit.com
 \`\`\`
 
 ## 3. 🇮🇹 이탈리아 Navigaweb.net / IlSoftware.it / HTML.it 제보 원고
 - **Form**: https://www.navigaweb.net/ | https://www.ilsoftware.it/ | https://www.reddit.com/r/ItalyInformatica/submit
-- **Oggetto**: Segnalazione strumento gratuito: VaultFile — 48 strumenti PDF, EXIF e privacy 100% locali nel browser (0 byte inviati, GDPR)
+- **Oggetto**: Segnalazione strumento gratuito: VaultFile — 52 strumenti PDF, EXIF, Diff, JWT e privacy 100% locali nel browser (0 byte inviati, GDPR)
 \`\`\`
 Salve redazione,
-vi segnaliamo VaultFile (https://ddukkit.com/files/it/), una suite gratuita in italiano con 48 strumenti per PDF, immagini, audio/GIF e privacy (compressione PDF esatta a 100KB/200KB, confronto visivo PDF, rimozione GPS EXIF, oscuramento dati sensibili prima di ChatGPT) che funziona al 100% nella RAM del browser senza caricare alcun file su server esterni.
+vi segnaliamo VaultFile (https://ddukkit.com/files/it/), una suite gratuita in italiano con 52 strumenti per PDF, immagini, audio/GIF, Diff/JWT e privacy (compressione PDF esatta a 100KB/200KB, confronto visivo PDF, rimozione GPS EXIF, oscuramento dati sensibili prima di ChatGPT) che funziona al 100% nella RAM del browser senza caricare alcun file su server esterni.
 Funziona anche in modalità offline/aereo senza registrazione né filigrane.
 Dettagli per recensori: https://ddukkit.com/files/global-hub/
 Cordiali saluti, contact@ddukkit.com
@@ -200,9 +200,9 @@ Cordiali saluti, contact@ddukkit.com
 
 ## 4. 🇵🇱 폴란드 Dobreprogramy.pl / Wykop.pl / SpidersWeb.pl 제보 & 포스트
 - **Submit**: https://www.dobreprogramy.pl/ | https://wykop.pl/ (#technologia #internet #prywatnosc #programowanie)
-- **Tytuł**: VaultFile — 48 darmowych narzędzi PDF, EXIF i maskowania PII działających w 100% lokalnie w przeglądarce (0 bajtów wysyłki, RODO)
+- **Tytuł**: VaultFile — 52 darmowe narzędzia PDF, EXIF, Diff/JWT i maskowania PII działające w 100% lokalnie w przeglądarce (0 bajtów wysyłki, RODO)
 \`\`\`
-Cześć! Udostępniamy polską wersję VaultFile (https://ddukkit.com/files/pl/) — 48 narzędzi plikowych działających w 100% lokalnie w pamięci RAM przeglądarki (kompresja PDF dokładnie do 100KB/200KB, wizualne porównanie 2 umów PDF, usuwanie GPS EXIF bez utraty jakości, maskowanie danych/kluczy API przed ChatGPT, MP4→GIF). Działa nawet w trybie Offline bez rejestracji i znaków wodnych + open-source MCP dla Claude/Cursor: https://github.com/yonggunyoung/vaultfile-mcp
+Cześć! Udostępniamy polską wersję VaultFile (https://ddukkit.com/files/pl/) — 52 narzędzia plikowe działające w 100% lokalnie w pamięci RAM przeglądarki (kompresja PDF dokładnie do 100KB/200KB, wizualne porównanie 2 umów PDF, usuwanie GPS EXIF bez utraty jakości, maskowanie danych/kluczy API przed ChatGPT, offline Diff/JWT, MP4→GIF). Działa nawet w trybie Offline bez rejestracji i znaków wodnych + open-source MCP dla Claude/Cursor: https://github.com/yonggunyoung/vaultfile-mcp
 \`\`\`
 `;
   writeBoth("03_EU_PRIVACY_DE_FR_IT_PL.md", euPack);
@@ -212,23 +212,23 @@ Cześć! Udostępniamy polską wersję VaultFile (https://ddukkit.com/files/pl/)
 
 ## 1. 🇪🇸 WWWhatsnew.com / Genbeta.com 제보 메일 (스페인어)
 - **Form**: https://wwwhatsnew.com/contacto/ | https://www.genbeta.com/contacto
-- **Asunto**: Herramienta gratuita: VaultFile — 48 utilidades de PDF, EXIF y privacidad 100% locales en el navegador (0 bytes subidos)
+- **Asunto**: Herramienta gratuita: VaultFile — 52 utilidades de PDF, EXIF, Diff/JWT y privacidad 100% locales en el navegador (0 bytes subidos)
 \`\`\`
 Hola equipo,
-les comparto VaultFile (https://ddukkit.com/files/es/), una suite gratuita en español con 48 herramientas (comprimir PDF a 100KB/200KB exactos, comparar 2 contratos PDF visualmente, borrar GPS EXIF sin pérdida, ocultar datos sensibles antes de ChatGPT, convertir MP4 a GIF y crear flujos en cadena) que se ejecuta 100% en la memoria local del navegador, sin registro y funcionando incluso sin conexión.
+les comparto VaultFile (https://ddukkit.com/files/es/), una suite gratuita en español con 52 herramientas (comprimir PDF a 100KB/200KB exactos, comparar 2 contratos PDF visualmente, borrar GPS EXIF sin pérdida, ocultar datos sensibles antes de ChatGPT, decodificador JWT y Diff sin conexión, convertir MP4 a GIF y crear flujos en cadena) que se ejecuta 100% en la memoria local del navegador, sin registro y funcionando incluso sin conexión.
 Kit de prensa y verificación: https://ddukkit.com/files/global-hub/
 Saludos, contact@ddukkit.com
 \`\`\`
 
 ## 2. 🇧🇷 TabNews.com.br 직등록 포스트 (브라질판 HN — 무료 게시 즉시 트래픽!)
 - **URL**: https://www.tabnews.com.br/publicar
-- **Título**: Criei o VaultFile: 48 ferramentas de PDF, EXIF, PII para ChatGPT e GIF rodando 100% local no navegador (0 bytes enviados + MCP Open Source)
+- **Título**: Criei o VaultFile: 52 ferramentas de PDF, EXIF, Diff/JWT, PII para ChatGPT e GIF rodando 100% local no navegador (0 bytes enviados + MCP Open Source)
 \`\`\`
 Fala pessoal! Cansado de subir contratos, documentos e fotos pessoais para conversores "grátis" cheios de limites e uploads em nuvem, construí o **VaultFile** (https://ddukkit.com/files/pt/):
 
 - **0 bytes enviados para servidores** (pode ativar o modo Offline no DevTools e clicar em "Testar com Exemplo" para comprovar).
-- **48 ferramentas locais**: comprimir PDF exatamente para 100KB/200KB, diff visual de 2 contratos PDF, mascarar dados sensíveis/API keys antes de colar no ChatGPT, remover GPS EXIF sem perda, converter banco OFX/QBO para CSV, MP4 para GIF89a em JS puro e pipelines em cadeia.
-- **Servidor MCP Open Source (MIT)** para Claude Code / Cursor: \`claude mcp add vaultfile -- npx -y github:yonggunyoung/vaultfile-mcp\`
+- **52 ferramentas locais**: comprimir PDF exatamente para 100KB/200KB, diff visual de 2 contratos PDF, mascarar dados sensíveis/API keys antes de colar no ChatGPT, decodificar JWT e comparar textos offline, remover GPS EXIF sem perda, converter banco OFX/QBO para CSV, MP4 para GIF89a em JS puro e pipelines em cadeia.
+- **Servidor MCP Open Source (MIT, v1.1.3)** para Claude Code / Cursor: \`claude mcp add vaultfile -- npx -y --package=https://github.com/yonggunyoung/vaultfile-mcp/archive/2bfaa0d1f707839d6c9d28e215e9772f63d76fa9.tar.gz vaultfile-mcp\`
 
 Feedback técnico e sugestões de novas ferramentas são super bem-vindos!
 \`\`\`
@@ -240,33 +240,34 @@ Feedback técnico e sugestões de novas ferramentas são super bem-vindos!
 
 ## 1. 🇺🇸 Ghacks.net / Dense Discovery / Console.dev / Lifehacker Tip
 - **URLs**: https://www.ghacks.net/contact/ | https://www.densediscovery.com/ | https://console.dev/submissions/
-- **Subject**: Tool tip: VaultFile — 48 offline-capable browser file tools (0 bytes uploaded) + MIT local MCP server
+- **Subject**: Tool tip: VaultFile — 52 offline-capable browser file tools (0 bytes uploaded) + MIT local MCP server
 \`\`\`
 Hi team,
-Sharing a privacy-first web utility suite that runs 100% in browser RAM with zero server uploads: https://ddukkit.com/files/ (10 languages, no signup, no watermarks, works in Airplane Mode).
+Sharing a privacy-first web utility suite that runs 100% in browser RAM with zero server uploads: https://ddukkit.com/files/ (52 tools, 10 languages, 733 pages, no signup, no watermarks, works in Airplane Mode).
 Standout tools not usually available free offline:
 - AI Prompt PII & API-Key Scrubber before pasting into ChatGPT/Claude (/files/pii-text-redactor/)
 - Visual 2-PDF Contract Diff Comparator (/files/pdf-compare-diff/)
 - Exact-KB PDF Compressor (100KB / 200KB / 500KB) (/files/compress-pdf-to-100kb/)
+- Offline JSON/YAML & JWT Decoder, Text/Contract Diff & Word/Byte/LLM Token Counter
 - Bank OFX / QBO -> QuickBooks CSV Cleaner (/files/bank-statement-csv-cleaner/)
 - Lossless iPhone GPS EXIF Scrubber & Pure-JS MP4->GIF89a
-- Open-source MIT stdio MCP server for Claude Code & Cursor: https://github.com/yonggunyoung/vaultfile-mcp
+- Open-source MIT stdio MCP server (v1.1.3) for Claude Code & Cursor: https://github.com/yonggunyoung/vaultfile-mcp
 Reviewer verification kit: https://ddukkit.com/files/global-hub/
 Best, contact@ddukkit.com
 \`\`\`
 
 ## 2. 🇰🇷 한국 GeekNews (Show GN — https://news.hada.io/write)
-- **제목**: Show GN: 서버 업로드 0바이트 48종 로컬 파일 스튜디오(VaultFile) + 오픈소스 MCP 서버 + 10개 국어 허브
+- **제목**: Show GN: 서버 업로드 0바이트 52종 로컬 파일 스튜디오(VaultFile · 733p) + 오픈소스 MCP 서버 + 10개 국어 허브
 - **URL**: https://ddukkit.com/files/ko/
-- **본문**: 여권·계약서 PDF 100KB 압축, 계약서 수정본 2개 시각적 Diff 비교, ChatGPT 붙여넣기 전 개인정보·API키 1ms 자동 마스킹, 아이폰 GPS EXIF 무손실 삭제, 은행 OFX/QBO→CSV, MP4→순수 JS GIF89a 등 48종을 외부 서버 전송 0바이트(오프라인 비행기모드 검증 가능)로 구현했습니다. Claude Code/Cursor용 무의존 MIT MCP 서버(\`yonggunyoung/vaultfile-mcp\`)도 함께 공개했습니다.
+- **본문**: 여권·계약서 PDF 100KB 압축, 계약서 수정본 2개 시각적 Diff 비교, ChatGPT 붙여넣기 전 개인정보·API키 1ms 자동 마스킹, 오프라인 JWT/Diff/글자수·토큰 카운터, 아이폰 GPS EXIF 무손실 삭제, 은행 OFX/QBO→CSV, MP4→순수 JS GIF89a 등 52종을 외부 서버 전송 0바이트(오프라인 비행기모드 검증 가능)로 구현했습니다. Claude Code/Cursor용 무의존 MIT MCP 서버(\`yonggunyoung/vaultfile-mcp\` v1.1.3)도 함께 공개했습니다.
 
-## 3. 🚀 GitHub Awesome-List PR 복붙 스니펫 (AI 검색 추천 1순위 백링크!)
-1. **\`punkpeye/awesome-mcp-servers\`** (File Systems / Security 섹션):
-   \`- [yonggunyoung/vaultfile-mcp](https://github.com/yonggunyoung/vaultfile-mcp) 📇 🏠 - Zero-dependency local stdio MCP server for zero-upload EXIF inspection, ChatGPT PII/API-key redaction, SHA-256 checksums, and CSV sanitization.\`
-2. **\`pluja/awesome-privacy\`** (File Tools / Productivity 섹션):
-   \`- [VaultFile by ddukkit](https://ddukkit.com/files/) - 48 zero-upload browser-local file tools (PDF exact-KB compress, visual PDF diff, lossless EXIF scrub, AI PII redactor, QBO→CSV, MP4→GIF) in 10 languages; verifiable in DevTools Offline Mode.\`
-3. **\`ripienaar/free-for-dev\`**:
-   \`- [VaultFile by ddukkit](https://ddukkit.com/files/) — 48 zero-upload client-side developer & file utilities (JSON/CSV/SQL, Base64, SHA-256, PII scrubber, OG card generator, local MCP server).\`
+## 3. 🚀 GitHub Awesome-List PR 현황 (AI 검색 추천 1순위 백링크!)
+1. **\`TensorBlock/awesome-mcp-servers#12492\`** — ✅ **MERGED** (2026-12-25)
+2. **\`rohitg00/awesome-claude-code-toolkit#1459\`** — ✅ **MERGED** (2026-12-30)
+3. **\`punkpeye/awesome-mcp-servers#25275\` (99.6k★)** — 🟡 **OPEN · CLEAN** (Glama 뱃지 체크 통과, 메인테이너 머지 대기)
+4. **\`yzfly/Awesome-MCP-ZH#1967\`** — 🟡 **OPEN · CLEAN** (v1.1.3 / 52종 최신화 완료)
+5. **\`hesreallyhim/awesome-claude-code\` (60.9k★)** — ⏳ **2027-01-08 자격 도달** (저장소 생성 14일 요건 충족 즉시 제출)
+6. **\`pluja/awesome-privacy\` (20.5k★)** — ⏳ **2027-06 재검토** (6개월 운영 요건)
 `;
   writeBoth("05_US_GLOBAL_PRESS_AEO_GITHUB_PR.md", usPack);
 
@@ -278,22 +279,48 @@ async function runLivePings(includeArchive = false) {
   const indexUrls = [
     `https://${HOST}/`,
     `https://${HOST}/en`,
+    `https://${HOST}/about`,
+    `https://${HOST}/faq`,
+    `https://${HOST}/stories`,
+    `https://${HOST}/guide`,
+    `https://${HOST}/en/guide`,
+    `https://${HOST}/font`,
+    `https://${HOST}/textmoji`,
     `https://${HOST}/gwangclick/`,
     `https://${HOST}/fridge/`,
     `https://${HOST}/geulkkumi/`,
+    `https://${HOST}/k/insta-font`,
+    `https://${HOST}/k/kaomoji`,
+    `https://${HOST}/k/special-symbols`,
+    `https://${HOST}/k/nickname-maker`,
+    `https://${HOST}/k/blank-text`,
+    `https://${HOST}/k/handwriting-font`,
+    `https://${HOST}/k/dot-ascii-art`,
+    `https://${HOST}/k/discord-bio`,
+    `https://${HOST}/k/fancy-text-en`,
+    `https://${HOST}/k/kaomoji-en`,
+    `https://${HOST}/k/invisible-text-en`,
+    `https://${HOST}/k/handwriting-font-en`,
+    `https://${HOST}/stories/insta-font-kaomoji-guide`,
+    `https://${HOST}/stories/blank-text-unicode-guide`,
+    `https://${HOST}/stories/handwriting-font-comparison`,
+    `https://${HOST}/stories/zero-upload-pdf-privacy-guide`,
+    `https://${HOST}/stories/self-hosted-remote-desktop-guide`,
+    `https://${HOST}/stories/offline-pixel-game-design-guide`,
     `https://${HOST}/files/global-hub/`,
     `https://${HOST}/files/mcp/`,
+    `https://${HOST}/files/licenses/`,
     ...localeCodes.map((lc) => `https://${HOST}/files${LOCALES[lc].prefix}/`),
     ...localeCodes.map((lc) => `https://${HOST}/files${LOCALES[lc].prefix}/vs/`),
     ...COMPETITORS.flatMap((c) =>
       localeCodes.map((lc) => `https://${HOST}/files${LOCALES[lc].prefix}/vs/${c.slug}/`)
     ),
     ...localeCodes.map((lc) => `https://${HOST}/files${LOCALES[lc].prefix}/guides/`),
-    ...EDITORIAL_GUIDES.slice(0, 6).flatMap((g) =>
+    ...EDITORIAL_GUIDES.flatMap((g) =>
       localeCodes.map((lc) => `https://${HOST}/files${LOCALES[lc].prefix}/guides/${g.slug}/`)
     ),
     ...localeCodes.map((lc) => `https://${HOST}/files/feeds/${lc}.xml`),
-    ...TOOLS.filter((t) => t.featured).flatMap((t) =>
+    ...TOOLS.flatMap((t) =>
       localeCodes.map((lc) => `https://${HOST}/files${LOCALES[lc].prefix}/${t.slug}/`)
     ),
   ];
@@ -358,7 +385,7 @@ async function runOptionalDirectApis() {
   if (!existsSync(CFG_PATH)) return { skipped: true, reason: "no_website_promo_config_json" };
   const cfg = JSON.parse(readFileSync(CFG_PATH, "utf8"));
   const res = {};
-  const msg = "🛡️ VaultFile by ddukkit — 48 zero-upload browser file tools in 10 languages (PDF 100KB, AI PII scrubber, visual PDF diff, EXIF GPS scrub, MP4→GIF, 0 bytes uploaded) + MIT local MCP server: https://ddukkit.com/files/";
+  const msg = "🛡️ VaultFile by ddukkit — 52 zero-upload browser file tools in 10 languages (PDF 100KB, AI PII scrubber, visual PDF diff, offline JWT/Diff, EXIF GPS scrub, MP4→GIF, 0 bytes uploaded) + MIT local MCP server: https://ddukkit.com/files/";
 
   if (cfg.bluesky?.enabled && cfg.bluesky.identifier && cfg.bluesky.appPassword) {
     try {

@@ -943,6 +943,29 @@ a {
 .vf-footer-links a:hover {
   color: var(--vf-ink);
 }
+.vf-lang-links {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--vf-border);
+}
+.vf-lang-links a {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--vf-surface-2);
+  border: 1px solid var(--vf-border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--vf-ink-soft);
+  transition: border-color 0.15s, color 0.15s;
+}
+.vf-lang-links a:hover,
+.vf-lang-links a.is-current {
+  border-color: var(--vf-emerald);
+  color: var(--vf-emerald);
+}
 
 /* Post-Conversion Growth & Viral Share Strip */
 .vf-growth-strip {

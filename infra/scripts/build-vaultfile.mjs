@@ -21,8 +21,8 @@ const repoRoot = resolve(__dirname, "..", "..");
 const outRoot = resolve(repoRoot, "static-apps", "files");
 const SITE_ORIGIN = "https://ddukkit.com";
 const APP_BASE = "/files";
-const ASSET_VER = "20261228v1";
-const HUB_VER = "20261230v1";
+const ASSET_VER = "20261231v1";
+const HUB_VER = "20261231v1";
 const MCP_REPO = "https://github.com/yonggunyoung/vaultfile-mcp";
 const MCP_REVISION = "2bfaa0d1f707839d6c9d28e215e9772f63d76fa9";
 const MCP_ARGS = ["-y", `--package=${MCP_REPO}/archive/${MCP_REVISION}.tar.gz`, "vaultfile-mcp"];
@@ -84,7 +84,7 @@ function renderSharedNav(loc, relPrefix, slug = "") {
   </nav>`;
 }
 
-function renderSharedFooter(loc) {
+function renderSharedFooter(loc, subPath = "") {
   const isKo = loc.code === "ko";
   const privacyHref = isKo ? "/privacy" : "/en/privacy";
   const termsHref = isKo ? "/terms" : "/en/terms";
@@ -99,6 +99,12 @@ function renderSharedFooter(loc) {
     : `<a href="/k/fancy-text-en">Fancy Fonts</a>
       <a href="/k/kaomoji-en">Kaomoji</a>
       <a href="/k/invisible-text-en">Invisible Text</a>`;
+  const langLinks = LOCALE_KEYS.map((lc) => {
+    const item = LOCALES[lc];
+    const href = pagePath(lc, subPath);
+    const curAttr = lc === loc.code ? ' class="is-current" aria-current="page"' : "";
+    return `<a href="${href}" hreflang="${item.hreflang}"${curAttr}>${item.flag} ${esc(item.label)}</a>`;
+  }).join("\n      ");
   return `  <footer class="vf-footer">
     <div>© 2026 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (${TOOLS.length} Tools · 733 Pages).</div>
     <div class="vf-footer-links">
@@ -115,6 +121,9 @@ function renderSharedFooter(loc) {
       <a href="${termsHref}">Terms</a>
       <a href="mailto:${MONETIZE_CONFIG.contactEmail}">Enterprise & Partner</a>
     </div>
+    <nav class="vf-lang-links" aria-label="Language editions">
+      ${langLinks}
+    </nav>
   </footer>`;
 }
 
@@ -276,6 +285,30 @@ ${categorySections}
         </div>
       </section>
 
+      <section class="vf-section-block" aria-label="Featured Practical Guides" style="margin-top:26px;">
+        <div class="vf-section-head">
+          <h2>📚 ${esc((GUIDES_HUB_LOCALE[localeCode] || GUIDES_HUB_LOCALE.en).h1)}</h2>
+          <a href="${pagePath(localeCode, "guides")}" style="font-size:13px;font-weight:700;color:var(--vf-indigo);">${esc((GUIDES_HUB_LOCALE[localeCode] || GUIDES_HUB_LOCALE.en).navLabel)} (${EDITORIAL_GUIDES.length}) →</a>
+        </div>
+        <div class="vf-grid">
+          ${EDITORIAL_GUIDES.slice(0, 6)
+            .map((g) => {
+              const lg = localizeGuide(g, localeCode);
+              return `<a class="vf-card" href="${pagePath(localeCode, `guides/${g.slug}`)}">
+            <div>
+              <div class="vf-card-top">
+                <span class="vf-card-badge">${esc(g.category)}</span>
+                <span class="vf-count-pill">${g.readMin} min</span>
+              </div>
+              <h3>${esc(lg.title)}</h3>
+              <p>${esc(lg.desc)}</p>
+            </div>
+          </a>`;
+            })
+            .join("\n          ")}
+        </div>
+      </section>
+
       <section class="vf-vs-banner" aria-label="Competitor Comparisons">
         <div>
           <span class="vf-card-badge">⚖️ ${esc((VS_INDEX_LOCALE[localeCode] || VS_INDEX_LOCALE.en).navLabel)}</span>
@@ -286,7 +319,7 @@ ${categorySections}
       </section>
     </main>
 
-${renderSharedFooter(loc)}
+${renderSharedFooter(loc, "")}
   </div>
   <script defer src="${rel}/vendor/fflate.min.js"></script>
   <script type="module" src="${rel}/js/app.js?v=${HUB_VER}"></script>
@@ -467,7 +500,7 @@ ${renderSharedNav(loc, rel, tool.slug)}
       </section>
     </main>
 
-${renderSharedFooter(loc)}
+${renderSharedFooter(loc, tool.slug)}
   </div>
   <script defer src="${rel}/vendor/fflate.min.js"></script>
   ${
@@ -524,7 +557,7 @@ ${renderSharedNav(loc, rel)}
       </a>`;
       }).join("\n      ")}
     </main>
-${renderSharedFooter(loc)}
+${renderSharedFooter(loc, "guides")}
   </div>
   <script type="module" src="${rel}/js/app.js?v=${ASSET_VER}"></script>
 </body>
@@ -552,7 +585,7 @@ function renderSingleGuidePage(localeCode, guide) {
       publisher: { "@type": "Organization", name: "ddukkit", url: SITE_ORIGIN },
       mainEntityOfPage: canonical,
       datePublished: "2026-12-25",
-      dateModified: "2026-12-25",
+      dateModified: "2026-12-31",
     },
     {
       "@context": "https://schema.org",
@@ -622,7 +655,7 @@ ${renderSharedNav(loc, rel)}
           .join("\n        ")}
       </article>
     </main>
-${renderSharedFooter(loc)}
+${renderSharedFooter(loc, subPath)}
   </div>
   <script type="module" src="${rel}/js/app.js?v=${ASSET_VER}"></script>
 </body>
@@ -690,8 +723,13 @@ ${renderSharedNav(loc, "..")}
           <div class="vf-info-card">
             <h2>Open source and browser tools</h2>
             <p style="color:var(--vf-ink-soft);font-size:14px;">
-              VaultFile MCP is available on GitHub under the MIT license.
+              VaultFile MCP is available on GitHub under the MIT license (non-root Docker &amp; GitHub Actions CI verified).
               Need visual PDF diffing, EXIF inspection, MP4-to-GIF, offline JWT/Diff, or 1-click batch pipelines? Use our ${TOOLS.length} browser tools directly.
+            </p>
+            <p style="margin:10px 0 0;">
+              <a href="https://glama.ai/mcp/servers/yonggunyoung/vaultfile-mcp" target="_blank" rel="noopener">
+                <img src="https://glama.ai/mcp/servers/yonggunyoung/vaultfile-mcp/badges/score.svg" alt="VaultFile MCP Glama Score" height="22" />
+              </a>
             </p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
               <a class="vf-primary-btn" href="${APP_BASE}/">Explore All ${TOOLS.length} Web Tools →</a>
@@ -1100,7 +1138,7 @@ ${renderSharedNav(loc, rel)}
         }).join("\n        ")}
       </section>
     </main>
-${renderSharedFooter(loc)}
+${renderSharedFooter(loc, "vs")}
   </div>
   <script type="module" src="${rel}/js/app.js?v=${ASSET_VER}"></script>
 </body>
@@ -1265,7 +1303,7 @@ ${renderSharedNav(loc, rel)}
         </article>
       </div>
     </main>
-${renderSharedFooter(loc)}
+${renderSharedFooter(loc, slugPath)}
   </div>
   <script type="module" src="${rel}/js/app.js?v=${ASSET_VER}"></script>
 </body>
@@ -1348,7 +1386,7 @@ ${renderSharedNav(loc, "..")}
       <ul style="margin-top:10px;padding-left:20px;line-height:1.8;">
         <li><strong>0-Byte Upload Proof:</strong> Open any tool (e.g., <a href="/files/pii-text-redactor/">AI PII Scrubber</a> or <a href="/files/compress-pdf-to-100kb/">Compress PDF to 100KB</a>), open DevTools → Network → check <em>Offline</em>, then click <em>⚡ Try Instant Sample</em>. Everything still completes locally in RAM.</li>
         <li><strong>Flagship Tools Rarely Found Free Offline:</strong> Visual 2-PDF Contract Diff (<code>/files/pdf-compare-diff/</code>), ChatGPT/Claude Prompt PII &amp; API Key Scrubber (<code>/files/pii-text-redactor/</code>), Bank OFX/QBO → QuickBooks CSV (<code>/files/bank-statement-csv-cleaner/</code>), Lossless iPhone GPS EXIF Scrubber (<code>/files/remove-exif-metadata/</code>), MP4 → Pure-JS GIF89a (<code>/files/video-to-gif-webp/</code>), 1-Click Multi-Step Workflow Pipeline (<code>/files/workflow-pipeline/</code>).</li>
-        <li><strong>Open-Source MCP Server for AI Agents:</strong> <code>${esc(MCP_COMMAND)}</code> (<a href="https://github.com/yonggunyoung/vaultfile-mcp" target="_blank" rel="noopener noreferrer">GitHub MIT Repo</a> · <a href="/files/mcp/">MCP Docs</a>).</li>
+        <li><strong>Open-Source MCP Server for AI Agents:</strong> <code>${esc(MCP_COMMAND)}</code> (<a href="https://github.com/yonggunyoung/vaultfile-mcp" target="_blank" rel="noopener noreferrer">GitHub MIT Repo</a> · <a href="https://glama.ai/mcp/servers/yonggunyoung/vaultfile-mcp" target="_blank" rel="noopener noreferrer">Glama MCP</a> · <a href="/files/mcp/">MCP Docs</a>).</li>
         <li><strong>Official Visual Assets:</strong> <a href="https://ddukkit.com/files/og.png">1200×630 OG Banner PNG</a> · <a href="https://ddukkit.com/files/icon-512.png">512×512 App Icon PNG</a> · <a href="https://ddukkit.com/files/llms.txt">llms.txt (AI Search Manifest)</a> · Press Contact: <a href="mailto:${MONETIZE_CONFIG.contactEmail}">${MONETIZE_CONFIG.contactEmail}</a>.</li>
       </ul>
     </section>

@@ -76,6 +76,12 @@ for (const lc of localeKeys) {
   const hreflangMatches = hubHtml.match(/rel="alternate" hreflang="/g) || [];
   assert.equal(hreflangMatches.length, 11, `Hub ${lc} must have 11 hreflang alternates`);
 
+  // Verify crawlable 10-language footer <a hreflang> links + Featured Practical Guides cards on hub
+  const footerLangMatch = /<nav class="vf-lang-links"[\s\S]*?<\/nav>/.exec(hubHtml);
+  assert.ok(footerLangMatch, `Hub ${lc} missing crawlable .vf-lang-links footer nav`);
+  assert.equal((footerLangMatch[0].match(/hreflang="/g) || []).length, 10, `Hub ${lc} footer must link all 10 locales`);
+  assert.ok(hubHtml.includes('aria-label="Featured Practical Guides"'), `Hub ${lc} missing Featured Practical Guides section`);
+
   // Verify JSON-LD validity & exact ItemList parity (fixing ezpzfile's 52-vs-60 bug)
   const ldMatch = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(hubHtml);
   assert.ok(ldMatch, `Hub ${lc} missing JSON-LD`);

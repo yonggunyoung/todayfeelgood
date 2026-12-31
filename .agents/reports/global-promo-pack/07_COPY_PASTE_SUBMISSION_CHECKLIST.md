@@ -1,6 +1,7 @@
 # 📋 무가입 글로벌 홍보·디렉터리·언론 제보 복붙 체크리스트 (52종 · 733페이지 · v1.1.3 기준)
 
-> **최종 점검일**: 2026-12-26 (모든 공개 URL·이메일·수치 실검증 완료 · **임의 회원가입 0건**)
+> **최종 점검일**: 2026-12-31 (모든 공개 URL·이메일·수치 실검증 완료 · **임의 회원가입 0건**)
+> **실시간 라이브 반영 (2026-12-31 기준)**: **Glama MCP ✅ LIVE** (`Dockerfile`·CI·`SECURITY.md` 추가 완료) · **MCPServers.org ✅ LIVE** · **MCP.so ✅ LIVE** · **GitHub PR 2건 MERGED** (`TensorBlock#12492`, `rohitg00#1459`) · **2건 OPEN·CLEAN** (`punkpeye#25275`, `yzfly#1967`)
 > **공통 핵심 스펙 (복붙 전 참고)**
 > - **서비스명**: VaultFile by ddukkit (`https://ddukkit.com/files/`)
 > - **규모**: **52종** 100% 브라우저 로컬(0바이트 업로드) 도구 · **10개 국어** · **733 SSG 페이지**
@@ -12,16 +13,17 @@
 
 ## ⚡ 대표님 로그인·제출 진행 순서 요약 (총 15~20분)
 
-| 순서 | 채널 | 로그인 필요 | 제출 URL / 발송처 (2026-12-26 실검증) | 비고 |
+| 순서 | 채널 | 진행 상태 | 제출 URL / 발송처 (2026-12-31 실검증) | 비고 |
 | :---: | :--- | :---: | :--- | :--- |
-| **1** | **Glama MCP** | GitHub OAuth | `https://glama.ai/mcp/servers` (HTTP 200) | **최우선**: 등재 완료 시 `punkpeye/awesome-mcp-servers`(99.5k★) PR 조건 충족 |
-| **2** | **MCPServers.org** | 로그인/폼 | `https://mcpservers.org/submit` (HTTP 200) | **`wong2/awesome-mcp-servers`(4.4k★) 공식 접수처** · Glama와 동일 원고 복붙 |
-| **3** | **PulseMCP & MCP.so** | 로그인/폼 | `https://www.pulsemcp.com/submit` (HTTP 200) · `https://mcp.so/submit` (HTTP 200) | 주간 뉴스레터 + 16,000+ MCP 디렉터리 동시 노출 |
-| **4** | **AlternativeTo** | 계정 로그인 | `https://alternativeto.net/` (브라우저 직접 접속) | iLovePDF/Smallpdf/Adobe/TinyPNG 대체 검색 트래픽 핵심 |
-| **5** | **대만 Free.com.tw / 電腦玩物** | 폼/메일 | `https://free.com.tw/contact/` (HTTP 200) · `https://www.playpcesor.com/` (HTTP 200) | 번체중문(`/files/zh-tw/`) 원고 그대로 복붙 |
-| **6** | **일본 GIGAZINE / 窓の杜 / note** | 폼/메일/note | `https://gigazine.net/news/about/` (HTTP 200) · `https://forest.watch.impress.co.jp/` (HTTP 200) · `https://note.com/` | 일본어(`/files/ja/`) 원고 그대로 복붙 |
-| **7** | **독일 Caschys / Heise** | 메일 발송 | Caschys: `https://stadt-bremerhaven.de/impressum/` (HTTP 200, 기존 `/kontakt/` 폐쇄→수정 반영) · Heise: `newstips@heise.de` (기존 `/vorschlagen` 404→공식 편집부 메일 반영) | 독일어 DSGVO(`/files/de/`) 원고 발송 |
-| **8** | **프랑스 Korben / Framalibre** | 메일/로그인 | Korben: `korben@korben.info` (기존 `/contact` 410 Gone→공식 메일 반영) · Framalibre: `https://framalibre.org/` (HTTP 200, 로그인 후 `Proposer une notice`) | 프랑스어 RGPD(`/files/fr/`) 원고 발송 |
+| **1** | **Glama MCP** | ✅ **LIVE 완료** | `https://glama.ai/mcp/servers/yonggunyoung/vaultfile-mcp` | 등재·소유권 인증 완료 · `Dockerfile`+CI+`SECURITY.md` 반영 완료 (추가 제출 불필요) |
+| **2** | **MCPServers.org** | ✅ **LIVE 완료** | `https://mcpservers.org/` | **`wong2/awesome-mcp-servers`(4.4k★) 공식 등재 완료** (추가 제출 불필요) |
+| **3** | **MCP.so** | ✅ **LIVE 완료** | `https://mcp.so/` | 16,000+ MCP 디렉터리 등재 완료 (추가 제출 불필요) |
+| **4** | **PulseMCP** | ⬜ **미제출 (최우선)** | `https://www.pulsemcp.com/submit` (HTTP 200) | 주간 뉴스레터 & MCP 디렉터리 노출 · 아래 섹션 2 원고 복붙 |
+| **5** | **AlternativeTo** | ⬜ **미제출 (최우선)** | `https://alternativeto.net/` (브라우저 로그인) | iLovePDF/Smallpdf/Adobe/TinyPNG 대체 검색 트래픽 핵심 (DR 81) |
+| **6** | **대만 Free.com.tw / 電腦玩物** | ⬜ **제보 대기** | `https://free.com.tw/contact/` (HTTP 200) · `https://www.playpcesor.com/` (HTTP 200) | 번체중문(`/files/zh-tw/`) 원고 그대로 복붙 |
+| **7** | **일본 GIGAZINE / 窓の杜 / note** | ⬜ **제보 대기** | `https://gigazine.net/news/about/` (HTTP 200) · `https://forest.watch.impress.co.jp/` (HTTP 200) · `https://note.com/` | 일본어(`/files/ja/`) 원고 그대로 복붙 |
+| **8** | **독일 Caschys / Heise** | ⬜ **메일 발송 대기** | Caschys: `https://stadt-bremerhaven.de/impressum/` (HTTP 200) · Heise: `newstips@heise.de` | 독일어 DSGVO(`/files/de/`) 원고 발송 |
+| **9** | **프랑스 Korben / Framalibre** | ⬜ **메일/제출 대기** | Korben: `korben@korben.info` · Framalibre: `https://framalibre.org/` (HTTP 200, 로그인 후 `Proposer une notice`) | 프랑스어 RGPD(`/files/fr/`) 원고 발송 |
 
 ---
 

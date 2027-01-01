@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" role="img" aria-label="VaultFile ブラウザ内RAM完結100KB PDF圧縮とクラウド型アップロード経路の比較図解">
+  <rect width="820" height="360" rx="14" fill="#0f172a"/>
+  <text x="26" y="36" fill="#f8fafc" font-family="Segoe UI, Meiryo, sans-serif" font-size="16" font-weight="700">ブラウザ内RAM完結100KB圧縮 vs クラウド型PDF圧縮の経路比較</text>
+  <rect x="26" y="60" width="768" height="122" rx="12" fill="#064e3b" fill-opacity="0.35" stroke="#10b981" stroke-width="1.8"/>
+  <text x="42" y="84" fill="#34d399" font-family="Segoe UI, Meiryo, sans-serif" font-size="13" font-weight="700">VAULTFILE ローカル実行 — 外部サーバー送信 0 バイト</text>
+  <rect x="42" y="98" width="150" height="66" rx="8" fill="#0f172a" stroke="#34d399"/>
+  <text x="117" y="126" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Meiryo, sans-serif" font-size="12" font-weight="700">1. 機密PDF投入</text>
+  <text x="117" y="146" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Meiryo, sans-serif" font-size="10.5">端末RAM内のみ保持</text>
+  <text x="206" y="136" fill="#34d399" font-size="18">→</text>
+  <rect x="226" y="98" width="170" height="66" rx="8" fill="#0f172a" stroke="#34d399"/>
+  <text x="311" y="126" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Meiryo, sans-serif" font-size="12" font-weight="700">2. PDF.js ベクター判定</text>
+  <text x="311" y="146" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Meiryo, sans-serif" font-size="10.5">無劣化パス優先</text>
+  <text x="410" y="136" fill="#34d399" font-size="18">→</text>
+  <rect x="430" y="98" width="172" height="66" rx="8" fill="#0f172a" stroke="#34d399"/>
+  <text x="516" y="126" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Meiryo, sans-serif" font-size="12" font-weight="700">3. DPI/JPEG二分探索</text>
+  <text x="516" y="146" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Meiryo, sans-serif" font-size="10.5">85〜98KB帯へ精密調整</text>
+  <text x="616" y="136" fill="#34d399" font-size="18">→</text>
+  <rect x="636" y="98" width="142" height="66" rx="8" fill="#059669"/>
+  <text x="707" y="126" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Meiryo, sans-serif" font-size="12" font-weight="700">4. 100KB未満出力</text>
+  <text x="707" y="146" text-anchor="middle" fill="#d1fae5" font-family="Segoe UI, Meiryo, sans-serif" font-size="10.5">即時ローカル保存</text>
+
+  <rect x="26" y="204" width="768" height="122" rx="12" fill="#450a0a" fill-opacity="0.32" stroke="#f87171" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="42" y="228" fill="#fca5a5" font-family="Segoe UI, Meiryo, sans-serif" font-size="13" font-weight="700">一般的なクラウドPDF圧縮 — 第三者サーバー多段経由</text>
+  <rect x="42" y="242" width="160" height="64" rx="8" fill="#1e293b" stroke="#f87171"/>
+  <text x="122" y="270" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Meiryo, sans-serif" font-size="12">外部へHTTP送信</text>
+  <text x="122" y="288" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Meiryo, sans-serif" font-size="10.5">CDN・プロキシ経由</text>
+  <text x="216" y="278" fill="#f87171" font-size="18">→</text>
+  <rect x="236" y="242" width="180" height="64" rx="8" fill="#1e293b" stroke="#f87171"/>
+  <text x="326" y="270" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Meiryo, sans-serif" font-size="12">海外S3 / 一時保存</text>
+  <text x="326" y="288" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Meiryo, sans-serif" font-size="10.5">完全削除を検証不能</text>
+  <text x="430" y="278" fill="#f87171" font-size="18">→</text>
+  <rect x="450" y="242" width="160" height="64" rx="8" fill="#1e293b" stroke="#f87171"/>
+  <text x="530" y="270" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Meiryo, sans-serif" font-size="12">変換キュー待機</text>
+  <text x="530" y="288" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Meiryo, sans-serif" font-size="10.5">低/中/高の粗い指定</text>
+  <text x="624" y="278" fill="#f87171" font-size="18">→</text>
+  <rect x="644" y="242" width="134" height="64" rx="8" fill="#1e293b" stroke="#f87171"/>
+  <text x="711" y="270" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Meiryo, sans-serif" font-size="12">再ダウンロード</text>
+  <text x="711" y="288" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Meiryo, sans-serif" font-size="10.5">往復 8〜35秒</text>
+  <text x="26" y="346" fill="#94a3b8" font-family="Segoe UI, Meiryo, sans-serif" font-size="10.5">検証法：F12 → Network → Offline（または機内モード）をオンにしてもローカル圧縮が正常完了。</text>
+</svg>

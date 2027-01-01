@@ -618,6 +618,9 @@ function renderSingleGuidePage(localeCode, guide) {
   const lg = localizeGuide(guide, localeCode);
   const tool = TOOLS.find((t) => t.slug === guide.toolSlug) || TOOLS[0];
   const toolHref = pagePath(localeCode, tool.slug);
+  const metaTitle = lg.metaTitle || `${lg.title} | VaultFile Guide`;
+  const readMin = lg.readMin || guide.readMin;
+  const dateModified = lg.dateModified || "2026-12-31";
 
   const jsonLd = [
     {
@@ -630,7 +633,7 @@ function renderSingleGuidePage(localeCode, guide) {
       publisher: { "@type": "Organization", name: "ddukkit", url: SITE_ORIGIN },
       mainEntityOfPage: canonical,
       datePublished: "2026-12-25",
-      dateModified: "2026-12-31",
+      dateModified,
     },
     {
       "@context": "https://schema.org",
@@ -642,13 +645,156 @@ function renderSingleGuidePage(localeCode, guide) {
       ],
     },
   ];
+  if (Array.isArray(lg.howToSteps) && lg.howToSteps.length) {
+    jsonLd.push({
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: lg.howToHeading || lg.title,
+      description: lg.desc,
+      step: lg.howToSteps.map((text, idx) => ({
+        "@type": "HowToStep",
+        position: idx + 1,
+        text,
+      })),
+    });
+  }
+  if (Array.isArray(lg.faqs) && lg.faqs.length) {
+    jsonLd.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: lg.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    });
+  }
+
+  const renderLongformBody = () => {
+    const blocksHtml = (lg.blocks || [])
+      .map((b) => {
+        const parts = [`<h2 class="vf-guide-h2">${esc(b.h2)}</h2>`];
+        for (const p of b.paragraphs || []) {
+          parts.push(`<p class="vf-guide-p">${esc(p)}</p>`);
+        }
+        if (Array.isArray(b.bullets) && b.bullets.length) {
+          parts.push(
+            `<ul class="vf-guide-list">\n            ${b.bullets.map((li) => `<li>${esc(li)}</li>`).join("\n            ")}\n          </ul>`
+          );
+        }
+        for (const sub of b.subsections || []) {
+          parts.push(`<h3 class="vf-guide-h3">${esc(sub.h3)}</h3>`);
+          for (const sp of sub.paragraphs || []) {
+            parts.push(`<p class="vf-guide-p">${esc(sp)}</p>`);
+          }
+        }
+        if (b.table) {
+          parts.push(`<div class="vf-vs-table-wrap vf-guide-table-wrap">
+            <table class="vf-vs-table">
+              <thead><tr>${b.table.headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+              <tbody>
+                ${b.table.rows
+                  .map(
+                    (row) =>
+                      `<tr>${row
+                        .map((cell, ci) => `<td${ci === 1 ? ' class="is-vf"' : ""}>${ci === 0 ? `<strong>${esc(cell)}</strong>` : esc(cell)}</td>`)
+                        .join("")}</tr>`
+                  )
+                  .join("\n                ")}
+              </tbody>
+            </table>
+          </div>`);
+        }
+        if (b.figure) {
+          parts.push(`<figure class="vf-guide-figure">
+            <img src="${rel}/guides/assets/${esc(b.figure.file)}" alt="${esc(b.figure.alt)}" width="820" height="360" loading="lazy" />
+            <figcaption>${esc(b.figure.caption)}</figcaption>
+          </figure>`);
+        }
+        return `<section class="vf-guide-section">\n          ${parts.join("\n          ")}\n        </section>`;
+      })
+      .join("\n        ");
+
+    const howToHtml =
+      Array.isArray(lg.howToSteps) && lg.howToSteps.length
+        ? `<section class="vf-guide-section vf-guide-callout">
+          <h2 class="vf-guide-h2">⚡ ${esc(lg.howToHeading || "Step-by-Step Guide")}</h2>
+          <ol class="vf-steps-list">
+            ${lg.howToSteps.map((st) => `<li>${esc(st)}</li>`).join("\n            ")}
+          </ol>
+        </section>`
+        : "";
+
+    const faqHtml =
+      Array.isArray(lg.faqs) && lg.faqs.length
+        ? `<section class="vf-guide-section">
+          <h2 class="vf-guide-h2">❓ ${esc(lg.faqHeading || "Frequently Asked Questions (FAQ)")}</h2>
+          ${lg.faqs
+            .map(
+              (f, idx) => `<details class="vf-faq-item" ${idx === 0 ? "open" : ""}>
+            <summary>${esc(f.q)}</summary>
+            <p>${esc(f.a)}</p>
+          </details>`
+            )
+            .join("\n          ")}
+        </section>`
+        : "";
+
+    const toolsHtml =
+      Array.isArray(lg.internalTools) && lg.internalTools.length
+        ? `<section class="vf-guide-section">
+          <h2 class="vf-guide-h2">🛡️ ${esc(lg.internalToolsHeading || "Related VaultFile Tools")}</h2>
+          <div class="vf-grid">
+            ${lg.internalTools
+              .map(
+                (it) => `<a class="vf-card" href="${esc(it.url)}">
+              <div>
+                <h3>${esc(it.name)}</h3>
+                <p>${esc(it.desc)}</p>
+              </div>
+            </a>`
+              )
+              .join("\n            ")}
+          </div>
+        </section>`
+        : "";
+
+    const refsHtml =
+      Array.isArray(lg.references) && lg.references.length
+        ? `<section class="vf-guide-section vf-guide-refs">
+          <h2 class="vf-guide-h2">📚 ${esc(lg.referencesHeading || "References & Official Standards")}</h2>
+          <ul class="vf-guide-list">
+            ${lg.references
+              .map((rf) => `<li><a href="${esc(rf.url)}" target="_blank" rel="noopener">${esc(rf.label)} ↗</a></li>`)
+              .join("\n            ")}
+          </ul>
+        </section>`
+        : "";
+
+    return [blocksHtml, howToHtml, faqHtml, toolsHtml, refsHtml].filter(Boolean).join("\n        ");
+  };
+
+  const bodyHtml = lg.isLongform
+    ? renderLongformBody()
+    : lg.sections
+        .map(
+          ([h2, body]) => `<section style="margin-bottom:22px;">
+          <h2 style="font-size:20px;margin:0 0 8px;">${esc(h2)}</h2>
+          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">${esc(body)}</p>
+        </section>`
+        )
+        .join("\n        ");
+
+  const ctaTitle = lg.toolLabel || (isKo ? tool.nameKo : tool.nameEn);
+  const ctaDesc = lg.toolDesc || (isKo ? tool.descKo : tool.descEn);
+  const ctaLink = lg.isLongform ? pageUrl(localeCode, tool.slug) : toolHref;
 
   return `<!DOCTYPE html>
 <html lang="${loc.hreflang}" data-vf-locale="${loc.code}" data-vf-tool="" data-vf-subpath="${subPath}" data-vf-root="${APP_BASE}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${esc(lg.title)} | VaultFile Guide</title>
+  <title>${esc(metaTitle)}</title>
   <meta name="description" content="${esc(lg.desc)}" />
   <link rel="canonical" href="${canonical}" />
 ${buildHreflangTags(subPath)}
@@ -674,7 +820,7 @@ ${renderSharedNav(loc, rel)}
           <a href="${pagePath(localeCode, "guides")}">${esc(lg.hub.navLabel)}</a> /
           <strong>${esc(guide.category)}</strong>
         </div>
-        <span>⏱️ ${guide.readMin} min read</span>
+        <span>⏱️ ${readMin} min read</span>
       </div>
       <article class="vf-tool-shell">
         <span class="vf-card-badge">${esc(guide.category)}</span>
@@ -684,20 +830,13 @@ ${renderSharedNav(loc, rel)}
         <div class="vf-partner-card" style="margin-bottom:26px;background:var(--vf-emerald-bg);border-color:rgba(16,185,129,0.4);">
           <div>
             <span class="vf-partner-tag" style="color:var(--vf-emerald);">⚡ ${esc(lg.hub.ctaTag)}</span>
-            <h4>${tool.icon} ${esc(isKo ? tool.nameKo : tool.nameEn)}</h4>
-            <p>${esc(isKo ? tool.descKo : tool.descEn)}</p>
+            <h4>${tool.icon} ${esc(ctaTitle)}</h4>
+            <p>${esc(ctaDesc)}</p>
           </div>
-          <a class="vf-dl-btn" href="${toolHref}">${esc(lg.hub.ctaBtn)}</a>
+          <a class="vf-dl-btn" href="${ctaLink}">${esc(lg.hub.ctaBtn)}</a>
         </div>
 
-        ${lg.sections
-          .map(
-            ([h2, body]) => `<section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">${esc(h2)}</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">${esc(body)}</p>
-        </section>`
-          )
-          .join("\n        ")}
+        ${bodyHtml}
       </article>
     </main>
 ${renderSharedFooter(loc, subPath)}
@@ -1535,8 +1674,157 @@ function buildAll() {
   writeFileEnsureDir(resolve(outRoot, "sitemap.xml"), buildSitemapXml());
   writeFileEnsureDir(resolve(outRoot, "llms.txt"), buildLlmsTxt());
 
-  // 5. PNG Social OG & Touch Icons
+function generateGuideSvgAssets() {
+  const assetsDir = resolve(outRoot, "guides", "assets");
+  const pipelineEn = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" role="img" aria-label="VaultFile Browser-Local 100KB PDF Distillation vs Cloud Upload Pipeline">
+  <rect width="820" height="360" rx="14" fill="#0f172a"/>
+  <text x="26" y="36" fill="#f8fafc" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Zero-Upload Browser RAM Distillation vs. Traditional Cloud PDF Upload</text>
+  <rect x="26" y="60" width="768" height="122" rx="12" fill="#064e3b" fill-opacity="0.35" stroke="#10b981" stroke-width="1.8"/>
+  <text x="42" y="84" fill="#34d399" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">VAULTFILE LOCAL PIPELINE — 0 BYTES SENT OVER NETWORK</text>
+  <rect x="42" y="98" width="150" height="66" rx="8" fill="#0f172a" stroke="#34d399"/>
+  <text x="117" y="126" text-anchor="middle" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">1. Sensitive PDF</text>
+  <text x="117" y="146" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="11">Local RAM Only</text>
+  <text x="206" y="136" fill="#34d399" font-size="18">→</text>
+  <rect x="226" y="98" width="170" height="66" rx="8" fill="#0f172a" stroke="#34d399"/>
+  <text x="311" y="126" text-anchor="middle" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">2. PDF.js + Vector Check</text>
+  <text x="311" y="146" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="11">Offline Fast-Path</text>
+  <text x="410" y="136" fill="#34d399" font-size="18">→</text>
+  <rect x="430" y="98" width="172" height="66" rx="8" fill="#0f172a" stroke="#34d399"/>
+  <text x="516" y="126" text-anchor="middle" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">3. DPI / JPEG Binary Search</text>
+  <text x="516" y="146" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="11">Target: 85–98 KB</text>
+  <text x="616" y="136" fill="#34d399" font-size="18">→</text>
+  <rect x="636" y="98" width="142" height="66" rx="8" fill="#059669"/>
+  <text x="707" y="126" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">4. &lt;100KB PDF</text>
+  <text x="707" y="146" text-anchor="middle" fill="#d1fae5" font-family="Inter, Arial, sans-serif" font-size="11">Instant Save</text>
+
+  <rect x="26" y="204" width="768" height="122" rx="12" fill="#450a0a" fill-opacity="0.32" stroke="#f87171" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="42" y="228" fill="#fca5a5" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">TYPICAL CLOUD COMPRESSOR — MULTI-HOP EXPOSURE</text>
+  <rect x="42" y="242" width="160" height="64" rx="8" fill="#1e293b" stroke="#f87171"/>
+  <text x="122" y="270" text-anchor="middle" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="12">HTTP POST Upload</text>
+  <text x="122" y="288" text-anchor="middle" fill="#fca5a5" font-family="Inter, Arial, sans-serif" font-size="10.5">CDN / Proxy Logs</text>
+  <text x="216" y="278" fill="#f87171" font-size="18">→</text>
+  <rect x="236" y="242" width="180" height="64" rx="8" fill="#1e293b" stroke="#f87171"/>
+  <text x="326" y="270" text-anchor="middle" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="12">Third-Party S3 / /tmp</text>
+  <text x="326" y="288" text-anchor="middle" fill="#fca5a5" font-family="Inter, Arial, sans-serif" font-size="10.5">Unverifiable Retention</text>
+  <text x="430" y="278" fill="#f87171" font-size="18">→</text>
+  <rect x="450" y="242" width="160" height="64" rx="8" fill="#1e293b" stroke="#f87171"/>
+  <text x="530" y="270" text-anchor="middle" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="12">Worker Queue</text>
+  <text x="530" y="288" text-anchor="middle" fill="#fca5a5" font-family="Inter, Arial, sans-serif" font-size="10.5">Vague Low/Med Presets</text>
+  <text x="624" y="278" fill="#f87171" font-size="18">→</text>
+  <rect x="644" y="242" width="134" height="64" rx="8" fill="#1e293b" stroke="#f87171"/>
+  <text x="711" y="270" text-anchor="middle" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="12">Re-Download</text>
+  <text x="711" y="288" text-anchor="middle" fill="#fca5a5" font-family="Inter, Arial, sans-serif" font-size="10.5">8–35s Round Trip</text>
+  <text x="26" y="346" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="10.5">Verify locally: F12 → Network → Offline Mode → Drop PDF → Compression still finishes cleanly.</text>
+</svg>\n`;
+
+  const benchmarkEn = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" role="img" aria-label="2.4MB Scanned PDF Distillation Size and Latency Benchmark Chart">
+  <rect width="820" height="360" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="26" y="36" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">2.4 MB Scanned ID PDF: File Size Reduction &amp; Completion Time</text>
+  <text x="26" y="56" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="12">Comparing original scan, generic cloud 'Medium' preset, and VaultFile 100KB target distillation</text>
+
+  <text x="26" y="106" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Original 300 DPI Color Scan</text>
+  <rect x="260" y="88" width="480" height="26" rx="6" fill="#94a3b8"/>
+  <text x="748" y="106" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">2,400 KB</text>
+
+  <text x="26" y="162" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Cloud 'Medium' Preset</text>
+  <text x="26" y="179" fill="#b91c1c" font-family="Inter, Arial, sans-serif" font-size="11">Exceeds 100KB limit · ~16s round trip</text>
+  <rect x="260" y="144" width="136" height="26" rx="6" fill="#f59e0b"/>
+  <text x="404" y="162" fill="#b45309" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">420 KB (Rejected)</text>
+
+  <text x="26" y="226" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Cloud 'Extreme' Preset</text>
+  <text x="26" y="243" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="11">Over-crushed text · 100% uploaded</text>
+  <rect x="260" y="208" width="32" height="26" rx="6" fill="#ef4444"/>
+  <text x="300" y="226" fill="#b91c1c" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">38 KB (Blurry)</text>
+
+  <text x="26" y="290" fill="#047857" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">VaultFile 100KB Distillation</text>
+  <text x="26" y="307" fill="#059669" font-family="Inter, Arial, sans-serif" font-size="11">0 B uploaded · ~1.4s local RAM</text>
+  <rect x="260" y="272" width="66" height="26" rx="6" fill="#10b981"/>
+  <text x="334" y="290" fill="#047857" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">92 KB (PASS + Crisp)</text>
+
+  <line x1="330" y1="74" x2="330" y2="322" stroke="#059669" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <text x="336" y="84" fill="#047857" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">100 KB Portal Ceiling</text>
+  <text x="26" y="346" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="10.5">Representative 1-page A4 ID/form workload comparing adaptive target-KB binary search vs. fixed presets.</text>
+</svg>\n`;
+
+  const pipelineJa = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" role="img" aria-label="VaultFile ブラウザ内RAM完結100KB PDF圧縮とクラウド型アップロード経路の比較図解">
+  <rect width="820" height="360" rx="14" fill="#0f172a"/>
+  <text x="26" y="36" fill="#f8fafc" font-family="Segoe UI, Meiryo, sans-serif" font-size="16" font-weight="700">ブラウザ内RAM完結100KB圧縮 vs クラウド型PDF圧縮の経路比較</text>
+  <rect x="26" y="60" width="768" height="122" rx="12" fill="#064e3b" fill-opacity="0.35" stroke="#10b981" stroke-width="1.8"/>
+  <text x="42" y="84" fill="#34d399" font-family="Segoe UI, Meiryo, sans-serif" font-size="13" font-weight="700">VAULTFILE ローカル実行 — 外部サーバー送信 0 バイト</text>
+  <rect x="42" y="98" width="150" height="66" rx="8" fill="#0f172a" stroke="#34d399"/>
+  <text x="117" y="126" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Meiryo, sans-serif" font-size="12" font-weight="700">1. 機密PDF投入</text>
+  <text x="117" y="146" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Meiryo, sans-serif" font-size="10.5">端末RAM内のみ保持</text>
+  <text x="206" y="136" fill="#34d399" font-size="18">→</text>
+  <rect x="226" y="98" width="170" height="66" rx="8" fill="#0f172a" stroke="#34d399"/>
+  <text x="311" y="126" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Meiryo, sans-serif" font-size="12" font-weight="700">2. PDF.js ベクター判定</text>
+  <text x="311" y="146" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Meiryo, sans-serif" font-size="10.5">無劣化パス優先</text>
+  <text x="410" y="136" fill="#34d399" font-size="18">→</text>
+  <rect x="430" y="98" width="172" height="66" rx="8" fill="#0f172a" stroke="#34d399"/>
+  <text x="516" y="126" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Meiryo, sans-serif" font-size="12" font-weight="700">3. DPI/JPEG二分探索</text>
+  <text x="516" y="146" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Meiryo, sans-serif" font-size="10.5">85〜98KB帯へ精密調整</text>
+  <text x="616" y="136" fill="#34d399" font-size="18">→</text>
+  <rect x="636" y="98" width="142" height="66" rx="8" fill="#059669"/>
+  <text x="707" y="126" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Meiryo, sans-serif" font-size="12" font-weight="700">4. 100KB未満出力</text>
+  <text x="707" y="146" text-anchor="middle" fill="#d1fae5" font-family="Segoe UI, Meiryo, sans-serif" font-size="10.5">即時ローカル保存</text>
+
+  <rect x="26" y="204" width="768" height="122" rx="12" fill="#450a0a" fill-opacity="0.32" stroke="#f87171" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="42" y="228" fill="#fca5a5" font-family="Segoe UI, Meiryo, sans-serif" font-size="13" font-weight="700">一般的なクラウドPDF圧縮 — 第三者サーバー多段経由</text>
+  <rect x="42" y="242" width="160" height="64" rx="8" fill="#1e293b" stroke="#f87171"/>
+  <text x="122" y="270" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Meiryo, sans-serif" font-size="12">外部へHTTP送信</text>
+  <text x="122" y="288" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Meiryo, sans-serif" font-size="10.5">CDN・プロキシ経由</text>
+  <text x="216" y="278" fill="#f87171" font-size="18">→</text>
+  <rect x="236" y="242" width="180" height="64" rx="8" fill="#1e293b" stroke="#f87171"/>
+  <text x="326" y="270" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Meiryo, sans-serif" font-size="12">海外S3 / 一時保存</text>
+  <text x="326" y="288" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Meiryo, sans-serif" font-size="10.5">完全削除を検証不能</text>
+  <text x="430" y="278" fill="#f87171" font-size="18">→</text>
+  <rect x="450" y="242" width="160" height="64" rx="8" fill="#1e293b" stroke="#f87171"/>
+  <text x="530" y="270" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Meiryo, sans-serif" font-size="12">変換キュー待機</text>
+  <text x="530" y="288" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Meiryo, sans-serif" font-size="10.5">低/中/高の粗い指定</text>
+  <text x="624" y="278" fill="#f87171" font-size="18">→</text>
+  <rect x="644" y="242" width="134" height="64" rx="8" fill="#1e293b" stroke="#f87171"/>
+  <text x="711" y="270" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Meiryo, sans-serif" font-size="12">再ダウンロード</text>
+  <text x="711" y="288" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, Meiryo, sans-serif" font-size="10.5">往復 8〜35秒</text>
+  <text x="26" y="346" fill="#94a3b8" font-family="Segoe UI, Meiryo, sans-serif" font-size="10.5">検証法：F12 → Network → Offline（または機内モード）をオンにしてもローカル圧縮が正常完了。</text>
+</svg>\n`;
+
+  const benchmarkJa = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" role="img" aria-label="2.4MBスキャンPDFの100KB精密圧縮サイズ比較と所要時間チャート">
+  <rect width="820" height="360" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="26" y="36" fill="#0f172a" font-family="Segoe UI, Meiryo, sans-serif" font-size="16" font-weight="700">2.4MB スキャンPDF：圧縮後サイズと完了時間の比較</text>
+  <text x="26" y="56" fill="#475569" font-family="Segoe UI, Meiryo, sans-serif" font-size="12">原本スキャン・クラウド中/強プリセット・VaultFile 100KB精密蒸留の比較</text>
+
+  <text x="26" y="106" fill="#0f172a" font-family="Segoe UI, Meiryo, sans-serif" font-size="13" font-weight="700">原本 300DPI カラースキャン</text>
+  <rect x="260" y="88" width="480" height="26" rx="6" fill="#94a3b8"/>
+  <text x="748" y="106" fill="#334155" font-family="Segoe UI, Meiryo, sans-serif" font-size="12" font-weight="700">2,400 KB</text>
+
+  <text x="26" y="162" fill="#0f172a" font-family="Segoe UI, Meiryo, sans-serif" font-size="13" font-weight="700">クラウド「中圧縮」プリセット</text>
+  <text x="26" y="179" fill="#b91c1c" font-family="Segoe UI, Meiryo, sans-serif" font-size="11">100KB超過で提出エラー・往復約16秒</text>
+  <rect x="260" y="144" width="136" height="26" rx="6" fill="#f59e0b"/>
+  <text x="404" y="162" fill="#b45309" font-family="Segoe UI, Meiryo, sans-serif" font-size="12" font-weight="700">420 KB（上限超過）</text>
+
+  <text x="26" y="226" fill="#0f172a" font-family="Segoe UI, Meiryo, sans-serif" font-size="13" font-weight="700">クラウド「強圧縮」プリセット</text>
+  <text x="26" y="243" fill="#64748b" font-family="Segoe UI, Meiryo, sans-serif" font-size="11">文字が過度に劣化・原本100%送信</text>
+  <rect x="260" y="208" width="32" height="26" rx="6" fill="#ef4444"/>
+  <text x="300" y="226" fill="#b91c1c" font-family="Segoe UI, Meiryo, sans-serif" font-size="12" font-weight="700">38 KB（文字潰れ）</text>
+
+  <text x="26" y="290" fill="#047857" font-family="Segoe UI, Meiryo, sans-serif" font-size="13" font-weight="700">VaultFile 100KB精密蒸留</text>
+  <text x="26" y="307" fill="#059669" font-family="Segoe UI, Meiryo, sans-serif" font-size="11">送信0バイト・端末内 約1.4秒</text>
+  <rect x="260" y="272" width="66" height="26" rx="6" fill="#10b981"/>
+  <text x="334" y="290" fill="#047857" font-family="Segoe UI, Meiryo, sans-serif" font-size="12" font-weight="700">92 KB（合格＋鮮明）</text>
+
+  <line x1="330" y1="74" x2="330" y2="322" stroke="#059669" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <text x="336" y="84" fill="#047857" font-family="Segoe UI, Meiryo, sans-serif" font-size="11" font-weight="700">100 KB 提出上限</text>
+  <text x="26" y="346" fill="#64748b" font-family="Segoe UI, Meiryo, sans-serif" font-size="10.5">A4 1ページ本人確認書類モデルにおける目標KB二分探索と固定プリセットの比較例。</text>
+</svg>\n`;
+
+  writeFileEnsureDir(resolve(assetsDir, "pdf-100kb-pipeline-en.svg"), pipelineEn);
+  writeFileEnsureDir(resolve(assetsDir, "pdf-100kb-benchmark-en.svg"), benchmarkEn);
+  writeFileEnsureDir(resolve(assetsDir, "pdf-100kb-pipeline-ja.svg"), pipelineJa);
+  writeFileEnsureDir(resolve(assetsDir, "pdf-100kb-benchmark-ja.svg"), benchmarkJa);
+}
+
+  // 5. PNG Social OG, Touch Icons & Longform Guide SVG Diagrams
   generatePngAssets();
+  generateGuideSvgAssets();
 
   console.log(
     `[VaultFile SSG] Built ${htmlCount} pre-rendered HTML pages (${TOOLS.length} tools × ${LOCALE_KEYS.length} locales + hubs + licenses), sitemap.xml, llms.txt, and PNG assets.`

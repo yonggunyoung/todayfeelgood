@@ -4,6 +4,8 @@
  * with native H1, meta description, localized Zero-Upload verification playbook, and 11x hreflang parity.
  */
 
+import { GUIDES_LONGFORM } from "./guides-longform.js";
+
 export const GUIDES_HUB_LOCALE = {
   en: {
     badge: "ZERO-UPLOAD PLAYBOOKS",
@@ -242,6 +244,15 @@ const GUIDE_TITLES_I18N = {
 
 export function localizeGuide(guide, localeCode) {
   const hub = GUIDES_HUB_LOCALE[localeCode] || GUIDES_HUB_LOCALE.en;
+  const longform = GUIDES_LONGFORM[guide.slug]?.[localeCode];
+  if (longform) {
+    return {
+      hub,
+      ...longform,
+      isLongform: true,
+      sections: longform.blocks.map((b) => [b.h2, (b.paragraphs || []).join(" ")]),
+    };
+  }
   if (localeCode === "ko") {
     return {
       hub,

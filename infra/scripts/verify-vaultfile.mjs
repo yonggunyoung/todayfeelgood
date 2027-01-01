@@ -76,11 +76,13 @@ for (const lc of localeKeys) {
   const hreflangMatches = hubHtml.match(/rel="alternate" hreflang="/g) || [];
   assert.equal(hreflangMatches.length, 11, `Hub ${lc} must have 11 hreflang alternates`);
 
-  // Verify crawlable 10-language footer <a hreflang> links + Featured Practical Guides cards on hub
+  // Verify crawlable 10-language footer <a hreflang> links + Featured Practical Guides cards + Atom feed + SearchAction on hub
   const footerLangMatch = /<nav class="vf-lang-links"[\s\S]*?<\/nav>/.exec(hubHtml);
   assert.ok(footerLangMatch, `Hub ${lc} missing crawlable .vf-lang-links footer nav`);
   assert.equal((footerLangMatch[0].match(/hreflang="/g) || []).length, 10, `Hub ${lc} footer must link all 10 locales`);
   assert.ok(hubHtml.includes('aria-label="Featured Practical Guides"'), `Hub ${lc} missing Featured Practical Guides section`);
+  assert.ok(hubHtml.includes('type="application/atom+xml"'), `Hub ${lc} missing localized Atom RSS autodiscovery`);
+  assert.ok(hubHtml.includes('"@type":"SearchAction"'), `Hub ${lc} missing WebSite SearchAction JSON-LD`);
 
   // Verify JSON-LD validity & exact ItemList parity (fixing ezpzfile's 52-vs-60 bug)
   const ldMatch = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(hubHtml);
@@ -99,6 +101,8 @@ for (const lc of localeKeys) {
     assert.ok(toolLd, `Tool ${t.slug} (${lc}) missing JSON-LD`);
     const blocks = JSON.parse(toolLd[1]);
     assert.equal(blocks.length, 4, `Tool ${t.slug} must have 4 JSON-LD schemas (WebApplication, HowTo, FAQPage, BreadcrumbList)`);
+    assert.ok(html.includes('aria-label="Guide and Comparison"'), `Tool ${t.slug} (${lc}) missing contextual Guide & Comparison strip`);
+    assert.ok(html.includes('yonggun6.gumroad.com/l/vaultfile-pro'), `Tool ${t.slug} (${lc}) missing Gumroad Pro Pass CTA`);
     checkedPages++;
   }
 

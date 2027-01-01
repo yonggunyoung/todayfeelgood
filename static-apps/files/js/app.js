@@ -4,7 +4,7 @@
  * live 0-Byte Upload telemetry verification, Command-K search, and 3-engine monetization.
  */
 
-import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20261231v1";
+import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20270101v1";
 import {
   MONETIZE_CONFIG,
   deactivateProLicense,
@@ -12,7 +12,7 @@ import {
   isTossEnvironment,
   trackEvent,
   verifyAndActivateGumroadLicense,
-} from "./monetize-config.js?v=20261231v1";
+} from "./monetize-config.js?v=20270101v1";
 import { compressImageToTargetKB, inspectImageExif, stripJpegSegmentsLossless, transformImage } from "./engines/image-exif.js";
 import {
   compressPdfToTarget,
@@ -779,6 +779,8 @@ function bindCatalogFiltering() {
     }
   });
   window.addEventListener("pageshow", applyFilter);
+  const urlQuery = new URLSearchParams(window.location.search).get("q");
+  if (urlQuery && !input.value) input.value = urlQuery;
   applyFilter();
 }
 

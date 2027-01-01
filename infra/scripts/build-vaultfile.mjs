@@ -21,8 +21,8 @@ const repoRoot = resolve(__dirname, "..", "..");
 const outRoot = resolve(repoRoot, "static-apps", "files");
 const SITE_ORIGIN = "https://ddukkit.com";
 const APP_BASE = "/files";
-const ASSET_VER = "20261231v1";
-const HUB_VER = "20261231v1";
+const ASSET_VER = "20270101v1";
+const HUB_VER = "20270101v1";
 const MCP_REPO = "https://github.com/yonggunyoung/vaultfile-mcp";
 const MCP_REVISION = "2bfaa0d1f707839d6c9d28e215e9772f63d76fa9";
 const MCP_ARGS = ["-y", `--package=${MCP_REPO}/archive/${MCP_REVISION}.tar.gz`, "vaultfile-mcp"];
@@ -186,6 +186,18 @@ function renderCatalogPage(localeCode) {
         url: pageUrl(localeCode, t.slug),
       })),
     },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "VaultFile by ddukkit",
+      url: canonical,
+      inLanguage: loc.hreflang,
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${canonical}?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
   ];
 
   const categorySections = CATEGORIES.map((cat) => {
@@ -227,6 +239,7 @@ function renderCatalogPage(localeCode) {
   <meta name="theme-color" content="#0f172a" />
   <link rel="canonical" href="${canonical}" />
 ${buildHreflangTags("")}
+  <link rel="alternate" type="application/atom+xml" title="VaultFile (${esc(loc.label)}) Atom Feed" href="${SITE_ORIGIN}${APP_BASE}/feeds/${localeCode}.xml" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="VaultFile by ddukkit" />
   <meta property="og:locale" content="${loc.ogLocale}" />
@@ -384,6 +397,21 @@ function renderToolPage(localeCode, tool) {
   ];
 
   const related = TOOLS.filter((t) => t.slug !== tool.slug && (t.category === tool.category || t.featured)).slice(0, 6);
+  const catFallbackGuideSlug = {
+    pdf: "compress-pdf-under-100kb-without-uploading",
+    privacy: "scrub-pii-ssn-api-keys-before-chatgpt",
+    image: "strip-iphone-gps-exif-metadata-photos",
+    media: "mp4-video-to-animated-gif-without-uploading",
+    data: "bank-statement-ofx-qbo-to-quickbooks-csv-locally",
+  }[tool.category] || "client-side-browser-processing-gdpr-hipaa-audit";
+  const matchGuide =
+    EDITORIAL_GUIDES.find((g) => g.toolSlug === tool.slug) ||
+    EDITORIAL_GUIDES.find((g) => g.slug === catFallbackGuideSlug) ||
+    EDITORIAL_GUIDES[0];
+  const guideLoc = localizeGuide(matchGuide, localeCode);
+  const matchedComps = COMPETITORS.filter((c) => Array.isArray(c.tools) && c.tools.includes(tool.slug));
+  const toolComps = matchedComps.length ? matchedComps : COMPETITORS.slice(0, 3);
+  const vsIdxLoc = VS_INDEX_LOCALE[localeCode] || VS_INDEX_LOCALE.en;
   const needsPdf = ["merge-pdf", "compress-pdf", "split-pdf", "pdf-to-jpg", "images-to-pdf", "sign-watermark-pdf", "redact-sanitize-pdf", "rotate-reorder-pdf", "invoice-pdf", "markdown-export", "checksum", "pdf-compare", "pdf-redact-visual"].includes(tool.engine);
 
   return `<!DOCTYPE html>
@@ -475,6 +503,23 @@ ${renderSharedNav(loc, rel, tool.slug)}
             .join("\n          ")}
         </article>
       </div>
+
+      <section class="vf-vs-banner" aria-label="Guide and Comparison" style="margin-top:22px;">
+        <div>
+          <span class="vf-card-badge">📚 ${esc(guideLoc.hub.navLabel)} · ${matchGuide.readMin} min</span>
+          <h2 style="margin:6px 0 4px;font-size:17px;">
+            <a href="${pagePath(localeCode, `guides/${matchGuide.slug}`)}" style="color:var(--vf-ink);">${esc(guideLoc.title)} →</a>
+          </h2>
+          <p style="margin:0;font-size:13px;color:var(--vf-ink-soft);">
+            ${esc(vsIdxLoc.navLabel)}:
+            ${toolComps.map((c) => `<a href="${pagePath(localeCode, `vs/${c.slug}`)}" style="color:var(--vf-indigo);font-weight:700;margin-left:8px;">vs ${esc(c.name)}</a>`).join("")}
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <a class="vf-secondary-btn" href="${pagePath(localeCode, `guides/${matchGuide.slug}`)}">${esc(guideLoc.hub.navLabel)} →</a>
+          <a class="vf-primary-btn" href="${MONETIZE_CONFIG.pricing.checkoutUrlLifetime}" target="_blank" rel="noopener">${isKo ? "평생 패스 ($29) ↗" : "Pro Pass ($29) ↗"}</a>
+        </div>
+      </section>
 
       <section class="vf-section-block" style="margin-top:28px;">
         <div class="vf-section-head">

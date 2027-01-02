@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ChatGPT·Claude에 문서 붙여넣기 전 이메일·주민/SSN·카드번호·API 키 자동 마스킹 가이드 | VaultFile Guide</title>
-  <meta name="description" content="업무 계약서·로그·고객 엑셀을 AI에 넣기 전 1초 만에 민감 개인정보와 AWS/OpenAI API 키를 로컬에서 안전한 토큰([EMAIL_1])으로 치환하는 방법을 소개합니다." />
+  <title>ChatGPT·Claude 입력 전 개인정보·카드번호·API 키 1ms 로컬 익명화 완벽 가이드 (2027)</title>
+  <meta name="description" content="사내 AI 보안 사고(Shadow AI)를 비용 0원으로 차단하세요. 단순 별표(****) 대신 [EMAIL_1] 일관 토큰화가 AI 답변 정확도를 살리는 이유, Luhn 카드·Mod-97 IBAN 수학 검증 원리, 그리고 Glama A등급 vaultfile-mcp 로컬 연동법까지 총정리했습니다." />
   <link rel="canonical" href="https://ddukkit.com/files/ko/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
   <link rel="alternate" hreflang="en" href="https://ddukkit.com/files/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
   <link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
@@ -18,14 +18,14 @@
   <link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
   <link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="ChatGPT·Claude에 문서 붙여넣기 전 이메일·주민/SSN·카드번호·API 키 자동 마스킹 가이드" />
-  <meta property="og:description" content="업무 계약서·로그·고객 엑셀을 AI에 넣기 전 1초 만에 민감 개인정보와 AWS/OpenAI API 키를 로컬에서 안전한 토큰([EMAIL_1])으로 치환하는 방법을 소개합니다." />
+  <meta property="og:title" content="ChatGPT·Claude에 업무 문서와 로그를 넣기 전 개인정보·API 키를 1ms 만에 로컬 익명화하는 방법" />
+  <meta property="og:description" content="사내 AI 보안 사고(Shadow AI)를 비용 0원으로 차단하세요. 단순 별표(****) 대신 [EMAIL_1] 일관 토큰화가 AI 답변 정확도를 살리는 이유, Luhn 카드·Mod-97 IBAN 수학 검증 원리, 그리고 Glama A등급 vaultfile-mcp 로컬 연동법까지 총정리했습니다." />
   <meta property="og:url" content="https://ddukkit.com/files/ko/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
   <meta property="og:image" content="https://ddukkit.com/files/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="../../../icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../../../css/styles.css?v=20270102v1" />
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"ChatGPT·Claude에 문서 붙여넣기 전 이메일·주민/SSN·카드번호·API 키 자동 마스킹 가이드","description":"업무 계약서·로그·고객 엑셀을 AI에 넣기 전 1초 만에 민감 개인정보와 AWS/OpenAI API 키를 로컬에서 안전한 토큰([EMAIL_1])으로 치환하는 방법을 소개합니다.","inLanguage":"ko","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/ko/guides/scrub-pii-ssn-api-keys-before-chatgpt/","datePublished":"2026-12-25","dateModified":"2026-12-31"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/ko/"},{"@type":"ListItem","position":2,"name":"실전 가이드","item":"https://ddukkit.com/files/ko/guides/"},{"@type":"ListItem","position":3,"name":"ChatGPT·Claude에 문서 붙여넣기 전 이메일·주민/SSN·카드번호·API 키 자동 마스킹 가이드","item":"https://ddukkit.com/files/ko/guides/scrub-pii-ssn-api-keys-before-chatgpt/"}]}]</script>
+  <link rel="stylesheet" href="../../../css/styles.css?v=20270102v2" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"ChatGPT·Claude에 업무 문서와 로그를 넣기 전 개인정보·API 키를 1ms 만에 로컬 익명화하는 방법","description":"사내 AI 보안 사고(Shadow AI)를 비용 0원으로 차단하세요. 단순 별표(****) 대신 [EMAIL_1] 일관 토큰화가 AI 답변 정확도를 살리는 이유, Luhn 카드·Mod-97 IBAN 수학 검증 원리, 그리고 Glama A등급 vaultfile-mcp 로컬 연동법까지 총정리했습니다.","inLanguage":"ko","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/ko/guides/scrub-pii-ssn-api-keys-before-chatgpt/","datePublished":"2026-12-25","dateModified":"2027-01-02"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/ko/"},{"@type":"ListItem","position":2,"name":"실전 가이드","item":"https://ddukkit.com/files/ko/guides/"},{"@type":"ListItem","position":3,"name":"ChatGPT·Claude에 업무 문서와 로그를 넣기 전 개인정보·API 키를 1ms 만에 로컬 익명화하는 방법","item":"https://ddukkit.com/files/ko/guides/scrub-pii-ssn-api-keys-before-chatgpt/"}]},{"@context":"https://schema.org","@type":"HowTo","name":"ChatGPT·Claude 입력 전 10초 로컬 개인정보 익명화 5단계","description":"사내 AI 보안 사고(Shadow AI)를 비용 0원으로 차단하세요. 단순 별표(****) 대신 [EMAIL_1] 일관 토큰화가 AI 답변 정확도를 살리는 이유, Luhn 카드·Mod-97 IBAN 수학 검증 원리, 그리고 Glama A등급 vaultfile-mcp 로컬 연동법까지 총정리했습니다.","step":[{"@type":"HowToStep","position":1,"text":"VaultFile 'AI 프롬프트 개인정보 마스킹기'를 브라우저에서 엽니다 (오프라인 비행기 모드 지원)."},{"@type":"HowToStep","position":2,"text":"계약서·고객 문의·운영 로그 텍스트를 붙여넣거나 `.txt`/`.log`/`.csv` 파일을 드래그해 넣습니다."},{"@type":"HowToStep","position":3,"text":"AI 분석용이라면 '문맥 유지 토큰 (`[EMAIL_1]`, `[API_KEY_1]`)' 모드를 선택합니다."},{"@type":"HowToStep","position":4,"text":"상단 탐지 요약 배지에서 마스킹된 이메일·카드·IBAN·시크릿 키 건수를 즉시 확인합니다."},{"@type":"HowToStep","position":5,"text":"완성된 안전한 텍스트를 복사해 ChatGPT·Claude·Gemini에 붙여넣어 업무를 진행합니다."}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"개인정보를 찾기 위해 또 다른 클라우드 AI를 호출하는 건 아닌가요?","acceptedAnswer":{"@type":"Answer","text":"절대 아닙니다. 100% 브라우저 내부 JavaScript 패턴과 Luhn·Mod-97 수학 검증만으로 1ms 내에 로컬 처리되며 외부 네트워크 요청은 정확히 0건입니다."}},{"@type":"Question","name":"어떤 종류의 API 키와 개인정보를 자동으로 잡아내나요?","acceptedAnswer":{"@type":"Answer","text":"이메일, 미국 SSN, Luhn 유효 신용카드 번호, Mod-97 유효 유럽 IBAN, 전화번호, IPv4, 그리고 AWS(`AKIA`), OpenAI(`sk-`), Stripe(`sk_live_`), GitHub(`ghp_`) 시크릿 토큰을 탐지합니다."}},{"@type":"Question","name":"이미 실수로 ChatGPT에 붙여넣은 API 키가 있다면 어떻게 해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"즉시 해당 서비스 콘솔에서 기존 키를 폐기(Revoke)하고, VaultFile의 'WebCrypto 256-bit 시크릿 키 생성기'로 안전한 새 키를 오프라인 발급해 교체하세요."}},{"@type":"Question","name":"텍스트가 아니라 PDF 계약서 속 계좌번호·주민번호를 가리고 싶을 때는?","acceptedAnswer":{"@type":"Answer","text":"VaultFile의 'PDF 영구 마스킹(픽셀 평탄화)' 도구를 쓰면 텍스트 레이어 자체를 소멸시켜 AI나 외부인에게 공유해도 원본 복원이 불가능합니다."}},{"@type":"Question","name":"사내 개발팀이 Claude Code나 Cursor에서 자동 실행하려면?","acceptedAnswer":{"@type":"Answer","text":"`/files/mcp/` 페이지에서 커밋 해시가 고정된 `npx` 설치 명령어 한 줄을 복사해 등록하면 별도 서버 구축 없이 로컬 stdio로 즉시 연동됩니다."}}]}]</script>
   <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
   <script>
     (function(){
@@ -68,37 +68,133 @@
           <a href="/files/ko/guides/">실전 가이드</a> /
           <strong>AI Privacy &amp; Security</strong>
         </div>
-        <span>⏱️ 5 min read</span>
+        <span>⏱️ 11 min read</span>
       </div>
       <article class="vf-tool-shell">
         <span class="vf-card-badge">AI Privacy &amp; Security</span>
-        <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">ChatGPT·Claude에 문서 붙여넣기 전 이메일·주민/SSN·카드번호·API 키 자동 마스킹 가이드</h1>
-        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">업무 계약서·로그·고객 엑셀을 AI에 넣기 전 1초 만에 민감 개인정보와 AWS/OpenAI API 키를 로컬에서 안전한 토큰([EMAIL_1])으로 치환하는 방법을 소개합니다.</p>
+        <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">ChatGPT·Claude에 업무 문서와 로그를 넣기 전 개인정보·API 키를 1ms 만에 로컬 익명화하는 방법</h1>
+        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">사내 AI 보안 사고(Shadow AI)를 비용 0원으로 차단하세요. 단순 별표(****) 대신 [EMAIL_1] 일관 토큰화가 AI 답변 정확도를 살리는 이유, Luhn 카드·Mod-97 IBAN 수학 검증 원리, 그리고 Glama A등급 vaultfile-mcp 로컬 연동법까지 총정리했습니다.</p>
 
         <div class="vf-partner-card" style="margin-bottom:26px;background:var(--vf-emerald-bg);border-color:rgba(16,185,129,0.4);">
           <div>
             <span class="vf-partner-tag" style="color:var(--vf-emerald);">⚡ 추천 무료 로컬 도구</span>
-            <h4>🔒 AI · ChatGPT 프롬프트 개인정보·API키 자동 마스킹 보안기</h4>
-            <p>ChatGPT·Claude에 문서나 로그를 붙여넣기 전 이메일·신용카드·SSN·IBAN·전화번호·AWS/OpenAI API 키를 100% 로컬에서 안전한 토큰으로 자동 치환합니다.</p>
+            <h4>🔒 AI 프롬프트 개인정보 마스킹기 (1ms 로컬)</h4>
+            <p>이메일·주민번호/SSN·신용카드(Luhn)·유럽 IBAN(Mod-97)·전화번호·AWS/OpenAI/Stripe/GitHub API 키를 브라우저 RAM에서 0바이트 전송으로 즉시 치환합니다.</p>
           </div>
-          <a class="vf-dl-btn" href="/files/ko/pii-text-redactor/">도구 바로 실행 →</a>
+          <a class="vf-dl-btn" href="https://ddukkit.com/files/ko/pii-text-redactor/">도구 바로 실행 →</a>
         </div>
 
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">AI 업무 활용 시 가장 흔한 사내 보안 사고</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">개발 로그 속 AWS·Stripe·OpenAI API 키나 고객 명단의 이메일·전화번호·계좌번호를 그대로 복사해 AI 채팅창에 넣는 실수가 빈번합니다.</p>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">왜 업무용 ChatGPT·Claude 사용이 사내 보안 사고로 직결될까?</h2>
+          <p class="vf-guide-p">개발자는 장애 원인을 빠르게 찾으려 AWS 키(`AKIA...`), OpenAI 키(`sk-...`), 고객 이메일이 섞인 운영 서버 로그를 ChatGPT에 그대로 붙여넣고, 기획·재무·법무 담당자는 고객명·카드번호·계좌번호가 담긴 엑셀 CSV나 계약서 초안을 Claude에 통째로 입력하는 일이 비일비재합니다.</p>
+          <p class="vf-guide-p">유료 팀 플랜이나 학습 거부 옵션을 켰더라도 원본 민감정보가 외부 API 게이트웨이, 브라우저 확장프로그램, 팀 공유 채팅 이력에 그대로 남는다는 근본 리스크는 사라지지 않습니다. 개인정보·인증키가 단 한 번이라도 외부 프롬프트에 노출되면 개인정보보호법 위반 신고, 고객 신뢰 하락, 클라우드 과금 폭탄(키 탈취)으로 직결됩니다.</p>
+          <h3 class="vf-guide-h3">단순 별표(****) 치환보다 `[EMAIL_1]` 결정적 토큰화가 압도적으로 유리한 이유</h3>
+          <p class="vf-guide-p">모든 개인정보를 똑같이 `****`나 `[REDACTED]`로 덮어버리면 AI가 문맥을 잃어버립니다. 예를 들어 200줄짜리 결제 오류 로그에서 결제 요청자와 환불 실패자가 같은 사람인지 다른 사람인지 LLM이 구분할 수 없게 됩니다. VaultFile은 첫 번째 이메일을 문서 전체에서 `[EMAIL_1]`, 두 번째를 `[EMAIL_2]`로 일관 치환하므로 AI 추론 정확도는 100% 유지하면서 실제 개인정보는 0% 노출합니다.</p>
+          <h3 class="vf-guide-h3">Luhn 알고리즘 + ISO 13616 Mod-97 수학 검증으로 오탐 최소화</h3>
+          <p class="vf-guide-p">어설픈 정규식 스크립트는 주문번호·송장번호·타임스탬프까지 죄다 카드번호로 오인해 로그를 망가뜨립니다. VaultFile은 13~19자리 숫자에 Luhn 체크섬을, 유럽 계좌번호(IBAN)에는 ISO 13616 Mod-97 수학 검증을 적용하고 인접 통화 기호(`EUR`)는 보존해 업무 문서 훼손을 방지합니다.</p>
         </section>
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">문맥은 살리고 개인정보만 가리는 [EMAIL_1] 치환 방식</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">단순 별표(****) 대신 동일 인물을 [EMAIL_1], [PHONE_1], [API_KEY_1]로 일관 치환하면 AI의 분석 정확도는 100% 유지되면서도 실제 민감 데이터는 단 1글자도 외부로 나가지 않습니다.</p>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">AI 개인정보 보호 방식 3종 비교 (로컬 브라우저·MCP vs 기업용 DLP vs 수동 편집)</h2>
+          <p class="vf-guide-p">기업과 1인 개발자·프리랜서가 바로 도입할 수 있는 3가지 보안 방식을 속도, 오탐률, 비용 관점에서 비교했습니다.</p>
+          <div class="vf-vs-table-wrap vf-guide-table-wrap">
+            <table class="vf-vs-table">
+              <thead><tr><th>비교 기준</th><th>VaultFile 웹 + vaultfile-mcp (로컬)</th><th>기업용 클라우드 AI DLP 프록시</th><th>수동 찾기/바꾸기 (메모장)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>외부 서버 원본 전송량</strong></td><td class="is-vf">0 바이트 (브라우저 RAM / 로컬 stdio)</td><td>100% 클라우드 프록시 경유</td><td>수동 실수 전까지 0 바이트</td></tr>
+                <tr><td><strong>100KB 로그 처리 속도</strong></td><td class="is-vf">약 1 ~ 4 밀리초(ms)</td><td>150 ~ 800 ms 네트워크 왕복</td><td>5 ~ 15분 인력 소모 + 누락 위험</td></tr>
+                <tr><td><strong>문맥 유지 토큰 (`[EMAIL_1]`)</strong></td><td class="is-vf">기본 지원 (동일 개체 번호 매핑)</td><td>고급 유료 플랜 한정</td><td>일관성 유지 불가</td></tr>
+                <tr><td><strong>Luhn 카드 + Mod-97 IBAN 검증</strong></td><td class="is-vf">지원 (주문번호 오탐 방지)</td><td>엔터프라이즈 등급 지원</td><td>미지원</td></tr>
+                <tr><td><strong>AI 코딩 에이전트 자동 연동</strong></td><td class="is-vf">MIT 오픈소스 MCP 서버 (Glama A등급)</td><td>사내 VPN/프록시 강제 구축 필요</td><td>불가능</td></tr>
+                <tr><td><strong>도입 비용</strong></td><td class="is-vf">웹 52종·MCP 무료 ($29 Pro 평생 패스)</td><td>좌석당 월 $15 ~ $45 구독</td><td>엔지니어링 인건비 낭비</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">개발자도구 네트워크 탭으로 검증 가능한 로컬 실행</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">VaultFile의 AI 개인정보 마스킹 도구는 Luhn 카드번호 검증과 패턴 탐지를 100% 브라우저 내부에서만 실행합니다.</p>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">Claude Code · Cursor · Antigravity에 `vaultfile-mcp` 로컬 자동화 연결하기</h2>
+          <p class="vf-guide-p">개발자가 매번 브라우저에 로그를 복사해 넣는 번거로움을 없애기 위해 VaultFile은 외부 의존성 0개·MIT 오픈소스 MCP 서버(`vaultfile-mcp`, Glama A등급 인증)를 제공합니다. Claude Code나 Cursor에서 `redact_pii`를 로컬 `filePath` 대상으로 호출하면 원본 파일을 절대 덮어쓰지 않는 읽기 전용(read-only) 방식으로 안전하게 마스킹된 텍스트만 AI에 전달합니다.</p>
         </section>
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">10초 개발자도구 오프라인 검증법</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">도구 페이지를 연 뒤 F12 → Network → 오프라인(Offline)을 켜거나 비행기 모드로 전환해도 동일하게 변환이 완료됩니다. 서버 전송량은 정확히 0바이트입니다.</p>
+        <section class="vf-guide-section vf-guide-callout">
+          <h2 class="vf-guide-h2">⚡ ChatGPT·Claude 입력 전 10초 로컬 개인정보 익명화 5단계</h2>
+          <ol class="vf-steps-list">
+            <li>VaultFile 'AI 프롬프트 개인정보 마스킹기'를 브라우저에서 엽니다 (오프라인 비행기 모드 지원).</li>
+            <li>계약서·고객 문의·운영 로그 텍스트를 붙여넣거나 `.txt`/`.log`/`.csv` 파일을 드래그해 넣습니다.</li>
+            <li>AI 분석용이라면 '문맥 유지 토큰 (`[EMAIL_1]`, `[API_KEY_1]`)' 모드를 선택합니다.</li>
+            <li>상단 탐지 요약 배지에서 마스킹된 이메일·카드·IBAN·시크릿 키 건수를 즉시 확인합니다.</li>
+            <li>완성된 안전한 텍스트를 복사해 ChatGPT·Claude·Gemini에 붙여넣어 업무를 진행합니다.</li>
+          </ol>
+        </section>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">❓ 자주 묻는 질문 (FAQ: AI 개인정보 마스킹)</h2>
+          <details class="vf-faq-item" open>
+            <summary>개인정보를 찾기 위해 또 다른 클라우드 AI를 호출하는 건 아닌가요?</summary>
+            <p>절대 아닙니다. 100% 브라우저 내부 JavaScript 패턴과 Luhn·Mod-97 수학 검증만으로 1ms 내에 로컬 처리되며 외부 네트워크 요청은 정확히 0건입니다.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>어떤 종류의 API 키와 개인정보를 자동으로 잡아내나요?</summary>
+            <p>이메일, 미국 SSN, Luhn 유효 신용카드 번호, Mod-97 유효 유럽 IBAN, 전화번호, IPv4, 그리고 AWS(`AKIA`), OpenAI(`sk-`), Stripe(`sk_live_`), GitHub(`ghp_`) 시크릿 토큰을 탐지합니다.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>이미 실수로 ChatGPT에 붙여넣은 API 키가 있다면 어떻게 해야 하나요?</summary>
+            <p>즉시 해당 서비스 콘솔에서 기존 키를 폐기(Revoke)하고, VaultFile의 'WebCrypto 256-bit 시크릿 키 생성기'로 안전한 새 키를 오프라인 발급해 교체하세요.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>텍스트가 아니라 PDF 계약서 속 계좌번호·주민번호를 가리고 싶을 때는?</summary>
+            <p>VaultFile의 'PDF 영구 마스킹(픽셀 평탄화)' 도구를 쓰면 텍스트 레이어 자체를 소멸시켜 AI나 외부인에게 공유해도 원본 복원이 불가능합니다.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>사내 개발팀이 Claude Code나 Cursor에서 자동 실행하려면?</summary>
+            <p>`/files/mcp/` 페이지에서 커밋 해시가 고정된 `npx` 설치 명령어 한 줄을 복사해 등록하면 별도 서버 구축 없이 로컬 stdio로 즉시 연동됩니다.</p>
+          </details>
+        </section>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">🛡️ 함께 쓰면 좋은 AI 보안 · 개발자 로컬 도구</h2>
+          <div class="vf-grid">
+            <a class="vf-card" href="https://ddukkit.com/files/ko/pii-text-redactor/">
+              <div>
+                <h3>AI 프롬프트 개인정보 마스킹</h3>
+                <p>이메일·카드·IBAN·API 키 1ms 로컬 익명화.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/mcp/">
+              <div>
+                <h3>VaultFile MCP 서버 (Glama A)</h3>
+                <p>Claude Code·Cursor·Antigravity용 무의존 로컬 MCP.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/ko/json-jwt-formatter/">
+              <div>
+                <h3>오프라인 JWT · JSON/YAML 디코더</h3>
+                <p>jwt.io 대신 로컬 RAM에서 운영 JWT 토큰 안전 분석.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/ko/secret-password-key-generator/">
+              <div>
+                <h3>256-bit .env 시크릿 · UUID v7 생성기</h3>
+                <p>유출 키 교체용 WebCrypto 암호학 시크릿 로컬 발급.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/ko/text-code-diff-checker/">
+              <div>
+                <h3>계약서·코드 텍스트 비교 (Diff)</h3>
+                <p>외부 전송 없이 계약서·설정파일 변경점 하이라이트 비교.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/ko/word-byte-token-counter/">
+              <div>
+                <h3>글자수·바이트·LLM 토큰 계산기</h3>
+                <p>프롬프트 예상 토큰과 UTF-8 바이트 로컬 즉시 계측.</p>
+              </div>
+            </a>
+          </div>
+        </section>
+        <section class="vf-guide-section vf-guide-refs">
+          <h2 class="vf-guide-h2">📚 공식 AI 보안 가이드라인 및 표준 출처</h2>
+          <ul class="vf-guide-list">
+            <li><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP LLM Top 10 — LLM02 민감 정보 노출(Sensitive Information Disclosure) ↗</a></li>
+            <li><a href="https://www.pipc.go.kr/" target="_blank" rel="noopener">개인정보보호위원회 — 생성형 AI 개인정보 처리 안내서 ↗</a></li>
+            <li><a href="https://glama.ai/mcp/servers/yonggunyoung/vaultfile-mcp" target="_blank" rel="noopener">VaultFile MCP Server 공식 Glama 검증 페이지 (A등급) ↗</a></li>
+          </ul>
         </section>
       </article>
     </main>
@@ -134,6 +230,6 @@
     </nav>
   </footer>
   </div>
-  <script type="module" src="../../../js/app.js?v=20270102v1"></script>
+  <script type="module" src="../../../js/app.js?v=20270102v2"></script>
 </body>
 </html>

@@ -8,7 +8,9 @@
  * Exit hatch: Deleting an entry here falls back cleanly to guides-data.js + guides-i18n.js.
  */
 
-export const GUIDES_LONGFORM = {
+import { GUIDES_LONGFORM_PILLARS } from "./guides-longform-pillars.js";
+
+const BASE_GUIDES_LONGFORM = {
   "compress-pdf-under-100kb-without-uploading": {
     en: {
       metaTitle: "Compress PDF Under 100KB Without Uploading (2027 Guide)",
@@ -534,3 +536,10 @@ export const GUIDES_LONGFORM = {
     }
   }
 };
+
+export const GUIDES_LONGFORM = Object.fromEntries(
+  Array.from(new Set([...Object.keys(BASE_GUIDES_LONGFORM), ...Object.keys(GUIDES_LONGFORM_PILLARS)])).map((slug) => [
+    slug,
+    { ...(BASE_GUIDES_LONGFORM[slug] || {}), ...(GUIDES_LONGFORM_PILLARS[slug] || {}) },
+  ])
+);

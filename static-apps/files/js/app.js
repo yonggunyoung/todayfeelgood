@@ -4,16 +4,20 @@
  * live 0-Byte Upload telemetry verification, Command-K search, and 3-engine monetization.
  */
 
-import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20270102v1";
+import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20270102v2";
 import { getToolLocalized } from "./catalog-i18n.js";
 import {
   MONETIZE_CONFIG,
   deactivateProLicense,
+  deleteWorkflowRecipe,
+  getLocalizedPartner,
   getProStatus,
+  getSavedWorkflowRecipes,
   isTossEnvironment,
+  saveWorkflowRecipe,
   trackEvent,
   verifyAndActivateGumroadLicense,
-} from "./monetize-config.js?v=20270102v1";
+} from "./monetize-config.js?v=20270102v2";
 import { compressImageToTargetKB, inspectImageExif, stripJpegSegmentsLossless, transformImage } from "./engines/image-exif.js";
 import {
   compressPdfToTarget,
@@ -73,6 +77,203 @@ const state = {
   errorMsg: "",
   revision: 0,
 };
+
+const UI_RUNTIME_COPY = {
+  en: {
+    completed: (ms) => `✅ Completed Locally in ${ms} ms · 0 Bytes Uploaded`,
+    processing: "Processing locally…",
+    runningRam: "Running in Browser RAM…",
+    exifFound: (n) => `⚠️ Privacy Scan: Found ${n} embedded metadata / EXIF block(s) in input photo`,
+    exifClean: "✅ Privacy Scan: Input JPEG already has 0 EXIF metadata segments",
+    savedPct: (p) => `-${p}% saved`,
+    nextStep: "Next step:",
+    shareTool: "Share Tool",
+    badgeBtn: "Zero-Upload Badge",
+    shareCopied: "✅ Share text & URL copied to clipboard!",
+    badgeCopied: "✅ Markdown backlink badge copied for GitHub / Notion / Blogs!",
+    batchLimit: (n) => `Free mode processes up to ${n} files per batch. Unlock VaultFile Pro for 500-file bulk pipelines!`,
+    saveRecipeBtn: "💾 Save Recipe",
+    saveRecipePro: "💾 Save Recipe (Pro)",
+    recipesLabel: "Saved Recipes:",
+    recipePrompt: "Name this workflow recipe (e.g. Shopify 1200px WebP):",
+    recipeNoticePro: "🔒 Saving reusable custom pipeline recipes is a VaultFile Pro feature ($29 Lifetime Pass).",
+  },
+  ko: {
+    completed: (ms) => `✅ 로컬 메모리에서 ${ms} ms 만에 완료 · 서버 전송 0바이트`,
+    processing: "로컬 처리 중…",
+    runningRam: "브라우저 RAM 실행 중…",
+    exifFound: (n) => `⚠️ 개인정보 스캔: 원본 사진에서 ${n}개의 숨은 EXIF/메타데이터 블록을 탐지했습니다`,
+    exifClean: "✅ 개인정보 스캔: 입력 JPEG에 숨은 EXIF 메타데이터가 없습니다",
+    savedPct: (p) => `-${p}% 절감`,
+    nextStep: "다음 추천 작업:",
+    shareTool: "공유 링크 복사",
+    badgeBtn: "보안 배지(MD)",
+    shareCopied: "✅ 공유 문구와 링크가 복사되었습니다!",
+    badgeCopied: "✅ GitHub·블로그용 마크다운 배지가 복사되었습니다!",
+    batchLimit: (n) => `무료 모드는 한 번에 최대 ${n}개까지 처리합니다. VaultFile Pro 패스로 500개 일괄 파이프라인을 해금하세요!`,
+    saveRecipeBtn: "💾 현재 설정 레시피 저장",
+    saveRecipePro: "💾 레시피 저장 (Pro)",
+    recipesLabel: "저장된 레시피:",
+    recipePrompt: "저장할 워크플로우 레시피 이름을 입력하세요 (예: 스마트스토어 1200px WebP):",
+    recipeNoticePro: "🔒 자주 쓰는 커스텀 파이프라인 레시피 저장 기능은 VaultFile Pro ($29 평생 패스) 전용입니다.",
+  },
+  ja: {
+    completed: (ms) => `✅ ローカルRAMで ${ms} ms で完了 · サーバー送信 0バイト`,
+    processing: "ローカル処理中…",
+    runningRam: "ブラウザRAM内で実行中…",
+    exifFound: (n) => `⚠️ プライバシースキャン: 画像内に ${n} 件のEXIF/メタデータを検出しました`,
+    exifClean: "✅ プライバシースキャン: 入力JPEGにEXIFメタデータはありません",
+    savedPct: (p) => `-${p}% 削減`,
+    nextStep: "次のおすすめ:",
+    shareTool: "ツールを共有",
+    badgeBtn: "ゼロ送信バッジ",
+    shareCopied: "✅ 共有テキストとURLをコピーしました！",
+    badgeCopied: "✅ GitHub・ブログ用Markdownバッジをコピーしました！",
+    batchLimit: (n) => `無料版は1回最大${n}ファイルです。VaultFile Proで500件一括処理とレシピ保存を解除できます。`,
+    saveRecipeBtn: "💾 レシピを保存",
+    saveRecipePro: "💾 レシピ保存 (Pro)",
+    recipesLabel: "保存済みレシピ:",
+    recipePrompt: "ワークフローレシピ名を入力してください（例: EC商品1200px WebP）:",
+    recipeNoticePro: "🔒 カスタムレシピ保存は VaultFile Pro（買い切り$29）の専用機能です。",
+  },
+  "zh-tw": {
+    completed: (ms) => `✅ 本機記憶體 ${ms} ms 處理完成 · 外部上傳 0 位元組`,
+    processing: "本機處理中…",
+    runningRam: "瀏覽器 RAM 執行中…",
+    exifFound: (n) => `⚠️ 隱私掃描：在原始照片中偵測到 ${n} 組隱藏 EXIF／中繼資料`,
+    exifClean: "✅ 隱私掃描：此 JPEG 不含任何隱藏 EXIF 中繼資料",
+    savedPct: (p) => `節省 ${p}%`,
+    nextStep: "下一步推薦：",
+    shareTool: "複製分享連結",
+    badgeBtn: "免上傳徽章",
+    shareCopied: "✅ 已複製分享文案與網址！",
+    badgeCopied: "✅ 已複製 GitHub／部落格 Markdown 徽章！",
+    batchLimit: (n) => `免費版單次最多處理 ${n} 個檔案，升級 VaultFile Pro 可解鎖 500 檔批次流程！`,
+    saveRecipeBtn: "💾 儲存範本",
+    saveRecipePro: "💾 儲存範本 (Pro)",
+    recipesLabel: "已存範本：",
+    recipePrompt: "請輸入工作流程範本名稱（例如：電商 1200px WebP）：",
+    recipeNoticePro: "🔒 儲存可重複使用的自訂批次範本為 VaultFile Pro（$29 終身版）專屬功能。",
+  },
+  de: {
+    completed: (ms) => `✅ Lokal in ${ms} ms abgeschlossen · 0 Bytes hochgeladen`,
+    processing: "Lokale Verarbeitung…",
+    runningRam: "Läuft im Browser-RAM…",
+    exifFound: (n) => `⚠️ Datenschutz-Scan: ${n} eingebettete EXIF-/Metadatenblöcke erkannt`,
+    exifClean: "✅ Datenschutz-Scan: Eingabe-JPEG enthält bereits 0 EXIF-Segmente",
+    savedPct: (p) => `-${p}% gespart`,
+    nextStep: "Nächster Schritt:",
+    shareTool: "Tool teilen",
+    badgeBtn: "Zero-Upload-Badge",
+    shareCopied: "✅ Teilen-Link in die Zwischenablage kopiert!",
+    badgeCopied: "✅ Markdown-Badge für GitHub / Blogs kopiert!",
+    batchLimit: (n) => `Gratis-Modus verarbeitet bis zu ${n} Dateien/Stapel. VaultFile Pro schaltet 500 Dateien frei!`,
+    saveRecipeBtn: "💾 Rezept speichern",
+    saveRecipePro: "💾 Rezept speichern (Pro)",
+    recipesLabel: "Gespeicherte Rezepte:",
+    recipePrompt: "Name für dieses Workflow-Rezept (z. B. Shop 1200px WebP):",
+    recipeNoticePro: "🔒 Eigene Workflow-Rezepte speichern ist Teil des VaultFile Pro Lifetime-Pass ($29).",
+  },
+  fr: {
+    completed: (ms) => `✅ Terminé localement en ${ms} ms · 0 octet envoyé`,
+    processing: "Traitement local…",
+    runningRam: "Exécution en RAM navigateur…",
+    exifFound: (n) => `⚠️ Analyse privée : ${n} bloc(s) EXIF/métadonnées détecté(s)`,
+    exifClean: "✅ Analyse privée : aucun segment EXIF détecté dans ce JPEG",
+    savedPct: (p) => `-${p}% gagnés`,
+    nextStep: "Étape suivante :",
+    shareTool: "Partager l'outil",
+    badgeBtn: "Badge Zéro-Envoi",
+    shareCopied: "✅ Lien de partage copié dans le presse-papiers !",
+    badgeCopied: "✅ Badge Markdown copié pour GitHub / Notion / Blogs !",
+    batchLimit: (n) => `Mode gratuit limité à ${n} fichiers/lot. Passez à VaultFile Pro pour 500 fichiers par lot !`,
+    saveRecipeBtn: "💾 Enregistrer la recette",
+    saveRecipePro: "💾 Enregistrer la recette (Pro)",
+    recipesLabel: "Recettes enregistrées :",
+    recipePrompt: "Nom de cette recette de pipeline (ex. Boutique 1200px WebP) :",
+    recipeNoticePro: "🔒 L'enregistrement de recettes personnalisées est réservé au Pass Pro à vie ($29).",
+  },
+  it: {
+    completed: (ms) => `✅ Completato localmente in ${ms} ms · 0 byte caricati`,
+    processing: "Elaborazione locale…",
+    runningRam: "In esecuzione nella RAM…",
+    exifFound: (n) => `⚠️ Scansione Privacy: trovati ${n} blocchi EXIF/metadati incorporati`,
+    exifClean: "✅ Scansione Privacy: il JPEG non contiene segmenti EXIF",
+    savedPct: (p) => `-${p}% risparmiato`,
+    nextStep: "Passo successivo:",
+    shareTool: "Condividi",
+    badgeBtn: "Badge Zero-Upload",
+    shareCopied: "✅ Testo e link copiati negli appunti!",
+    badgeCopied: "✅ Badge Markdown copiato per GitHub / Blog!",
+    batchLimit: (n) => `La versione gratuita elabora fino a ${n} file per lotto. Sblocca VaultFile Pro per 500 file!`,
+    saveRecipeBtn: "💾 Salva Ricetta",
+    saveRecipePro: "💾 Salva Ricetta (Pro)",
+    recipesLabel: "Ricette salvate:",
+    recipePrompt: "Nome della ricetta workflow (es. Shop 1200px WebP):",
+    recipeNoticePro: "🔒 Il salvataggio di ricette personalizzate è incluso in VaultFile Pro ($29 a vita).",
+  },
+  pl: {
+    completed: (ms) => `✅ Ukończono lokalnie w ${ms} ms · 0 bajtów wysłano`,
+    processing: "Przetwarzanie lokalne…",
+    runningRam: "Działanie w pamięci RAM…",
+    exifFound: (n) => `⚠️ Skan prywatności: wykryto ${n} blok(i) metadanych EXIF`,
+    exifClean: "✅ Skan prywatności: plik JPEG nie zawiera segmentów EXIF",
+    savedPct: (p) => `-${p}% mniej`,
+    nextStep: "Następny krok:",
+    shareTool: "Udostępnij",
+    badgeBtn: "Odznaka Zero-Upload",
+    shareCopied: "✅ Link udostępniania skopiowany!",
+    badgeCopied: "✅ Odznaka Markdown skopiowana dla GitHub / Bloga!",
+    batchLimit: (n) => `Tryb darmowy obsługuje do ${n} plików naraz. Odblokuj VaultFile Pro dla 500 plików!`,
+    saveRecipeBtn: "💾 Zapisz przepis",
+    saveRecipePro: "💾 Zapisz przepis (Pro)",
+    recipesLabel: "Zapisane przepisy:",
+    recipePrompt: "Nazwa przepisu pipeline (np. Sklep 1200px WebP):",
+    recipeNoticePro: "🔒 Zapisywanie własnych przepisów pipeline to funkcja VaultFile Pro ($29 dożywotnio).",
+  },
+  es: {
+    completed: (ms) => `✅ Completado localmente en ${ms} ms · 0 bytes subidos`,
+    processing: "Procesando localmente…",
+    runningRam: "Ejecutando en RAM del navegador…",
+    exifFound: (n) => `⚠️ Escaneo de privacidad: se hallaron ${n} bloque(s) EXIF/metadatos`,
+    exifClean: "✅ Escaneo de privacidad: el JPEG ya tiene 0 segmentos EXIF",
+    savedPct: (p) => `-${p}% ahorrado`,
+    nextStep: "Siguiente paso:",
+    shareTool: "Compartir",
+    badgeBtn: "Insignia Sin Subidas",
+    shareCopied: "✅ ¡Texto y enlace copiados al portapapeles!",
+    badgeCopied: "✅ ¡Insignia Markdown copiada para GitHub / Blogs!",
+    batchLimit: (n) => `El modo gratis procesa hasta ${n} archivos por lote. ¡Desbloquea VaultFile Pro para 500 archivos!`,
+    saveRecipeBtn: "💾 Guardar receta",
+    saveRecipePro: "💾 Guardar receta (Pro)",
+    recipesLabel: "Recetas guardadas:",
+    recipePrompt: "Nombre de esta receta de flujo (ej. Tienda 1200px WebP):",
+    recipeNoticePro: "🔒 Guardar recetas de flujo personalizadas es una función de VaultFile Pro ($29 vitalicio).",
+  },
+  pt: {
+    completed: (ms) => `✅ Concluído localmente em ${ms} ms · 0 bytes enviados`,
+    processing: "Processando localmente…",
+    runningRam: "Executando na RAM do navegador…",
+    exifFound: (n) => `⚠️ Varredura de privacidade: ${n} bloco(s) EXIF/metadados detectado(s)`,
+    exifClean: "✅ Varredura de privacidade: JPEG já está sem metadados EXIF",
+    savedPct: (p) => `-${p}% economizado`,
+    nextStep: "Próximo passo:",
+    shareTool: "Compartilhar",
+    badgeBtn: "Selo Zero-Upload",
+    shareCopied: "✅ Texto e link copiados para a área de transferência!",
+    badgeCopied: "✅ Selo Markdown copiado para GitHub / Blogs!",
+    batchLimit: (n) => `O modo grátis processa até ${n} arquivos por lote. Desbloqueie o VaultFile Pro para 500 arquivos!`,
+    saveRecipeBtn: "💾 Salvar receita",
+    saveRecipePro: "💾 Salvar receita (Pro)",
+    recipesLabel: "Receitas salvas:",
+    recipePrompt: "Nome desta receita de fluxo (ex. Loja 1200px WebP):",
+    recipeNoticePro: "🔒 Salvar receitas personalizadas de fluxo faz parte do VaultFile Pro ($29 vitalício).",
+  },
+};
+
+function getRuntimeCopy() {
+  return UI_RUNTIME_COPY[state.locale] || UI_RUNTIME_COPY.en;
+}
 
 function initTheme() {
   let saved;
@@ -261,7 +462,7 @@ async function handleFilesSelected(fileList) {
   const pro = getProStatus();
   const maxBatch = pro.active ? MONETIZE_CONFIG.proBatchLimit : MONETIZE_CONFIG.freeBatchLimit;
   if (incoming.length > maxBatch) {
-    state.errorMsg = `Free mode processes up to ${maxBatch} files per batch. Unlock VaultFile Pro for 500-file bulk pipelines!`;
+    state.errorMsg = getRuntimeCopy().batchLimit(maxBatch);
     openProModal();
     state.queuedFiles = incoming.slice(0, maxBatch);
   } else {
@@ -375,9 +576,36 @@ function renderDynamicMount() {
   const mount = document.getElementById("vf-interactive-mount");
   if (!mount) return;
   const loc = LOCALES[state.locale] || LOCALES.en;
+  const rt = getRuntimeCopy();
   const isKo = state.locale === "ko";
   const tool = TOOLS.find((t) => t.slug === state.activeSlug);
   if (!tool) return;
+  const proStatus = getProStatus();
+  const savedRecipes = tool.slug === "workflow-pipeline" ? getSavedWorkflowRecipes() : [];
+
+  const recipeBarHtml =
+    tool.slug === "workflow-pipeline"
+      ? `<div class="vf-recipe-bar">
+           <div class="vf-recipe-list">
+             <span class="vf-recipe-title">${esc(rt.recipesLabel)}</span>
+             ${
+               savedRecipes.length > 0
+                 ? savedRecipes
+                     .map(
+                       (rec) => `<span class="vf-recipe-chip">
+                         <button type="button" class="vf-recipe-load" data-load-recipe="${esc(rec.name)}">⚡ ${esc(rec.name)}</button>
+                         <button type="button" class="vf-recipe-del" data-del-recipe="${esc(rec.name)}" aria-label="Delete">×</button>
+                       </span>`
+                     )
+                     .join("")
+                 : `<span style="font-size:12px;color:var(--vf-ink-faint);">${proStatus.active ? "—" : "500-file bulk + saved presets"}</span>`
+             }
+           </div>
+           <button type="button" id="vf-save-recipe-btn" class="vf-secondary-btn">
+             ${esc(proStatus.active ? rt.saveRecipeBtn : rt.saveRecipePro)}
+           </button>
+         </div>`
+      : "";
 
   const controlsHtml =
     tool.controls && tool.controls.length > 0
@@ -423,7 +651,7 @@ function renderDynamicMount() {
   const dropzoneHtml = tool.noFileNeeded
     ? `<div style="display:flex;justify-content:flex-end;margin-top:6px;">
          <button type="button" class="vf-primary-btn" id="vf-run-now-btn" ${state.busy ? "disabled" : ""}>
-           ${state.busy ? "Processing locally…" : esc(loc.generateNow)}
+           ${state.busy ? esc(rt.processing) : esc(loc.generateNow)}
          </button>
        </div>`
     : `<div class="vf-dropzone" id="vf-dropzone" tabindex="0" role="button" aria-label="${esc(loc.dropTitle)}">
@@ -439,8 +667,8 @@ function renderDynamicMount() {
       ? `<div class="vf-exif-alert">
            <strong>${
              state.exifReport.hasExif
-               ? `⚠️ Privacy Scan: Found ${Math.max(1, state.exifReport.tags.length)} embedded metadata / EXIF block(s) in input photo`
-               : `✅ Privacy Scan: Input JPEG already has 0 EXIF metadata segments`
+               ? esc(rt.exifFound(Math.max(1, state.exifReport.tags.length)))
+               : esc(rt.exifClean)
            }</strong>
            ${
              state.exifReport.tags.length > 0
@@ -461,7 +689,7 @@ function renderDynamicMount() {
                .join("")}
            </div>
            <button type="button" class="vf-primary-btn" id="vf-rerun-btn" ${state.busy ? "disabled" : ""}>
-             ${state.busy ? "Running in Browser RAM…" : esc(loc.runAction)}
+             ${state.busy ? esc(rt.runningRam) : esc(loc.runAction)}
            </button>
          </div>`
       : "";
@@ -470,8 +698,8 @@ function renderDynamicMount() {
     ? `<div class="vf-exif-alert" style="border-color:#dc2626;color:#dc2626;margin-top:14px;"><strong>⚠️ ${esc(state.errorMsg)}</strong></div>`
     : "";
 
-  const partner = MONETIZE_CONFIG.partners[tool.affiliateVertical || "pdf"] || MONETIZE_CONFIG.partners.pdf;
-  const showPartner = !isTossEnvironment() && !getProStatus().active;
+  const partner = getLocalizedPartner(tool.affiliateVertical || "pdf", state.locale);
+  const showPartner = !isTossEnvironment() && !proStatus.active;
   const nextStepTools = TOOLS.filter((t) => t.slug !== tool.slug && t.category === tool.category).slice(0, 3);
   const partnerIsExternal = /^https?:\/\//.test(partner.href);
 
@@ -479,7 +707,7 @@ function renderDynamicMount() {
     state.results.length > 0
       ? `<div class="vf-results">
            <div class="vf-results-head">
-             <h3>✅ Completed Locally in ${state.results[0].elapsedMs} ms · 0 Bytes Uploaded</h3>
+             <h3>${esc(rt.completed(state.results[0].elapsedMs))}</h3>
              ${
                state.results.length > 1
                  ? `<button type="button" class="vf-dl-btn" id="vf-dl-all-btn">📦 ${esc(loc.downloadAllZip)}</button>`
@@ -494,7 +722,7 @@ function renderDynamicMount() {
                    : 0;
                return `<div class="vf-result-row">
                  <div class="vf-result-meta">
-                   <strong>${esc(r.name)} ${savedPct > 0 ? `<span class="vf-savings-pill">-${savedPct}% saved</span>` : ""}</strong>
+                   <strong>${esc(r.name)} ${savedPct > 0 ? `<span class="vf-savings-pill">${esc(rt.savedPct(savedPct))}</span>` : ""}</strong>
                    <span>${r.originalSize ? `${formatBytes(r.originalSize)} → ` : ""}<b>${formatBytes(r.blob.size)}</b>${r.note ? ` · ${esc(r.note)}` : ""}</span>
                  </div>
                  <div class="vf-result-actions">
@@ -513,7 +741,7 @@ function renderDynamicMount() {
            <div class="vf-growth-strip">
              <div class="vf-growth-row">
                <div class="vf-next-pills">
-                 <span style="font-size:11.5px;font-weight:800;color:var(--vf-ink-faint);">${isKo ? "다음 추천 작업:" : "Next step:"}</span>
+                 <span style="font-size:11.5px;font-weight:800;color:var(--vf-ink-faint);">${esc(rt.nextStep)}</span>
                  ${nextStepTools
                    .map(
                      (nt) =>
@@ -522,8 +750,8 @@ function renderDynamicMount() {
                    .join("")}
                </div>
                <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                 <button type="button" class="vf-share-btn" id="vf-copy-share-btn">🔗 ${isKo ? "공유 링크 복사" : "Share Tool"}</button>
-                 <button type="button" class="vf-share-btn" id="vf-copy-badge-btn">🏷️ ${isKo ? "보안 배지(MD)" : "Zero-Upload Badge"}</button>
+                 <button type="button" class="vf-share-btn" id="vf-copy-share-btn">🔗 ${esc(rt.shareTool)}</button>
+                 <button type="button" class="vf-share-btn" id="vf-copy-badge-btn">🏷️ ${esc(rt.badgeBtn)}</button>
                </div>
              </div>
              <div id="vf-share-feedback" style="font-size:11.5px;color:var(--vf-emerald);display:none;"></div>
@@ -534,11 +762,11 @@ function renderDynamicMount() {
                ? `<div class="vf-partner-card">
                     <div>
                       <span class="vf-partner-tag">✦ ${esc(partner.tag)}</span>
-                      <h4>${esc(isKo ? partner.titleKo : partner.titleEn)}</h4>
-                      <p>${esc(isKo ? partner.descKo : partner.descEn)}</p>
+                      <h4>${esc(partner.title)}</h4>
+                      <p>${esc(partner.desc)}</p>
                     </div>
                     <a class="vf-partner-cta" href="${esc(partner.href)}" ${partnerIsExternal ? 'target="_blank" rel="noopener"' : ""} data-partner-cta="${esc(tool.affiliateVertical || "pdf")}">
-                      ${esc(isKo ? partner.ctaKo : partner.ctaEn)}
+                      ${esc(partner.cta)}
                     </a>
                   </div>`
                : ""
@@ -549,9 +777,37 @@ function renderDynamicMount() {
   const clearHtml = (tool.noFileNeeded || state.queuedFiles.length || state.results.length || state.errorMsg || state.busy)
     ? `<div class="vf-clear-row"><button type="button" id="vf-clear-workspace" class="vf-secondary-btn">${esc((WORKSPACE_COPY[state.locale] || WORKSPACE_COPY.en)[3])}</button></div>`
     : "";
-  mount.innerHTML = `${clearHtml}${controlsHtml}${dropzoneHtml}${exifHtml}${queueHtml}${errHtml}${resultsHtml}`;
+  mount.innerHTML = `${clearHtml}${recipeBarHtml}${controlsHtml}${dropzoneHtml}${exifHtml}${queueHtml}${errHtml}${resultsHtml}`;
 
   document.getElementById("vf-clear-workspace")?.addEventListener("click", () => clearWorkspace(tool));
+
+  document.getElementById("vf-save-recipe-btn")?.addEventListener("click", () => {
+    if (!getProStatus().active) {
+      openProModal("recipe");
+      return;
+    }
+    const name = window.prompt(rt.recipePrompt, `Recipe ${savedRecipes.length + 1}`);
+    if (name && name.trim()) {
+      saveWorkflowRecipe(name, state.controlValues);
+      renderDynamicMount();
+    }
+  });
+  mount.querySelectorAll("[data-load-recipe]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = getSavedWorkflowRecipes().find((r) => r.name === btn.getAttribute("data-load-recipe"));
+      if (target) {
+        state.controlValues = { ...state.controlValues, ...target.values };
+        renderDynamicMount();
+        if (state.queuedFiles.length) runCurrentConversion();
+      }
+    });
+  });
+  mount.querySelectorAll("[data-del-recipe]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      deleteWorkflowRecipe(btn.getAttribute("data-del-recipe"));
+      renderDynamicMount();
+    });
+  });
 
   // Keep edits when focus moves between fields. Rebuilding on blur used to swallow
   // the next click and could leave stale output visible after an edit.
@@ -644,7 +900,7 @@ function renderDynamicMount() {
     try {
       await navigator.clipboard.writeText(txt);
       trackEvent("viral_share_copy", { tool_slug: tool.slug, type: "link" });
-      showShareMsg(isKo ? "✅ 공유 문구와 링크가 복사되었습니다!" : "✅ Share text & URL copied to clipboard!");
+      showShareMsg(rt.shareCopied);
     } catch {
       showShareMsg(shareUrl);
     }
@@ -654,7 +910,7 @@ function renderDynamicMount() {
     try {
       await navigator.clipboard.writeText(md);
       trackEvent("viral_share_copy", { tool_slug: tool.slug, type: "md_badge" });
-      showShareMsg(isKo ? "✅ GitHub·블로그용 마크다운 배지가 복사되었습니다!" : "✅ Markdown backlink badge copied for GitHub / Notion / Blogs!");
+      showShareMsg(rt.badgeCopied);
     } catch {
       showShareMsg(md);
     }
@@ -947,16 +1203,22 @@ const PRO_MODAL_COPY = {
 };
 
 /** VaultFile Pro Pass Modal (Revenue Engine #2 — 10-Locale + Gumroad/Stripe + Live Studio Products) */
-function openProModal() {
-  trackEvent("pro_modal_open", { active_tool: state.activeSlug || "home", locale: state.locale });
+function openProModal(reason = "") {
+  const cleanReason = typeof reason === "string" && reason ? reason : "manual";
+  trackEvent("pro_modal_open", { active_tool: state.activeSlug || "home", locale: state.locale, reason: cleanReason });
   const existing = document.getElementById("vf-pro-modal");
   if (existing) existing.remove();
 
   const pro = getProStatus();
   const isKo = state.locale === "ko";
   const copy = PRO_MODAL_COPY[state.locale] || PRO_MODAL_COPY.en;
+  const rt = getRuntimeCopy();
   const { monthlyUsd, lifetimeUsd, checkoutUrlMonthly, checkoutUrlLifetime } = MONETIZE_CONFIG.pricing;
   const studioApps = MONETIZE_CONFIG.studioProducts || [];
+  const recipeNotice =
+    cleanReason === "recipe"
+      ? `<div style="margin:10px 0 4px;padding:9px 12px;border-radius:10px;background:var(--vf-indigo-bg);border:1px solid rgba(79,70,229,0.35);font-size:12.5px;font-weight:700;color:var(--vf-indigo);">${esc(rt.recipeNoticePro)}</div>`
+      : "";
 
   const modal = document.createElement("div");
   modal.id = "vf-pro-modal";
@@ -969,6 +1231,7 @@ function openProModal() {
       </div>
       <h2 id="vf-pro-title" style="margin-top:10px;">${esc(copy.h2)}</h2>
       <p style="margin:0;font-size:13.5px;color:var(--vf-ink-soft);">${esc(copy.sub)}</p>
+      ${recipeNotice}
 
       <div class="vf-pricing-cards">
         <div class="vf-tier-box">

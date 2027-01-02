@@ -1246,3 +1246,106 @@ a {
 .vf-guide-table-wrap { margin: 16px 0 20px; }
 .vf-guide-callout { padding: 18px 20px; border-radius: var(--vf-radius-md); background: var(--vf-surface-2); border: 1px solid var(--vf-border); }
 .vf-guide-refs a { color: var(--vf-indigo); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Per-Tool Unique Technical Engine Specifications Card (AdSense Authority & Anti-Boilerplate) */
+.vf-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.vf-spec-cell {
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: var(--vf-surface-2);
+  border: 1px solid var(--vf-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.vf-spec-k {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--vf-ink-faint);
+}
+.vf-spec-v {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--vf-ink);
+}
+.vf-spec-v.is-privacy {
+  color: var(--vf-emerald);
+}
+.vf-spec-deep {
+  margin: 4px 0 0;
+  font-size: 13.8px;
+  line-height: 1.68;
+  color: var(--vf-ink-soft);
+}
+
+/* Pro Saved Workflow Recipe Bar */
+.vf-recipe-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--vf-surface-2);
+  border: 1px solid var(--vf-border);
+}
+.vf-recipe-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.vf-recipe-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--vf-ink-soft);
+}
+.vf-recipe-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--vf-surface);
+  border: 1px solid var(--vf-border-strong);
+  overflow: hidden;
+}
+.vf-recipe-load {
+  border: none;
+  background: transparent;
+  color: var(--vf-indigo);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  cursor: pointer;
+}
+.vf-recipe-del {
+  border: none;
+  border-left: 1px solid var(--vf-border);
+  background: transparent;
+  color: var(--vf-ink-faint);
+  font-size: 13px;
+  padding: 4px 7px;
+  cursor: pointer;
+}
+.vf-recipe-del:hover {
+  color: #dc2626;
+}
+
+/* Zero-CLS AdSense Container (only rendered when slot ID is active) */
+.vf-ad-slot {
+  margin-top: 22px;
+  min-height: 100px;
+  padding: 10px;
+  border-radius: var(--vf-radius-md);
+  background: var(--vf-surface-2);
+  border: 1px solid var(--vf-border);
+  overflow: hidden;
+}

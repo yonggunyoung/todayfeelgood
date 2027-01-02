@@ -5,6 +5,7 @@
  */
 
 import { getToolLocalized } from "./catalog-i18n.js";
+import { getToolDeepSpec } from "./tool-deep-specs.js";
 
 export const LOCALES = {
   en: {
@@ -1371,6 +1372,7 @@ export const TOOLS = [
 export function buildToolSeoContent(tool, localeCode = "en") {
   const isKo = localeCode === "ko";
   const { name, desc } = getToolLocalized(tool, localeCode);
+  const deepSpec = getToolDeepSpec(tool, localeCode);
 
   const localizedMap = {
     ja: {
@@ -1451,10 +1453,38 @@ export function buildToolSeoContent(tool, localeCode = "en") {
         { q: `Dlaczego VaultFile jest szybszy niż zwykłe konwertery online?`, a: `Brak przesyłania plików na serwer eliminuje czas oczekiwania i ryzyko wycieku danych.` },
       ],
     },
+    es: {
+      steps: [
+        `Ajusta el formato de salida, el límite exacto en KB o la resolución en la barra superior antes de añadir tus archivos.`,
+        `Arrastra tus archivos, pega con Ctrl+V o pulsa « ⚡ Probar con Archivo Demo » para comprobar la conversión local instantánea.`,
+        `Revisa el ahorro de tamaño y descarga cada archivo individualmente, en un .ZIP o encadénalo al Pipeline multipaso.`,
+      ],
+      faqs: [
+        { q: `¿${name} sube mis archivos a un servidor externo?`, a: `Nunca. VaultFile procesa el 100% en la memoria RAM local de tu navegador (0 bytes subidos), ideal para contratos, DNI, facturas y documentos confidenciales.` },
+        { q: `¿Es gratis sin registro ni marca de agua?`, a: `Sí, las 52 herramientas funcionan gratis sin cuenta ni marcas de agua forzadas, hasta 25 archivos por lote.` },
+        { q: `¿Funciona sin conexión y desde móvil (iPhone / Android)?`, a: `Sí. Una vez cargada la página, el motor local funciona en Windows, macOS, iPhone y Android incluso en modo avión.` },
+        { q: `¿Por qué es más rápido que otros convertidores online?`, a: `Al eliminar las subidas y colas en servidores externos, casi todas las conversiones terminan en milisegundos.` },
+      ],
+    },
+    pt: {
+      steps: [
+        `Defina o formato de saída, o limite exato em KB ou a resolução na barra superior antes mesmo de enviar os arquivos.`,
+        `Arraste seus arquivos, cole com Ctrl+V ou clique em « ⚡ Testar Arquivo Demo » para verificar o processamento local instantâneo.`,
+        `Confira a redução de tamanho e baixe individualmente, em arquivo .ZIP ou encadeie no Pipeline multi-etapas.`,
+      ],
+      faqs: [
+        { q: `O ${name} envia meus arquivos para algum servidor externo?`, a: `Nunca. O VaultFile executa 100% na memória RAM local do seu navegador (0 bytes enviados), garantindo privacidade LGPD para contratos, RG e extratos.` },
+        { q: `É gratuito sem cadastro e sem marca d'água?`, a: `Sim, todas as 52 ferramentas são gratuitas, sem conta e sem marca d'água, com até 25 arquivos por lote.` },
+        { q: `Funciona offline e no celular (iPhone / Android)?`, a: `Sim. Após carregar a página, o motor local roda em PC, Mac, iPhone e Android — inclusive em modo avião.` },
+        { q: `Por que é mais rápido que conversores online tradicionais?`, a: `Sem tempo de upload nem filas de servidor, a maioria das conversões termina em poucos milissegundos.` },
+      ],
+    },
   };
 
   if (localizedMap[localeCode]) {
-    return { name, desc, ...localizedMap[localeCode] };
+    const base = localizedMap[localeCode];
+    const extraFaq = deepSpec.nativeEngineFaq ? [deepSpec.nativeEngineFaq(name, deepSpec.engine, deepSpec.formats)] : [];
+    return { name, desc, steps: base.steps, faqs: [...base.faqs.slice(0, 3), ...extraFaq], deepSpec };
   }
 
   const steps = isKo
@@ -1507,5 +1537,10 @@ export function buildToolSeoContent(tool, localeCode = "en") {
         },
       ];
 
-  return { name, desc, steps, faqs };
+  const mergedFaqs =
+    localeCode === "en" || localeCode === "ko"
+      ? [...deepSpec.uniqueFaqs, ...faqs.slice(0, 2)]
+      : [...faqs.slice(0, 3), ...(deepSpec.nativeEngineFaq ? [deepSpec.nativeEngineFaq(name, deepSpec.engine, deepSpec.formats)] : [])];
+
+  return { name, desc, steps, faqs: mergedFaqs, deepSpec };
 }

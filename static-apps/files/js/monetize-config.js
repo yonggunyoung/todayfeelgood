@@ -75,21 +75,43 @@ export const MONETIZE_CONFIG = {
     },
   ],
 
-  // Contextual Post-Download Monetization Cards (Direct Revenue & Live Store Checkout)
+  // Contextual Post-Download Monetization Cards (High-Intent Utility Pro Pass & Dev Automation — Zero Mismatch)
   partners: {
     pdf: {
       tag: "VAULTFILE PRO · NO SUBSCRIPTION",
-      titleEn: "Batch-process 500 PDFs at once & unlock Ad-Free Studio ($29 Lifetime)",
-      titleKo: "PDF 500개 일괄 파이프라인 + 무광고 워크벤치 ($29 평생 패스)",
-      descEn: "Zero server uploads, unlimited saved workflow recipes, and a 100% offline license key.",
-      descKo: "구독 없이 1회 결제로 500개 대량 배치·저장 레시피·광고 제거 오프라인 키를 평생 소장하세요.",
+      titleEn: "Batch-process 500 PDFs at once, save custom recipes & unlock Ad-Free Studio ($29 Lifetime)",
+      titleKo: "PDF 500개 일괄 처리 · 레시피 저장 · 무광고 워크벤치 ($29 평생 패스)",
+      descEn: "Pay once on Gumroad — no monthly subscriptions, 100% browser-local execution, instant UUID license key.",
+      descKo: "구독 없이 Gumroad 1회 결제로 500개 대량 배치·저장 레시피·광고 제거 모드를 평생 소장하세요.",
       ctaEn: "Unlock Pro Pass ($29) →",
       ctaKo: "평생 패스 ($29) 보기 →",
       href: "#pro-upgrade",
       sponsorName: "VaultFile Pro",
     },
+    image: {
+      tag: "VAULTFILE PRO · E-COMMERCE & CREATORS",
+      titleEn: "Automate 500 photos per batch & save reusable Workflow Recipes ($29 Lifetime)",
+      titleKo: "상품·포트폴리오 사진 500장 일괄 자동화 & 워크플로우 레시피 저장 ($29 평생 패스)",
+      descEn: "Resize, exact-KB compress, strip GPS EXIF, watermark, rename & ZIP up to 500 photos in one click — zero monthly fees.",
+      descKo: "리사이즈·목표KB 압축·GPS 삭제·워터마크·파일명 정리·ZIP 묶기를 500장까지 원클릭 반복 실행하세요.",
+      ctaEn: "Unlock 500-File Pro ($29) →",
+      ctaKo: "500장 Pro 패스 ($29) →",
+      href: "#pro-upgrade",
+      sponsorName: "VaultFile Pro",
+    },
+    media: {
+      tag: "VAULTFILE PRO · AD-FREE MEDIA WORKBENCH",
+      titleEn: "Remove all ads & unlock 500-file bulk pipelines forever ($29 One-Time Pass)",
+      titleKo: "광고 없는 미디어·파일 스튜디오 & 500개 일괄 파이프라인 ($29 1회 결제)",
+      descEn: "Support 100% zero-upload browser tools and unlock saved workflow recipes + ad-free workbench with one Gumroad payment.",
+      descKo: "100% 무업로드 로컬 도구를 무광고로 쾌적하게 쓰고 대량 파이프라인·레시피 저장을 평생 해금하세요.",
+      ctaEn: "Get Lifetime Pass ($29) →",
+      ctaKo: "평생 패스 해금 ($29) →",
+      href: "#pro-upgrade",
+      sponsorName: "VaultFile Pro",
+    },
     privacy: {
-      tag: "LOCAL-FIRST REMOTE & AI HUB",
+      tag: "LOCAL-FIRST REMOTE & AI HUB · GUMROAD LIVE",
       titleEn: "Control all your PCs & AI coding agents privately — FleetAI Console Pro ($29.99)",
       titleKo: "내 PC 원격제어 + 멀티PC AI 관제를 구독 없이 평생 소장 — FleetAI Pro",
       descEn: "30fps H.264 remote desktop + Claude/Codex/Gemini unified controller. One-time Gumroad purchase.",
@@ -98,28 +120,6 @@ export const MONETIZE_CONFIG = {
       ctaKo: "FleetAI Pro 구매 ($29.99) ↗",
       href: "https://yonggun6.gumroad.com/l/fleetai-pro?utm_source=vaultfile&utm_medium=post_convert&utm_campaign=privacy",
       sponsorName: "FleetAI Console",
-    },
-    image: {
-      tag: "CREATOR & DESKTOP COMPANION",
-      titleEn: "Add a 60fps 3D pixel companion to your desktop & OBS streams — SummonPet",
-      titleKo: "작업 화면과 방송에 60fps 픽셀 데스크톱 펫 추가 — 서몬펫 (SummonPet)",
-      descEn: "Lightweight Windows/Chrome/Android desktop pet & OBS overlay by SummonPet Studio (no subscription).",
-      descKo: "가볍고 귀여운 16비트 3D 픽셀 데스크톱 펫 & OBS 오버레이 (구독 없는 1회 해금).",
-      ctaEn: "View on Microsoft Store ↗",
-      ctaKo: "스토어에서 보기 ↗",
-      href: "https://apps.microsoft.com/detail/9PBKJDJXRLZP?utm_source=vaultfile&utm_medium=post_convert&utm_campaign=image",
-      sponsorName: "SummonPet",
-    },
-    media: {
-      tag: "100% OFFLINE INDIE GAME",
-      titleEn: "Take a break offline — Startrawl Cats (6-Planet Pixel Cat Fishing Game)",
-      titleKo: "비행기 모드에서도 100% 동작하는 힐링 도트 게임 — 별그물 고양이단",
-      descEn: "Zero ads, zero loot boxes, zero internet required. Crafted by SummonPet Studio.",
-      descKo: "광고 0개·구독 0개·인터넷 0개! 6행성 감성 도트 고양이 낚시 게임 (₩5,900).",
-      ctaEn: "Get Startrawl Cats ↗",
-      ctaKo: "별그물 고양이단 보기 ↗",
-      href: "https://apps.microsoft.com/detail/9N88DHGT5CND?utm_source=vaultfile&utm_medium=post_convert&utm_campaign=media",
-      sponsorName: "Startrawl Cats",
     },
     dev: {
       tag: "DEVELOPER POWER TOOL · GUMROAD LIVE",
@@ -134,6 +134,181 @@ export const MONETIZE_CONFIG = {
     },
   },
 };
+
+const PARTNER_I18N_PRO = {
+  ja: {
+    tag: "VAULTFILE PRO · 買い切り$29",
+    title: "最大500件一括処理・カスタムレシピ保存・広告非表示を永久アンロック ($29)",
+    desc: "月額サブスクなし。Gumroadの1回決済で500件バッチ自動化と広告ゼロのローカル作業環境をずっと利用できます。",
+    cta: "Pro買い切り ($29) を見る →",
+  },
+  "zh-tw": {
+    tag: "VAULTFILE PRO · 一次買斷 $29",
+    title: "解鎖單次 500 檔批次流程、自訂範本儲存與無廣告專業版 ($29 終身)",
+    desc: "免月費訂閱！於 Gumroad 一次付款即刻取得授權金鑰，享受 500 檔批次自動化與純淨無廣告介面。",
+    cta: "解鎖終身 Pro ($29) →",
+  },
+  de: {
+    tag: "VAULTFILE PRO · EINMALIG $29 (KEIN ABO)",
+    title: "500 Dateien pro Stapel, gespeicherte Workflow-Rezepte & werbefreies Studio ($29)",
+    desc: "Einmalig über Gumroad zahlen — 100 % lokal DSGVO-konform, kein Monatsabo, sofortiger UUID-Lizenzschlüssel.",
+    cta: "Lifetime-Pass ($29) ansehen →",
+  },
+  fr: {
+    tag: "VAULTFILE PRO · ACHAT UNIQUE $29",
+    title: "Traitez 500 fichiers par lot, enregistrez vos recettes & supprimez les pubs ($29)",
+    desc: "Paiement unique sur Gumroad sans abonnement mensuel : 100 % local RGPD, clé UUID instantanée.",
+    cta: "Débloquer Pro à vie ($29) →",
+  },
+  it: {
+    tag: "VAULTFILE PRO · PAGAMENTO UNICO $29",
+    title: "Elabora 500 file in blocco, salva ricette personalizzate e rimuovi gli annunci ($29)",
+    desc: "Paga una volta su Gumroad senza abbonamenti mensili: 100% locale GDPR, chiave di licenza immediata.",
+    cta: "Sblocca Pass a Vita ($29) →",
+  },
+  pl: {
+    tag: "VAULTFILE PRO · JEDNORAZOWO $29",
+    title: "Przetwarzaj 500 plików naraz, zapisuj przepisy i pracuj bez reklam ($29 dożywotnio)",
+    desc: "Jednorazowa płatność na Gumroad bez abonamentu — 100% lokalnie RODO, natychmiastowy klucz UUID.",
+    cta: "Odblokuj Pro ($29) →",
+  },
+  es: {
+    tag: "VAULTFILE PRO · PAGO ÚNICO $29",
+    title: "Procesa 500 archivos por lote, guarda recetas propias y trabaja sin anuncios ($29)",
+    desc: "Sin suscripciones mensuales: pago único en Gumroad con clave de licencia instantánea y 100% local.",
+    cta: "Desbloquear Pro ($29) →",
+  },
+  pt: {
+    tag: "VAULTFILE PRO · PAGAMENTO ÚNICO $29",
+    title: "Processe 500 arquivos por lote, salve receitas prontas e remova anúncios ($29)",
+    desc: "Sem mensalidade: pagamento único no Gumroad com chave UUID imediata e execução 100% local.",
+    cta: "Desbloquear Pro ($29) →",
+  },
+};
+
+const PARTNER_I18N_DEV = {
+  ja: {
+    tag: "開発者向けローカル管轄 · GUMROAD販売中",
+    title: "複数PCのClaude・Codex・Geminiと30fpsリモート操作を一元管理 — FleetAI Pro ($29.99)",
+    desc: "月額不要の買い切り。複数PCの開発セッションとH.264リモート画面をローカル中心で安全制御。",
+    cta: "FleetAI Pro ($29.99) を見る ↗",
+  },
+  "zh-tw": {
+    tag: "開發者多機控制中心 · GUMROAD 上架",
+    title: "在單一畫面遠端控管多台 PC 與 Claude／Codex／Gemini — FleetAI Pro ($29.99)",
+    desc: "30fps H.264 遠端桌面＋多機 AI 代理人統一排程，一次買斷免月費。",
+    cta: "查看 FleetAI Pro ($29.99) ↗",
+  },
+  de: {
+    tag: "ENTWICKLER-WERKZEUG · GUMROAD LIVE",
+    title: "Steuern Sie PCs & Claude/Codex/Gemini-Agenten privat — FleetAI Console Pro ($29.99)",
+    desc: "30fps H.264 Remote-Desktop + Multi-PC-AI-Hub ohne laufende Abo-Kosten.",
+    cta: "FleetAI Pro ansehen ($29.99) ↗",
+  },
+  fr: {
+    tag: "OUTIL DÉVELOPPEUR · GUMROAD LIVE",
+    title: "Pilotez vos PC & agents Claude/Codex/Gemini en privé — FleetAI Pro ($29.99)",
+    desc: "Bureau à distance H.264 30fps + hub IA multi-PC en paiement unique.",
+    cta: "Découvrir FleetAI Pro ($29.99) ↗",
+  },
+  it: {
+    tag: "STRUMENTO SVILUPPATORI · GUMROAD",
+    title: "Controlla i tuoi PC e agenti Claude/Codex/Gemini in locale — FleetAI Pro ($29.99)",
+    desc: "Desktop remoto H.264 30fps + console multi-PC AI con pagamento unico.",
+    cta: "Scopri FleetAI Pro ($29.99) ↗",
+  },
+  pl: {
+    tag: "NARZĘDZIE DLA PROGRAMISTÓW · GUMROAD",
+    title: "Zarządzaj wieloma PC oraz Claude/Codex/Gemini prywatnie — FleetAI Pro ($29.99)",
+    desc: "Zdalny pulpit H.264 30fps + hub agentów AI bez miesięcznych opłat.",
+    cta: "Zobacz FleetAI Pro ($29.99) ↗",
+  },
+  es: {
+    tag: "HERRAMIENTA DEV · GUMROAD LIVE",
+    title: "Controla tus PC y agentes Claude/Codex/Gemini en privado — FleetAI Pro ($29.99)",
+    desc: "Escritorio remoto H.264 30fps + consola IA multi-PC con pago único.",
+    cta: "Ver FleetAI Pro ($29.99) ↗",
+  },
+  pt: {
+    tag: "FERRAMENTA DEV · GUMROAD LIVE",
+    title: "Controle seus PCs e agentes Claude/Codex/Gemini no privado — FleetAI Pro ($29.99)",
+    desc: "Acesso remoto H.264 30fps + hub multi-PC de IA com pagamento único.",
+    cta: "Ver FleetAI Pro ($29.99) ↗",
+  },
+};
+
+/** Returns 10-language localized post-conversion partner/Pro upgrade copy matched to vertical */
+export function getLocalizedPartner(vertical = "pdf", localeCode = "en") {
+  const base = MONETIZE_CONFIG.partners[vertical] || MONETIZE_CONFIG.partners.pdf;
+  const isKo = localeCode === "ko";
+  if (localeCode === "en" || isKo) {
+    return {
+      tag: base.tag,
+      title: isKo ? base.titleKo : base.titleEn,
+      desc: isKo ? base.descKo : base.descEn,
+      cta: isKo ? base.ctaKo : base.ctaEn,
+      href: base.href,
+      sponsorName: base.sponsorName,
+    };
+  }
+  const isDevCard = vertical === "dev" || vertical === "privacy";
+  const localized = (isDevCard ? PARTNER_I18N_DEV[localeCode] : PARTNER_I18N_PRO[localeCode]) || null;
+  if (localized) {
+    return {
+      ...localized,
+      href: base.href,
+      sponsorName: base.sponsorName,
+    };
+  }
+  return {
+    tag: base.tag,
+    title: base.titleEn,
+    desc: base.descEn,
+    cta: base.ctaEn,
+    href: base.href,
+    sponsorName: base.sponsorName,
+  };
+}
+
+const RECIPES_STORAGE_KEY = "vf_saved_recipes_v1";
+
+/** Returns user's saved local Workflow Pipeline recipes */
+export function getSavedWorkflowRecipes() {
+  if (typeof localStorage === "undefined") return [];
+  try {
+    const raw = localStorage.getItem(RECIPES_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed.slice(0, 12) : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Saves a named custom Workflow Pipeline recipe locally (Pro feature) */
+export function saveWorkflowRecipe(name, values) {
+  const cleanName = String(name || "").trim().slice(0, 40);
+  if (!cleanName || typeof localStorage === "undefined") return { ok: false };
+  const list = getSavedWorkflowRecipes().filter((r) => r.name !== cleanName);
+  list.unshift({ name: cleanName, values: { ...(values || {}) }, savedAt: new Date().toISOString() });
+  try {
+    localStorage.setItem(RECIPES_STORAGE_KEY, JSON.stringify(list.slice(0, 12)));
+    trackEvent("workflow_recipe_saved", { count: list.length });
+    return { ok: true, recipes: list.slice(0, 12) };
+  } catch {
+    return { ok: false };
+  }
+}
+
+export function deleteWorkflowRecipe(name) {
+  if (typeof localStorage === "undefined") return [];
+  const next = getSavedWorkflowRecipes().filter((r) => r.name !== name);
+  try {
+    localStorage.setItem(RECIPES_STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    /* ignore storage error */
+  }
+  return next;
+}
 
 /** Toss Mini-App WebView guard (external ad networks & external store links prohibited by Toss policy) */
 export function isTossEnvironment() {

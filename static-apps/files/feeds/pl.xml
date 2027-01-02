@@ -6,12 +6,12 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/" />
   <link rel="alternate" href="https://ddukkit.com/files/pl/" />
   <id>https://ddukkit.com/files/feeds/pl.xml</id>
-  <updated>2027-01-02T01:55:10.405Z</updated>
+  <updated>2027-01-02T02:20:59.553Z</updated>
   <entry>
     <id>tag:ddukkit.com,2026:vf:pl:workflow-pipeline</id>
     <title>Wielostopniowy Pipeline Plików 1-Klik — VaultFile (Polski)</title>
     <link rel="alternate" href="https://ddukkit.com/files/pl/workflow-pipeline/" />
-    <updated>2027-01-02T01:55:10.405Z</updated>
+    <updated>2027-01-02T02:20:59.553Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Połącz Konwersję → Skalowanie → Limit KB → Znak wodny → Usuń EXIF → Zmiana nazw → ZIP lokalnie.</summary>
   </entry>
@@ -19,7 +19,7 @@
     <id>tag:ddukkit.com,2026:vf:pl:merge-pdf</id>
     <title>Łączenie Plików PDF (Bez Wysyłania) — VaultFile (Polski)</title>
     <link rel="alternate" href="https://ddukkit.com/files/pl/merge-pdf/" />
-    <updated>2027-01-02T01:55:10.405Z</updated>
+    <updated>2027-01-02T02:20:59.553Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Połącz umowy, wyciągi lub skany PDF w jeden dokument w przeglądarce bez wysyłania na serwer.</summary>
   </entry>
@@ -27,7 +27,7 @@
     <id>tag:ddukkit.com,2026:vf:pl:compress-pdf</id>
     <title>Kompresja PDF do Dokładnego Rozmiaru — VaultFile (Polski)</title>
     <link rel="alternate" href="https://ddukkit.com/files/pl/compress-pdf/" />
-    <updated>2027-01-02T01:55:10.405Z</updated>
+    <updated>2027-01-02T02:20:59.553Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Zmniejsz duże pliki PDF pod rygorystyczne limity urzędów, wiz i uczelni (100KB–2MB) lokalnie.</summary>
   </entry>
@@ -35,7 +35,7 @@
     <id>tag:ddukkit.com,2026:vf:pl:pdf-to-jpg</id>
     <title>PDF na JPG / PNG / WebP Wysokiej Jakości — VaultFile (Polski)</title>
     <link rel="alternate" href="https://ddukkit.com/files/pl/pdf-to-jpg/" />
-    <updated>2027-01-02T01:55:10.405Z</updated>
+    <updated>2027-01-02T02:20:59.553Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Renderuj każdą stronę PDF w 150 lub 300 DPI i pobierz natychmiast jako obraz lub paczkę ZIP.</summary>
   </entry>
@@ -43,7 +43,7 @@
     <id>tag:ddukkit.com,2026:vf:pl:invoice-pdf-generator</id>
     <title>Darmowy Generator Faktur PDF — VaultFile (Polski)</title>
     <link rel="alternate" href="https://ddukkit.com/files/pl/invoice-pdf-generator/" />
-    <updated>2027-01-02T01:55:10.405Z</updated>
+    <updated>2027-01-02T02:20:59.553Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Twórz profesjonalne faktury PDF w EUR, USD, GBP lub JPY z wyliczeniem VAT — 100% lokalnie, bez konta.</summary>
   </entry>
@@ -51,7 +51,7 @@
     <id>tag:ddukkit.com,2026:vf:pl:remove-exif-metadata</id>
     <title>Bezstratne Usuwanie Metadanych EXIF i GPS — VaultFile (Polski)</title>
     <link rel="alternate" href="https://ddukkit.com/files/pl/remove-exif-metadata/" />
-    <updated>2027-01-02T01:55:10.405Z</updated>
+    <updated>2027-01-02T02:20:59.553Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Sprawdź współrzędne GPS, model iPhone'a i datę w zdjęciach, a potem usuń je bez utraty jakości.</summary>
   </entry>
@@ -59,7 +59,7 @@
     <id>tag:ddukkit.com,2026:vf:pl:heic-to-jpg</id>
     <title>Konwerter iPhone HEIC na JPG / WebP — VaultFile (Polski)</title>
     <link rel="alternate" href="https://ddukkit.com/files/pl/heic-to-jpg/" />
-    <updated>2027-01-02T01:55:10.405Z</updated>
+    <updated>2027-01-02T02:20:59.553Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Konwertuj wsadowo zdjęcia Apple HEIC na uniwersalne pliki JPG lub lekkie WebP w przeglądarce.</summary>
   </entry>
@@ -67,7 +67,7 @@
     <id>tag:ddukkit.com,2026:vf:pl:compress-image</id>
     <title>Inteligentny Kompresor Zdjęć (Limit KB) — VaultFile (Polski)</title>
     <link rel="alternate" href="https://ddukkit.com/files/pl/compress-image/" />
-    <updated>2027-01-02T01:55:10.405Z</updated>
+    <updated>2027-01-02T02:20:59.553Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Wyszukiwanie binarne kompresuje zdjęcia dokładnie poniżej limitu KB przy zachowaniu ostrości.</summary>
   </entry>
@@ -75,7 +75,7 @@
     <id>tag:ddukkit.com,2026:vf:pl:video-to-gif-webp</id>
     <title>Wideo (MP4 / WebM) na Animowany GIF — VaultFile (Polski)</title>
     <link rel="alternate" href="https://ddukkit.com/files/pl/video-to-gif-webp/" />
-    <updated>2027-01-02T01:55:10.405Z</updated>
+    <updated>2027-01-02T02:20:59.553Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Zamień nagrania ekranu i dema w płynne zapętlone GIF89a w czystym JS — bez pobierania 30MB WASM.</summary>
   </entry>
@@ -83,7 +83,7 @@
     <id>tag:ddukkit.com,2026:vf:pl:audio-trimmer-converter</id>
     <title>Przycinanie Audio, Normalizacja i WAV — VaultFile (Polski)</title>
     <link rel="alternate" href="https://ddukkit.com/files/pl/audio-trimmer-converter/" />
-    <updated>2027-01-02T01:55:10.405Z</updated>
+    <updated>2027-01-02T02:20:59.553Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Przytnij ścieżki MP3/WAV/M4A/wideo, znormalizuj głośność z płynnym wyciszeniem i zapisz 16-bit WAV.</summary>
   </entry>
@@ -91,7 +91,7 @@
     <id>tag:ddukkit.com,2026:vf:pl:zip-extractor-maker</id>
     <title>Rozpakowywanie i Tworzenie ZIP w Przeglądarce — VaultFile (Polski)</title>
     <link rel="alternate" href="https://ddukkit.com/files/pl/zip-extractor-maker/" />
-    <updated>2027-01-02T01:55:10.405Z</updated>
+    <updated>2027-01-02T02:20:59.553Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Otwieraj archiwa ZIP bez instalowania WinRAR/7-Zip albo spakuj wiele plików w jeden .ZIP.</summary>
   </entry>
@@ -99,7 +99,7 @@
     <id>tag:ddukkit.com,2026:vf:pl:pii-text-redactor</id>
     <title>Maskowanie Danych PII i Kluczy API dla ChatGPT — VaultFile (Polski)</title>
     <link rel="alternate" href="https://ddukkit.com/files/pl/pii-text-redactor/" />
-    <updated>2027-01-02T01:55:10.405Z</updated>
+    <updated>2027-01-02T02:20:59.553Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Ukryj e-maile, IBAN UE, karty płatnicze, telefony i klucze AWS/OpenAI lokalnie przed wklejeniem do AI.</summary>
   </entry>
@@ -107,7 +107,7 @@
     <id>tag:ddukkit.com,2026:guide:pl:compress-pdf-under-100kb-without-uploading</id>
     <title>Jak skompresować PDF poniżej 100 KB bez wysyłania dokumentów na serwer</title>
     <link rel="alternate" href="https://ddukkit.com/files/pl/guides/compress-pdf-under-100kb-without-uploading/" />
-    <updated>2027-01-02T01:55:10.405Z</updated>
+    <updated>2027-01-02T02:20:59.553Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Jak skompresować PDF poniżej 100 KB bez wysyłania dokumentów na serwer — Otwórz narzędzie, włącz tryb Offline w DevTools (F12 → Network) lub tryb samolotowy i przetwórz plik — dokładnie 0 bajtów opuszcza przeglądarkę.</summary>
   </entry>
@@ -115,7 +115,7 @@
     <id>tag:ddukkit.com,2026:guide:pl:scrub-pii-ssn-api-keys-before-chatgpt</id>
     <title>Jak lokalnie zanonimizować dane osobowe, IBAN i klucze API przed ChatGPT</title>
     <link rel="alternate" href="https://ddukkit.com/files/pl/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
-    <updated>2027-01-02T01:55:10.405Z</updated>
+    <updated>2027-01-02T02:20:59.553Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Jak lokalnie zanonimizować dane osobowe, IBAN i klucze API przed ChatGPT — Otwórz narzędzie, włącz tryb Offline w DevTools (F12 → Network) lub tryb samolotowy i przetwórz plik — dokładnie 0 bajtów opuszcza przeglądarkę.</summary>
   </entry>
@@ -123,7 +123,7 @@
     <id>tag:ddukkit.com,2026:guide:pl:permanent-pdf-redaction-flatten-security</id>
     <title>Dlaczego czarny prostokąt w PDF nie usuwa tekstu — trwała redakcja RODO</title>
     <link rel="alternate" href="https://ddukkit.com/files/pl/guides/permanent-pdf-redaction-flatten-security/" />
-    <updated>2027-01-02T01:55:10.405Z</updated>
+    <updated>2027-01-02T02:20:59.553Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Dlaczego czarny prostokąt w PDF nie usuwa tekstu — trwała redakcja RODO — Otwórz narzędzie, włącz tryb Offline w DevTools (F12 → Network) lub tryb samolotowy i przetwórz plik — dokładnie 0 bajtów opuszcza przeglądarkę.</summary>
   </entry>
@@ -131,7 +131,7 @@
     <id>tag:ddukkit.com,2026:guide:pl:strip-iphone-gps-exif-metadata-photos</id>
     <title>Jak bezstratnie usunąć współrzędne GPS (EXIF) ze zdjęć z iPhone'a</title>
     <link rel="alternate" href="https://ddukkit.com/files/pl/guides/strip-iphone-gps-exif-metadata-photos/" />
-    <updated>2027-01-02T01:55:10.405Z</updated>
+    <updated>2027-01-02T02:20:59.553Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Jak bezstratnie usunąć współrzędne GPS (EXIF) ze zdjęć z iPhone'a — Otwórz narzędzie, włącz tryb Offline w DevTools (F12 → Network) lub tryb samolotowy i przetwórz plik — dokładnie 0 bajtów opuszcza przeglądarkę.</summary>
   </entry>
@@ -139,7 +139,7 @@
     <id>tag:ddukkit.com,2026:guide:pl:convert-qbo-ofx-bank-statements-to-csv</id>
     <title>Lokalna konwersja wyciągów bankowych OFX/QBO/QFX do Excel CSV bez chmury</title>
     <link rel="alternate" href="https://ddukkit.com/files/pl/guides/convert-qbo-ofx-bank-statements-to-csv/" />
-    <updated>2027-01-02T01:55:10.405Z</updated>
+    <updated>2027-01-02T02:20:59.553Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Lokalna konwersja wyciągów bankowych OFX/QBO/QFX do Excel CSV bez chmury — Otwórz narzędzie, włącz tryb Offline w DevTools (F12 → Network) lub tryb samolotowy i przetwórz plik — dokładnie 0 bajtów opuszcza przeglądarkę.</summary>
   </entry>
@@ -147,7 +147,7 @@
     <id>tag:ddukkit.com,2026:guide:pl:visual-compare-two-pdf-contracts-free</id>
     <title>Jak wizualnie porównać dwie umowy PDF za darmo bez Adobe Acrobat Pro</title>
     <link rel="alternate" href="https://ddukkit.com/files/pl/guides/visual-compare-two-pdf-contracts-free/" />
-    <updated>2027-01-02T01:55:10.405Z</updated>
+    <updated>2027-01-02T02:20:59.553Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Jak wizualnie porównać dwie umowy PDF za darmo bez Adobe Acrobat Pro — Otwórz narzędzie, włącz tryb Offline w DevTools (F12 → Network) lub tryb samolotowy i przetwórz plik — dokładnie 0 bajtów opuszcza przeglądarkę.</summary>
   </entry>
@@ -155,7 +155,7 @@
     <id>tag:ddukkit.com,2026:vs:pl:ilovepdf</id>
     <title>VaultFile vs iLovePDF (2026) — Darmowa Alternatywa RODO Bez Wysyłania</title>
     <link rel="alternate" href="https://ddukkit.com/files/pl/vs/ilovepdf/" />
-    <updated>2027-01-02T01:55:10.405Z</updated>
+    <updated>2027-01-02T02:20:59.553Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Porównanie VaultFile i iLovePDF: 0 bajtów wysyłki na serwer, brak limitów dziennych, brak znaków wodnych i 52 narzędzia zgodne z RODO.</summary>
   </entry>
@@ -163,7 +163,7 @@
     <id>tag:ddukkit.com,2026:vs:pl:smallpdf</id>
     <title>VaultFile vs Smallpdf (2026) — Darmowa Alternatywa RODO Bez Wysyłania</title>
     <link rel="alternate" href="https://ddukkit.com/files/pl/vs/smallpdf/" />
-    <updated>2027-01-02T01:55:10.405Z</updated>
+    <updated>2027-01-02T02:20:59.553Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Porównanie VaultFile i Smallpdf: 0 bajtów wysyłki na serwer, brak limitów dziennych, brak znaków wodnych i 52 narzędzia zgodne z RODO.</summary>
   </entry>
@@ -171,7 +171,7 @@
     <id>tag:ddukkit.com,2026:vs:pl:adobe-acrobat</id>
     <title>VaultFile vs Adobe Acrobat Online (2026) — Darmowa Alternatywa RODO Bez Wysyłania</title>
     <link rel="alternate" href="https://ddukkit.com/files/pl/vs/adobe-acrobat/" />
-    <updated>2027-01-02T01:55:10.405Z</updated>
+    <updated>2027-01-02T02:20:59.553Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Porównanie VaultFile i Adobe Acrobat Online: 0 bajtów wysyłki na serwer, brak limitów dziennych, brak znaków wodnych i 52 narzędzia zgodne z RODO.</summary>
   </entry>
@@ -179,7 +179,7 @@
     <id>tag:ddukkit.com,2026:vs:pl:ezpzfile</id>
     <title>VaultFile vs EZPZ File (2026) — Darmowa Alternatywa RODO Bez Wysyłania</title>
     <link rel="alternate" href="https://ddukkit.com/files/pl/vs/ezpzfile/" />
-    <updated>2027-01-02T01:55:10.405Z</updated>
+    <updated>2027-01-02T02:20:59.553Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>Porównanie VaultFile i EZPZ File: 0 bajtów wysyłki na serwer, brak limitów dziennych, brak znaków wodnych i 52 narzędzia zgodne z RODO.</summary>
   </entry>

@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 import { deflateSync } from "node:zlib";
 import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "../../static-apps/files/js/catalog.js";
 import { getCategoryName, getToolLocalized, getUiSeoLocale } from "../../static-apps/files/js/catalog-i18n.js";
+import { getToolDeepSpec } from "../../static-apps/files/js/tool-deep-specs.js";
 import { COMPETITORS, VS_INDEX_LOCALE, localizeComparison } from "../../static-apps/files/js/comparisons-data.js";
 import { EDITORIAL_GUIDES } from "../../static-apps/files/js/guides-data.js";
 import { GUIDES_HUB_LOCALE, localizeGuide } from "../../static-apps/files/js/guides-i18n.js";
@@ -22,8 +23,8 @@ const repoRoot = resolve(__dirname, "..", "..");
 const outRoot = resolve(repoRoot, "static-apps", "files");
 const SITE_ORIGIN = "https://ddukkit.com";
 const APP_BASE = "/files";
-const ASSET_VER = "20270102v1";
-const HUB_VER = "20270102v1";
+const ASSET_VER = "20270102v2";
+const HUB_VER = "20270102v2";
 const MCP_REPO = "https://github.com/yonggunyoung/vaultfile-mcp";
 const MCP_REVISION = "c37611d458a496fa6a062aba2762122fa07dfe5a";
 const MCP_ARGS = ["-y", `--package=${MCP_REPO}/archive/${MCP_REVISION}.tar.gz`, "vaultfile-mcp"];
@@ -410,6 +411,12 @@ function renderToolPage(localeCode, tool) {
   const matchedComps = COMPETITORS.filter((c) => Array.isArray(c.tools) && c.tools.includes(tool.slug));
   const toolComps = matchedComps.length ? matchedComps : COMPETITORS.slice(0, 3);
   const vsIdxLoc = VS_INDEX_LOCALE[localeCode] || VS_INDEX_LOCALE.en;
+  const spec = seo.deepSpec || getToolDeepSpec(tool, localeCode);
+  const showEnglishDeepCopy = localeCode === "en" || localeCode === "ko";
+  const adSlotId = MONETIZE_CONFIG.adsenseSlots?.belowToolGuide || "";
+  const adUnitHtml = adSlotId
+    ? `\n      <aside class="vf-ad-slot" aria-label="Advertisement">\n        <ins class="adsbygoogle" style="display:block" data-ad-client="${MONETIZE_CONFIG.adsenseClient}" data-ad-slot="${esc(adSlotId)}" data-ad-format="auto" data-full-width-responsive="true"></ins>\n        <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>\n      </aside>`
+    : "";
   const needsPdf = ["merge-pdf", "compress-pdf", "split-pdf", "pdf-to-jpg", "images-to-pdf", "sign-watermark-pdf", "redact-sanitize-pdf", "rotate-reorder-pdf", "invoice-pdf", "markdown-export", "checksum", "pdf-compare", "pdf-redact-visual"].includes(tool.engine);
 
   return `<!DOCTYPE html>
@@ -501,6 +508,33 @@ ${renderSharedNav(loc, rel, tool.slug)}
             .join("\n          ")}
         </article>
       </div>
+
+      <section class="vf-info-card vf-tech-specs" aria-label="Technical Specifications" style="margin-top:20px;">
+        <h2>⚙️ ${esc(spec.labels.heading)}</h2>
+        <div class="vf-spec-grid">
+          <div class="vf-spec-cell">
+            <span class="vf-spec-k">${esc(spec.labels.engine)}</span>
+            <strong class="vf-spec-v">${esc(spec.engine)}</strong>
+          </div>
+          <div class="vf-spec-cell">
+            <span class="vf-spec-k">${esc(spec.labels.formats)}</span>
+            <strong class="vf-spec-v">${esc(spec.formats)}</strong>
+          </div>
+          <div class="vf-spec-cell">
+            <span class="vf-spec-k">${esc(spec.labels.privacy)}</span>
+            <strong class="vf-spec-v is-privacy">${esc(spec.privacy)}</strong>
+          </div>
+          ${
+            showEnglishDeepCopy
+              ? `<div class="vf-spec-cell">
+            <span class="vf-spec-k">${esc(spec.labels.bestFor)}</span>
+            <strong class="vf-spec-v">${esc(spec.bestFor)}</strong>
+          </div>`
+              : ""
+          }
+        </div>
+        ${showEnglishDeepCopy ? `<p class="vf-spec-deep">${esc(spec.deepParagraph)}</p>` : ""}
+      </section>${adUnitHtml}
 
       <section class="vf-vs-banner" aria-label="Guide and Comparison" style="margin-top:22px;">
         <div>

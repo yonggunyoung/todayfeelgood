@@ -13,7 +13,7 @@ import { LOCALES, TOOLS } from "../../static-apps/files/js/catalog.js";
 import { getToolLocalized } from "../../static-apps/files/js/catalog-i18n.js";
 import { COMPETITORS } from "../../static-apps/files/js/comparisons-data.js";
 import { EDITORIAL_GUIDES } from "../../static-apps/files/js/guides-data.js";
-import { isGumroadLicenseFormat, MONETIZE_CONFIG, verifyLicenseChecksum } from "../../static-apps/files/js/monetize-config.js";
+import { getLocalizedPartner, isGumroadLicenseFormat, MONETIZE_CONFIG, verifyLicenseChecksum } from "../../static-apps/files/js/monetize-config.js";
 import { parsePageRanges } from "../../static-apps/files/js/engines/pdf-studio.js";
 import {
   analyzeWordByteTokens,
@@ -52,6 +52,13 @@ assert.equal(isGumroadLicenseFormat("A1B2C3D4-E5F60718-9A0B1C2D-3E4F5A6B"), true
 assert.equal(isGumroadLicenseFormat("550e8400-e29b-41d4-a716-446655440000"), true, "Standard RFC 4122 UUID license key must pass format check");
 assert.equal(isGumroadLicenseFormat("VFPRO-2026-GLBL-C3D0"), false, "Legacy VFPRO key is not a Gumroad UUID");
 assert.equal(isGumroadLicenseFormat(""), false, "Empty key fails Gumroad format check");
+
+// 1c. 10-Language High-Intent Partner & Pro Funnel Alignment
+const jaImagePartner = getLocalizedPartner("image", "ja");
+assert.equal(jaImagePartner.href, "#pro-upgrade", "Image vertical post-conversion card must funnel to VaultFile Pro");
+assert.ok(jaImagePartner.cta.includes("$29") && !jaImagePartner.cta.includes("Unlock"), "JA post-conversion card must be localized in Japanese");
+const dePdfPartner = getLocalizedPartner("pdf", "de");
+assert.ok(dePdfPartner.title.includes("500") && dePdfPartner.desc.includes("DSGVO"), "DE post-conversion card must be localized in German");
 
 // 2. 4-Class Boundary Test: PDF Page Range Parser
 assert.deepEqual(parsePageRanges("1-3, 5", 6), [0, 1, 2, 4], "Normal range mapping");
@@ -103,6 +110,7 @@ for (const lc of localeKeys) {
     const blocks = JSON.parse(toolLd[1]);
     assert.equal(blocks.length, 4, `Tool ${t.slug} must have 4 JSON-LD schemas (WebApplication, HowTo, FAQPage, BreadcrumbList)`);
     assert.ok(html.includes('aria-label="Guide and Comparison"'), `Tool ${t.slug} (${lc}) missing contextual Guide & Comparison strip`);
+    assert.ok(html.includes('aria-label="Technical Specifications"'), `Tool ${t.slug} (${lc}) missing unique Technical Specifications section`);
     assert.ok(html.includes('yonggun6.gumroad.com/l/vaultfile-pro'), `Tool ${t.slug} (${lc}) missing Gumroad Pro Pass CTA`);
     if (lc !== "en") {
       const locPair = getToolLocalized(t, lc);
@@ -146,6 +154,27 @@ for (const lc of localeKeys) {
     assert.equal((gHtml.match(/rel="alternate" hreflang="/g) || []).length, 11, `Guide ${g.slug} (${lc}) must have 11 hreflang alternates`);
     checkedPages++;
   }
+}
+
+// 3b. Verify all 8 Flagship Longform Pillar Guides render deep content + HowTo + FAQPage JSON-LD
+const REQUIRED_LONGFORM = [
+  ["en", "compress-pdf-under-100kb-without-uploading"],
+  ["ja", "compress-pdf-under-100kb-without-uploading"],
+  ["ko", "compress-pdf-under-100kb-without-uploading"],
+  ["de", "compress-pdf-under-100kb-without-uploading"],
+  ["en", "scrub-pii-ssn-api-keys-before-chatgpt"],
+  ["ko", "scrub-pii-ssn-api-keys-before-chatgpt"],
+  ["en", "convert-qbo-ofx-bank-statements-to-csv"],
+  ["en", "strip-iphone-gps-exif-metadata-photos"],
+];
+for (const [lc, slug] of REQUIRED_LONGFORM) {
+  const prefix = LOCALES[lc].prefix.replace(/^\//, "");
+  const gPath = prefix ? resolve(filesRoot, prefix, "guides", slug, "index.html") : resolve(filesRoot, "guides", slug, "index.html");
+  const gHtml = readFileSync(gPath, "utf8");
+  assert.ok(gHtml.includes('class="vf-guide-h2"'), `Longform guide ${lc}/${slug} missing longform sections`);
+  assert.ok(gHtml.includes('"@type":"HowTo"') && gHtml.includes('"@type":"FAQPage"'), `Longform guide ${lc}/${slug} missing HowTo/FAQPage JSON-LD`);
+  const plain = gHtml.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  assert.ok(plain.length >= 4000, `Longform guide ${lc}/${slug} too short (${plain.length} chars)`);
 }
 
 // 4. Verify Global Authority Pages (mcp, licenses, global-hub), Atom RSS Feeds, Wave 3 Engines, and live stdio MCP handshake

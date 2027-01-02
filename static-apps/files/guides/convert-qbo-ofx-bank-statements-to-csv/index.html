@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Convert QuickBooks QBO, OFX &amp; QFX Bank Statements to Clean Excel / Xero CSV Offline | VaultFile Guide</title>
-  <meta name="description" content="Never upload corporate bank statements to third-party web converters. Parse SGML/XML &lt;STMTTRN&gt; transaction blocks locally for QuickBooks, Xero, or Excel bookkeeping." />
+  <title>Convert Bank OFX, QFX &amp; QBO to QuickBooks / Xero / Excel CSV Locally (Zero Upload)</title>
+  <meta name="description" content="Stop uploading corporate bank statements and credit card ledgers to unknown cloud converters. Complete bookkeeping guide covering OFX 1.x SGML vs 2.x XML parsing, QuickBooks 3-Column CSV headers, Xero bank feed formatting, and Excel UTF-8 BOM fixes — 100% in browser RAM." />
   <link rel="canonical" href="https://ddukkit.com/files/guides/convert-qbo-ofx-bank-statements-to-csv/" />
   <link rel="alternate" hreflang="en" href="https://ddukkit.com/files/guides/convert-qbo-ofx-bank-statements-to-csv/" />
   <link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/guides/convert-qbo-ofx-bank-statements-to-csv/" />
@@ -18,14 +18,14 @@
   <link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/guides/convert-qbo-ofx-bank-statements-to-csv/" />
   <link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/guides/convert-qbo-ofx-bank-statements-to-csv/" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Convert QuickBooks QBO, OFX &amp; QFX Bank Statements to Clean Excel / Xero CSV Offline" />
-  <meta property="og:description" content="Never upload corporate bank statements to third-party web converters. Parse SGML/XML &lt;STMTTRN&gt; transaction blocks locally for QuickBooks, Xero, or Excel bookkeeping." />
+  <meta property="og:title" content="How to Convert Bank OFX, QFX &amp; QBO Statements to Clean QuickBooks, Xero &amp; Excel CSV Without Uploading Financial Ledgers" />
+  <meta property="og:description" content="Stop uploading corporate bank statements and credit card ledgers to unknown cloud converters. Complete bookkeeping guide covering OFX 1.x SGML vs 2.x XML parsing, QuickBooks 3-Column CSV headers, Xero bank feed formatting, and Excel UTF-8 BOM fixes — 100% in browser RAM." />
   <meta property="og:url" content="https://ddukkit.com/files/guides/convert-qbo-ofx-bank-statements-to-csv/" />
   <meta property="og:image" content="https://ddukkit.com/files/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="../../icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../../css/styles.css?v=20270102v1" />
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Convert QuickBooks QBO, OFX & QFX Bank Statements to Clean Excel / Xero CSV Offline","description":"Never upload corporate bank statements to third-party web converters. Parse SGML/XML <STMTTRN> transaction blocks locally for QuickBooks, Xero, or Excel bookkeeping.","inLanguage":"en","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/guides/convert-qbo-ofx-bank-statements-to-csv/","datePublished":"2026-12-25","dateModified":"2026-12-31"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://ddukkit.com/files/guides/"},{"@type":"ListItem","position":3,"name":"Convert QuickBooks QBO, OFX & QFX Bank Statements to Clean Excel / Xero CSV Offline","item":"https://ddukkit.com/files/guides/convert-qbo-ofx-bank-statements-to-csv/"}]}]</script>
+  <link rel="stylesheet" href="../../css/styles.css?v=20270102v2" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"How to Convert Bank OFX, QFX & QBO Statements to Clean QuickBooks, Xero & Excel CSV Without Uploading Financial Ledgers","description":"Stop uploading corporate bank statements and credit card ledgers to unknown cloud converters. Complete bookkeeping guide covering OFX 1.x SGML vs 2.x XML parsing, QuickBooks 3-Column CSV headers, Xero bank feed formatting, and Excel UTF-8 BOM fixes — 100% in browser RAM.","inLanguage":"en","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/guides/convert-qbo-ofx-bank-statements-to-csv/","datePublished":"2026-12-25","dateModified":"2027-01-02"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://ddukkit.com/files/guides/"},{"@type":"ListItem","position":3,"name":"How to Convert Bank OFX, QFX & QBO Statements to Clean QuickBooks, Xero & Excel CSV Without Uploading Financial Ledgers","item":"https://ddukkit.com/files/guides/convert-qbo-ofx-bank-statements-to-csv/"}]},{"@context":"https://schema.org","@type":"HowTo","name":"Step-by-Step: Convert QBO, OFX or QFX Bank Exports to Clean CSV Locally","description":"Stop uploading corporate bank statements and credit card ledgers to unknown cloud converters. Complete bookkeeping guide covering OFX 1.x SGML vs 2.x XML parsing, QuickBooks 3-Column CSV headers, Xero bank feed formatting, and Excel UTF-8 BOM fixes — 100% in browser RAM.","step":[{"@type":"HowToStep","position":1,"text":"Download your `.QBO`, `.OFX`, or `.QFX` statement from your bank's online portal."},{"@type":"HowToStep","position":2,"text":"Open VaultFile's Bank Statement QBO/OFX → CSV Cleaner (optionally toggle DevTools Offline Mode to verify zero network traffic)."},{"@type":"HowToStep","position":3,"text":"Choose your target accounting template: QuickBooks Online CSV, Xero CSV, or Universal Excel UTF-8 BOM CSV."},{"@type":"HowToStep","position":4,"text":"Drop your `.qbo` / `.ofx` / `.qfx` file into the dropzone — parsing executes immediately inside browser RAM."},{"@type":"HowToStep","position":5,"text":"Inspect the live parsed preview table (normalized `YYYY-MM-DD` dates, clean Payee/Memo descriptions, signed amounts)."},{"@type":"HowToStep","position":6,"text":"Click Download `.csv` and upload directly into QuickBooks Online, Xero, or Excel with zero encoding errors."}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it safe to convert confidential business bank statements in VaultFile?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every byte of your `.QBO`, `.OFX`, or `.QFX` file stays strictly in local tab memory (0 bytes transmitted over the network). You can physically disconnect Wi-Fi after loading the page and convert with identical results."}},{"@type":"Question","name":"What is the difference between OFX, QFX, and QBO file formats?","acceptedAnswer":{"@type":"Answer","text":"All three share the exact same underlying Open Financial Exchange transaction structure (`<STMTTRN>`). `.QBO` adds an Intuit QuickBooks bank branding tag (`INTU.BID`) and `.QFX` is Quicken's branded variant—VaultFile parses all three identically."}},{"@type":"Question","name":"Why does QuickBooks Online reject some manually edited CSV files?","acceptedAnswer":{"@type":"Answer","text":"QuickBooks strictly rejects rows with currency symbols (`$`, `€`), extra summary footer lines, or non-standard date formats. VaultFile outputs clean numeric amounts and uniform dates ready for immediate import."}},{"@type":"Question","name":"My exported CSV shows garbled foreign merchant names in Excel — how do I fix it?","acceptedAnswer":{"@type":"Answer","text":"VaultFile automatically prepends a UTF-8 Byte Order Mark (BOM) to Excel CSV exports so Microsoft Excel interprets UTF-8 international vendor names properly on double-click. For existing broken CSVs, use our CSV Encoding Fixer."}},{"@type":"Question","name":"Can I also generate clean multi-currency freelance PDF invoices locally?","acceptedAnswer":{"@type":"Answer","text":"Yes — VaultFile includes a completely free, watermark-free USD/EUR/GBP/JPY PDF Invoice Generator with automatic tax/VAT math right beside the bank statement cleaner."}}]}]</script>
   <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
   <script>
     (function(){
@@ -68,33 +68,152 @@
           <a href="/files/guides/">Guides</a> /
           <strong>Accounting &amp; Finance</strong>
         </div>
-        <span>⏱️ 5 min read</span>
+        <span>⏱️ 11 min read</span>
       </div>
       <article class="vf-tool-shell">
         <span class="vf-card-badge">Accounting &amp; Finance</span>
-        <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">Convert QuickBooks QBO, OFX &amp; QFX Bank Statements to Clean Excel / Xero CSV Offline</h1>
-        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">Never upload corporate bank statements to third-party web converters. Parse SGML/XML &lt;STMTTRN&gt; transaction blocks locally for QuickBooks, Xero, or Excel bookkeeping.</p>
+        <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">How to Convert Bank OFX, QFX &amp; QBO Statements to Clean QuickBooks, Xero &amp; Excel CSV Without Uploading Financial Ledgers</h1>
+        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">Stop uploading corporate bank statements and credit card ledgers to unknown cloud converters. Complete bookkeeping guide covering OFX 1.x SGML vs 2.x XML parsing, QuickBooks 3-Column CSV headers, Xero bank feed formatting, and Excel UTF-8 BOM fixes — 100% in browser RAM.</p>
 
         <div class="vf-partner-card" style="margin-bottom:26px;background:var(--vf-emerald-bg);border-color:rgba(16,185,129,0.4);">
           <div>
             <span class="vf-partner-tag" style="color:var(--vf-emerald);">⚡ TRY THIS ZERO-UPLOAD TOOL NOW</span>
-            <h4>🏦 Bank Statement OFX / QFX / QBO to QuickBooks &amp; Xero CSV</h4>
-            <p>Convert corporate or personal OFX, QFX, and QuickBooks QBO bank exports into clean Excel, QuickBooks 3-column, or Xero CSV — 0 financial bytes uploaded.</p>
+            <h4>🏦 Bank Statement QBO/OFX → CSV Cleaner (0 Bytes Uploaded)</h4>
+            <p>Parse .ofx, .qfx, and .qbo bank exports into QuickBooks Online, Xero, or Excel UTF-8 BOM CSV strictly inside local browser memory.</p>
           </div>
-          <a class="vf-dl-btn" href="/files/bank-statement-csv-cleaner/">Open Tool Free →</a>
+          <a class="vf-dl-btn" href="https://ddukkit.com/files/bank-statement-csv-cleaner/">Open Tool Free →</a>
         </div>
 
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">Why Accountants Refuse Cloud Bank-Statement Converters</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">Bank export files contain account numbers, vendor names, payroll transfers, and tax amounts. Uploading them to ad-supported cloud converters violates client confidentiality.</p>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">Why Uploading Bank Statements (.OFX / .QBO / .QFX) to Cloud Converters Is a Severe Accounting Risk</h2>
+          <p class="vf-guide-p">Every month-end close, bookkeepers, CPAs, controllers, and indie founders download transaction exports from banks that only offer Web Connect `.QBO`, Quicken `.QFX`, or Open Financial Exchange `.OFX` files—only to discover they need a clean `.CSV` to reconcile in Microsoft Excel, import historical periods into QuickBooks Online, or upload into Xero.</p>
+          <p class="vf-guide-p">Typing 'convert QBO to CSV' into a search engine leads directly to dozens of paid SaaS utilities and ad-heavy cloud upload sites. Uploading a `.QBO` or `.OFX` file to an external web server exposes full account routing metadata (`&lt;BANKID&gt;`, `&lt;ACCTID&gt;`), exact payroll disbursements, vendor pricing, client retainers, and corporate cash reserves to a third-party backend you do not audit.</p>
+          <h3 class="vf-guide-h3">Under the Hood: OFX 1.x SGML vs. OFX 2.x Strict XML</h3>
+          <p class="vf-guide-p">Many legacy banks still emit OFX 1.02–1.6 files formatted in SGML—meaning leaf tags like `&lt;DTPOSTED&gt;20261215120000` and `&lt;TRNAMT&gt;-148.50` have no closing `&lt;/DTPOSTED&gt;` tags, which crashes standard XML parsers. Modern institutions emit OFX 2.x XML with encoded entities like `&amp;amp;` inside `&lt;NAME&gt;` merchant descriptions. VaultFile's local parser handles both SGML and XML `&lt;STMTTRN&gt;` transaction blocks cleanly, normalizes dates to `YYYY-MM-DD`, decodes XML entities in a single safe pass (preventing double-unescaping bugs), and outputs spotless RFC 4180 CSV.</p>
         </section>
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">One-Click QuickBooks 3-Column, Xero &amp; Debit/Credit Export</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">VaultFile reads standard OFX/QFX/QBO transaction tags right inside your browser, normalizes dates to ISO YYYY-MM-DD, computes total inflows/outflows, and exports Excel-safe UTF-8 BOM CSV instantly.</p>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">Exact Column Schemas Required by QuickBooks Online, Xero &amp; Excel</h2>
+          <p class="vf-guide-p">Bank feed imports fail most often because of subtle header mismatches, reversed debit/credit signs, or missing UTF-8 BOM headers causing international vendor names to turn into garbled characters in desktop Excel. Selecting the right output template eliminates manual spreadsheet reformatting:</p>
+          <div class="vf-vs-table-wrap vf-guide-table-wrap">
+            <table class="vf-vs-table">
+              <thead><tr><th>Accounting Platform</th><th>VaultFile Output Preset</th><th>Required Columns &amp; Formatting Rules</th><th>Common Import Pitfall Prevented</th></tr></thead>
+              <tbody>
+                <tr><td><strong>QuickBooks Online</strong></td><td class="is-vf">QuickBooks 3-Column CSV</td><td>`Date`, `Description`, `Amount` (ISO/MM-DD-YYYY, signed `+/-` values, no currency `$` symbols)</td><td>Prevents `$` symbol parse errors &amp; merged debit/credit sign inversions</td></tr>
+                <tr><td><strong>Xero Accounting</strong></td><td class="is-vf">Xero Bank Statement CSV</td><td>`*Date`, `*Amount`, `Payee`, `Description`, `Reference`, `Check Number`</td><td>Preserves FITID transaction reference to stop duplicate reconciliation lines</td></tr>
+                <tr><td><strong>Microsoft Excel / Google Sheets</strong></td><td class="is-vf">Excel UTF-8 BOM Master CSV</td><td>Full ledger (`Date`, `Type`, `Amount`, `Payee`, `Memo`, `FITID`) with `EF BB BF` UTF-8 BOM</td><td>Eliminates garbled accents/CJK merchant names in desktop Excel</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">10-Second DevTools Offline Verification</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">Open this tool in any desktop browser, press F12 → Network → check Offline (or turn on Airplane Mode), then run your file. Everything completes locally in RAM with exactly 0 bytes sent to any server.</p>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">Local Browser vs. Paid Desktop/Cloud OFX Converters: Cost &amp; Security Audit</h2>
+          <p class="vf-guide-p">Specialized OFX/QBO conversion software frequently charges $59–$199 per year just to parse a plain-text transaction schema. Compare the economics and compliance posture:</p>
+          <div class="vf-vs-table-wrap vf-guide-table-wrap">
+            <table class="vf-vs-table">
+              <thead><tr><th>Criterion</th><th>VaultFile Browser + MCP (`parse_ofx_to_csv`)</th><th>Cloud OFX-to-CSV Web Sites</th><th>Paid Desktop Converter Suites</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Financial Ledger Privacy</strong></td><td class="is-vf">0 bytes uploaded (works in Airplane Mode)</td><td>Full bank statement uploaded to remote server</td><td>Local, but closed-source installer</td></tr>
+                <tr><td><strong>Annual Software Cost</strong></td><td class="is-vf">$0 Free (52 tools) / $29 Lifetime Pro optional</td><td>$19 – $49 / month recurring subscription</td><td>$59 – $199 / year per machine</td></tr>
+                <tr><td><strong>Supports OFX 1.x SGML + 2.x XML + QBO + QFX</strong></td><td class="is-vf">Yes — unified tolerant parser</td><td>Often caps at 10 transactions in free trial</td><td>Yes</td></tr>
+                <tr><td><strong>Works on Mac, Windows, Chromebook &amp; Linux</strong></td><td class="is-vf">Yes — instant browser execution</td><td>Yes (requires internet)</td><td>OS-locked license key</td></tr>
+                <tr><td><strong>AI Bookkeeping Automation (MCP)</strong></td><td class="is-vf">Yes — `parse_ofx_to_csv` in `vaultfile-mcp`</td><td>No</td><td>No</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">Bookkeeper Month-End Security &amp; Reconciliation Checklist</h2>
+          <p class="vf-guide-p">Follow these best practices whenever processing client bank exports across multiple entities:</p>
+          <ul class="vf-guide-list">
+            <li>Verify transaction count &amp; running net sum: Confirm total row count and net cash flow in Excel match the bank PDF statement ending balance before importing into QuickBooks or Xero.</li>
+            <li>Keep `&lt;FITID&gt;` unique IDs when archiving: Storing the Financial Institution Transaction ID prevents accidental duplicate imports when date ranges overlap.</li>
+            <li>Never email raw CSVs unencrypted: If sending cleaned reports externally, scrub sensitive memo fields via VaultFile's PII Scrubber or compare monthly PDF statements offline with Visual PDF Diff.</li>
+            <li>Automate multi-account batch folders: Accounting firms reconciling dozens of monthly client accounts can also call `parse_ofx_to_csv` locally inside Claude Code or Cursor via `vaultfile-mcp`.</li>
+          </ul>
+        </section>
+        <section class="vf-guide-section vf-guide-callout">
+          <h2 class="vf-guide-h2">⚡ Step-by-Step: Convert QBO, OFX or QFX Bank Exports to Clean CSV Locally</h2>
+          <ol class="vf-steps-list">
+            <li>Download your `.QBO`, `.OFX`, or `.QFX` statement from your bank's online portal.</li>
+            <li>Open VaultFile's Bank Statement QBO/OFX → CSV Cleaner (optionally toggle DevTools Offline Mode to verify zero network traffic).</li>
+            <li>Choose your target accounting template: QuickBooks Online CSV, Xero CSV, or Universal Excel UTF-8 BOM CSV.</li>
+            <li>Drop your `.qbo` / `.ofx` / `.qfx` file into the dropzone — parsing executes immediately inside browser RAM.</li>
+            <li>Inspect the live parsed preview table (normalized `YYYY-MM-DD` dates, clean Payee/Memo descriptions, signed amounts).</li>
+            <li>Click Download `.csv` and upload directly into QuickBooks Online, Xero, or Excel with zero encoding errors.</li>
+          </ol>
+        </section>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">❓ Frequently Asked Questions (Local QBO / OFX / QFX to CSV Conversion)</h2>
+          <details class="vf-faq-item" open>
+            <summary>Is it safe to convert confidential business bank statements in VaultFile?</summary>
+            <p>Yes. Every byte of your `.QBO`, `.OFX`, or `.QFX` file stays strictly in local tab memory (0 bytes transmitted over the network). You can physically disconnect Wi-Fi after loading the page and convert with identical results.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>What is the difference between OFX, QFX, and QBO file formats?</summary>
+            <p>All three share the exact same underlying Open Financial Exchange transaction structure (`&lt;STMTTRN&gt;`). `.QBO` adds an Intuit QuickBooks bank branding tag (`INTU.BID`) and `.QFX` is Quicken's branded variant—VaultFile parses all three identically.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>Why does QuickBooks Online reject some manually edited CSV files?</summary>
+            <p>QuickBooks strictly rejects rows with currency symbols (`$`, `€`), extra summary footer lines, or non-standard date formats. VaultFile outputs clean numeric amounts and uniform dates ready for immediate import.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>My exported CSV shows garbled foreign merchant names in Excel — how do I fix it?</summary>
+            <p>VaultFile automatically prepends a UTF-8 Byte Order Mark (BOM) to Excel CSV exports so Microsoft Excel interprets UTF-8 international vendor names properly on double-click. For existing broken CSVs, use our CSV Encoding Fixer.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>Can I also generate clean multi-currency freelance PDF invoices locally?</summary>
+            <p>Yes — VaultFile includes a completely free, watermark-free USD/EUR/GBP/JPY PDF Invoice Generator with automatic tax/VAT math right beside the bank statement cleaner.</p>
+          </details>
+        </section>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">🛡️ Related Local Accounting, Finance &amp; B2B Document Tools</h2>
+          <div class="vf-grid">
+            <a class="vf-card" href="https://ddukkit.com/files/bank-statement-csv-cleaner/">
+              <div>
+                <h3>Bank Statement QBO/OFX → CSV Cleaner</h3>
+                <p>Local SGML/XML parser for QuickBooks, Xero &amp; Excel UTF-8 BOM CSV.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/csv-encoding-fixer/">
+              <div>
+                <h3>Garbled CSV Encoding Fixer &amp; Deduplicator</h3>
+                <p>Repair broken Excel encodings and strip duplicate rows offline.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/invoice-pdf-generator/">
+              <div>
+                <h3>Free Freelance PDF Invoice Generator</h3>
+                <p>Issue watermark-free USD/EUR/GBP/JPY invoices locally in seconds.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/pdf-compare-diff/">
+              <div>
+                <h3>Visual 2-PDF Contract Diff</h3>
+                <p>Spot altered invoice totals or contract terms without Acrobat Pro.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/json-to-csv/">
+              <div>
+                <h3>JSON ↔ CSV / SQL / Markdown Converter</h3>
+                <p>Turn Stripe or accounting API JSON exports into clean spreadsheets.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/mcp/">
+              <div>
+                <h3>VaultFile MCP Server (`parse_ofx_to_csv`)</h3>
+                <p>Run local OFX-to-CSV conversions directly inside AI coding agents.</p>
+              </div>
+            </a>
+          </div>
+        </section>
+        <section class="vf-guide-section vf-guide-refs">
+          <h2 class="vf-guide-h2">📚 Official Financial Data &amp; Accounting Import Specifications</h2>
+          <ul class="vf-guide-list">
+            <li><a href="https://financialdataexchange.org/" target="_blank" rel="noopener">Financial Data Exchange (FDX) — Open Financial Exchange (OFX) Specification Archive ↗</a></li>
+            <li><a href="https://quickbooks.intuit.com/learn-support/" target="_blank" rel="noopener">Intuit QuickBooks Online — Format CSV Files in Excel to Get Bank Transactions ↗</a></li>
+            <li><a href="https://central.xero.com/" target="_blank" rel="noopener">Xero Central — Import a CSV Bank Statement Template Guide ↗</a></li>
+            <li><a href="https://datatracker.ietf.org/doc/html/rfc4180" target="_blank" rel="noopener">IETF RFC 4180 — Common Format and MIME Type for CSV Files ↗</a></li>
+          </ul>
         </section>
       </article>
     </main>
@@ -130,6 +249,6 @@
     </nav>
   </footer>
   </div>
-  <script type="module" src="../../js/app.js?v=20270102v1"></script>
+  <script type="module" src="../../js/app.js?v=20270102v2"></script>
 </body>
 </html>

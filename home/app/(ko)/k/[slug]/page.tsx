@@ -87,6 +87,8 @@ export default function KeywordHubPage({ params }: { params: { slug: string } })
           <span>·</span>
           <a href={isKo ? "/files/ko/vs/" : "/files/vs/"}>{isKo ? "타사 비교" : "Compare (vs)"}</a>
           <span>·</span>
+          <a href={isKo ? "/files/ko/pro/" : "/files/pro/"}>{isKo ? "Pro ($29)" : "Pro ($29)"}</a>
+          <span>·</span>
           <a href="/font">{isKo ? "폰트공방" : "Font Studio"}</a>
           <span>·</span>
           <a href="/textmoji">{isKo ? "이모티콘공방" : "Textmoji"}</a>
@@ -208,7 +210,10 @@ export default function KeywordHubPage({ params }: { params: { slug: string } })
             </a>
           ))}
           <a href={isKo ? "/files/ko/" : "/files/"} className={styles.relatedChip}>
-            {isKo ? "🔒 파일금고 52종 (10개국 · 733페이지)" : "🔒 VaultFile 52 Tools (10 Langs · 733 Pages)"}
+            {isKo ? "🔒 파일금고 52종 (10개국 · 743페이지)" : "🔒 VaultFile 52 Tools (10 Langs · 743 Pages)"}
+          </a>
+          <a href={isKo ? "/files/ko/pro/" : "/files/pro/"} className={styles.relatedChip}>
+            {isKo ? "⚡ VaultFile Pro 평생 패스 ($29 · 500개 일괄·무광고)" : "⚡ VaultFile Pro Lifetime Pass ($29 · No Sub)"}
           </a>
           <a href={isKo ? "/files/ko/word-byte-token-counter/" : "/files/word-byte-token-counter/"} className={styles.relatedChip}>
             {isKo ? "🔢 글자수·바이트·LLM 토큰 계산기" : "🔢 Word, Byte & LLM Token Counter"}

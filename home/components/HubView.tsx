@@ -17,7 +17,7 @@ export function HubView({ locale }: { locale: Locale }) {
     ? [
         {
           q: "뚝딱(ddukkit.com)의 파일 변환·폰트·특수문자 도구는 정말 무료인가요?",
-          a: "네. 파일금고(VaultFile) 52종 도구(10개국 733페이지), 손글씨 폰트공방, 이모티콘·카오모지·인스타 폰트 변환기, 글꾸미, 냉비서, 광클대전의 핵심 기능은 가입·워터마크 없이 무료로 이용할 수 있습니다. 별그물 고양이단·FleetAI Pro·VaultFile Pro 등 별도 패키징된 PC 게임·프로 패스는 투명하게 가격을 표기해 제공합니다.",
+          a: "네. 파일금고(VaultFile) 52종 도구(10개국 743페이지), 손글씨 폰트공방, 이모티콘·카오모지·인스타 폰트 변환기, 글꾸미, 냉비서, 광클대전의 핵심 기능은 가입·워터마크 없이 무료로 이용할 수 있습니다. 별그물 고양이단·FleetAI Pro·VaultFile Pro 등 별도 패키징된 PC 게임·프로 패스는 투명하게 가격을 표기해 제공합니다.",
         },
         {
           q: "PDF·사진·은행 CSV 파일을 넣으면 외부 서버에 저장되나요?",
@@ -43,7 +43,7 @@ export function HubView({ locale }: { locale: Locale }) {
     : [
         {
           q: "Are VaultFile, Font Workshop, and Kaomoji/Fancy Text tools really free?",
-          a: "Yes. All 52 zero-upload file tools (733 pages across 10 languages), handwriting font creation, Instagram fancy text, kaomoji, blank characters, and web utilities run free with no signup or watermarks. Paid desktop games (Startrawl Cats) and Pro passes (FleetAI Pro / VaultFile Pro) are clearly labeled with transparent pricing.",
+          a: "Yes. All 52 zero-upload file tools (743 pages across 10 languages), handwriting font creation, Instagram fancy text, kaomoji, blank characters, and web utilities run free with no signup or watermarks. Paid desktop games (Startrawl Cats) and Pro passes (FleetAI Pro / VaultFile Pro) are clearly labeled with transparent pricing.",
         },
         {
           q: "Do files uploaded to VaultFile ever touch an external server?",
@@ -116,6 +116,7 @@ export function HubView({ locale }: { locale: Locale }) {
         { icon: "key", label: "암호학 비밀번호·UUID 생성기", href: "/files/ko/secret-password-key-generator/", kws: ["비밀번호 생성기", "uuid v7", "시크릿키"] },
         { icon: "lock", label: "ChatGPT 개인정보·API키 마스킹", href: "/files/ko/pii-text-redactor/", kws: ["chatgpt 개인정보", "pii", "api키 마스킹"] },
         { icon: "scale", label: "iLovePDF·Smallpdf 비교 (vs)", href: "/files/ko/vs/", kws: ["ilovepdf 대체", "smallpdf 대체", "무료 pdf 비교"] },
+        { icon: "key", label: "VaultFile Pro 평생 패스 ($29 · 구독없음)", href: "/files/ko/pro/", kws: ["vaultfile pro", "pdf 구독 대체", "평생 패스", "500개 일괄"] },
         { icon: "book", label: "무업로드 실전 가이드 12편", href: "/files/ko/guides/", kws: ["pdf 100kb 방법", "exif 삭제 가이드", "실전 가이드"] },
       ]
     : [
@@ -130,6 +131,7 @@ export function HubView({ locale }: { locale: Locale }) {
         { icon: "lock", label: "AI Prompt PII & Key Scrubber", href: "/files/pii-text-redactor/", kws: ["pii", "chatgpt privacy", "redact ssn"] },
         { icon: "pdf", label: "Compress PDF to 100KB", href: "/files/compress-pdf-to-100kb/", kws: ["compress pdf 100kb", "shrink pdf"] },
         { icon: "scale", label: "VaultFile vs iLovePDF / Smallpdf", href: "/files/vs/", kws: ["ilovepdf alternative", "smallpdf alternative", "zero upload comparison"] },
+        { icon: "key", label: "VaultFile Pro Lifetime Pass ($29)", href: "/files/pro/", kws: ["vaultfile pro", "pdf lifetime deal", "no subscription pdf", "adobe alternative"] },
         { icon: "book", label: "10-Language Zero-Upload Guides", href: "/files/guides/", kws: ["pdf compression guide", "exif guide", "privacy playbook"] },
       ];
   return <>
@@ -146,6 +148,7 @@ export function HubView({ locale }: { locale: Locale }) {
         </details>
         <nav aria-label={t.legal.navAria}>
           <a href={isKo?"/discover/ko.html":"/discover/en.html"}>{isKo?"앱 설치와 즐겨찾기":"Apps & favorites"}</a>
+          <a href={isKo?"/files/ko/pro/":"/files/pro/"}>{isKo?"VaultFile Pro ($29)":"VaultFile Pro ($29)"}</a>
           <a href={neogul}>{isKo?"도구 공방":"Workshops"}</a>
           <a href="https://github.com/yonggunyoung/todayfeelgood/releases/tag/ddukkit-offline-v1.1.0">{isKo?"오프라인 무료판 4종":"Free offline apps"}</a>
           <a href={isKo?"/about":"/en/guide"}>{isKo?"스튜디오 소개":"About"}</a>

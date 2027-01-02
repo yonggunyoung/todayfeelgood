@@ -177,6 +177,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...[
       "",
+      "pro",
       "workflow-pipeline",
       "merge-pdf",
       "compress-pdf",

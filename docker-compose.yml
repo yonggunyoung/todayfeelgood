@@ -195,7 +195,7 @@ services:
     working_dir: /app
     command: ["node", "onebite.cjs"]
     labels:
-      com.ddukkit.onebite.revision: "10b3ec640463"
+      com.ddukkit.onebite.revision: "93171a502acc"
     environment:
       PORT: "3006"
       LISTEN: "0.0.0.0"
@@ -210,8 +210,31 @@ services:
     cap_drop: ["ALL"]
     networks: [webapp]
 
+  sky-drop:
+    image: node:22-alpine
+    working_dir: /app
+    command: ["node", "--max-old-space-size=160", "rank.mjs"]
+    environment:
+      PORT: "3007"
+      SKY_PRIVATE_NETWORK: "1"
+      SKY_RANK_DB: /scores/leaderboard.sqlite
+      PUBLIC_ORIGIN: https://ddukkit.com
+    volumes:
+      - ./infra/sky-drop:/app:ro
+      - sky-drop-data:/scores
+    expose: ["3007"]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    networks: [webapp]
+    labels:
+      com.ddukkit.skydrop.revision: "1.0.0"
+
   nginx:
     image: nginx:1.27-alpine
+    labels:
+      com.ddukkit.skydrop.routes: "1"
     ports:
       - "80:80"
       # TLS는 certbot 적용 후 443 추가(docs/deploy.md 참고).
@@ -243,3 +266,4 @@ networks:
 
 volumes:
   onebite-data:
+  sky-drop-data:

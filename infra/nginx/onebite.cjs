@@ -462,7 +462,7 @@ function digest(x){return createHash('sha256').update(x).digest('hex')}
 // Store chart: same-day launches and outbound purchase clicks share one vote.
 // Keep only a per-day, per-app digest. Never persist a visitor ID or an IP.
 const appIds = new Set([
- 'files','fleetai','vaultfile-mcp','startrawl','summonpet','onebite','gwangclick','font',
+ 'files','fleetai','vaultfile-mcp','startrawl','summonpet','onebite','sky-drop','gwangclick','font',
  'textmoji','sticker','sign','kit','geulkkumi','naengbiseo','mood','selectgear'
 ]);
 const storeDay = now=>Math.floor((now+9*3600000)/86400000); // Asia/Seoul

@@ -25,8 +25,45 @@ export function PixelPet() {
   );
 }
 
+/** The same flower mug appears on both the launcher and the wide cover. */
+export function SkyMug() {
+  return (
+    <g strokeLinecap="round" strokeLinejoin="round">
+      <path d="M-10-6C-27-12-25 10-10 7" fill="none" stroke="#60243b" strokeWidth="7"/>
+      <path d="M-10-6C-27-12-25 10-10 7" fill="none" stroke="#ff7451" strokeWidth="4"/>
+      <path d="M-15-10Q-15 6-12 11C-9 15 9 15 12 11Q15 6 15-10Z" fill="#bb1e3b" stroke="#68213b" strokeWidth="1.8"/>
+      <path d="M-14-10L-12 7Q-10 13 7 11Q12 10 13-9Z" fill="#ff4e43"/>
+      <path d="M-11-5l1.3 10" fill="none" stroke="#ff986c" strokeWidth="2.4"/>
+      <ellipse cy="-10" rx="15" ry="4" fill="#61232e" stroke="#fff0ce" strokeWidth="2"/>
+      <path d="M-11-9q11-5 22 0Q0-6-11-9" fill="#36162b"/>
+      <g transform="translate(2 2)" fill="#fffce5">
+        {[0,60,120,180,240,300].map(a=><ellipse key={a} transform={`rotate(${a})`} cy="-4" rx="2" ry="3.2"/>)}
+        <circle r="2.7" fill="#ffb636"/>
+      </g>
+    </g>
+  );
+}
+
+export function SkyBean() {
+  return (
+    <g transform="rotate(29)" strokeLinecap="round">
+      <ellipse rx="7" ry="9" fill="#93482a" stroke="#ffd05b" strokeWidth="2"/>
+      <path d="M1-7C-4-2 4 2-1 7" stroke="#ffdc79" strokeWidth="1.8" fill="none"/>
+      <path d="M-4-5l-1 2" stroke="#fffcde" strokeWidth="1.6"/>
+    </g>
+  );
+}
+
 const spark = "M0-5Q.6-.6 5 0 .6.6 0 5-.6.6-5 0-.6-.6 0-5";
 const badges: Record<string, [string, string, ReactNode]> = {
+  "sky-drop": ["#814c98", "#262152", <>
+    <path d="M12 8l-1 9M29 4l-1 8M37 8l-1 3" stroke="#ffdfa1" strokeWidth="2"/>
+    <g transform="translate(29 29) rotate(-13)"><SkyMug/></g>
+    <g transform="translate(53 13) scale(.87)"><SkyBean/></g>
+    <path d={spark} fill="#fff8c1" transform="translate(51 34) scale(.83)"/>
+    <path d="M9 46Q22 59 55 47" fill="none" stroke="#67ffcf" strokeWidth="5"/>
+    <path d="M9 45Q22 58 55 46" fill="none" stroke="#e3fff3" strokeWidth="1.5"/>
+  </>],
   files: ["#15b890", "#02705a", <>
     <path d="M10 19a5 5 0 0 1 5-5h12l5 5h16a5 5 0 0 1 5 5v20a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6Z" fill="#025946"/>
     <path d="M17 16h22l7 7v17H17Z" fill="#cefff2"/><path fill="#fff" d="M17 16h22v8h7v16H17Z"/>

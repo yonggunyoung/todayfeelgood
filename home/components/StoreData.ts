@@ -35,6 +35,14 @@ function product(slug: string): StoreAction {
 }
 
 export const info: Record<string, StoreItem> = {
+  "sky-drop": {
+    genre: "물리 아케이드", enGenre: "Physics arcade",
+    copy: "컵 아래에 선을 그어 톡 튕겨 보세요. 손을 떼기 전까지 시간이 느려져요. 길이 막히면 우클릭하거나 흔들기 버튼을 눌러 선반을 접으세요. 떨어지는 물건까지 받아내야 아래층이 무사해요!",
+    enCopy: "Draw a line beneath the falling mug. Time slows until you let go, then the mug bounces off your stroke. Right-click or tap Shake to fold a shelf out of the way. Catch the falling goods before they wreck the floor below!",
+    highlights: ["매번 달라지는 무한 낙하", "아슬아슬하게 피하면 흔들기 충전", "마우스·터치 조작", "내 플레이 다시 보기"],
+    enHighlights: ["Randomized endless descent", "Near misses recharge Shake", "Mouse and touch controls", "Watch your replay"],
+    actions: [web("/sky-drop/", "바로 플레이", "Play now")],
+  },
   onebite: {
     genre: "협동 액션", enGenre: "Co-op action",
     copy: "제빵사가 낮잠에 든 사이, 숟가락으로 케이크를 파고 딸기를 과자 통에 던져 넣으세요. 친구가 마지막 딸기를 챙겼다면 이제 생크림으로 굴을 막을 차례. 안에 남은 친구는 없겠죠?",

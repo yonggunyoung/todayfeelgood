@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { ARTICLES, getArticle } from "../articles";
@@ -16,6 +17,14 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     description: a.desc,
     keywords: a.kw,           // 검색 키워드(있을 때만)
     alternates: { canonical: `/stories/${a.slug}` },
+    ...(a.game && {
+      openGraph: {
+        type: "article",
+        title: a.title,
+        description: a.desc,
+        images: [{ url: a.game.image, width: 1280, height: 760, alt: a.game.alt }],
+      },
+    }),
   };
 }
 
@@ -63,7 +72,12 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
         <a href="/">← 홈</a><a href="/stories">읽을거리 목록</a><a href="/faq">FAQ</a>
       </p>
       <article>
-        <Cover emoji={a.emoji} color={a.color} id={a.slug} height={180} />
+        {a.game ? (
+          <Image src={a.game.image} width={1280} height={760} alt={a.game.alt}
+            unoptimized priority style={{ display: "block", width: "100%", height: "auto", borderRadius: 14 }} />
+        ) : (
+          <Cover emoji={a.emoji} color={a.color} id={a.slug} height={180} />
+        )}
         <h1 className="display" style={{ fontSize: "1.9rem", lineHeight: 1.3, marginTop: 18 }}>{a.title}</h1>
         <p style={{ opacity: 0.55, fontSize: ".85rem", marginTop: 6 }}>
           {a.tag ?? "떡밥 문화"} · 읽는 데 {a.read}
@@ -101,6 +115,15 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
           </section>
         )}
 
+        {a.game ? (
+          <a href={a.game.href} style={{
+            display: "block", marginTop: 28, padding: "16px 20px", borderRadius: 14,
+            background: "#8affe0", color: "#192635", fontWeight: 800, textDecoration: "none",
+            textAlign: "center", wordBreak: "keep-all", lineHeight: 1.5,
+          }}>
+            {a.game.title} 무료 플레이 →
+          </a>
+        ) : (
         <div style={{ marginTop: 32, padding: "16px 18px", borderRadius: 14, border: "1px solid rgba(128,128,128,.22)", display: "flex", flexWrap: "wrap", gap: 12 }}>
           <a href="/files/ko/" style={{ fontWeight: 700 }}>🔒 파일금고 52종 →</a>
           <a href="/files/ko/word-byte-token-counter/" style={{ fontWeight: 700 }}>🔢 글자수·LLM 토큰 →</a>
@@ -114,6 +137,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
           <a href="/font" style={{ fontWeight: 700 }}>✍️ 손글씨 TTF 폰트 →</a>
           <a href="/" style={{ fontWeight: 700 }}>🏠 뚝딱 전체 서비스 →</a>
         </div>
+        )}
       </article>
       <hr style={{ margin: "36px 0 18px", border: 0, borderTop: "1px solid rgba(128,128,128,.2)" }} />
       <h2 style={{ fontSize: "1.1rem" }}>다른 이야기</h2>

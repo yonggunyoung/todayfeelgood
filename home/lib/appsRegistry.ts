@@ -23,6 +23,45 @@ export interface AppEntry {
 
 export const APPS: AppEntry[] = [
   {
+    "id": "sky-drop",
+    "path": "/sky-drop/",
+    "type": "static",
+    "category": "game",
+    "pricing": "free",
+    "priceKo": "무료",
+    "priceEn": "Free",
+    "platforms": [
+      "Web",
+      "Mobile"
+    ],
+    "status": "live",
+    "featured": false,
+    "emoji": "☕",
+    "color": "#d64132",
+    "nameKo": "컵은 살렸는데 · 스카이 드롭",
+    "nameEn": "Sky Drop",
+    "descKo": "컵을 튕기고 선반을 접어라! 첫 120m를 피해액 0원으로 통과할 수 있을까?",
+    "descEn": "Draw a spring, shake the shelves and save your mug. Can you drop 120 m without breaking a thing?",
+    "keywords": [
+      "스카이 드롭",
+      "스카이드롭",
+      "컵은 살렸는데",
+      "커피",
+      "카페",
+      "낙하",
+      "손그림",
+      "물리",
+      "무한",
+      "브라우저 게임",
+      "sky-drop",
+      "sky drop",
+      "coffee",
+      "physics",
+      "arcade",
+      "free"
+    ]
+  },
+  {
     "id": "files",
     "path": "/files",
     "buyUrl": "https://yonggun6.gumroad.com/l/vaultfile-pro",

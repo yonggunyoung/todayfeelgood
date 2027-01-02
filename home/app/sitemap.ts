@@ -35,7 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         "x-default": discover("en"),
       } },
     })),
-    ...APPS.filter((a) => (a.type === "next" || a.id === "onebite") && a.status === "live" && a.id !== "font").map((a) => ({
+    ...APPS.filter((a) => (a.type === "next" || a.id === "onebite" || a.id === "sky-drop") && a.status === "live" && a.id !== "font").map((a) => ({
       url: base + a.path,
       changeFrequency: "weekly" as const,
       priority: 0.8,

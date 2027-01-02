@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { PixelPet } from "./HubIcons";
+import { useId, type ReactNode } from "react";
+import { PixelPet, SkyMug, SkyBean } from "./HubIcons";
 import { WorkshopSample } from "./WorkshopSamples";
 import type { Locale } from "../lib/i18n";
 import type { AppEntry } from "../lib/appsRegistry";
@@ -19,6 +19,53 @@ const SANS = "Pretendard, -apple-system, system-ui, sans-serif";
 const MONO = "Consolas, SFMono-Regular, Menlo, monospace";
 
 type PreviewProps = { locale: Locale };
+
+function SkyDropScene(): ReactNode {
+  const id = useId();
+  const rail = "M92 150Q130 200 232 136";
+  const gleam = "M0-9Q1-1 7 0 1 1 0 9-1 1-7 0-1-1 0-9";
+  return (
+    <svg viewBox="0 0 360 204" width="100%" height="100%" style={{ display: "block" }}
+      preserveAspectRatio="xMidYMid slice" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <defs>
+        <linearGradient id={id} x2="0" y2="1">
+          <stop stopColor="#342e79"/><stop offset=".43" stopColor="#d87991"/>
+          <stop offset=".68" stopColor="#ffbd86"/><stop offset="1" stopColor="#8a5477"/>
+        </linearGradient>
+      </defs>
+      <rect width="360" height="204" fill={`url(#${id})`}/>
+      <circle cx="142" cy="109" r="65" fill="#ffe3ac" opacity=".22"/>
+      <circle cx="142" cy="109" r="52" fill="#ffe8ad"/>
+      <path d="M0 145L82 116L113 126L185 111L213 118L270 108L360 138V204H0Z" fill="#bb687f" opacity=".49"/>
+      <path d="M0 204V148H49V127H71V144H94V132H108V154H134V138H151V146H162V158H204V128H216V142H230V109H248V138H270V116H298V135H360V204Z" fill="#755278"/>
+      {[false,true].map(right=>(
+        <g key={String(right)} transform={right?"translate(360 39) scale(-1 1)":"translate(0 -8)"}>
+          <path d="M0 0L54 20L48 220H0Z" fill="#30274f"/>
+          <path d="M54 20L71 7L63 220H48Z" fill="#583467"/>
+          {Array.from({length:10},(_,i)=>(
+            <g key={i} transform={`translate(${-i*.65} ${31+i*19})`}>
+              <path d="M1-8L53 1L66-8" fill="none" stroke="#f79186" strokeWidth="1.2"/>
+              <path d="M12 0l10 2m7 1l12 2" stroke={i%3?"#80618e":"#ffd09a"} strokeWidth="6"/>
+            </g>
+          ))}
+        </g>
+      ))}
+      <path d="M99 14L83 79M132 7l-13 42M174-4l-13 43M203 8l-7 23M214 36l-7 24" stroke="#fff2c6" strokeWidth="2" opacity=".59"/>
+      <path d="M252 30Q212 87 198 153" fill="none" stroke="#fffbd8" strokeWidth="3" strokeDasharray="1 8"/>
+      {[[246,39],[227,76],[211,114]].map(([x,y])=>(
+        <g key={x} transform={`translate(${x} ${y}) scale(1.5)`}><SkyBean/></g>
+      ))}
+      <path d="M135 65q-6-13 0-20q10 9 6 20M153 40q-2-10 4-16q4 9 0 16" fill="#552639"/>
+      <g transform="translate(152 101) rotate(-17) scale(2.86)"><SkyMug/></g>
+      <path d={rail} fill="none" stroke="#262041" strokeWidth="14"/>
+      <path d={rail} fill="none" stroke="#31f4bd" strokeWidth="8"/>
+      <path d={rail} fill="none" stroke="#ddfff2" strokeWidth="3"/>
+      {[[115,120],[192,41],[246,95],[159,148],[77,62]].map(([x,y])=>(
+        <path key={x} d={gleam} transform={`translate(${x} ${y})`} fill="#fff7cb"/>
+      ))}
+    </svg>
+  );
+}
 
 function OneBiteScene({ locale }: PreviewProps): ReactNode {
   const ko = locale === "ko";
@@ -522,6 +569,7 @@ function SelectgearScene({ locale }: PreviewProps): ReactNode {
 }
 
 const SCENES: Record<string, (props: PreviewProps) => ReactNode> = {
+  "sky-drop": SkyDropScene,
   files: FilesScene,
   fleetai: FleetaiScene,
   "vaultfile-mcp": VaultfileMcpScene,

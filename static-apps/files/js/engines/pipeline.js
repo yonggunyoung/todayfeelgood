@@ -5,7 +5,7 @@
  * in a single 100% client-side execution pass!
  */
 
-import { compressImageToTargetKB, resolveMime, stripJpegSegmentsLossless, transformImage } from "./image-exif.js?v=20270102v5";
+import { compressImageToTargetKB, resolveMime, stripJpegSegmentsLossless, transformImage } from "./image-exif.js?v=20270102v6";
 
 function mimeToExt(mime, fallbackExt) {
   if (mime === "image/jpeg") return "jpg";

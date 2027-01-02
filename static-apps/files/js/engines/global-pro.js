@@ -15,8 +15,8 @@
  * 12. Bulk Regex File Renamer & Auto-ZIP Packager
  */
 
-import { decodeImageFile, replaceExt } from "./image-exif.js?v=20270102v5";
-import { generateQrCodeFiles } from "./data-dev.js?v=20270102v5";
+import { decodeImageFile, replaceExt } from "./image-exif.js?v=20270102v6";
+import { generateQrCodeFiles } from "./data-dev.js?v=20270102v6";
 
 /** 1. AI & ChatGPT PII / Secret Redactor */
 export async function redactPiiText(files, options = {}) {
@@ -616,9 +616,11 @@ export async function redactFlattenPdfVisual(file, options = {}) {
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       await page.render({ canvasContext: ctx, viewport: renderVp }).promise;
 
-      // Burn permanent black redaction bars directly into pixels (underlying PDF text is physically gone!)
-      if (Array.isArray(customBoxes) && customBoxes.length > 0 && p === 1) {
-        for (const b of customBoxes) {
+      // Burn permanent black redaction bars directly into pixels (supports ANY page in multi-page PDFs!)
+      const hasAnyCustom = Array.isArray(customBoxes) && customBoxes.length > 0;
+      const pageBoxes = hasAnyCustom ? customBoxes.filter((b) => (b.page || 1) === p) : [];
+      if (pageBoxes.length > 0) {
+        for (const b of pageBoxes) {
           const rx = b.x * canvas.width;
           const ry = b.y * canvas.height;
           const rw = b.w * canvas.width;
@@ -631,7 +633,7 @@ export async function redactFlattenPdfVisual(file, options = {}) {
             ctx.fillText(redactionLabel.slice(0, 28), rx + 6, ry + rh * 0.65);
           }
         }
-      } else if (p === 1 && redactionPreset !== "none") {
+      } else if (!hasAnyCustom && p === 1 && redactionPreset !== "none") {
         ctx.fillStyle = "#000000";
         const rx = canvas.width * 0.07;
         const ry = redactionPreset === "top-header" ? canvas.height * 0.16 : canvas.height * 0.42;

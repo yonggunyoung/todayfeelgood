@@ -24,7 +24,7 @@
   <meta property="og:url" content="https://ddukkit.com/files/de/pro/" />
   <meta property="og:image" content="https://ddukkit.com/files/og.png" />
   <link rel="icon" href="../../icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../../css/styles.css?v=20270102v5" />
+  <link rel="stylesheet" href="../../css/styles.css?v=20270102v6" />
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"VaultFile Pro by ddukkit","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (100% Local Web Browser)","url":"https://ddukkit.com/files/de/pro/","inLanguage":"de","offers":[{"@type":"Offer","name":"Free Forever (52 Tools)","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"VaultFile Pro Lifetime Pass","price":"29","priceCurrency":"USD","url":"https://yonggun6.gumroad.com/l/vaultfile-pro"},{"@type":"Offer","name":"VaultFile Team Pack (10 Lifetime Seats)","price":"199","priceCurrency":"USD"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ist der VaultFile Pro Pass wirklich eine einmalige Zahlung ohne Verlängerung?","acceptedAnswer":{"@type":"Answer","text":"Ja — Sie zahlen einmalig $29 über Gumroad, erhalten sofort Ihren UUID-Schlüssel und es gibt keinerlei automatische Abo-Verlängerung."}},{"@type":"Question","name":"Werden meine Dateien mit Pro auf Server hochgeladen?","acceptedAnswer":{"@type":"Answer","text":"Niemals. Nur der Lizenzschlüssel wird einmalig geprüft; alle 52 Dateiverarbeitungen bleiben zu 100 % lokal im RAM (DSGVO-konform)."}},{"@type":"Question","name":"Erhalte ich eine Rechnung für die Buchhaltung?","acceptedAnswer":{"@type":"Answer","text":"Ja — Gumroad stellt automatisch eine absetzbare Rechnung bereit; für das 10-Plätze-Teampaket senden wir eine individuelle Firmenrechnung."}},{"@type":"Question","name":"Wie aktiviere ich den Schlüssel?","acceptedAnswer":{"@type":"Answer","text":"Klicken Sie oben rechts auf 'PRO' und fügen Sie den UUID-Schlüssel aus Ihrer Gumroad-E-Mail ein."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ddukkit","item":"https://ddukkit.com"},{"@type":"ListItem","position":2,"name":"VaultFile","item":"https://ddukkit.com/files/de/"},{"@type":"ListItem","position":3,"name":"Preise ($29)","item":"https://ddukkit.com/files/de/pro/"}]}]</script>
   <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
   <script>
@@ -50,10 +50,10 @@
       </a>
     </div>
     <div class="vf-nav-right">
-      <div class="vf-telemetry" title="Verified 100% Client-Side Sandbox — Zero File Bytes Sent Over Network">
+      <button type="button" id="vf-telemetry-btn" class="vf-telemetry" aria-haspopup="dialog" title="Click to verify 100% Client-Side Sandbox — 0 File Bytes Sent Over Network">
         <span class="vf-pulse" aria-hidden="true"></span>
         <span>0 B Upload · Lokal DSGVO</span>
-      </div>
+      </button>
       <select id="vf-lang-select" class="vf-select-lang" aria-label="Language">
         <option value="en" >🇺🇸 English</option><option value="ko" >🇰🇷 한국어</option><option value="ja" >🇯🇵 日本語</option><option value="es" >🇪🇸 Español</option><option value="de" selected>🇩🇪 Deutsch</option><option value="pt" >🇧🇷 Português</option><option value="it" >🇮🇹 Italiano</option><option value="fr" >🇫🇷 Français</option><option value="zh-tw" >🇹🇼 繁體中文</option><option value="pl" >🇵🇱 Polski</option>
       </select>
@@ -103,7 +103,7 @@
             <li>🛡️ 10 Dauerlizenzen ($19,90/Platz einmalig vs. $2.390/Jahr Adobe)</li>
             <li>🛡️ Ordentliche Rechnung / USt-Beleg für die Buchhaltung</li>
             <li>🛡️ DSGVO 0-Byte-Architekturnachweis für Datenschutzbeauftragte</li>
-            <li>🛡️ Glama-A-zertifiziertes `vaultfile-mcp` Docker-Onboarding</li>
+            <li>🛡️ Glama-A-zertifiziertes <code class="vf-inline-code">vaultfile-mcp</code> Docker-Onboarding</li>
           </ul>
           <a class="vf-secondary-btn vf-pro-full-btn" href="mailto:contact@ddukkit.com?subject=VaultFile%20Team%20%26%20Compliance%20Pack%20(10%20Lifetime%20Seats%20-%20%24199)&body=Hi%20DDUkkit%20Team%2C%0A%0AWe%20would%20like%20to%20purchase%20the%2010-seat%20VaultFile%20Team%20%26%20Compliance%20Pack%20(%24199%20one-time)%20and%20receive%20an%20invoice.%0A%0ACompany%20Name%3A%0ABilling%20Email%3A%0A">Team-Rechnung anfragen ($199) ↗</a>
         </article>
@@ -116,19 +116,19 @@
           <label class="vf-field">
             <span>Teamgröße (Plätze)</span>
             <select id="vf-roi-seats">
-              <option value="1" selected>1 user (Solo / Freelancer)</option>
-              <option value="5">5 users (Small Studio)</option>
-              <option value="10">10 users (Team Pack $199)</option>
-              <option value="25">25 users (Agency / Dept)</option>
+              <option value="1" selected>1 Nutzer (Solo / Freelancer)</option>
+              <option value="5">5 Nutzer (Kleines Studio)</option>
+              <option value="10">10 Nutzer (Team-Paket $199)</option>
+              <option value="25">25 Nutzer (Agentur / Abteilung)</option>
             </select>
           </label>
           <label class="vf-field">
             <span>Aktueller Cloud-Dienst</span>
             <select id="vf-roi-comp">
-              <option value="239.88" selected>Adobe Acrobat Pro ($239.88/yr)</option>
-              <option value="144">Smallpdf Pro ($144/yr)</option>
-              <option value="84">iLovePDF Premium ($84/yr)</option>
-              <option value="39">TinyPNG Pro ($39/yr)</option>
+              <option value="239.88" selected>Adobe Acrobat Pro ($239,88/Jahr)</option>
+              <option value="144">Smallpdf Pro ($144/Jahr)</option>
+              <option value="84">iLovePDF Premium ($84/Jahr)</option>
+              <option value="39">TinyPNG Pro ($39/Jahr)</option>
             </select>
           </label>
           <div class="vf-roi-result">
@@ -176,7 +176,7 @@
       </section>
     </main>
   <footer class="vf-footer">
-    <div>© 2026 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (52 Tools · 743 Pages).</div>
+    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (52 Tools · 743 Pages).</div>
     <div class="vf-footer-links">
       <a href="/files/de/">Alle 52 Tools</a>
       <a href="/files/de/pro/"><strong>Preise ($29)</strong></a>
@@ -208,6 +208,6 @@
     </nav>
   </footer>
   </div>
-  <script type="module" src="../../js/app.js?v=20270102v5"></script>
+  <script type="module" src="../../js/app.js?v=20270102v6"></script>
 </body>
 </html>

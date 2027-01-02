@@ -24,7 +24,7 @@
   <meta property="og:url" content="https://ddukkit.com/files/ko/pro/" />
   <meta property="og:image" content="https://ddukkit.com/files/og.png" />
   <link rel="icon" href="../../icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../../css/styles.css?v=20270102v5" />
+  <link rel="stylesheet" href="../../css/styles.css?v=20270102v6" />
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"VaultFile Pro by ddukkit","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (100% Local Web Browser)","url":"https://ddukkit.com/files/ko/pro/","inLanguage":"ko","offers":[{"@type":"Offer","name":"Free Forever (52 Tools)","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"VaultFile Pro Lifetime Pass","price":"29","priceCurrency":"USD","url":"https://yonggun6.gumroad.com/l/vaultfile-pro"},{"@type":"Offer","name":"VaultFile Team Pack (10 Lifetime Seats)","price":"199","priceCurrency":"USD"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"정말 $29 한 번만 결제하면 매달 자동결제가 없나요?","acceptedAnswer":{"@type":"Answer","text":"네. Gumroad에서 1회 결제 후 영구 UUID 라이선스 키가 즉시 발급되며 정기 자동결제나 추가 갱신 비용이 전혀 없습니다."}},{"@type":"Question","name":"결제 후 라이선스 키는 어떻게 활성화하나요?","acceptedAnswer":{"@type":"Answer","text":"우측 상단 '프로 패스' 버튼을 누르고 Gumroad 영수증 메일의 UUID 키를 붙여넣으면 즉시 500개 배치·레시피 저장·무광고 모드가 열립니다."}},{"@type":"Question","name":"Pro를 활성화하면 파일이 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"절대 전송되지 않습니다. 키 인증 1회만 검증한 뒤 브라우저 localStorage에 저장하며 52종 전 파일 처리는 계속 0바이트 로컬로 작동합니다."}},{"@type":"Question","name":"법인카드 결제나 회사 경비 처리(영수증)가 가능한가요?","acceptedAnswer":{"@type":"Answer","text":"네. Gumroad 결제 시 즉시 공식 영수증/인보이스가 발급되며, 10좌석 팀 팩은 contact@ddukkit.com으로 법인 인보이스를 발행해 드립니다."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ddukkit","item":"https://ddukkit.com"},{"@type":"ListItem","position":2,"name":"VaultFile","item":"https://ddukkit.com/files/ko/"},{"@type":"ListItem","position":3,"name":"요금제 ($29)","item":"https://ddukkit.com/files/ko/pro/"}]}]</script>
   <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
   <script>
@@ -50,10 +50,10 @@
       </a>
     </div>
     <div class="vf-nav-right">
-      <div class="vf-telemetry" title="Verified 100% Client-Side Sandbox — Zero File Bytes Sent Over Network">
+      <button type="button" id="vf-telemetry-btn" class="vf-telemetry" aria-haspopup="dialog" title="Click to verify 100% Client-Side Sandbox — 0 File Bytes Sent Over Network">
         <span class="vf-pulse" aria-hidden="true"></span>
         <span>서버 업로드 0 B · 로컬 메모리</span>
-      </div>
+      </button>
       <select id="vf-lang-select" class="vf-select-lang" aria-label="Language">
         <option value="en" >🇺🇸 English</option><option value="ko" selected>🇰🇷 한국어</option><option value="ja" >🇯🇵 日本語</option><option value="es" >🇪🇸 Español</option><option value="de" >🇩🇪 Deutsch</option><option value="pt" >🇧🇷 Português</option><option value="it" >🇮🇹 Italiano</option><option value="fr" >🇫🇷 Français</option><option value="zh-tw" >🇹🇼 繁體中文</option><option value="pl" >🇵🇱 Polski</option>
       </select>
@@ -103,7 +103,7 @@
             <li>🛡️ 10좌석 평생 라이선스 (좌석당 1회 $19.90 vs Adobe 연 $2,390)</li>
             <li>🛡️ 법인 지출증빙용 영문 인보이스·영수증 발행 지원</li>
             <li>🛡️ 개인정보보호법(PIPA)·GDPR·HIPAA 0바이트 로컬 아키텍처 확인서 제공</li>
-            <li>🛡️ 개발팀용 Glama A등급 `vaultfile-mcp` Docker 사내 도입 지원</li>
+            <li>🛡️ 개발팀용 Glama A등급 <code class="vf-inline-code">vaultfile-mcp</code> Docker 사내 도입 지원</li>
           </ul>
           <a class="vf-secondary-btn vf-pro-full-btn" href="mailto:contact@ddukkit.com?subject=VaultFile%20Team%20%26%20Compliance%20Pack%20(10%20Lifetime%20Seats%20-%20%24199)&body=Hi%20DDUkkit%20Team%2C%0A%0AWe%20would%20like%20to%20purchase%20the%2010-seat%20VaultFile%20Team%20%26%20Compliance%20Pack%20(%24199%20one-time)%20and%20receive%20an%20invoice.%0A%0ACompany%20Name%3A%0ABilling%20Email%3A%0A">팀 10좌석 인보이스 문의 ($199) ↗</a>
         </article>
@@ -116,19 +116,19 @@
           <label class="vf-field">
             <span>사용 인원 (좌석 수)</span>
             <select id="vf-roi-seats">
-              <option value="1" selected>1 user (Solo / Freelancer)</option>
-              <option value="5">5 users (Small Studio)</option>
-              <option value="10">10 users (Team Pack $199)</option>
-              <option value="25">25 users (Agency / Dept)</option>
+              <option value="1" selected>1명 (개인·프리랜서)</option>
+              <option value="5">5명 (소규모 스튜디오)</option>
+              <option value="10">10명 (팀 팩 $199)</option>
+              <option value="25">25명 (기업·에이전시 부서)</option>
             </select>
           </label>
           <label class="vf-field">
             <span>현재 사용 중인 클라우드 구독</span>
             <select id="vf-roi-comp">
-              <option value="239.88" selected>Adobe Acrobat Pro ($239.88/yr)</option>
-              <option value="144">Smallpdf Pro ($144/yr)</option>
-              <option value="84">iLovePDF Premium ($84/yr)</option>
-              <option value="39">TinyPNG Pro ($39/yr)</option>
+              <option value="239.88" selected>Adobe Acrobat Pro (연 $239.88)</option>
+              <option value="144">Smallpdf Pro (연 $144)</option>
+              <option value="84">iLovePDF Premium (연 $84)</option>
+              <option value="39">TinyPNG Pro (연 $39)</option>
             </select>
           </label>
           <div class="vf-roi-result">
@@ -176,7 +176,7 @@
       </section>
     </main>
   <footer class="vf-footer">
-    <div>© 2026 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (52 Tools · 743 Pages).</div>
+    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (52 Tools · 743 Pages).</div>
     <div class="vf-footer-links">
       <a href="/files/ko/">전체 52종 도구</a>
       <a href="/files/ko/pro/"><strong>요금제 ($29)</strong></a>
@@ -208,6 +208,6 @@
     </nav>
   </footer>
   </div>
-  <script type="module" src="../../js/app.js?v=20270102v5"></script>
+  <script type="module" src="../../js/app.js?v=20270102v6"></script>
 </body>
 </html>

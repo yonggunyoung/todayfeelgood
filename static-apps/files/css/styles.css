@@ -1612,3 +1612,93 @@ a {
     padding: 18px;
   }
 }
+
+/* Cycle 5: Stripe-Docs Inline Code Pills, Interactive Telemetry Drawer & Multi-Page PDF Redaction Polish */
+.vf-inline-code {
+  display: inline;
+  padding: 1.5px 5.5px;
+  margin: 0 1px;
+  border-radius: 6px;
+  background: var(--vf-indigo-bg);
+  border: 1px solid rgba(79, 70, 229, 0.22);
+  color: var(--vf-indigo);
+  font-family: var(--vf-mono);
+  font-size: 0.87em;
+  font-weight: 650;
+  word-break: break-word;
+}
+[data-theme="dark"] .vf-inline-code {
+  background: rgba(99, 102, 241, 0.16);
+  border-color: rgba(129, 140, 248, 0.34);
+  color: #a5b4fc;
+}
+
+button.vf-telemetry {
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+button.vf-telemetry:hover {
+  transform: translateY(-1px);
+  border-color: var(--vf-emerald);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.18);
+}
+
+.vf-proof-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+}
+.vf-proof-stat {
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: var(--vf-surface-2);
+  border: 1px solid var(--vf-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.vf-proof-stat span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--vf-ink-faint);
+}
+.vf-proof-stat strong {
+  font-size: 16px;
+  font-weight: 850;
+  color: var(--vf-ink);
+}
+
+.vf-redact-stage {
+  scroll-margin-top: 88px;
+}
+.vf-redact-controls-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.vf-redact-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: var(--vf-surface);
+  border: 1px solid var(--vf-border);
+}
+.vf-redact-pager .vf-secondary-btn {
+  padding: 5px 9px;
+  min-height: 32px;
+}
+.vf-redact-page-info {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--vf-ink);
+  font-variant-numeric: tabular-nums;
+  padding: 0 4px;
+}
+.vf-redact-canvas {
+  max-height: 68vh;
+  width: auto;
+}

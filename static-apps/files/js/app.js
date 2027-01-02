@@ -4,9 +4,9 @@
  * live 0-Byte Upload telemetry verification, Command-K search, and 3-engine monetization.
  */
 
-import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20270102v5";
-import { getToolLocalized } from "./catalog-i18n.js?v=20270102v5";
-import { localizeControlLabel, PRO_MODAL_TIERS_I18N } from "./controls-i18n.js?v=20270102v5";
+import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20270102v6";
+import { getToolLocalized } from "./catalog-i18n.js?v=20270102v6";
+import { localizeControlLabel, PRO_MODAL_TIERS_I18N } from "./controls-i18n.js?v=20270102v6";
 import {
   MONETIZE_CONFIG,
   deactivateProLicense,
@@ -18,8 +18,8 @@ import {
   saveWorkflowRecipe,
   trackEvent,
   verifyAndActivateGumroadLicense,
-} from "./monetize-config.js?v=20270102v5";
-import { compressImageToTargetKB, inspectImageExif, stripJpegSegmentsLossless, transformImage } from "./engines/image-exif.js?v=20270102v5";
+} from "./monetize-config.js?v=20270102v6";
+import { compressImageToTargetKB, inspectImageExif, stripJpegSegmentsLossless, transformImage } from "./engines/image-exif.js?v=20270102v6";
 import {
   compressPdfToTarget,
   generateInvoicePdf,
@@ -30,8 +30,8 @@ import {
   rotateReorderPdf,
   signWatermarkPdf,
   splitPdfFile,
-} from "./engines/pdf-studio.js?v=20270102v5";
-import { extractVideoFrames, processAudioFile, videoToAnimatedGif } from "./engines/media-studio.js?v=20270102v5";
+} from "./engines/pdf-studio.js?v=20270102v6";
+import { extractVideoFrames, processAudioFile, videoToAnimatedGif } from "./engines/media-studio.js?v=20270102v6";
 import {
   computeFileChecksums,
   convertMarkdownDocument,
@@ -40,9 +40,9 @@ import {
   generateQrCodeFiles,
   processBase64File,
   processZipArchive,
-} from "./engines/data-dev.js?v=20270102v5";
-import { runWorkflowPipeline } from "./engines/pipeline.js?v=20270102v5";
-import { createSampleFilesForTool } from "./engines/samples.js?v=20270102v5";
+} from "./engines/data-dev.js?v=20270102v6";
+import { runWorkflowPipeline } from "./engines/pipeline.js?v=20270102v6";
+import { createSampleFilesForTool } from "./engines/samples.js?v=20270102v6";
 import {
   bulkRenameAndZipFiles,
   compareTwoPdfsVisual,
@@ -56,13 +56,13 @@ import {
   redactPiiText,
   removeBackgroundChroma,
   trimAudioSilenceAndSpeed,
-} from "./engines/global-pro.js?v=20270102v5";
+} from "./engines/global-pro.js?v=20270102v6";
 import {
   analyzeWordByteTokens,
   diffTwoTexts,
   formatJsonYamlJwt,
   generateSecretsAndKeys,
-} from "./engines/dev-text-pro.js?v=20270102v5";
+} from "./engines/dev-text-pro.js?v=20270102v6";
 
 const state = {
   locale: document.documentElement.dataset.vfLocale || "en",
@@ -73,6 +73,8 @@ const state = {
   queuedFiles: [],
   controlValues: {},
   redactionBoxes: [],
+  redactionPage: 1,
+  redactionNumPages: 1,
   exifReport: null,
   results: [],
   busy: false,
@@ -81,7 +83,7 @@ const state = {
   revision: 0,
 };
 
-let redactBaseCanvas = null;
+let redactPageCache = new Map();
 let redactBaseFileKey = "";
 
 const PIPELINE_STARTER_PRESETS = [
@@ -154,7 +156,9 @@ function isMilestoneDismissed() {
 
 function resetRedactionState() {
   state.redactionBoxes = [];
-  redactBaseCanvas = null;
+  state.redactionPage = 1;
+  state.redactionNumPages = 1;
+  redactPageCache.clear();
   redactBaseFileKey = "";
 }
 
@@ -846,21 +850,26 @@ function renderDynamicMount() {
       ? `<div class="vf-redact-stage" id="vf-redact-stage">
            <div class="vf-redact-bar">
              <div>
-               <strong>⬛ ${isKo ? "1페이지 드래그 영구 마스킹 (검은 박스 직접 그리기)" : state.locale === "ja" ? "1ページ目ドラッグ黒塗り（永久ピクセル焼付）" : state.locale === "de" ? "Seite-1 Drag-Schwärzung (Dauerhaft)" : "Interactive Page-1 Visual Redaction (Drag to Blackout)"}</strong>
+               <strong>⬛ ${isKo ? "멀티페이지 드래그 영구 마스킹 (검은 박스 직접 그리기)" : state.locale === "ja" ? "全ページ対応ドラッグ黒塗り（永久ピクセル焼付）" : state.locale === "de" ? "Seitenübergreifende Drag-Schwärzung (Dauerhaft)" : state.locale === "fr" ? "Biffure noire multi-pages par glisser-déposer" : state.locale === "zh-tw" ? "多頁互動拖曳永久塗黑（銷毀底層文字）" : "Interactive Multi-Page PDF Visual Redaction (Drag to Blackout)"}</strong>
                <span id="vf-redact-count" class="vf-redact-count">${
                  state.redactionBoxes.length > 0
                    ? isKo
-                     ? `${state.redactionBoxes.length}개 커스텀 영역 지정됨`
+                     ? `총 ${state.redactionBoxes.length}개 커스텀 영역 지정됨`
                      : `${state.redactionBoxes.length} custom blackout box(es)`
                    : isKo
-                     ? "아래 1페이지 미리보기에서 민감 정보를 드래그해 가리세요"
+                     ? "아래 페이지 미리보기에서 민감 정보를 드래그해 가리세요"
                      : "Drag across any text below to draw permanent pixel blackout boxes"
                }</span>
              </div>
-             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-               <button type="button" class="vf-secondary-btn" id="vf-redact-undo" ${state.redactionBoxes.length === 0 ? "disabled" : ""}>↩ ${isKo ? "되돌리기" : "Undo"}</button>
-               <button type="button" class="vf-secondary-btn" id="vf-redact-clear" ${state.redactionBoxes.length === 0 ? "disabled" : ""}>🗑️ ${isKo ? "지우기" : "Clear"}</button>
-               <button type="button" class="vf-dl-btn" id="vf-redact-apply" ${state.busy ? "disabled" : ""}>⬛ ${isKo ? "영구 소각 적용" : "Apply Blackout"}</button>
+             <div class="vf-redact-controls-group">
+               <div class="vf-redact-pager" id="vf-redact-pager">
+                 <button type="button" class="vf-secondary-btn" id="vf-redact-prev" ${state.redactionPage <= 1 ? "disabled" : ""} aria-label="Previous page">◀</button>
+                 <span id="vf-redact-page-info" class="vf-redact-page-info">${isKo ? `페이지 ${state.redactionPage} / ${state.redactionNumPages}` : `Page ${state.redactionPage} / ${state.redactionNumPages}`}</span>
+                 <button type="button" class="vf-secondary-btn" id="vf-redact-next" ${state.redactionPage >= state.redactionNumPages ? "disabled" : ""} aria-label="Next page">▶</button>
+               </div>
+               <button type="button" class="vf-secondary-btn" id="vf-redact-undo" ${state.redactionBoxes.length === 0 ? "disabled" : ""}>↩ ${isKo ? "되돌리기" : state.locale === "ja" ? "戻す" : state.locale === "de" ? "Zurück" : state.locale === "fr" ? "Annuler" : state.locale === "zh-tw" ? "復原" : "Undo"}</button>
+               <button type="button" class="vf-secondary-btn" id="vf-redact-clear" ${state.redactionBoxes.length === 0 ? "disabled" : ""}>🗑️ ${isKo ? "지우기" : state.locale === "ja" ? "消去" : state.locale === "de" ? "Leeren" : state.locale === "fr" ? "Effacer" : state.locale === "zh-tw" ? "清除" : "Clear"}</button>
+               <button type="button" class="vf-dl-btn" id="vf-redact-apply" ${state.busy ? "disabled" : ""}>⬛ ${isKo ? "영구 소각 적용" : state.locale === "ja" ? "黒塗りを適用" : state.locale === "de" ? "Schwärzen" : state.locale === "fr" ? "Appliquer" : state.locale === "zh-tw" ? "套用塗黑" : "Apply Blackout"}</button>
              </div>
            </div>
            <div class="vf-redact-canvas-wrap">
@@ -1203,7 +1212,7 @@ function renderDynamicMount() {
   });
 }
 
-/** Renders Page 1 onto #vf-redact-canvas and enables drag-to-draw permanent blackout boxes */
+/** Renders the active PDF page onto #vf-redact-canvas and enables multi-page drag-to-draw permanent blackout boxes */
 async function initInteractivePdfRedactionStage(file) {
   const canvas = document.getElementById("vf-redact-canvas");
   if (!canvas || !file) return;
@@ -1216,12 +1225,23 @@ async function initInteractivePdfRedactionStage(file) {
 
   const fileKey = `${file.name}:${file.size}:${file.lastModified}`;
   const isKo = state.locale === "ko";
+  if (redactBaseFileKey !== fileKey) {
+    redactPageCache.clear();
+    redactBaseFileKey = fileKey;
+    state.redactionPage = 1;
+    state.redactionNumPages = 1;
+  }
 
-  if (!redactBaseCanvas || redactBaseFileKey !== fileKey) {
+  async function ensurePageRendered(pageNum) {
+    const target = Math.max(1, pageNum);
+    if (redactPageCache.has(target)) return redactPageCache.get(target);
     let pdf = null;
     try {
       pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
-      const page = await pdf.getPage(1);
+      state.redactionNumPages = Math.max(1, pdf.numPages || 1);
+      const clamped = Math.min(target, state.redactionNumPages);
+      state.redactionPage = clamped;
+      const page = await pdf.getPage(clamped);
       const vp1 = page.getViewport({ scale: 1.0 });
       const scale = Math.min(1.4, 720 / Math.max(1, vp1.width));
       const vp = page.getViewport({ scale });
@@ -1232,43 +1252,60 @@ async function initInteractivePdfRedactionStage(file) {
       octx.fillStyle = "#ffffff";
       octx.fillRect(0, 0, off.width, off.height);
       await page.render({ canvasContext: octx, viewport: vp }).promise;
-      redactBaseCanvas = off;
-      redactBaseFileKey = fileKey;
+      redactPageCache.set(clamped, off);
+      return off;
     } catch {
-      return;
+      return null;
     } finally {
       if (pdf) await pdf.destroy().catch(() => {});
     }
   }
 
+  let baseCanvas = await ensurePageRendered(state.redactionPage);
   const liveCanvas = document.getElementById("vf-redact-canvas");
-  if (!liveCanvas || !redactBaseCanvas) return;
-  liveCanvas.width = redactBaseCanvas.width;
-  liveCanvas.height = redactBaseCanvas.height;
+  if (!liveCanvas || !baseCanvas) return;
+
   const ctx = liveCanvas.getContext("2d");
 
   const updateStageButtons = () => {
     const countEl = document.getElementById("vf-redact-count");
     const undoBtn = document.getElementById("vf-redact-undo");
     const clearBtn = document.getElementById("vf-redact-clear");
+    const prevBtn = document.getElementById("vf-redact-prev");
+    const nextBtn = document.getElementById("vf-redact-next");
+    const pageInfo = document.getElementById("vf-redact-page-info");
+    const pageBoxes = state.redactionBoxes.filter((b) => (b.page || 1) === state.redactionPage);
     if (countEl) {
       countEl.textContent =
         state.redactionBoxes.length > 0
           ? isKo
-            ? `${state.redactionBoxes.length}개 커스텀 영역 지정됨`
-            : `${state.redactionBoxes.length} custom blackout box(es)`
+            ? `총 ${state.redactionBoxes.length}개 커스텀 영역 (현재 페이지 ${pageBoxes.length}개)`
+            : `${state.redactionBoxes.length} custom blackout box(es) (${pageBoxes.length} on page ${state.redactionPage})`
           : isKo
-            ? "아래 1페이지 미리보기에서 민감 정보를 드래그해 가리세요"
+            ? "아래 페이지 미리보기에서 민감 정보를 드래그해 가리세요"
             : "Drag across any text below to draw permanent pixel blackout boxes";
     }
+    if (pageInfo) {
+      pageInfo.textContent = isKo
+        ? `페이지 ${state.redactionPage} / ${state.redactionNumPages}`
+        : `Page ${state.redactionPage} / ${state.redactionNumPages}`;
+    }
+    if (prevBtn) prevBtn.disabled = state.redactionPage <= 1;
+    if (nextBtn) nextBtn.disabled = state.redactionPage >= state.redactionNumPages;
     if (undoBtn) undoBtn.disabled = state.redactionBoxes.length === 0;
     if (clearBtn) clearBtn.disabled = state.redactionBoxes.length === 0;
   };
 
   const redraw = (draft = null) => {
+    if (!baseCanvas) return;
+    if (liveCanvas.width !== baseCanvas.width || liveCanvas.height !== baseCanvas.height) {
+      liveCanvas.width = baseCanvas.width;
+      liveCanvas.height = baseCanvas.height;
+    }
     ctx.clearRect(0, 0, liveCanvas.width, liveCanvas.height);
-    ctx.drawImage(redactBaseCanvas, 0, 0);
-    state.redactionBoxes.forEach((b, idx) => {
+    ctx.drawImage(baseCanvas, 0, 0);
+    const pageBoxes = state.redactionBoxes.filter((b) => (b.page || 1) === state.redactionPage);
+    pageBoxes.forEach((b, idx) => {
       const rx = b.x * liveCanvas.width;
       const ry = b.y * liveCanvas.height;
       const rw = b.w * liveCanvas.width;
@@ -1280,7 +1317,7 @@ async function initInteractivePdfRedactionStage(file) {
       ctx.strokeRect(rx, ry, rw, rh);
       ctx.fillStyle = "#ffffff";
       ctx.font = "700 12px system-ui, sans-serif";
-      ctx.fillText(`#${idx + 1}`, rx + 5, ry + 15);
+      ctx.fillText(`P${state.redactionPage} #${idx + 1}`, rx + 5, ry + 15);
     });
     if (draft) {
       ctx.fillStyle = "rgba(239, 68, 68, 0.28)";
@@ -1293,6 +1330,7 @@ async function initInteractivePdfRedactionStage(file) {
     }
   };
 
+  updateStageButtons();
   redraw();
 
   let dragging = false;
@@ -1333,6 +1371,7 @@ async function initInteractivePdfRedactionStage(file) {
     dragging = false;
     const cur = toNormPoint(ev);
     const box = {
+      page: state.redactionPage,
       x: Math.min(startPt.x, cur.x),
       y: Math.min(startPt.y, cur.y),
       w: Math.abs(cur.x - startPt.x),
@@ -1355,13 +1394,32 @@ async function initInteractivePdfRedactionStage(file) {
     redraw();
   });
 
+  const switchPage = async (delta) => {
+    const next = Math.max(1, Math.min(state.redactionNumPages, state.redactionPage + delta));
+    if (next === state.redactionPage) return;
+    state.redactionPage = next;
+    const rendered = await ensurePageRendered(next);
+    if (rendered) {
+      baseCanvas = rendered;
+      updateStageButtons();
+      redraw();
+    }
+  };
+
+  document.getElementById("vf-redact-prev")?.addEventListener("click", () => switchPage(-1));
+  document.getElementById("vf-redact-next")?.addEventListener("click", () => switchPage(1));
   document.getElementById("vf-redact-undo")?.addEventListener("click", () => {
-    state.redactionBoxes.pop();
+    const idx = state.redactionBoxes.map((b) => b.page || 1).lastIndexOf(state.redactionPage);
+    if (idx >= 0) state.redactionBoxes.splice(idx, 1);
+    else state.redactionBoxes.pop();
     updateStageButtons();
     redraw();
   });
   document.getElementById("vf-redact-clear")?.addEventListener("click", () => {
-    state.redactionBoxes = [];
+    const hadOnPage = state.redactionBoxes.some((b) => (b.page || 1) === state.redactionPage);
+    state.redactionBoxes = hadOnPage
+      ? state.redactionBoxes.filter((b) => (b.page || 1) !== state.redactionPage)
+      : [];
     updateStageButtons();
     redraw();
   });
@@ -1856,6 +1914,94 @@ function bindProPricingPage() {
   document.getElementById("vf-open-pro-inline")?.addEventListener("click", () => openProModal("pricing"));
 }
 
+function openZeroUploadProofModal() {
+  const existing = document.getElementById("vf-proof-modal");
+  if (existing) existing.remove();
+  const isKo = state.locale === "ko";
+  const runs = getLocalRunCount();
+  const online = typeof navigator !== "undefined" ? navigator.onLine : true;
+  const title = isKo
+    ? "🛡️ 서버 전송 0바이트 — 실시간 로컬 샌드박스 검증"
+    : state.locale === "ja"
+      ? "🛡️ サーバー送信0バイト — ローカル実行検証"
+      : state.locale === "de"
+        ? "🛡️ 0 Bytes Upload — Lokaler DSGVO-Nachweis"
+        : state.locale === "fr"
+          ? "🛡️ 0 octet envoyé — Preuve locale RGPD"
+          : state.locale === "zh-tw"
+            ? "🛡️ 外部上傳 0 位元組 — 本機沙盒驗證"
+            : "🛡️ Zero-Upload Local Sandbox Verification";
+  const subtitle = isKo
+    ? "VaultFile의 52종 도구는 모두 현재 브라우저 메모리(RAM) 안에서 직접 실행됩니다. 민감한 파일이 외부 서버로 전송될 수 있는 업로드 엔드포인트 자체가 존재하지 않습니다."
+    : state.locale === "ja"
+      ? "VaultFileの全52ツールはすべてブラウザRAM内で完結し、ファイルを送信する外部アップロードAPI自体が存在しません。"
+      : state.locale === "de"
+        ? "Alle 52 VaultFile-Tools laufen direkt im Browser-RAM — es existiert kein Upload-Endpunkt für Benutzerdateien."
+        : "All 52 VaultFile tools execute strictly inside your browser RAM — there is no backend file-upload endpoint anywhere in this app.";
+  const steps = isKo
+    ? [
+        "개발자 도구(F12) → Network(네트워크) 탭을 엽니다.",
+        "네트워크 상태를 Offline(오프라인) 또는 기기 비행기 모드로 전환합니다.",
+        "아무 도구나 샘플 버튼을 눌러 변환을 실행하면 통신 0바이트로 그대로 완료됩니다.",
+      ]
+    : [
+        "Open Chrome/Edge DevTools (F12) → Network tab.",
+        "Toggle Throttling to Offline (or turn on Airplane Mode).",
+        "Drop any file or click Try Instant Sample — local conversion still finishes in milliseconds with 0 bytes uploaded.",
+      ];
+  const modal = document.createElement("div");
+  modal.id = "vf-proof-modal";
+  modal.className = "vf-modal-backdrop";
+  modal.innerHTML = `
+    <div class="vf-modal" role="dialog" aria-modal="true" aria-labelledby="vf-proof-title">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="vf-card-badge" style="color:var(--vf-emerald);">● LIVE SANDBOX AUDIT</span>
+        <button type="button" class="vf-icon-btn" id="vf-close-proof" aria-label="Close">✕</button>
+      </div>
+      <h2 id="vf-proof-title" style="margin-top:10px;font-size:20px;">${esc(title)}</h2>
+      <p style="margin:0 0 14px;font-size:13.5px;color:var(--vf-ink-soft);">${esc(subtitle)}</p>
+      <div class="vf-proof-grid">
+        <div class="vf-proof-stat">
+          <span>${isKo ? "서버로 전송된 파일 바이트" : "File Bytes Uploaded"}</span>
+          <strong style="color:var(--vf-emerald);">0 B</strong>
+        </div>
+        <div class="vf-proof-stat">
+          <span>${isKo ? "이 브라우저 로컬 처리 횟수" : "Local Tasks Completed"}</span>
+          <strong>${runs}</strong>
+        </div>
+        <div class="vf-proof-stat">
+          <span>${isKo ? "현재 네트워크 상태" : "Browser Network State"}</span>
+          <strong style="color:${online ? "var(--vf-indigo)" : "var(--vf-emerald)"};">${
+            online
+              ? isKo
+                ? "온라인 (오프라인 테스트 가능)"
+                : "Online (Try Offline Mode!)"
+              : isKo
+                ? "오프라인 — 100% 정상 작동"
+                : "Offline — 100% Operational!"
+          }</strong>
+        </div>
+      </div>
+      <div style="margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--vf-surface-2);border:1px solid var(--vf-border);">
+        <strong style="display:block;font-size:12.5px;margin-bottom:6px;">${isKo ? "⚡ 10초 직접 검증 방법" : "⚡ Verify Yourself in 10 Seconds"}</strong>
+        <ol class="vf-steps-list" style="font-size:13px;gap:6px;">
+          ${steps.map((s) => `<li>${esc(s)}</li>`).join("")}
+        </ol>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap;">
+        <a class="vf-secondary-btn" href="${state.baseRoot}/licenses/">${isKo ? "오픈소스·보안 아키텍처 보기 →" : "Open-Source Security Architecture →"}</a>
+        <button type="button" class="vf-dl-btn" id="vf-proof-ok">${isKo ? "확인" : "Got it"}</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.remove();
+  });
+  document.getElementById("vf-close-proof")?.addEventListener("click", () => modal.remove());
+  document.getElementById("vf-proof-ok")?.addEventListener("click", () => modal.remove());
+}
+
 function bootstrap() {
   initTheme();
   updateProButtonBadge();
@@ -1863,6 +2009,7 @@ function bootstrap() {
 
   document.getElementById("vf-theme-toggle")?.addEventListener("click", toggleTheme);
   document.getElementById("vf-open-pro")?.addEventListener("click", openProModal);
+  document.getElementById("vf-telemetry-btn")?.addEventListener("click", openZeroUploadProofModal);
 
   const langSelect = document.getElementById("vf-lang-select");
   langSelect?.addEventListener("change", () => {

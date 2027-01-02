@@ -24,8 +24,8 @@ const repoRoot = resolve(__dirname, "..", "..");
 const outRoot = resolve(repoRoot, "static-apps", "files");
 const SITE_ORIGIN = "https://ddukkit.com";
 const APP_BASE = "/files";
-const ASSET_VER = "20270102v5";
-const HUB_VER = "20270102v5";
+const ASSET_VER = "20270102v6";
+const HUB_VER = "20270102v6";
 const MCP_REPO = "https://github.com/yonggunyoung/vaultfile-mcp";
 const MCP_REVISION = "c37611d458a496fa6a062aba2762122fa07dfe5a";
 const MCP_ARGS = ["-y", `--package=${MCP_REPO}/archive/${MCP_REVISION}.tar.gz`, "vaultfile-mcp"];
@@ -38,6 +38,14 @@ function esc(s) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function escRich(s) {
+  return esc(s).replace(/`([^`\n]+)`/g, '<code class="vf-inline-code">$1</code>');
+}
+
+function stripMdTicks(s) {
+  return String(s ?? "").replace(/`([^`\n]+)`/g, "$1");
 }
 
 function pageUrl(localeCode, slug = "") {
@@ -72,10 +80,10 @@ function renderSharedNav(loc, relPrefix, slug = "") {
       </a>
     </div>
     <div class="vf-nav-right">
-      <div class="vf-telemetry" title="Verified 100% Client-Side Sandbox — Zero File Bytes Sent Over Network">
+      <button type="button" id="vf-telemetry-btn" class="vf-telemetry" aria-haspopup="dialog" title="Click to verify 100% Client-Side Sandbox — 0 File Bytes Sent Over Network">
         <span class="vf-pulse" aria-hidden="true"></span>
         <span>${esc(loc.zeroUploadLive)}</span>
-      </div>
+      </button>
       <select id="vf-lang-select" class="vf-select-lang" aria-label="Language">
         ${LOCALE_KEYS.map(
           (k) => `<option value="${k}" ${k === loc.code ? "selected" : ""}>${LOCALES[k].flag} ${LOCALES[k].label}</option>`
@@ -111,7 +119,7 @@ function renderSharedFooter(loc, subPath = "") {
     return `<a href="${href}" hreflang="${item.hreflang}"${curAttr}>${item.flag} ${esc(item.label)}</a>`;
   }).join("\n      ");
   return `  <footer class="vf-footer">
-    <div>© 2026 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (${TOOLS.length} Tools · 743 Pages).</div>
+    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (${TOOLS.length} Tools · 743 Pages).</div>
     <div class="vf-footer-links">
       <a href="${pagePath(loc.code)}">${esc(loc.allTools)}</a>
       <a href="${proHref}"><strong>${esc(proLabel)}</strong></a>
@@ -496,7 +504,7 @@ ${renderSharedNav(loc, rel, tool.slug)}
         <article class="vf-info-card">
           <h2>⚡ ${esc(loc.howItWorks)}</h2>
           <ol class="vf-steps-list">
-            ${seo.steps.map((s) => `<li>${esc(s)}</li>`).join("\n            ")}
+            ${seo.steps.map((s) => `<li>${escRich(s)}</li>`).join("\n            ")}
           </ol>
         </article>
 
@@ -505,8 +513,8 @@ ${renderSharedNav(loc, rel, tool.slug)}
           ${seo.faqs
             .map(
               (f, idx) => `<details class="vf-faq-item" ${idx === 0 ? "open" : ""}>
-            <summary>${esc(f.q)}</summary>
-            <p>${esc(f.a)}</p>
+            <summary>${escRich(f.q)}</summary>
+            <p>${escRich(f.a)}</p>
           </details>`
             )
             .join("\n          ")}
@@ -518,26 +526,26 @@ ${renderSharedNav(loc, rel, tool.slug)}
         <div class="vf-spec-grid">
           <div class="vf-spec-cell">
             <span class="vf-spec-k">${esc(spec.labels.engine)}</span>
-            <strong class="vf-spec-v">${esc(spec.engine)}</strong>
+            <strong class="vf-spec-v">${escRich(spec.engine)}</strong>
           </div>
           <div class="vf-spec-cell">
             <span class="vf-spec-k">${esc(spec.labels.formats)}</span>
-            <strong class="vf-spec-v">${esc(spec.formats)}</strong>
+            <strong class="vf-spec-v">${escRich(spec.formats)}</strong>
           </div>
           <div class="vf-spec-cell">
             <span class="vf-spec-k">${esc(spec.labels.privacy)}</span>
-            <strong class="vf-spec-v is-privacy">${esc(spec.privacy)}</strong>
+            <strong class="vf-spec-v is-privacy">${escRich(spec.privacy)}</strong>
           </div>
           ${
             showEnglishDeepCopy
               ? `<div class="vf-spec-cell">
             <span class="vf-spec-k">${esc(spec.labels.bestFor)}</span>
-            <strong class="vf-spec-v">${esc(spec.bestFor)}</strong>
+            <strong class="vf-spec-v">${escRich(spec.bestFor)}</strong>
           </div>`
               : ""
           }
         </div>
-        ${showEnglishDeepCopy ? `<p class="vf-spec-deep">${esc(spec.deepParagraph)}</p>` : ""}
+        ${showEnglishDeepCopy ? `<p class="vf-spec-deep">${escRich(spec.deepParagraph)}</p>` : ""}
       </section>${adUnitHtml}
 
       <section class="vf-vs-banner" aria-label="Guide and Comparison" style="margin-top:22px;">
@@ -663,8 +671,8 @@ function renderSingleGuidePage(localeCode, guide) {
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      headline: lg.title,
-      description: lg.desc,
+      headline: stripMdTicks(lg.title),
+      description: stripMdTicks(lg.desc),
       inLanguage: loc.hreflang,
       author: { "@type": "Organization", name: "VaultFile by ddukkit", url: SITE_ORIGIN },
       publisher: { "@type": "Organization", name: "ddukkit", url: SITE_ORIGIN },
@@ -678,7 +686,7 @@ function renderSingleGuidePage(localeCode, guide) {
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "VaultFile", item: pageUrl(localeCode) },
         { "@type": "ListItem", position: 2, name: lg.hub.navLabel, item: pageUrl(localeCode, "guides") },
-        { "@type": "ListItem", position: 3, name: lg.title, item: canonical },
+        { "@type": "ListItem", position: 3, name: stripMdTicks(lg.title), item: canonical },
       ],
     },
   ];
@@ -686,12 +694,12 @@ function renderSingleGuidePage(localeCode, guide) {
     jsonLd.push({
       "@context": "https://schema.org",
       "@type": "HowTo",
-      name: lg.howToHeading || lg.title,
-      description: lg.desc,
+      name: stripMdTicks(lg.howToHeading || lg.title),
+      description: stripMdTicks(lg.desc),
       step: lg.howToSteps.map((text, idx) => ({
         "@type": "HowToStep",
         position: idx + 1,
-        text,
+        text: stripMdTicks(text),
       })),
     });
   }
@@ -701,8 +709,8 @@ function renderSingleGuidePage(localeCode, guide) {
       "@type": "FAQPage",
       mainEntity: lg.faqs.map((f) => ({
         "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
+        name: stripMdTicks(f.q),
+        acceptedAnswer: { "@type": "Answer", text: stripMdTicks(f.a) },
       })),
     });
   }
@@ -710,31 +718,31 @@ function renderSingleGuidePage(localeCode, guide) {
   const renderLongformBody = () => {
     const blocksHtml = (lg.blocks || [])
       .map((b) => {
-        const parts = [`<h2 class="vf-guide-h2">${esc(b.h2)}</h2>`];
+        const parts = [`<h2 class="vf-guide-h2">${escRich(b.h2)}</h2>`];
         for (const p of b.paragraphs || []) {
-          parts.push(`<p class="vf-guide-p">${esc(p)}</p>`);
+          parts.push(`<p class="vf-guide-p">${escRich(p)}</p>`);
         }
         if (Array.isArray(b.bullets) && b.bullets.length) {
           parts.push(
-            `<ul class="vf-guide-list">\n            ${b.bullets.map((li) => `<li>${esc(li)}</li>`).join("\n            ")}\n          </ul>`
+            `<ul class="vf-guide-list">\n            ${b.bullets.map((li) => `<li>${escRich(li)}</li>`).join("\n            ")}\n          </ul>`
           );
         }
         for (const sub of b.subsections || []) {
-          parts.push(`<h3 class="vf-guide-h3">${esc(sub.h3)}</h3>`);
+          parts.push(`<h3 class="vf-guide-h3">${escRich(sub.h3)}</h3>`);
           for (const sp of sub.paragraphs || []) {
-            parts.push(`<p class="vf-guide-p">${esc(sp)}</p>`);
+            parts.push(`<p class="vf-guide-p">${escRich(sp)}</p>`);
           }
         }
         if (b.table) {
           parts.push(`<div class="vf-vs-table-wrap vf-guide-table-wrap">
             <table class="vf-vs-table">
-              <thead><tr>${b.table.headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+              <thead><tr>${b.table.headers.map((h) => `<th>${escRich(h)}</th>`).join("")}</tr></thead>
               <tbody>
                 ${b.table.rows
                   .map(
                     (row) =>
                       `<tr>${row
-                        .map((cell, ci) => `<td${ci === 1 ? ' class="is-vf"' : ""}>${ci === 0 ? `<strong>${esc(cell)}</strong>` : esc(cell)}</td>`)
+                        .map((cell, ci) => `<td${ci === 1 ? ' class="is-vf"' : ""}>${ci === 0 ? `<strong>${escRich(cell)}</strong>` : escRich(cell)}</td>`)
                         .join("")}</tr>`
                   )
                   .join("\n                ")}
@@ -745,7 +753,7 @@ function renderSingleGuidePage(localeCode, guide) {
         if (b.figure) {
           parts.push(`<figure class="vf-guide-figure">
             <img src="${rel}/guides/assets/${esc(b.figure.file)}" alt="${esc(b.figure.alt)}" width="820" height="360" loading="lazy" />
-            <figcaption>${esc(b.figure.caption)}</figcaption>
+            <figcaption>${escRich(b.figure.caption)}</figcaption>
           </figure>`);
         }
         return `<section class="vf-guide-section">\n          ${parts.join("\n          ")}\n        </section>`;
@@ -755,9 +763,9 @@ function renderSingleGuidePage(localeCode, guide) {
     const howToHtml =
       Array.isArray(lg.howToSteps) && lg.howToSteps.length
         ? `<section class="vf-guide-section vf-guide-callout">
-          <h2 class="vf-guide-h2">⚡ ${esc(lg.howToHeading || "Step-by-Step Guide")}</h2>
+          <h2 class="vf-guide-h2">⚡ ${escRich(lg.howToHeading || "Step-by-Step Guide")}</h2>
           <ol class="vf-steps-list">
-            ${lg.howToSteps.map((st) => `<li>${esc(st)}</li>`).join("\n            ")}
+            ${lg.howToSteps.map((st) => `<li>${escRich(st)}</li>`).join("\n            ")}
           </ol>
         </section>`
         : "";
@@ -765,12 +773,12 @@ function renderSingleGuidePage(localeCode, guide) {
     const faqHtml =
       Array.isArray(lg.faqs) && lg.faqs.length
         ? `<section class="vf-guide-section">
-          <h2 class="vf-guide-h2">❓ ${esc(lg.faqHeading || "Frequently Asked Questions (FAQ)")}</h2>
+          <h2 class="vf-guide-h2">❓ ${escRich(lg.faqHeading || "Frequently Asked Questions (FAQ)")}</h2>
           ${lg.faqs
             .map(
               (f, idx) => `<details class="vf-faq-item" ${idx === 0 ? "open" : ""}>
-            <summary>${esc(f.q)}</summary>
-            <p>${esc(f.a)}</p>
+            <summary>${escRich(f.q)}</summary>
+            <p>${escRich(f.a)}</p>
           </details>`
             )
             .join("\n          ")}
@@ -780,14 +788,14 @@ function renderSingleGuidePage(localeCode, guide) {
     const toolsHtml =
       Array.isArray(lg.internalTools) && lg.internalTools.length
         ? `<section class="vf-guide-section">
-          <h2 class="vf-guide-h2">🛡️ ${esc(lg.internalToolsHeading || "Related VaultFile Tools")}</h2>
+          <h2 class="vf-guide-h2">🛡️ ${escRich(lg.internalToolsHeading || "Related VaultFile Tools")}</h2>
           <div class="vf-grid">
             ${lg.internalTools
               .map(
                 (it) => `<a class="vf-card" href="${esc(it.url)}">
               <div>
-                <h3>${esc(it.name)}</h3>
-                <p>${esc(it.desc)}</p>
+                <h3>${escRich(it.name)}</h3>
+                <p>${escRich(it.desc)}</p>
               </div>
             </a>`
               )
@@ -816,8 +824,8 @@ function renderSingleGuidePage(localeCode, guide) {
     : lg.sections
         .map(
           ([h2, body]) => `<section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">${esc(h2)}</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">${esc(body)}</p>
+          <h2 style="font-size:20px;margin:0 0 8px;">${escRich(h2)}</h2>
+          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">${escRich(body)}</p>
         </section>`
         )
         .join("\n        ");
@@ -832,13 +840,13 @@ function renderSingleGuidePage(localeCode, guide) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${esc(metaTitle)}</title>
-  <meta name="description" content="${esc(lg.desc)}" />
+  <title>${esc(stripMdTicks(metaTitle))}</title>
+  <meta name="description" content="${esc(stripMdTicks(lg.desc))}" />
   <link rel="canonical" href="${canonical}" />
 ${buildHreflangTags(subPath)}
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="${esc(lg.title)}" />
-  <meta property="og:description" content="${esc(lg.desc)}" />
+  <meta property="og:title" content="${esc(stripMdTicks(lg.title))}" />
+  <meta property="og:description" content="${esc(stripMdTicks(lg.desc))}" />
   <meta property="og:url" content="${canonical}" />
   <meta property="og:image" content="${SITE_ORIGIN}${APP_BASE}/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -862,14 +870,14 @@ ${renderSharedNav(loc, rel)}
       </div>
       <article class="vf-tool-shell">
         <span class="vf-card-badge">${esc(guide.category)}</span>
-        <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">${esc(lg.title)}</h1>
-        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">${esc(lg.desc)}</p>
+        <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">${escRich(lg.title)}</h1>
+        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">${escRich(lg.desc)}</p>
 
         <div class="vf-partner-card" style="margin-bottom:26px;background:var(--vf-emerald-bg);border-color:rgba(16,185,129,0.4);">
           <div>
             <span class="vf-partner-tag" style="color:var(--vf-emerald);">⚡ ${esc(lg.hub.ctaTag)}</span>
-            <h4>${tool.icon} ${esc(ctaTitle)}</h4>
-            <p>${esc(ctaDesc)}</p>
+            <h4>${tool.icon} ${escRich(ctaTitle)}</h4>
+            <p>${escRich(ctaDesc)}</p>
           </div>
           <a class="vf-dl-btn" href="${ctaLink}">${esc(lg.hub.ctaBtn)}</a>
         </div>
@@ -1447,13 +1455,13 @@ ${renderSharedNav(loc, rel)}
           <span> / </span>
           <strong>VaultFile vs ${esc(comp.name)}</strong>
         </div>
-        <span>🔒 0 Bytes Uploaded · Verified</span>
+        <span>🔒 ${esc(loc.zeroUploadLive)}</span>
       </div>
 
       <article class="vf-tool-shell">
         <span class="vf-card-badge">⚖️ ${esc(comp.icon)} ${esc(comp.category.toUpperCase())}</span>
         <h1 style="margin:10px 0 8px;">${esc(c.h1)}</h1>
-        <p style="color:var(--vf-ink-soft);margin:0;">${esc(c.desc)}</p>
+        <p style="color:var(--vf-ink-soft);margin:0;">${escRich(c.desc)}</p>
 
         <div class="vf-vs-table-wrap">
           <table class="vf-vs-table">
@@ -1468,9 +1476,9 @@ ${renderSharedNav(loc, rel)}
               ${c.rows
                 .map(
                   (r) => `<tr>
-                <td><strong>${esc(r.label)}</strong></td>
-                <td class="is-vf">✅ ${esc(r.vf)}</td>
-                <td>${esc(r.comp)}</td>
+                <td><strong>${escRich(r.label)}</strong></td>
+                <td class="is-vf">✅ ${escRich(r.vf)}</td>
+                <td>${escRich(r.comp)}</td>
               </tr>`
                 )
                 .join("\n              ")}
@@ -1479,7 +1487,7 @@ ${renderSharedNav(loc, rel)}
         </div>
 
         <div class="vf-vs-verdict">
-          <strong>🏆 Verdict:</strong> ${esc(c.verdict)}
+          <strong>🏆 ${esc(proLoc.verdictLabel || "Verdict:")}</strong> ${escRich(c.verdict)}
         </div>
 
         <section class="vf-vs-banner" aria-label="Switch to Lifetime Pass" style="margin-top:18px;border-color:rgba(79,70,229,0.4);background:var(--vf-indigo-bg);">
@@ -1629,7 +1637,7 @@ ${renderSharedNav(loc, rel)}
           <span class="vf-card-badge">${esc(p.freeTag)}</span>
           <div class="vf-pro-price">${esc(p.freePrice)} <span>/ ${esc(p.freeUnit)}</span></div>
           <ul class="vf-pro-list">
-            ${p.freeBullets.map((b) => `<li>✓ ${esc(b)}</li>`).join("\n            ")}
+            ${p.freeBullets.map((b) => `<li>✓ ${escRich(b)}</li>`).join("\n            ")}
           </ul>
           <a class="vf-secondary-btn vf-pro-full-btn" href="${pagePath(localeCode)}">${esc(p.freeCta)}</a>
         </article>
@@ -1639,7 +1647,7 @@ ${renderSharedNav(loc, rel)}
           <h2 style="margin:10px 0 0;font-size:18px;">${esc(p.proTitle)}</h2>
           <div class="vf-pro-price">${esc(p.proPrice)} <span>· ${esc(p.proUnit)}</span></div>
           <ul class="vf-pro-list">
-            ${p.proBullets.map((b) => `<li>✅ ${esc(b)}</li>`).join("\n            ")}
+            ${p.proBullets.map((b) => `<li>✅ ${escRich(b)}</li>`).join("\n            ")}
           </ul>
           <a class="vf-primary-btn vf-pro-full-btn" href="${MONETIZE_CONFIG.pricing.checkoutUrlLifetime}" target="_blank" rel="noopener">${esc(p.proCta)}</a>
           <button type="button" id="vf-open-pro-inline" class="vf-secondary-btn vf-pro-full-btn" style="margin-top:8px;">🔑 ${esc(p.activateCta)}</button>
@@ -1650,7 +1658,7 @@ ${renderSharedNav(loc, rel)}
           <h2 style="margin:10px 0 0;font-size:18px;">${esc(p.teamTitle)}</h2>
           <div class="vf-pro-price">${esc(p.teamPrice)} <span>· ${esc(p.teamUnit)}</span></div>
           <ul class="vf-pro-list">
-            ${p.teamBullets.map((b) => `<li>🛡️ ${esc(b)}</li>`).join("\n            ")}
+            ${p.teamBullets.map((b) => `<li>🛡️ ${escRich(b)}</li>`).join("\n            ")}
           </ul>
           <a class="vf-secondary-btn vf-pro-full-btn" href="${teamMailto}">${esc(p.teamCta)}</a>
         </article>
@@ -1658,24 +1666,32 @@ ${renderSharedNav(loc, rel)}
 
       <section class="vf-info-card vf-roi-box" aria-label="Savings Calculator" style="margin-top:24px;">
         <h2>${esc(p.calcHeading)}</h2>
-        <p style="margin:0 0 14px;color:var(--vf-ink-soft);font-size:14px;">${esc(p.calcSub)}</p>
+        <p style="margin:0 0 14px;color:var(--vf-ink-soft);font-size:14px;">${escRich(p.calcSub)}</p>
         <div class="vf-roi-controls">
           <label class="vf-field">
             <span>${esc(p.calcSeats)}</span>
             <select id="vf-roi-seats">
-              <option value="1" selected>1 user (Solo / Freelancer)</option>
-              <option value="5">5 users (Small Studio)</option>
-              <option value="10">10 users (Team Pack $199)</option>
-              <option value="25">25 users (Agency / Dept)</option>
+              ${(p.roiSeatOptions || [
+                ["1", "1 user (Solo / Freelancer)"],
+                ["5", "5 users (Small Studio)"],
+                ["10", "10 users (Team Pack $199)"],
+                ["25", "25 users (Agency / Dept)"],
+              ])
+                .map(([val, label], idx) => `<option value="${esc(val)}"${idx === 0 ? " selected" : ""}>${esc(label)}</option>`)
+                .join("\n              ")}
             </select>
           </label>
           <label class="vf-field">
             <span>${esc(p.calcCompetitor)}</span>
             <select id="vf-roi-comp">
-              <option value="239.88" selected>Adobe Acrobat Pro ($239.88/yr)</option>
-              <option value="144">Smallpdf Pro ($144/yr)</option>
-              <option value="84">iLovePDF Premium ($84/yr)</option>
-              <option value="39">TinyPNG Pro ($39/yr)</option>
+              ${(p.roiCompOptions || [
+                ["239.88", "Adobe Acrobat Pro ($239.88/yr)"],
+                ["144", "Smallpdf Pro ($144/yr)"],
+                ["84", "iLovePDF Premium ($84/yr)"],
+                ["39", "TinyPNG Pro ($39/yr)"],
+              ])
+                .map(([val, label], idx) => `<option value="${esc(val)}"${idx === 0 ? " selected" : ""}>${esc(label)}</option>`)
+                .join("\n              ")}
             </select>
           </label>
           <div class="vf-roi-result">
@@ -1697,7 +1713,7 @@ ${renderSharedNav(loc, rel)}
                 .map(
                   (row, ri) =>
                     `<tr>${row
-                      .map((cell, ci) => `<td${ri === 0 ? ' class="is-vf"' : ""}>${ci === 0 ? `<strong>${esc(cell)}</strong>` : esc(cell)}</td>`)
+                      .map((cell, ci) => `<td${ri === 0 ? ' class="is-vf"' : ""}>${ci === 0 ? `<strong>${escRich(cell)}</strong>` : escRich(cell)}</td>`)
                       .join("")}</tr>`
                 )
                 .join("\n              ")}
@@ -1711,8 +1727,8 @@ ${renderSharedNav(loc, rel)}
         ${p.faqs
           .map(
             (f, idx) => `<details class="vf-faq-item" ${idx === 0 ? "open" : ""}>
-          <summary>${esc(f.q)}</summary>
-          <p>${esc(f.a)}</p>
+          <summary>${escRich(f.q)}</summary>
+          <p>${escRich(f.a)}</p>
         </details>`
           )
           .join("\n        ")}

@@ -140,7 +140,16 @@ for (const lc of localeKeys) {
   assert.equal(existsSync(proFile), true, `Missing pro pricing HTML: ${proFile}`);
   const proHtml = readFileSync(proFile, "utf8");
   assert.ok(proHtml.includes('id="vf-roi-seats"') && proHtml.includes('id="vf-roi-output"'), `Pro pricing ${lc} missing ROI calculator`);
+  assert.ok(proHtml.includes('id="vf-telemetry-btn"'), `Pro pricing ${lc} missing interactive telemetry proof button`);
   assert.ok(proHtml.includes("yonggun6.gumroad.com/l/vaultfile-pro"), `Pro pricing ${lc} missing Gumroad checkout CTA`);
+  const proVisible = proHtml.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<pre[\s\S]*?<\/pre>|<code[\s\S]*?<\/code>/g, "");
+  assert.ok(!/`[^`]+`/.test(proVisible), `Pro pricing ${lc} contains raw Markdown backticks in visible HTML`);
+  if (lc === "fr") {
+    assert.ok(proHtml.includes("1 utilisateur") && !proHtml.includes("All 52 local browser tools"), "FR /files/fr/pro/ must be 100% localized in French");
+  }
+  if (lc === "zh-tw") {
+    assert.ok(proHtml.includes("1 人（個人") && !proHtml.includes("All 52 local browser tools"), "ZH-TW /files/zh-tw/pro/ must be 100% localized in Traditional Chinese");
+  }
   assert.equal((proHtml.match(/rel="alternate" hreflang="/g) || []).length, 11, `Pro pricing ${lc} must have 11 hreflang alternates`);
   const proLd = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(proHtml);
   assert.ok(proLd && JSON.parse(proLd[1]).length === 3, `Pro pricing ${lc} must have 3 JSON-LD blocks (SoftwareApplication, FAQPage, BreadcrumbList)`);
@@ -182,7 +191,7 @@ for (const lc of localeKeys) {
   }
 }
 
-// 3b. Verify all 24 Flagship Longform Pillar Guides (12/12 EN + 2 KO + 3 JA + 3 DE + 2 FR + 2 ZH-TW) render deep content + HowTo + FAQPage JSON-LD
+// 3b. Verify all 27 Flagship Longform Pillar Guides (12/12 EN + 5 KO + 3 JA + 3 DE + 2 FR + 2 ZH-TW) render deep content + HowTo + FAQPage JSON-LD + zero raw backticks
 const REQUIRED_LONGFORM = [
   ["en", "compress-pdf-under-100kb-without-uploading"],
   ["ja", "compress-pdf-under-100kb-without-uploading"],
@@ -200,8 +209,11 @@ const REQUIRED_LONGFORM = [
   ["ja", "convert-qbo-ofx-bank-statements-to-csv"],
   ["de", "convert-qbo-ofx-bank-statements-to-csv"],
   ["en", "strip-iphone-gps-exif-metadata-photos"],
+  ["ko", "strip-iphone-gps-exif-metadata-photos"],
   ["en", "permanent-pdf-redaction-flatten-security"],
+  ["ko", "permanent-pdf-redaction-flatten-security"],
   ["en", "visual-compare-two-pdf-contracts-free"],
+  ["ko", "visual-compare-two-pdf-contracts-free"],
   ["en", "heic-vs-jpg-vs-webp-vs-avif-benchmarks"],
   ["en", "free-freelance-pdf-invoice-usd-eur"],
   ["en", "fix-garbled-csv-encoding-excel-utf8-bom"],
@@ -215,6 +227,8 @@ for (const [lc, slug] of REQUIRED_LONGFORM) {
   const gHtml = readFileSync(gPath, "utf8");
   assert.ok(gHtml.includes('class="vf-guide-h2"'), `Longform guide ${lc}/${slug} missing longform sections`);
   assert.ok(gHtml.includes('"@type":"HowTo"') && gHtml.includes('"@type":"FAQPage"'), `Longform guide ${lc}/${slug} missing HowTo/FAQPage JSON-LD`);
+  const gVisible = gHtml.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<pre[\s\S]*?<\/pre>|<code[\s\S]*?<\/code>/g, "");
+  assert.ok(!/`[^`]+`/.test(gVisible), `Longform guide ${lc}/${slug} contains raw Markdown backticks in visible HTML`);
   const plain = gHtml.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   assert.ok(plain.length >= 4000, `Longform guide ${lc}/${slug} too short (${plain.length} chars)`);
 }

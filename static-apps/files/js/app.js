@@ -4,7 +4,8 @@
  * live 0-Byte Upload telemetry verification, Command-K search, and 3-engine monetization.
  */
 
-import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20270101v1";
+import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20270102v1";
+import { getToolLocalized } from "./catalog-i18n.js";
 import {
   MONETIZE_CONFIG,
   deactivateProLicense,
@@ -12,7 +13,7 @@ import {
   isTossEnvironment,
   trackEvent,
   verifyAndActivateGumroadLicense,
-} from "./monetize-config.js?v=20270101v1";
+} from "./monetize-config.js?v=20270102v1";
 import { compressImageToTargetKB, inspectImageExif, stripJpegSegmentsLossless, transformImage } from "./engines/image-exif.js";
 import {
   compressPdfToTarget,
@@ -516,7 +517,7 @@ function renderDynamicMount() {
                  ${nextStepTools
                    .map(
                      (nt) =>
-                       `<a class="vf-next-pill" href="${localeHref(state.locale, nt.slug)}">${nt.icon} ${esc(isKo ? nt.nameKo : nt.nameEn)}</a>`
+                       `<a class="vf-next-pill" href="${localeHref(state.locale, nt.slug)}">${nt.icon} ${esc(getToolLocalized(nt, state.locale).name)}</a>`
                    )
                    .join("")}
                </div>
@@ -639,7 +640,7 @@ function renderDynamicMount() {
     const shareUrl = `${window.location.origin}${window.location.pathname}`;
     const txt = isKo
       ? `🔒 서버 전송 0바이트 무료 파일도구 VaultFile (${tool.nameKo}): ${shareUrl}`
-      : `🔒 Processed locally with 0 bytes uploaded via VaultFile (${tool.nameEn}): ${shareUrl}`;
+      : `🔒 Processed locally with 0 bytes uploaded via VaultFile (${getToolLocalized(tool, state.locale).name}): ${shareUrl}`;
     try {
       await navigator.clipboard.writeText(txt);
       trackEvent("viral_share_copy", { tool_slug: tool.slug, type: "link" });

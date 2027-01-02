@@ -10,7 +10,7 @@
 | :--- | :--- | :--- | :--- |
 | **IndexNow (Bing·Yandex·Naver·DuckDuckGo)** | `node infra/promo/run-website-promo.mjs --live-ping` (**전 페이지 ~773 URL** + 10개 국어 WebSub Atom RSS) | 배포 직후 자동 실행 (HTTP 200 / 204 확인) | 검증 키 `https://ddukkit.com/d4f8e2a91c6b40739e5a12c8b0f74e31.txt` (HTTP 200) |
 | **robots.txt 듀얼 사이트맵 + AI 크롤러 허용** | `https://ddukkit.com/robots.txt` → `/sitemap.xml` & `/files/sitemap.xml` | 자동 배포 반영 | GPTBot·OAI-SearchBot·PerplexityBot·ClaudeBot 허용 |
-| **10개 국어 크롤링 가능 푸터 링크 + 허브 가이드 섹션** | 733페이지 전체 `<nav class="vf-lang-links">` + 10개 허브 실전 가이드 6편 노출 | 2026-12-31 반영 | Googlebot의 비영어권(`/zh-tw/`, `/fr/`, `/it/`, `/pl/`, `/guides/`) 색인 깊이 단축 & 애드센스 에디토리얼 강화 |
+| **10개 국어 전 도구(52×10)·카테고리·Pro 배너 100% 현지화 + 크롤링 링크** | 8개 비영·비한 언어(`ja/zh-tw/de/fr/it/pl/es/pt`) 52종 제목·설명·카테고리·Pro 배너·RSS 100% 현지화 + 10개 국어 푸터 + 520도구 가이드/vs/Pro 크로스링크 | 2027-01-02 반영 | 8개 언어 영어 폴백 중복 제거 → 이탈리아·폴란드·스페인·브라질 색인 돌파 및 애드센스 언어 일치도 극대화 |
 | **AI 답변엔진 GEO 매니페스트** | `https://ddukkit.com/files/llms.txt` | 자동 배포 반영 | 52종 도구 + 12편 가이드 + 60 비교페이지 + MCP 서버 구조화 |
 | **Google Search Console** | `https://ddukkit.com/files/sitemap.xml` (733p) & `/sitemap.xml` 제출 완료 (2026-12-26) | `site:ddukkit.com/files/` **52종·`/ja/`·`/de/`·`/vs/`·`/mcp/` 구글 실색인 확인** (2026-12-31) | `/zh-tw/`·`/fr/`·`/guides/` 추가 색인 가속 중 |
 | **Google AdSense & Gumroad Pro Pass** | `ca-pub-9828999554814217` (12-26 재심사 대기) + Gumroad `$29` 평생 패스 라이브 | 실서버 `/api/vaultfile/verify-license` 검증 완료 | 토스 WebView·Pro 사용자 자동 광고 제외 |
@@ -21,8 +21,8 @@
 
 | 순위 | 플랫폼 | 유형 / DR | 제출 URL / 현황 | 우선 타깃 훅 |
 | :---: | :--- | :--- | :--- | :--- |
-| 1 | **Glama / MCPServers.org / MCP.so / PulseMCP** | MCP 생태계 (DR 55~65) | **✅ Glama LIVE** (`https://glama.ai/mcp/servers/yonggunyoung/vaultfile-mcp`, `Dockerfile`+CI+`SECURITY.md` 추가 완료) · **✅ MCPServers.org LIVE** (`wong2` 4.4k★ 공식 접수) · **✅ MCP.so LIVE** · ⬜ PulseMCP (`https://www.pulsemcp.com/submit`) | 3/4 MCP 디렉터리 라이브 완료 · Glama 온라인 샌드박스 검사 활성화로 등급 상향 추진 |
-| 2 | **GitHub Awesome Lists (무가입 PR)** | 오픈소스 (DR 96) | **✅ `TensorBlock/awesome-mcp-servers#12492` MERGED** · **✅ `rohitg00/awesome-claude-code-toolkit#1459` MERGED (2026-12-30)** · **🟡 `punkpeye/awesome-mcp-servers#25275` (99.6k★) OPEN·CLEAN** · **🟡 `yzfly/Awesome-MCP-ZH#1967` OPEN·CLEAN** · ⏳ `hesreallyhim/awesome-claude-code` (2027-01-08 자격 도달) | `vaultfile-mcp v1.1.3` — 14일 누적 클론 **136회(고유 80명)**·일본 `qiita.com` 리퍼러 유입 확인 |
+| 1 | **Glama / MCPServers.org / MCP.so / PulseMCP** | MCP 생태계 (DR 55~65) | **✅ Glama LIVE (등급 A 달성!)** (`https://glama.ai/mcp/servers/yonggunyoung/vaultfile-mcp`, `v1.1.4` 5도구 스키마 검증·Deploy Server 활성화) · **✅ MCPServers.org LIVE** (`wong2` 4.4k★, 구글 색인 진입) · **✅ MCP.so LIVE** · ⬜ PulseMCP (`https://www.pulsemcp.com/submit`, 피클 2단계 위임 완료) | 3/4 MCP 디렉터리 라이브 + Glama **A등급** 승격 완료 |
+| 2 | **GitHub Awesome Lists (무가입 PR)** | 오픈소스 (DR 96) | **✅ `TensorBlock/awesome-mcp-servers#12492` MERGED** · **✅ `rohitg00/awesome-claude-code-toolkit#1459` MERGED** · **🟡 `punkpeye/awesome-mcp-servers#25275` (99.6k★) OPEN·CLEAN** · **🟡 `yzfly/Awesome-MCP-ZH#1967` OPEN·CLEAN** · **🟡 `YSGStudyHards/Awesome-Tools#730` (1.2k★) OPEN·CLEAN (2027-01-01 신규 제출)** · ⏳ `hesreallyhim/awesome-claude-code` (2027-01-08 자격 도달) | `vaultfile-mcp v1.1.4` — 14일 누적 클론 **140회(고유 82명)**·`mcpservers.org` 구글 검색 색인 확인 |
 | 3 | **AlternativeTo** | 소프트웨어 대안 (DR 81) | ⬜ `https://alternativeto.net/` (피클/대표님 로그인 제출 대기) | iLovePDF, Smallpdf, Adobe Acrobat, TinyPNG, ezpzfile의 *Zero-Upload Offline Alternative* |
 | 4 | **SaaSHub** | SaaS 비교 (DR 74) | ⬜ `https://www.saashub.com/services/submit` | 52 Private Browser Tools + 1-Click Pipeline + AI PII Redactor |
 | 5 | **cursor.directory** | MCP 디렉터리 (DR 68) | ⬜ `https://cursor.directory/mcp` | `vaultfile-mcp` (Local PII Redactor, OFX→CSV, SHA-256, SRT Shift) |

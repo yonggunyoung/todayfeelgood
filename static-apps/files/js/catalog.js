@@ -1,8 +1,10 @@
 /**
- * VaultFile by ddukkit — Single Source of Truth Catalog (36 Global Tools × 6 Locales)
+ * VaultFile by ddukkit — Single Source of Truth Catalog (52 Global Tools × 10 Locales)
  * Imported both by the Browser Runtime (`js/app.js`) and the Node SSG Builder (`infra/scripts/build-vaultfile.mjs`)
  * so UI cards, JSON-LD `ItemList`, `sitemap.xml`, `llms.txt`, and `hreflang` tags are 100% synchronized.
  */
+
+import { getToolLocalized } from "./catalog-i18n.js";
 
 export const LOCALES = {
   en: {
@@ -1365,11 +1367,10 @@ export const TOOLS = [
   },
 ];
 
-/** Builds rich SEO How-To & 4 FAQ items dynamically tailored to every tool & locale (8-language native SEO) */
+/** Builds rich SEO How-To & 4 FAQ items dynamically tailored to every tool & locale (10-language native SEO) */
 export function buildToolSeoContent(tool, localeCode = "en") {
   const isKo = localeCode === "ko";
-  const name = isKo ? tool.nameKo : tool.nameEn;
-  const desc = isKo ? tool.descKo : tool.descEn;
+  const { name, desc } = getToolLocalized(tool, localeCode);
 
   const localizedMap = {
     ja: {

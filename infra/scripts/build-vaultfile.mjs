@@ -11,6 +11,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { deflateSync } from "node:zlib";
 import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "../../static-apps/files/js/catalog.js";
+import { getCategoryName, getToolLocalized, getUiSeoLocale } from "../../static-apps/files/js/catalog-i18n.js";
 import { COMPETITORS, VS_INDEX_LOCALE, localizeComparison } from "../../static-apps/files/js/comparisons-data.js";
 import { EDITORIAL_GUIDES } from "../../static-apps/files/js/guides-data.js";
 import { GUIDES_HUB_LOCALE, localizeGuide } from "../../static-apps/files/js/guides-i18n.js";
@@ -21,10 +22,10 @@ const repoRoot = resolve(__dirname, "..", "..");
 const outRoot = resolve(repoRoot, "static-apps", "files");
 const SITE_ORIGIN = "https://ddukkit.com";
 const APP_BASE = "/files";
-const ASSET_VER = "20270101v1";
-const HUB_VER = "20270101v1";
+const ASSET_VER = "20270102v1";
+const HUB_VER = "20270102v1";
 const MCP_REPO = "https://github.com/yonggunyoung/vaultfile-mcp";
-const MCP_REVISION = "2bfaa0d1f707839d6c9d28e215e9772f63d76fa9";
+const MCP_REVISION = "c37611d458a496fa6a062aba2762122fa07dfe5a";
 const MCP_ARGS = ["-y", `--package=${MCP_REPO}/archive/${MCP_REVISION}.tar.gz`, "vaultfile-mcp"];
 const MCP_COMMAND = `claude mcp add vaultfile -- npx ${MCP_ARGS.join(" ")}`;
 const LOCALE_KEYS = Object.keys(LOCALES); // 10 locales
@@ -153,12 +154,10 @@ function renderGaScript() {
 /** Renders a Localized Catalog Hub Page (/files/, /files/ko/, etc.) */
 function renderCatalogPage(localeCode) {
   const loc = LOCALES[localeCode];
-  const isKo = localeCode === "ko";
+  const uiSeo = getUiSeoLocale(localeCode);
   const rel = localeCode === "en" ? "." : "..";
   const canonical = pageUrl(localeCode);
-  const title = isKo
-    ? `VaultFile (뚝딱 파일금고) — 서버 업로드 없는 ${TOOLS.length}종 무료 PDF·이미지·AI보안·동영상·데이터 변환기`
-    : `VaultFile (${loc.label}) — ${TOOLS.length} Private Zero-Upload PDF, PII, Image, Audio, GIF & Data Tools`;
+  const title = uiSeo.catalogTitle(TOOLS.length);
   const description = loc.heroSub;
 
   const jsonLd = [
@@ -182,7 +181,7 @@ function renderCatalogPage(localeCode) {
       itemListElement: TOOLS.map((t, i) => ({
         "@type": "ListItem",
         position: i + 1,
-        name: isKo ? t.nameKo : t.nameEn,
+        name: getToolLocalized(t, localeCode).name,
         url: pageUrl(localeCode, t.slug),
       })),
     },
@@ -202,17 +201,17 @@ function renderCatalogPage(localeCode) {
 
   const categorySections = CATEGORIES.map((cat) => {
     const catTools = TOOLS.filter((t) => t.category === cat.id);
+    const catLabel = getCategoryName(cat, localeCode);
     return `    <section class="vf-section-block" data-cat-section="${cat.id}">
       <div class="vf-section-head">
-        <h2>${cat.icon} ${esc(isKo ? cat.nameKo : cat.nameEn)}</h2>
-        <span class="vf-count-pill">${catTools.length} tools</span>
+        <h2>${cat.icon} ${esc(catLabel)}</h2>
+        <span class="vf-count-pill">${catTools.length} ${esc(uiSeo.toolsCountUnit)}</span>
       </div>
       <div class="vf-grid">
         ${catTools
           .map((t) => {
-            const tName = isKo ? t.nameKo : t.nameEn;
-            const tDesc = isKo ? t.descKo : t.descEn;
-            const searchHay = `${t.nameEn} ${t.nameKo} ${t.descEn} ${t.descKo} ${(t.keywords || []).join(" ")}`;
+            const { name: tName, desc: tDesc } = getToolLocalized(t, localeCode);
+            const searchHay = `${tName} ${tDesc} ${t.nameEn} ${t.nameKo} ${t.descEn} ${(t.keywords || []).join(" ")}`;
             return `<a class="vf-card ${t.slug === "workflow-pipeline" ? "is-pipeline" : ""}" href="${pagePath(localeCode, t.slug)}" data-tool-card data-cat="${t.category}" data-search="${esc(searchHay)}">
           <div>
             <div class="vf-card-top">
@@ -278,7 +277,7 @@ ${renderSharedNav(loc, rel)}
       <div class="vf-cat-bar" role="group" aria-label="Tool Categories">
         <button type="button" class="vf-cat-chip is-on" data-cat-filter="all">${esc(loc.allTools)}</button>
         ${CATEGORIES.map(
-          (c) => `<button type="button" class="vf-cat-chip" data-cat-filter="${c.id}">${c.icon} ${esc(isKo ? c.nameKo : c.nameEn)}</button>`
+          (c) => `<button type="button" class="vf-cat-chip" data-cat-filter="${c.id}">${c.icon} ${esc(getCategoryName(c, localeCode))}</button>`
         ).join("\n        ")}
       </div>
     </header>
@@ -288,13 +287,13 @@ ${categorySections}
 
       <section class="vf-vs-banner" aria-label="VaultFile Pro Pass" style="margin-bottom:16px;border-color:rgba(16,185,129,0.35);">
         <div>
-          <span class="vf-card-badge">⚡ ${isKo ? "구독 없는 1회 결제 · GUMROAD LIVE" : "ONE-TIME LIFETIME PASS · NO SUBSCRIPTION"}</span>
-          <h2 style="margin:6px 0 4px;font-size:18px;">${isKo ? "500개 대량 일괄 처리 & 무광고 프로 워크벤치 ($29 평생 소장)" : "Unlock 500-File Bulk Pipelines & Ad-Free Workbench ($29 Once)"}</h2>
-          <p style="margin:0;font-size:13.5px;color:var(--vf-ink-soft);">${isKo ? "기본 52종(배치 25개)은 평생 무료입니다. 대량 문서·이미지 자동화나 무광고 환경이 필요할 때만 1회 결제로 Gumroad 라이선스 키를 즉시 발급받으세요." : "All 52 tools stay forever free (up to 25 files/batch). Upgrade once via Gumroad for 500-file bulk pipelines, saved workflow recipes, and zero ads."}</p>
+          <span class="vf-card-badge">⚡ ${esc(uiSeo.proBannerBadge)}</span>
+          <h2 style="margin:6px 0 4px;font-size:18px;">${esc(uiSeo.proBannerTitle)}</h2>
+          <p style="margin:0;font-size:13.5px;color:var(--vf-ink-soft);">${esc(uiSeo.proBannerDesc)}</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <a class="vf-primary-btn" href="${MONETIZE_CONFIG.pricing.checkoutUrlLifetime}" target="_blank" rel="noopener">${isKo ? "Gumroad 평생 패스 ($29) ↗" : "Get Lifetime Pass ($29) ↗"}</a>
-          <a class="vf-secondary-btn" href="${pagePath(localeCode, "workflow-pipeline")}">${isKo ? "파이프라인 체험 →" : "Try Pipeline →"}</a>
+          <a class="vf-primary-btn" href="${MONETIZE_CONFIG.pricing.checkoutUrlLifetime}" target="_blank" rel="noopener">${esc(uiSeo.proBannerCta)}</a>
+          <a class="vf-secondary-btn" href="${pagePath(localeCode, "workflow-pipeline")}">${esc(uiSeo.proBannerPipeline)}</a>
         </div>
       </section>
 
@@ -343,15 +342,14 @@ ${renderSharedFooter(loc, "")}
 /** Renders a Dedicated Pre-Rendered SSG Tool Page (/files/merge-pdf/, /files/ko/merge-pdf/, etc.) */
 function renderToolPage(localeCode, tool) {
   const loc = LOCALES[localeCode];
-  const isKo = localeCode === "ko";
+  const uiSeo = getUiSeoLocale(localeCode);
   const rel = localeCode === "en" ? ".." : "../..";
   const canonical = pageUrl(localeCode, tool.slug);
   const seo = buildToolSeoContent(tool, localeCode);
   const cat = CATEGORIES.find((c) => c.id === tool.category) || CATEGORIES[0];
+  const catLabel = getCategoryName(cat, localeCode);
 
-  const pageTitle = isKo
-    ? `${seo.name} — 무업로드 100% 브라우저 무료 처리 | VaultFile`
-    : `${seo.name} — Free Zero-Upload Browser Tool | VaultFile`;
+  const pageTitle = `${seo.name}${uiSeo.toolTitleSuffix}`;
 
   const jsonLd = [
     {
@@ -455,11 +453,11 @@ ${renderSharedNav(loc, rel, tool.slug)}
         <div>
           <a href="${pagePath(localeCode)}">VaultFile</a>
           <span> / </span>
-          <span>${esc(isKo ? cat.nameKo : cat.nameEn)}</span>
+          <span>${esc(catLabel)}</span>
           <span> / </span>
           <strong>${esc(seo.name)}</strong>
         </div>
-        <span>🔒 100% Client-Side Execution</span>
+        <span>${esc(uiSeo.clientSideBadge)}</span>
       </div>
 
       <section class="vf-tool-shell">
@@ -517,7 +515,7 @@ ${renderSharedNav(loc, rel, tool.slug)}
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <a class="vf-secondary-btn" href="${pagePath(localeCode, `guides/${matchGuide.slug}`)}">${esc(guideLoc.hub.navLabel)} →</a>
-          <a class="vf-primary-btn" href="${MONETIZE_CONFIG.pricing.checkoutUrlLifetime}" target="_blank" rel="noopener">${isKo ? "평생 패스 ($29) ↗" : "Pro Pass ($29) ↗"}</a>
+          <a class="vf-primary-btn" href="${MONETIZE_CONFIG.pricing.checkoutUrlLifetime}" target="_blank" rel="noopener">${esc(uiSeo.proToolCta)}</a>
         </div>
       </section>
 
@@ -528,18 +526,19 @@ ${renderSharedNav(loc, rel, tool.slug)}
         </div>
         <div class="vf-grid">
           ${related
-            .map(
-              (rt) => `<a class="vf-card" href="${pagePath(localeCode, rt.slug)}">
+            .map((rt) => {
+              const rLoc = getToolLocalized(rt, localeCode);
+              return `<a class="vf-card" href="${pagePath(localeCode, rt.slug)}">
             <div>
               <div class="vf-card-top">
                 <span class="vf-card-icon">${rt.icon}</span>
                 ${rt.badge ? `<span class="vf-card-badge">${esc(rt.badge)}</span>` : ""}
               </div>
-              <h3>${esc(isKo ? rt.nameKo : rt.nameEn)}</h3>
-              <p>${esc(isKo ? rt.descKo : rt.descEn)}</p>
+              <h3>${esc(rLoc.name)}</h3>
+              <p>${esc(rLoc.desc)}</p>
             </div>
-          </a>`
-            )
+          </a>`;
+            })
             .join("\n          ")}
         </div>
       </section>
@@ -785,8 +784,9 @@ function renderSingleGuidePage(localeCode, guide) {
         )
         .join("\n        ");
 
-  const ctaTitle = lg.toolLabel || (isKo ? tool.nameKo : tool.nameEn);
-  const ctaDesc = lg.toolDesc || (isKo ? tool.descKo : tool.descEn);
+  const toolLoc = getToolLocalized(tool, localeCode);
+  const ctaTitle = lg.toolLabel || toolLoc.name;
+  const ctaDesc = lg.toolDesc || toolLoc.desc;
   const ctaLink = lg.isLongform ? pageUrl(localeCode, tool.slug) : toolHref;
 
   return `<!DOCTYPE html>
@@ -884,7 +884,7 @@ ${renderSharedNav(loc, "..")}
     <main class="vf-workbench">
       <div class="vf-tool-shell">
         <header class="vf-install-intro">
-          <span class="vf-card-badge">MCP · v1.1.3 · MIT</span>
+          <span class="vf-card-badge">MCP · v1.1.4 · MIT · GLAMA A</span>
           <h1>Set up VaultFile MCP</h1>
           <p>Run five file tools locally from your coding assistant. You’ll need Node.js 20 or newer and npm. Choose the setup method for your client.</p>
           <p>The first launch downloads a <a href="${MCP_REPO}/tree/${MCP_REVISION}" rel="noopener" target="_blank">pinned revision from GitHub</a>. The server reads local files and returns results to your assistant. Check your client’s sharing settings before using sensitive data.</p>
@@ -1206,14 +1206,17 @@ function buildAtomFeedXml(langCode) {
   const featuredTools = TOOLS.filter((t) => t.featured).slice(0, 12);
 
   const entries = [
-    ...featuredTools.map((t) => `  <entry>
+    ...featuredTools.map((t) => {
+      const tLoc = getToolLocalized(t, langCode);
+      return `  <entry>
     <id>tag:ddukkit.com,2026:vf:${langCode}:${t.slug}</id>
-    <title>${esc(langCode === "ko" ? t.nameKo : t.nameEn)} — VaultFile (${esc(loc.label)})</title>
+    <title>${esc(tLoc.name)} — VaultFile (${esc(loc.label)})</title>
     <link rel="alternate" href="${pageUrl(langCode, t.slug)}" />
     <updated>${nowIso}</updated>
     <author><name>VaultFile by ddukkit</name></author>
-    <summary>${esc(langCode === "ko" ? t.descKo : t.descEn)}</summary>
-  </entry>`),
+    <summary>${esc(tLoc.desc)}</summary>
+  </entry>`;
+    }),
     ...EDITORIAL_GUIDES.slice(0, 6).map((g) => {
       const lg = localizeGuide(g, langCode);
       return `  <entry>
@@ -1446,18 +1449,19 @@ ${renderSharedNav(loc, rel)}
         </div>
         <div class="vf-grid">
           ${replacementTools
-            .map(
-              (rt) => `<a class="vf-card" href="${pagePath(localeCode, rt.slug)}">
+            .map((rt) => {
+              const rLoc = getToolLocalized(rt, localeCode);
+              return `<a class="vf-card" href="${pagePath(localeCode, rt.slug)}">
             <div>
               <div class="vf-card-top">
                 <span class="vf-card-icon">${rt.icon}</span>
                 ${rt.badge ? `<span class="vf-card-badge">${esc(rt.badge)}</span>` : ""}
               </div>
-              <h3>${esc(isKo ? rt.nameKo : rt.nameEn)}</h3>
-              <p>${esc(isKo ? rt.descKo : rt.descEn)}</p>
+              <h3>${esc(rLoc.name)}</h3>
+              <p>${esc(rLoc.desc)}</p>
             </div>
-          </a>`
-            )
+          </a>`;
+            })
             .join("\n          ")}
         </div>
       </section>

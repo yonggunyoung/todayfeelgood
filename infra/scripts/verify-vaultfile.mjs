@@ -10,6 +10,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LOCALES, TOOLS } from "../../static-apps/files/js/catalog.js";
+import { getToolLocalized } from "../../static-apps/files/js/catalog-i18n.js";
 import { COMPETITORS } from "../../static-apps/files/js/comparisons-data.js";
 import { EDITORIAL_GUIDES } from "../../static-apps/files/js/guides-data.js";
 import { isGumroadLicenseFormat, MONETIZE_CONFIG, verifyLicenseChecksum } from "../../static-apps/files/js/monetize-config.js";
@@ -103,6 +104,12 @@ for (const lc of localeKeys) {
     assert.equal(blocks.length, 4, `Tool ${t.slug} must have 4 JSON-LD schemas (WebApplication, HowTo, FAQPage, BreadcrumbList)`);
     assert.ok(html.includes('aria-label="Guide and Comparison"'), `Tool ${t.slug} (${lc}) missing contextual Guide & Comparison strip`);
     assert.ok(html.includes('yonggun6.gumroad.com/l/vaultfile-pro'), `Tool ${t.slug} (${lc}) missing Gumroad Pro Pass CTA`);
+    if (lc !== "en") {
+      const locPair = getToolLocalized(t, lc);
+      assert.notEqual(locPair.name, t.nameEn, `Tool ${t.slug} (${lc}) fell back to English name`);
+      assert.notEqual(locPair.desc, t.descEn, `Tool ${t.slug} (${lc}) fell back to English desc`);
+      assert.ok(html.includes(`<h1>${locPair.name.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</h1>`), `Tool ${t.slug} (${lc}) H1 must use localized name`);
+    }
     checkedPages++;
   }
 

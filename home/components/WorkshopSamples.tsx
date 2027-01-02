@@ -88,13 +88,13 @@ const samples: Record<string, () => ReactNode> = { sticker: StickerSheet, sign: 
 export function WorkshopSample({ id, live }: { id: string; live: string }) {
   const Sample = samples[id];
   return (
-    <div className={styles.workshopArt}>
+    <span className={styles.workshopArt} style={{ display: "block" }}>
       {Sample ? (
         <svg viewBox="0 0 300 276" width="100%" height="100%" aria-hidden="true">
           <Sample />
         </svg>
       ) : <HubBadge id={id} />}
       <span className={styles.badge}>{live}</span>
-    </div>
+    </span>
   );
 }

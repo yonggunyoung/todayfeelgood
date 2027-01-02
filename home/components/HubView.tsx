@@ -3,6 +3,7 @@ import { getDictionary, homePath, neogulPath, legalPath, guidePath } from "../li
 import { AdSlot } from "@webapp/ui";
 import { htmlLang, siteUrl, webApplicationJsonLd } from "@webapp/seo";
 import { Glyph, type GlyphName } from "./HubIcons";
+import { SafeEmail } from "./SafeEmail";
 import { Store } from "./Store";
 import styles from "./Store.module.css";
 
@@ -37,7 +38,8 @@ export function HubView({ locale }: { locale: Locale }) {
         },
         {
           q: "새 도구 제안이나 버그 제보, 광고·제휴 문의는 어디로 보내나요?",
-          a: "모든 기술 지원, 오류 제보, 비즈니스 제휴 문의는 공식 이메일(yonggunyoung@gmail.com 또는 contact@ddukkit.com)로 보내 주시면 영업일 기준 3일 이내 답변드립니다.",
+          a: "모든 기술 지원, 오류 제보, 비즈니스 제휴 문의는 공식 이메일(contact@ddukkit.com)로 보내 주시면 영업일 기준 3일 이내 답변드립니다.",
+          isContact: true,
         },
       ]
     : [
@@ -63,7 +65,8 @@ export function HubView({ locale }: { locale: Locale }) {
         },
         {
           q: "How can I contact the studio for support or partnership inquiries?",
-          a: "Reach us directly at contact@ddukkit.com or yonggunyoung@gmail.com. We review every inquiry within 3 business days.",
+          a: "Reach us directly at contact@ddukkit.com. We review every inquiry within 3 business days.",
+          isContact: true,
         },
       ];
 
@@ -144,7 +147,7 @@ export function HubView({ locale }: { locale: Locale }) {
           <nav>{keywordQuickLinks.map(k=><a key={k.href} href={k.href}><Glyph name={k.icon} size={16}/>{k.label}</a>)}</nav>
         </details>
         <details><summary>{isKo?"자주 묻는 질문":"Frequently asked questions"}</summary>
-          {homeFaqs.map(x=><div key={x.q}><b>{x.q}</b><p>{x.a}</p></div>)}
+          {homeFaqs.map(x=><div key={x.q}><b>{x.q}</b><p>{"isContact" in x && x.isContact ? (isKo ? <>모든 기술 지원, 오류 제보, 비즈니스 제휴 문의는 공식 이메일(<SafeEmail user="contact" domain="ddukkit.com" />)로 보내 주시면 영업일 기준 3일 이내 답변드립니다.</> : <>Reach us directly at <SafeEmail user="contact" domain="ddukkit.com" />. We review every inquiry within 3 business days.</>) : x.a}</p></div>)}
         </details>
         <nav aria-label={t.legal.navAria}>
           <a href={isKo?"/discover/ko.html":"/discover/en.html"}>{isKo?"앱 설치와 즐겨찾기":"Apps & favorites"}</a>

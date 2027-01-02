@@ -597,9 +597,9 @@ export function AppThumb({
   if (Scene) {
     // 풀블리드 화면 목업 — 패딩 제거, 모서리 라운드는 카드(overflow:hidden)가 처리.
     return (
-      <div className={styles.thumb} style={{ padding: 0 }}>
+      <span className={styles.thumb} style={{ display: "block", padding: 0 }}>
         <Scene locale={locale} />
-      </div>
+      </span>
     );
   }
   return <WorkshopSample id={app.id} live={liveLabel} />;

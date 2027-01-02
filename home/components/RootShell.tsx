@@ -5,6 +5,7 @@ import { siteUrl, htmlLang, siteVerification } from "@webapp/seo";
 import { SiteScripts } from "@webapp/ui";
 import type { Locale } from "../lib/i18n";
 import { getDictionary } from "../lib/i18n";
+import { SafeEmail } from "./SafeEmail";
 import "../app/globals.css";
 
 // 폰트앱과 동일한 타이포(self-host): 본문/UI=Noto Sans KR, 디스플레이=Quicksand(둥근 산세리프).
@@ -62,6 +63,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
     <html
       lang={htmlLang(locale)}
       className={`${sansKr.variable} ${display.variable} ${penKr.variable} ${scriptLatin.variable}`}
+      suppressHydrationWarning
     >
       <body>
         {/* 테마 부트 — hydration 전에 저장된 수동 테마(data-theme)를 선반영해 깜빡임 방지. */}
@@ -110,6 +112,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
           >
             <a href={locale === "ko" ? "/" : "/en"}>{locale === "ko" ? "홈" : "Home"}</a>
             <a href={locale === "ko" ? "/files/ko/" : "/files/"}>{locale === "ko" ? "파일금고 (52종)" : "VaultFile (52 Tools)"}</a>
+            <a href={locale === "ko" ? "/files/ko/pro/" : "/files/pro/"}>Pro ($29)</a>
             <a href={locale === "ko" ? "/k/insta-font" : "/k/fancy-text-en"}>{locale === "ko" ? "인스타 폰트" : "Fancy Fonts"}</a>
             <a href={locale === "ko" ? "/k/kaomoji" : "/k/kaomoji-en"}>{locale === "ko" ? "카오모지" : "Kaomoji"}</a>
             <a href={locale === "ko" ? "/k/handwriting-font" : "/k/handwriting-font-en"}>{locale === "ko" ? "손글씨 폰트" : "Handwriting Font"}</a>
@@ -121,7 +124,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
             <a href={locale === "ko" ? "/privacy" : "/en/privacy"}>{locale === "ko" ? "개인정보처리방침" : "Privacy"}</a>
             <a href={locale === "ko" ? "/terms" : "/en/terms"}>{locale === "ko" ? "이용약관" : "Terms"}</a>
           </nav>
-          <div style={{ opacity: 0.65 }}>© ddukkit · 문의 yonggunyoung@gmail.com</div>
+          <div style={{ opacity: 0.65 }}>© ddukkit · {locale === "ko" ? "문의" : "Contact"} <SafeEmail user="contact" domain="ddukkit.com" /></div>
         </footer>
       </body>
     </html>

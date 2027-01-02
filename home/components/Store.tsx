@@ -5,6 +5,7 @@ import type { AppEntry } from "../lib/appsRegistry";
 import { APPS } from "../lib/appsRegistry";
 import { HubBadge, HubLogo } from "./HubIcons";
 import { AppThumb } from "./AppMarks";
+import { SafeEmail } from "./SafeEmail";
 import { info } from "./StoreData";
 import styles from "./Store.module.css";
 
@@ -219,7 +220,7 @@ export function Store({locale}:{locale:"ko"|"en"}){
    </>}
    <div className={styles.infoFooter}>
     <div><b>{tr("다운로드와 결제","Downloads & payments")}</b><p>{tr("웹판은 브라우저에서 열립니다. 설치판과 유료 옵션은 상품별 공식 판매처에서 가격과 기기 호환성을 확인하고 이용하세요.","Web apps open in your browser. Check price and device compatibility at each official store before buying.")}</p></div>
-    <div><b>{tr("입점 · 홍보 제안","Publish & promote")}</b><p>{tr("서비스 소개와 플레이 주소를 보내 주세요. 제휴 제안은 일반 인기 순위에 반영하지 않습니다.","Send your game page and a short introduction. Sponsored placements do not affect organic charts.")}</p><a href="mailto:contact@ddukkit.com?subject=DDUKKIT%20partnership">contact@ddukkit.com <I n="out" size={13}/></a></div>
+    <div><b>{tr("입점 · 홍보 제안","Publish & promote")}</b><p>{tr("서비스 소개와 플레이 주소를 보내 주세요. 제휴 제안은 일반 인기 순위에 반영하지 않습니다.","Send your game page and a short introduction. Sponsored placements do not affect organic charts.")}</p><SafeEmail user="contact" domain="ddukkit.com" subject="DDUKKIT partnership"> <I n="out" size={13}/></SafeEmail></div>
    </div>
   </main>
   <dialog ref={dlg} className={styles.modal} onCancel={closeDetail} onClick={e=>{if(e.target===e.currentTarget)closeDetail()}} aria-label={current?name(current):tr("상품 정보","Product details")}>

@@ -8,12 +8,12 @@
 
 | 채널 | 대상 URL / 수단 | 상태 | 비고 |
 | :--- | :--- | :--- | :--- |
-| **IndexNow (Bing·Yandex·Naver·DuckDuckGo)** | `node infra/scripts/ping-indexnow.mjs` (**전 페이지 863 URL** + 10개 국어 WebSub Atom RSS) | 배포 직후 자동 실행 (HTTP 200 / 204 확인) | 검증 키 `https://ddukkit.com/d4f8e2a91c6b40739e5a12c8b0f74e31.txt` (HTTP 200) |
+| **IndexNow (Bing·Yandex·Naver·DuckDuckGo)** | `node infra/scripts/ping-indexnow.mjs` (**전 페이지 903 URL** + 10개 국어 WebSub Atom RSS) | 배포 직후 자동 실행 (HTTP 200 / 204 확인) | 검증 키 `https://ddukkit.com/d4f8e2a91c6b40739e5a12c8b0f74e31.txt` (HTTP 200) |
 | **robots.txt 듀얼 사이트맵 + AI 크롤러 허용** | `https://ddukkit.com/robots.txt` → `/sitemap.xml` & `/files/sitemap.xml` | 자동 배포 반영 | GPTBot·OAI-SearchBot·PerplexityBot·ClaudeBot 허용 |
-| **10개 국어 전 도구(56×10)·컨트롤·Pro 모달·`/files/pro/` 100% 현지화 + 31편 장문 필러** | 10개 언어 56종 도구(법률 베이츠 PDF·GDPR CSV 익명화·HAR/.env 세탁·아마존/쇼피파이 상품사진 스튜디오 포함)·`/files/{locale}/pro/`(3년 ROI 계산기)·60개 `vs/*` 전환 배너 + **31편 장문 권위 필러** (`EN 16 + KO 5 + JA 3 + DE 3 + FR 2 + ZH-TW 2`) | 2027-01-02 Wave 4 반영 (**823 SSG 페이지**) | 영어 절벽 0% · React Hydration 오류 0건 · 백틱 렌더링 0건 · 고단가 B2B/셀러 틈새 정조준 |
-| **AI 답변엔진 GEO 매니페스트** | `https://ddukkit.com/files/llms.txt` | 자동 배포 반영 | 56종 도구 + `$29` 평생 요금제 + 31편 장문 필러 + 60 비교페이지 + MCP 서버 |
-| **Google Search Console** | `https://ddukkit.com/files/sitemap.xml` (823p) & `/sitemap.xml` | `site:ddukkit.com/files/` **56종·`/ja/`·`/de/`·`/vs/`·`/mcp/` 구글 실색인 가속** | `/files/pro/`·Wave 4 4대 B2B/셀러 도구·`/guides/` 31편 필러 색인 확장 |
-| **Google AdSense & Gumroad Pro Pass** | `ca-pub-9828999554814217` (12-26 재심사 대기) + Gumroad `$29` 평생 패스 & `$199` 팀 10좌석 팩 라이브 | 실서버 `/api/vaultfile/verify-license` + 65/65 라이브 체크 | 토스 WebView·Pro 사용자 자동 광고 제외 |
+| **10개 국어 전 도구(56×10)·100개 BOFU 비교(`vs/*`)·`/files/pro/` 100% 현지화 + 40편 장문 필러** | 10개 언어 56종 도구 + 10대 경쟁사 BOFU 비교 100페이지(`Sejda`·`Remove.bg`·`Photoroom`·`jwt.io` 신규 추가) + **40편 장문 권위 필러** (`EN 16 + KO 8 + DE 5 + JA 5 + FR 3 + ZH-TW 3`) | 2027-01-03 Cycle 7 반영 (**863 SSG 페이지**) | 영어 절벽 0% · React Hydration 오류 0건 · 백틱 렌더링 0건 · 고단가 B2B/셀러 전환 극대화 |
+| **AI 답변엔진 GEO 매니페스트** | `https://ddukkit.com/files/llms.txt` | 자동 배포 반영 | 56종 도구 + `$29` 평생 요금제 + 40편 장문 필러 + 100 비교페이지 + `vaultfile-mcp v1.2.0` (7도구) |
+| **Google Search Console** | `https://ddukkit.com/files/sitemap.xml` (863p) & `/sitemap.xml` | `site:ddukkit.com/files/` 구글 실색인 가속 | `/files/pro/`·Wave 4 4대 도구·4대 신규 `vs/*`·40편 필러 색인 확장 |
+| **Google AdSense & Gumroad Pro Pass** | `ca-pub-9828999554814217` (12-26 재심사 대기 · 거절 없음) + Gumroad `$29` 평생 패스 & `$199` 팀 10좌석 팩 라이브 | 실서버 `/api/vaultfile/verify-license` + 73/73 라이브 체크 | 토스 WebView·Pro 사용자 자동 광고 제외 |
 
 ---
 
@@ -22,7 +22,7 @@
 | 순위 | 플랫폼 | 유형 / DR | 제출 URL / 현황 | 우선 타깃 훅 |
 | :---: | :--- | :--- | :--- | :--- |
 | 1 | **Glama / MCPServers.org / MCP.so / PulseMCP** | MCP 생태계 (DR 55~65) | **✅ Glama LIVE (등급 A 달성!)** (`https://glama.ai/mcp/servers/yonggunyoung/vaultfile-mcp`, `v1.1.4` 5도구 스키마 검증·Deploy Server 활성화) · **✅ MCPServers.org LIVE** (`wong2` 4.4k★, 구글 색인 진입) · **✅ MCP.so LIVE** · ⬜ PulseMCP (`https://www.pulsemcp.com/submit`, 피클 2단계 위임 완료) | 3/4 MCP 디렉터리 라이브 + Glama **A등급** 승격 완료 |
-| 2 | **GitHub Awesome Lists (무가입 PR)** | 오픈소스 (DR 96) | **✅ `TensorBlock/awesome-mcp-servers#12492` MERGED** · **✅ `rohitg00/awesome-claude-code-toolkit#1459` MERGED** · **🟡 `punkpeye/awesome-mcp-servers#25275` (99.6k★) OPEN·CLEAN** · **🟡 `yzfly/Awesome-MCP-ZH#1967` OPEN·CLEAN** · **🟡 `YSGStudyHards/Awesome-Tools#730` (1.2k★) OPEN·CLEAN** · ⏳ `hesreallyhim/awesome-claude-code` (2027-01-08 자격 도달) | `vaultfile-mcp v1.1.4` — 14일 누적 클론 **208회(고유 115명)**·포크 1·Glama A등급 |
+| 2 | **GitHub Awesome Lists (무가입 PR)** | 오픈소스 (DR 96) | **✅ `TensorBlock/awesome-mcp-servers#12492` MERGED** · **✅ `rohitg00/awesome-claude-code-toolkit#1459` MERGED** · **🟡 `punkpeye/awesome-mcp-servers#25275` (99.8k★) OPEN·CLEAN** · **🟡 `rohitg00/awesome-devops-mcp-servers#622` (1.0k★) OPEN·CLEAN** · **🟡 `YuzeHao2023/Awesome-MCP-Servers#1772` (1.1k★) OPEN·CLEAN** · **🟡 `yzfly/Awesome-MCP-ZH#1967` OPEN·CLEAN** · **🟡 `YSGStudyHards/Awesome-Tools#730` (1.2k★) OPEN·CLEAN** · ⏳ `hesreallyhim/awesome-claude-code` (2027-01-08 자격 도달) | `vaultfile-mcp v1.2.0` (7도구 · Glama A등급) — 14일 누적 클론 **208회(고유 115명)** |
 | 3 | **AlternativeTo** | 소프트웨어 대안 (DR 81) | ⬜ `https://alternativeto.net/` (피클/대표님 로그인 제출 대기) | iLovePDF, Smallpdf, Adobe Acrobat, TinyPNG, ezpzfile의 *Zero-Upload Offline Alternative* |
 | 4 | **SaaSHub** | SaaS 비교 (DR 74) | ⬜ `https://www.saashub.com/services/submit` | 52 Private Browser Tools + 1-Click Pipeline + AI PII Redactor |
 | 5 | **cursor.directory** | MCP 디렉터리 (DR 68) | ⬜ `https://cursor.directory/mcp` | `vaultfile-mcp` (Local PII Redactor, OFX→CSV, SHA-256, SRT Shift) |

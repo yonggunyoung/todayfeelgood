@@ -86,8 +86,9 @@ assert.deepEqual(parsePageRanges("", 4), [0, 1, 2, 3], "None/empty range default
 assert.deepEqual(parsePageRanges("999, -5, abc", 3), [0, 1, 2], "Tampered/out-of-bounds input falls back safely");
 assert.notDeepEqual(parsePageRanges("99-105", 5), [4], "Out-of-range 99-105 must never silently extract only page 5");
 
-// 3. SSG SEO Parity Audit across all 823 HTML pages (56 tools x 10 + 10 hubs + 10 pro pricing + 70 vs + 170 guides + mcp + licenses + global-hub)
+// 3. SSG SEO Parity Audit across all 863 HTML pages (56 tools x 10 + 10 hubs + 10 pro pricing + 110 vs + 170 guides + mcp + licenses + global-hub)
 assert.equal(TOOLS.length, 56, "Expected exactly 56 tools in catalog");
+assert.equal(COMPETITORS.length, 10, "Expected 10 BOFU competitor comparisons across 10 locales");
 assert.equal(EDITORIAL_GUIDES.length, 16, "Expected 16 editorial SEO guides across 10 locales");
 const localeKeys = Object.keys(LOCALES);
 assert.equal(localeKeys.length, 10, "Expected 10 global locales (en, ko, ja, es, de, pt, it, fr, zh-tw, pl)");
@@ -200,7 +201,7 @@ for (const lc of localeKeys) {
   }
 }
 
-// 3b. Verify all 31 Flagship Longform Pillar Guides (16/16 EN + 5 KO + 3 JA + 3 DE + 2 FR + 2 ZH-TW) render deep content + HowTo + FAQPage JSON-LD + zero raw backticks
+// 3b. Verify all 40 Flagship Longform Pillar Guides (16 EN + 8 KO + 5 DE + 5 JA + 3 FR + 3 ZH-TW) render deep content + HowTo + FAQPage JSON-LD + zero raw backticks
 const REQUIRED_LONGFORM = [
   ["en", "compress-pdf-under-100kb-without-uploading"],
   ["ja", "compress-pdf-under-100kb-without-uploading"],
@@ -230,9 +231,18 @@ const REQUIRED_LONGFORM = [
   ["en", "us-visa-eu-passport-photo-size-guide"],
   ["en", "client-side-browser-processing-gdpr-hipaa-audit"],
   ["en", "bates-numbering-pdf-offline-legal-discovery"],
+  ["ko", "bates-numbering-pdf-offline-legal-discovery"],
   ["en", "anonymize-csv-excel-pii-gdpr-hipaa-offline"],
+  ["ko", "anonymize-csv-excel-pii-gdpr-hipaa-offline"],
+  ["de", "anonymize-csv-excel-pii-gdpr-hipaa-offline"],
+  ["ja", "anonymize-csv-excel-pii-gdpr-hipaa-offline"],
+  ["fr", "anonymize-csv-excel-pii-gdpr-hipaa-offline"],
   ["en", "sanitize-har-file-strip-cookies-tokens-offline"],
+  ["de", "sanitize-har-file-strip-cookies-tokens-offline"],
   ["en", "amazon-etsy-shopify-white-background-product-photos-batch"],
+  ["ko", "amazon-etsy-shopify-white-background-product-photos-batch"],
+  ["ja", "amazon-etsy-shopify-white-background-product-photos-batch"],
+  ["zh-tw", "amazon-etsy-shopify-white-background-product-photos-batch"],
 ];
 for (const [lc, slug] of REQUIRED_LONGFORM) {
   const prefix = LOCALES[lc].prefix.replace(/^\//, "");
@@ -402,12 +412,28 @@ const mcpOut = execFileSync(process.execPath, [resolve(repoRoot, "packages", "va
       method: "tools/call",
       params: { name: "redact_pii", arguments: { text: "Email test@acme.io SSN 123-45-6789" } },
     }) +
+    "\n" +
+    JSON.stringify({
+      jsonrpc: "2.0",
+      id: 3,
+      method: "tools/call",
+      params: { name: "anonymize_csv_pii", arguments: { csvContent: "customer_id,email\n1,a@b.io\n2,a@b.io", mode: "sha256" } },
+    }) +
+    "\n" +
+    JSON.stringify({
+      jsonrpc: "2.0",
+      id: 4,
+      method: "tools/call",
+      params: { name: "sanitize_har_env", arguments: { content: "NODE_ENV=production\nAPI_SECRET=xyz999" } },
+    }) +
     "\n",
   encoding: "utf8",
 });
 const mcpLines = mcpOut.trim().split(/\r?\n/).map((l) => JSON.parse(l));
-assert.equal(mcpLines[0].result.tools.length, 5, "vaultfile-mcp must expose 5 tools");
+assert.equal(mcpLines[0].result.tools.length, 7, "vaultfile-mcp v1.2.0 must expose 7 tools");
 assert.ok(mcpLines[1].result.content[0].text.includes("[EMAIL_1]") && mcpLines[1].result.content[0].text.includes("[SSN_1]"), "vaultfile-mcp redact_pii must scrub email and SSN");
+assert.ok(mcpLines[2].result.content[0].text.includes("email_") && !mcpLines[2].result.content[0].text.includes("a@b.io\n"), "vaultfile-mcp anonymize_csv_pii must hash emails locally");
+assert.ok(mcpLines[3].result.content[0].text.includes("<REDACTED_API_SECRET>") && mcpLines[3].result.content[0].text.includes("NODE_ENV=production"), "vaultfile-mcp sanitize_har_env must scrub .env secrets");
 
 // 5. Verify PNG signatures, sitemap.xml, llms.txt, and nginx generated routing
 for (const asset of ["og.png", "icon-180.png", "icon-512.png", "sitemap.xml", "llms.txt"]) {
@@ -422,4 +448,4 @@ for (const asset of ["og.png", "icon-180.png", "icon-512.png", "sitemap.xml", "l
 const nginxConf = readFileSync(resolve(repoRoot, "infra", "nginx", "apps.generated.conf"), "utf8");
 assert.ok(nginxConf.includes("location /files/"), "apps.generated.conf must contain /files/ nginx route");
 
-console.log(`[PASS] Verified 4-class boundary tests, ${checkedPages} SSG SEO pages (10 locales), 10 Atom/WebSub feeds, AdSense meta, 5-tool MCP server handshake, 4x JSON-LD schemas, 11x hreflang parity, PNG magic bytes, and nginx routing. Sample test Pro key: ${validKey}`);
+console.log(`[PASS] Verified 4-class boundary tests, ${checkedPages} SSG SEO pages (10 locales), 40 flagship longform pillars, 10 Atom/WebSub feeds, AdSense meta, 7-tool MCP v1.2.0 handshake, 4x JSON-LD schemas, 11x hreflang parity, PNG magic bytes, and nginx routing. Sample test Pro key: ${validKey}`);

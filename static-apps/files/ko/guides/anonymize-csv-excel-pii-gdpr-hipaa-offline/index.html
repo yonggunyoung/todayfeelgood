@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>고객·직원·환자 CSV·엑셀 개인정보(PII)를 GDPR·개인정보보호법 기준에 맞게 0바이트 로컬 익명화·가명처리하는 법 | VaultFile Guide</title>
-  <meta name="description" content="ChatGPT·Claude 분석, 외주 BI, 테스트 DB 투입 전 엑셀 CSV에서 개인정보 열만 자동 탐지해 일관 토큰, 조인 가능한 SHA-256 해시, 가상 목업 데이터로 로컬 가명처리하는 가이드." />
+  <title>개인정보보호법·GDPR 고객 CSV·엑셀 열 단위 익명화 &amp; SHA-256 가명처리 오프라인 가이드 (2027)</title>
+  <meta name="description" content="ChatGPT·Claude 분석, 외주 BI, 테스트 DB 구축 전 엑셀 CSV에서 이름·이메일·전화번호·주민번호·계좌 열만 자동 탐지해 일관 토큰, SQL 조인 유지 SHA-256 해시, 가상 목업으로 서버 전송 0바이트 가명처리하는 완벽 가이드." />
   <link rel="canonical" href="https://ddukkit.com/files/ko/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
   <link rel="alternate" hreflang="en" href="https://ddukkit.com/files/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
   <link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
@@ -19,13 +19,13 @@
   <link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="고객·직원·환자 CSV·엑셀 개인정보(PII)를 GDPR·개인정보보호법 기준에 맞게 0바이트 로컬 익명화·가명처리하는 법" />
-  <meta property="og:description" content="ChatGPT·Claude 분석, 외주 BI, 테스트 DB 투입 전 엑셀 CSV에서 개인정보 열만 자동 탐지해 일관 토큰, 조인 가능한 SHA-256 해시, 가상 목업 데이터로 로컬 가명처리하는 가이드." />
+  <meta property="og:description" content="ChatGPT·Claude 분석, 외주 BI, 테스트 DB 구축 전 엑셀 CSV에서 이름·이메일·전화번호·주민번호·계좌 열만 자동 탐지해 일관 토큰, SQL 조인 유지 SHA-256 해시, 가상 목업으로 서버 전송 0바이트 가명처리하는 완벽 가이드." />
   <meta property="og:url" content="https://ddukkit.com/files/ko/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
   <meta property="og:image" content="https://ddukkit.com/files/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="../../../icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../../../css/styles.css?v=20270102v7" />
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"고객·직원·환자 CSV·엑셀 개인정보(PII)를 GDPR·개인정보보호법 기준에 맞게 0바이트 로컬 익명화·가명처리하는 법","description":"ChatGPT·Claude 분석, 외주 BI, 테스트 DB 투입 전 엑셀 CSV에서 개인정보 열만 자동 탐지해 일관 토큰, 조인 가능한 SHA-256 해시, 가상 목업 데이터로 로컬 가명처리하는 가이드.","inLanguage":"ko","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/ko/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/","datePublished":"2026-12-25","dateModified":"2026-12-31"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/ko/"},{"@type":"ListItem","position":2,"name":"실전 가이드","item":"https://ddukkit.com/files/ko/guides/"},{"@type":"ListItem","position":3,"name":"고객·직원·환자 CSV·엑셀 개인정보(PII)를 GDPR·개인정보보호법 기준에 맞게 0바이트 로컬 익명화·가명처리하는 법","item":"https://ddukkit.com/files/ko/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/"}]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"고객·직원·환자 CSV·엑셀 개인정보(PII)를 GDPR·개인정보보호법 기준에 맞게 0바이트 로컬 익명화·가명처리하는 법","description":"ChatGPT·Claude 분석, 외주 BI, 테스트 DB 구축 전 엑셀 CSV에서 이름·이메일·전화번호·주민번호·계좌 열만 자동 탐지해 일관 토큰, SQL 조인 유지 SHA-256 해시, 가상 목업으로 서버 전송 0바이트 가명처리하는 완벽 가이드.","inLanguage":"ko","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/ko/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/","datePublished":"2026-12-25","dateModified":"2027-01-03"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/ko/"},{"@type":"ListItem","position":2,"name":"실전 가이드","item":"https://ddukkit.com/files/ko/guides/"},{"@type":"ListItem","position":3,"name":"고객·직원·환자 CSV·엑셀 개인정보(PII)를 GDPR·개인정보보호법 기준에 맞게 0바이트 로컬 익명화·가명처리하는 법","item":"https://ddukkit.com/files/ko/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/"}]},{"@context":"https://schema.org","@type":"HowTo","name":"서버 전송 0바이트로 고객 CSV를 안전하게 가명처리하는 6단계","description":"ChatGPT·Claude 분석, 외주 BI, 테스트 DB 구축 전 엑셀 CSV에서 이름·이메일·전화번호·주민번호·계좌 열만 자동 탐지해 일관 토큰, SQL 조인 유지 SHA-256 해시, 가상 목업으로 서버 전송 0바이트 가명처리하는 완벽 가이드.","step":[{"@type":"HowToStep","position":1,"text":"브라우저에서 VaultFile 'GDPR·개인정보보호법 CSV 익명화기'를 엽니다 (오프라인 비행기 모드 지원)."},{"@type":"HowToStep","position":2,"text":"목적에 맞는 익명화 방식(일관 토큰 / 솔트 SHA-256 / 부분 마스킹 / 가상 목업 / 열 완전 삭제)을 선택합니다."},{"@type":"HowToStep","position":3,"text":"대상 열을 'auto'(자동 탐지)로 두거나 직접 지정할 열 이름을 쉼표로 입력합니다 (예: email, phone, 계좌번호)."},{"@type":"HowToStep","position":4,"text":"SHA-256 모드 사용 시 프로젝트 전용 비밀 솔트를 입력하고, 로컬 복원 매핑표(.json) 동시 생성 여부를 선택합니다."},{"@type":"HowToStep","position":5,"text":"엑셀에서 저장한 .CSV/.TSV 파일을 드롭하거나 표 텍스트를 붙여넣고 실행 버튼을 누릅니다."},{"@type":"HowToStep","position":6,"text":"탐지된 PII 열과 미리보기를 확인한 뒤 익명화 CSV를 내려받고, 복원 매핑 JSON은 내부 보안 폴더에 분리 보관합니다."}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"고객 번호(customer_id)나 매출(mrr) 같은 분석용 열까지 같이 지워지지 않나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 숫자형 식별 키(customer_id, user_id 등)와 매출·플랜·날짜 같은 비개인정보 열은 그대로 보존하고 이름·이메일·전화번호·주민번호·계좌 등 실제 PII 열만 정확히 가명처리합니다."}},{"@type":"Question","name":"엑셀(.xlsx) 파일은 어떻게 처리하면 되나요?","acceptedAnswer":{"@type":"Answer","text":"엑셀 또는 구글 시트에서 'CSV UTF-8'로 저장한 뒤 VaultFile에 드롭하면 밀리초 만에 익명화되며, 결과 파일 역시 UTF-8 BOM이 포함되어 엑셀에서 한글 깨짐 없이 바로 열립니다."}},{"@type":"Question","name":"솔트 SHA-256 모드에서 같은 이메일은 정말 항상 같은 해시로 나오나요?","acceptedAnswer":{"@type":"Answer","text":"네. 동일한 비밀 솔트 키를 사용하는 한 WebCrypto SHA-256 연산이 결정론적으로 동일한 해시를 출력하므로 두 개 이상의 CSV를 SQL이나 Power BI에서 안전하게 JOIN할 수 있습니다."}},{"@type":"Question","name":"AI 분석 결과를 다시 원래 고객명으로 매칭하고 싶으면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"'로컬 전용 복원 매핑표(.json) 함께 생성' 옵션을 켜 두면 내 PC에만 저장되는 매핑 JSON을 통해 [EMAIL_1]이나 해시값을 원본과 대조할 수 있습니다."}},{"@type":"Question","name":"수만 행짜리 대용량 CRM CSV도 서버 전송 없이 처리되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 데스크톱 브라우저의 V8 엔진이 RAM에서 직접 파싱·해싱하므로 수만 행도 1초 이내에 0바이트 전송으로 완료됩니다."}}]}]</script>
   <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
   <script>
     (function(){
@@ -73,33 +73,151 @@
       <article class="vf-tool-shell">
         <span class="vf-card-badge">GDPR &amp; Data Privacy</span>
         <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">고객·직원·환자 CSV·엑셀 개인정보(PII)를 GDPR·개인정보보호법 기준에 맞게 0바이트 로컬 익명화·가명처리하는 법</h1>
-        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">ChatGPT·Claude 분석, 외주 BI, 테스트 DB 투입 전 엑셀 CSV에서 개인정보 열만 자동 탐지해 일관 토큰, 조인 가능한 SHA-256 해시, 가상 목업 데이터로 로컬 가명처리하는 가이드.</p>
+        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">ChatGPT·Claude 분석, 외주 BI, 테스트 DB 구축 전 엑셀 CSV에서 이름·이메일·전화번호·주민번호·계좌 열만 자동 탐지해 일관 토큰, SQL 조인 유지 SHA-256 해시, 가상 목업으로 서버 전송 0바이트 가명처리하는 완벽 가이드.</p>
 
         <div class="vf-partner-card" style="margin-bottom:26px;background:var(--vf-emerald-bg);border-color:rgba(16,185,129,0.4);">
           <div>
             <span class="vf-partner-tag" style="color:var(--vf-emerald);">⚡ 추천 무료 로컬 도구</span>
-            <h4>🧪 GDPR·개인정보보호법 CSV·엑셀 열 단위 익명화 &amp; 가명처리 (SHA-256 · 목업)</h4>
-            <p>고객·직원·환자 엑셀 CSV에서 이름·이메일·전화번호·계좌 열만 자동 탐지해 일관 토큰([EMAIL_1]), 조인 가능한 SHA-256 해시, 부분 마스킹, 테스트용 가상 데이터로 0바이트 로컬 가명처리합니다.</p>
+            <h4>🧪 GDPR·개인정보보호법 CSV·엑셀 익명화기 (서버 전송 0 B)</h4>
+            <p>숫자형 customer_id는 보존하면서 개인정보 열만 자동 탐지해 일관 토큰·솔트 SHA-256·부분 마스킹·가상 목업·열 삭제 + 로컬 전용 복원 매핑 JSON을 0바이트 생성합니다.</p>
           </div>
-          <a class="vf-dl-btn" href="/files/ko/csv-pii-anonymizer/">도구 바로 실행 →</a>
+          <a class="vf-dl-btn" href="https://ddukkit.com/files/ko/csv-pii-anonymizer/">도구 바로 실행 →</a>
         </div>
 
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">가명처리(SHA-256/토큰) vs 완전 익명화(열 삭제) 선택 기준</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">AI 프롬프트 분석에는 일관 토큰([EMAIL_1]), 다중 테이블 SQL·BI 조인에는 솔트 SHA-256 해시, 스테이징 테스트에는 가상 목업 데이터가 최적입니다.</p>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">왜 온라인 CSV 익명화 사이트에 고객 엑셀을 올리면 개인정보보호법 위반일까?</h2>
+          <p class="vf-guide-p">마케터, 데이터 분석가, 인사·회계 담당자, 개발자가 가장 자주 겪는 딜레마는 실제 CRM 주문 내역이나 고객 설문 엑셀을 ChatGPT·Claude·외부 BI 분석가·개발 테스트 DB에 넘겨야 할 때입니다. 매출액·구독 플랜·가입일 같은 분석에 필요한 컬럼 바로 옆에 고객 성명, 이메일, 휴대전화번호, 주민등록번호, 은행 계좌번호 같은 직접 식별자(PII)가 함께 들어 있기 때문입니다.</p>
+          <p class="vf-guide-p">이때 외부 클라우드 기반 '무료 온라인 CSV 마스킹 사이트'에 원본 파일을 업로드하면 본말이 전도됩니다. 외부 업체 B에게 개인정보를 숨기려고 정체불명의 웹 서버 A에 암호화되지 않은 고객 전체 명단을 통째로 넘기는 셈이기 때문입니다. 대한민국 개인정보보호법(PIPA) 제26조(업무위탁 제한) 및 유럽 GDPR 제28조에 따라 위탁계약(DPA) 없는 제3자 서버로 고객 명단이 전송되는 즉시 법적 컴플라이언스 위반과 유출 사고 리스크가 발생합니다.</p>
+          <h3 class="vf-guide-h3">브라우저 RAM 0바이트 실행으로 제3자 위탁·국외이전 자체를 제거</h3>
+          <p class="vf-guide-p">VaultFile CSV 개인정보 익명화기는 RFC 4180 CSV 파서, 다국어 열 탐지 엔진, 그리고 브라우저 내장 WebCrypto SubtleCrypto SHA-256 암호학 해시 엔진을 100% 사용자 PC 메모리 안에서만 실행합니다. 고객 데이터가 외부 서버로 단 1행도 전송되지 않으므로 별도 위탁계약(DPA)이나 국외이전 동의 절차가 필요 없으며, 사내 망분리·오프라인 환경에서도 동일하게 작동합니다.</p>
+          <h3 class="vf-guide-h3">다국어 열 이름 + 셀 패턴 자동 탐지 (숫자형 customer_id는 안전 보존)</h3>
+          <p class="vf-guide-p">실무 CSV는 '성명', '연락처', '이메일', 'full_name', 'phone', 'iban'처럼 한글·영문·일본어가 섞여 있거나 헤더가 'col_3'처럼 모호한 경우가 많습니다. VaultFile은 다국어 헤더 패턴 매칭과 상위 데이터 행의 이메일·주민번호·SSN·IBAN 패턴 스니핑을 결합해 개인정보 열만 정확히 식별하며, 분석 조인에 꼭 필요한 숫자형 기본키(customer_id, user_id, client_id)는 실수로 지우지 않고 안전하게 보존합니다.</p>
         </section>
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">서버 전송 0바이트 열 자동 탐지 및 로컬 전용 복원 매핑표</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">VaultFile은 브라우저 RAM에서 개인정보 열을 자동 탐지해 가명처리된 엑셀 호환 CSV와 로컬 전용 매핑 JSON을 안전하게 분리 생성합니다.</p>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">가명처리 4종 vs 완전 익명화(열 삭제): 목적별 최적 모드 선택법</h2>
+          <p class="vf-guide-p">개인정보보호법상 '가명정보'(추가 정보 결합 시 복원 가능, 통계·연구·AI 분석 활용)와 '익명정보'(복원 불가)는 활용 범위와 안전조치 의무가 다릅니다. VaultFile은 5가지 변환 모드를 원클릭으로 지원합니다.</p>
+          <h3 class="vf-guide-h3">1. 일관 토큰 ([EMAIL_1], [NAME_1]) — ChatGPT·Claude 프롬프트 분석 최적</h3>
+          <p class="vf-guide-p">동일 고객 홍길동이 1행과 47행에 중복 등장할 때 두 곳 모두 [NAME_1]·[EMAIL_1]로 일관 치환되므로, AI 모델이 재구매율·이탈 코호트·객단가 패턴을 100% 정확하게 분석하면서도 실제 고객 신원은 전혀 알 수 없게 됩니다.</p>
+          <h3 class="vf-guide-h3">2. 솔트 SHA-256 가명 해시 — 다중 CSV 테이블 SQL·BigQuery·Power BI 조인 유지</h3>
+          <p class="vf-guide-p">주문 내역(orders.csv)과 고객 문의(tickets.csv) 두 파일을 결합 분석해야 할 때 단순 일련번호 토큰은 파일마다 번호가 달라져 조인이 깨집니다. 두 파일에 동일한 비밀 솔트 키(Secret Salt)를 입력해 WebCrypto SHA-256 가명처리를 적용하면 같은 이메일이 모든 파일에서 동일한 결정론적 해시(email_a9f3c1...)로 변환되어 실제 개인정보 없이도 완벽한 SQL·BI 조인이 유지됩니다.</p>
+          <h3 class="vf-guide-h3">3. 부분 마스킹 · QA 가상 목업 데이터 · 열 완전 삭제</h3>
+          <p class="vf-guide-p">상담 화면 검수용은 부분 마스킹(sa***@a***.io / ****0192), 스테이징 DB 시딩·프론트엔드 유효성 검사 테스트에는 실제 형식의 가상 목업 데이터(alex.mercer1@example.test), 외부 공개 데이터셋 발행 시에는 복원이 원천 불가능한 '개인정보 열 완전 삭제(Drop)' 모드를 선택하세요.</p>
         </section>
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">10초 개발자도구 오프라인 검증법</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">도구 페이지를 연 뒤 F12 → Network → 오프라인(Offline)을 켜거나 비행기 모드로 전환해도 동일하게 변환이 완료됩니다. 서버 전송량은 정확히 0바이트입니다.</p>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">CSV 익명화·가명처리 5가지 방식 비교 매트릭스</h2>
+          <p class="vf-guide-p">함께 생성할 수 있는 로컬 전용 복원 매핑표(reid-key-map.local.json)는 개인정보보호법상 '추가 정보'에 해당하므로 반드시 익명화 CSV와 분리해 암호화된 내부 저장소에만 보관하세요.</p>
+          <div class="vf-vs-table-wrap vf-guide-table-wrap">
+            <table class="vf-vs-table">
+              <thead><tr><th>변환 방식</th><th>출력 예시</th><th>다중 파일 조인 가능?</th><th>로컬 복원 가능?</th><th>최적 실무 용도</th></tr></thead>
+              <tbody>
+                <tr><td><strong>일관 토큰 (Token)</strong></td><td class="is-vf">[EMAIL_1] / [NAME_1]</td><td>단일 파일 내 일관 유지</td><td>가능 (로컬 Re-ID JSON)</td><td>ChatGPT·Claude 데이터 인사이트 분석</td></tr>
+                <tr><td><strong>솔트 SHA-256 해시</strong></td><td class="is-vf">email_4f9b2c1a8e0d</td><td>가능 (동일 솔트 다중 CSV)</td><td>로컬 Re-ID JSON 보유 시</td><td>SQL·Snowflake·BigQuery·Power BI 조인</td></tr>
+                <tr><td><strong>부분 마스킹</strong></td><td class="is-vf">sa***@a***.io / ****0192</td><td>낮음 (충돌 가능)</td><td>로컬 Re-ID JSON 보유 시</td><td>내부 CS 검수·보고서 캡처</td></tr>
+                <tr><td><strong>가상 목업 (Synthetic)</strong></td><td class="is-vf">alex.mercer1@example.test</td><td>단일 파일 내 일관 유지</td><td>로컬 Re-ID JSON 보유 시</td><td>개발/QA 스테이징 DB 테스트 시딩</td></tr>
+                <tr><td><strong>열 완전 삭제 (Drop)</strong></td><td class="is-vf">(해당 PII 컬럼 제거)</td><td>비식별 수치 컬럼만 보존</td><td>불가 (비가역 완전 익명)</td><td>공공·외부 공개 통계 데이터셋</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">개인정보보호법(PIPA) · GDPR 가명정보 처리 5대 안전조치 체크리스트</h2>
+          <p class="vf-guide-p">가명처리된 CSV를 사내 외부나 AI 서비스로 반출하기 전 아래 5가지 안전장치를 확인하세요.</p>
+          <ul class="vf-guide-list">
+            <li>엑셀 UTF-8 BOM 호환 확인: VaultFile은 쉼표·세미콜론·탭 구분자를 자동 인식하고 UTF-8 BOM을 붙여 저장하므로 한글·일본어가 엑셀에서 깨지지 않습니다.</li>
+            <li>추가 정보(reid-key-map.local.json) 물리적 분리 보관: AI 분석 후 원본 고객명으로 되돌릴 필요가 있어 매핑 JSON을 내려받았다면, 절대로 익명화 CSV와 같은 메일·폴더에 두지 말고 암호화된 사내 볼트에 분리 보관하세요.</li>
+            <li>프로젝트별 고유 솔트 키 순환: 외주사·프로젝트마다 VaultFile '256-bit 암호학 키 생성기'로 새 솔트 문자열을 오프라인 생성해 쓰면 서로 다른 반출 파일 간 역추적 연결을 차단할 수 있습니다.</li>
+            <li>자유 서술 비고(Memo/Notes) 열 2차 점검: 상담사가 비고란 문장 속에 전화번호나 계좌를 직접 적어둔 경우가 있다면 VaultFile 'AI 프롬프트 자유 텍스트 PII 마스킹기'를 한 번 더 통과시키세요.</li>
+            <li>특이값·준식별자(생년월일+우편번호+희귀 직급) 확인: 직접 식별자를 지워도 희귀 조합으로 특정 개인이 식별될 수 있으므로 외부 공개 시 준식별자 열도 대상 열에 추가해 함께 삭제하세요.</li>
+          </ul>
+        </section>
+        <section class="vf-guide-section vf-guide-callout">
+          <h2 class="vf-guide-h2">⚡ 서버 전송 0바이트로 고객 CSV를 안전하게 가명처리하는 6단계</h2>
+          <ol class="vf-steps-list">
+            <li>브라우저에서 VaultFile 'GDPR·개인정보보호법 CSV 익명화기'를 엽니다 (오프라인 비행기 모드 지원).</li>
+            <li>목적에 맞는 익명화 방식(일관 토큰 / 솔트 SHA-256 / 부분 마스킹 / 가상 목업 / 열 완전 삭제)을 선택합니다.</li>
+            <li>대상 열을 'auto'(자동 탐지)로 두거나 직접 지정할 열 이름을 쉼표로 입력합니다 (예: email, phone, 계좌번호).</li>
+            <li>SHA-256 모드 사용 시 프로젝트 전용 비밀 솔트를 입력하고, 로컬 복원 매핑표(.json) 동시 생성 여부를 선택합니다.</li>
+            <li>엑셀에서 저장한 .CSV/.TSV 파일을 드롭하거나 표 텍스트를 붙여넣고 실행 버튼을 누릅니다.</li>
+            <li>탐지된 PII 열과 미리보기를 확인한 뒤 익명화 CSV를 내려받고, 복원 매핑 JSON은 내부 보안 폴더에 분리 보관합니다.</li>
+          </ol>
+        </section>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">❓ 자주 묻는 질문 (FAQ: 오프라인 CSV·엑셀 개인정보 익명화)</h2>
+          <details class="vf-faq-item" open>
+            <summary>고객 번호(customer_id)나 매출(mrr) 같은 분석용 열까지 같이 지워지지 않나요?</summary>
+            <p>아니요. 숫자형 식별 키(customer_id, user_id 등)와 매출·플랜·날짜 같은 비개인정보 열은 그대로 보존하고 이름·이메일·전화번호·주민번호·계좌 등 실제 PII 열만 정확히 가명처리합니다.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>엑셀(.xlsx) 파일은 어떻게 처리하면 되나요?</summary>
+            <p>엑셀 또는 구글 시트에서 'CSV UTF-8'로 저장한 뒤 VaultFile에 드롭하면 밀리초 만에 익명화되며, 결과 파일 역시 UTF-8 BOM이 포함되어 엑셀에서 한글 깨짐 없이 바로 열립니다.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>솔트 SHA-256 모드에서 같은 이메일은 정말 항상 같은 해시로 나오나요?</summary>
+            <p>네. 동일한 비밀 솔트 키를 사용하는 한 WebCrypto SHA-256 연산이 결정론적으로 동일한 해시를 출력하므로 두 개 이상의 CSV를 SQL이나 Power BI에서 안전하게 JOIN할 수 있습니다.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>AI 분석 결과를 다시 원래 고객명으로 매칭하고 싶으면 어떻게 하나요?</summary>
+            <p>'로컬 전용 복원 매핑표(.json) 함께 생성' 옵션을 켜 두면 내 PC에만 저장되는 매핑 JSON을 통해 [EMAIL_1]이나 해시값을 원본과 대조할 수 있습니다.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>수만 행짜리 대용량 CRM CSV도 서버 전송 없이 처리되나요?</summary>
+            <p>네. 데스크톱 브라우저의 V8 엔진이 RAM에서 직접 파싱·해싱하므로 수만 행도 1초 이내에 0바이트 전송으로 완료됩니다.</p>
+          </details>
+        </section>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">🛡️ 개인정보 가명처리·데이터 정제 연계 무업로드 도구</h2>
+          <div class="vf-grid">
+            <a class="vf-card" href="https://ddukkit.com/files/ko/csv-pii-anonymizer/">
+              <div>
+                <h3>GDPR·PIPA CSV 익명화기</h3>
+                <p>열 자동 탐지 · 일관 토큰 · 솔트 SHA-256 · 가상 목업 · 로컬 Re-ID JSON.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/ko/pii-text-redactor/">
+              <div>
+                <h3>AI 프롬프트 텍스트 PII 마스킹</h3>
+                <p>문장·로그 속 카드번호·계좌·이메일·API 키를 로컬에서 즉시 마스킹.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/ko/csv-encoding-fixer/">
+              <div>
+                <h3>깨진 엑셀 CSV 인코딩 자동 복구</h3>
+                <p>EUC-KR·Shift-JIS 한글 깨짐 복구 및 중복 행 제거.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/ko/har-secret-sanitizer/">
+              <div>
+                <h3>Chrome HAR · .env 시크릿 세탁기</h3>
+                <p>기술지원 제출 전 네트워크 쿠키·Authorization·JWT·비밀번호 제거.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/ko/secret-password-key-generator/">
+              <div>
+                <h3>WebCrypto 256-bit 솔트·키 생성기</h3>
+                <p>SHA-256 가명처리용 고엔트로피 프로젝트 솔트를 오프라인 생성.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/ko/pro/">
+              <div>
+                <h3>VaultFile 팀 보안 컴플라이언스 팩</h3>
+                <p>10좌석 $199 평생 라이선스 + 0바이트 로컬 아키텍처 보안 확인서.</p>
+              </div>
+            </a>
+          </div>
+        </section>
+        <section class="vf-guide-section vf-guide-refs">
+          <h2 class="vf-guide-h2">📚 공식 개인정보보호 법령·기술 표준 레퍼런스</h2>
+          <ul class="vf-guide-list">
+            <li><a href="https://www.pipc.go.kr/" target="_blank" rel="noopener">개인정보보호위원회(PIPC) — 가명정보 처리 가이드라인 (개인정보보호법) ↗</a></li>
+            <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">EUR-Lex — EU GDPR 제4조(5) 가명처리(Pseudonymisation) 및 전문 26항 ↗</a></li>
+            <li><a href="https://datatracker.ietf.org/doc/html/rfc4180" target="_blank" rel="noopener">IETF RFC 4180 — CSV 표준 포맷 명세 ↗</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest" target="_blank" rel="noopener">MDN Web Docs — Web Crypto API SubtleCrypto.digest (SHA-256) ↗</a></li>
+          </ul>
         </section>
       </article>
     </main>
   <footer class="vf-footer">
-    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (56 Tools · 823 Pages).</div>
+    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (56 Tools · 863 Pages).</div>
     <div class="vf-footer-links">
       <a href="/files/ko/">전체 56종 도구</a>
       <a href="/files/ko/pro/"><strong>요금제 ($29)</strong></a>

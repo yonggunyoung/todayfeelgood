@@ -27,7 +27,7 @@ const APP_BASE = "/files";
 const ASSET_VER = "20270102v7";
 const HUB_VER = "20270102v7";
 const MCP_REPO = "https://github.com/yonggunyoung/vaultfile-mcp";
-const MCP_REVISION = "c37611d458a496fa6a062aba2762122fa07dfe5a";
+const MCP_REVISION = "33cd11fc5bd1f8e6f847f30a308cdd3dcf36c191";
 const MCP_ARGS = ["-y", `--package=${MCP_REPO}/archive/${MCP_REVISION}.tar.gz`, "vaultfile-mcp"];
 const MCP_COMMAND = `claude mcp add vaultfile -- npx ${MCP_ARGS.join(" ")}`;
 const LOCALE_KEYS = Object.keys(LOCALES); // 10 locales
@@ -119,7 +119,7 @@ function renderSharedFooter(loc, subPath = "") {
     return `<a href="${href}" hreflang="${item.hreflang}"${curAttr}>${item.flag} ${esc(item.label)}</a>`;
   }).join("\n      ");
   return `  <footer class="vf-footer">
-    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (${TOOLS.length} Tools · 823 Pages).</div>
+    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (${TOOLS.length} Tools · 863 Pages).</div>
     <div class="vf-footer-links">
       <a href="${pagePath(loc.code)}">${esc(loc.allTools)}</a>
       <a href="${proHref}"><strong>${esc(proLabel)}</strong></a>
@@ -930,21 +930,23 @@ ${renderSharedNav(loc, "..")}
     <main class="vf-workbench">
       <div class="vf-tool-shell">
         <header class="vf-install-intro">
-          <span class="vf-card-badge">MCP · v1.1.4 · MIT · GLAMA A</span>
+          <span class="vf-card-badge">MCP · v1.2.0 · MIT · GLAMA A · 7 LOCAL TOOLS</span>
           <h1>Set up VaultFile MCP</h1>
-          <p>Run five file tools locally from your coding assistant. You’ll need Node.js 20 or newer and npm. Choose the setup method for your client.</p>
-          <p>The first launch downloads a <a href="${MCP_REPO}/tree/${MCP_REVISION}" rel="noopener" target="_blank">pinned revision from GitHub</a>. The server reads local files and returns results to your assistant. Check your client’s sharing settings before using sensitive data.</p>
+          <p>Run seven zero-upload privacy &amp; DevSecOps file tools locally from your coding assistant. You’ll need Node.js 20 or newer and npm. Choose the setup method for your client.</p>
+          <p>The first launch downloads a <a href="${MCP_REPO}/tree/${MCP_REVISION}" rel="noopener" target="_blank">pinned v1.2.0 revision from GitHub</a>. The server reads local files read-only and returns results to your assistant with 0 external API calls.</p>
         </header>
         <div class="vf-install-grid">${setups}
         </div>
-        <p class="vf-install-check"><strong>Check your setup</strong> — Reopen your client and check for five tools under <code>vaultfile</code>. Try <code>redact_pii</code> with <code>test@example.com</code> before using your own files. If the server is missing, check that your client can find <code>npx</code>.</p>
+        <p class="vf-install-check"><strong>Check your setup</strong> — Reopen your client and check for seven tools under <code>vaultfile</code>. Try <code>redact_pii</code>, <code>anonymize_csv_pii</code>, or <code>sanitize_har_env</code> on sample data before using your own files. If the server is missing, check that your client can find <code>npx</code>.</p>
 
         <div class="vf-seo-grid">
           <div class="vf-info-card">
-            <h2>Five MCP tools and their browser versions</h2>
+            <h2>Seven MCP tools and their browser versions</h2>
             <ul class="vf-steps-list">
-              <li><a class="vf-mcp-link" href="${APP_BASE}/pii-text-redactor/"><code>redact_pii</code></a> — Read-only local text or <code>filePath</code> scrubbing (returns <code>redactedText</code> without altering original file) for emails, SSNs, Luhn credit cards, Mod-97 EU IBANs & AWS/OpenAI/Stripe/GitHub keys.</li>
-              <li><a class="vf-mcp-link" href="${APP_BASE}/file-hash-checksum/"><code>hash_file_checksum</code></a> — Instant SHA-256, SHA-512 & MD5 verification on local binaries.</li>
+              <li><a class="vf-mcp-link" href="${APP_BASE}/pii-text-redactor/"><code>redact_pii</code></a> — Read-only local text or <code>filePath</code> scrubbing (returns <code>redactedText</code> without altering original file) for emails, SSNs, Luhn credit cards, Mod-97 EU IBANs &amp; AWS/OpenAI/Stripe/GitHub keys.</li>
+              <li><a class="vf-mcp-link" href="${APP_BASE}/csv-pii-anonymizer/"><code>anonymize_csv_pii</code></a> — GDPR/HIPAA column-aware CSV PII anonymizer (tokens, deterministic salted SHA-256 SQL join keys, partial masks, synthetic QA mocks, or column drops + local Re-ID JSON; read-only).</li>
+              <li><a class="vf-mcp-link" href="${APP_BASE}/har-secret-sanitizer/"><code>sanitize_har_env</code></a> — Structural Chrome/Datadog <code>.HAR 1.2</code> &amp; <code>.env</code> secret scrubber stripping <code>Authorization</code>, <code>Cookie</code>, <code>Set-Cookie</code>, OAuth query params, JWTs &amp; passwords while keeping HTTP diagnostics intact.</li>
+              <li><a class="vf-mcp-link" href="${APP_BASE}/file-hash-checksum/"><code>hash_file_checksum</code></a> — Instant SHA-256, SHA-512 &amp; MD5 verification on local binaries.</li>
               <li><a class="vf-mcp-link" href="${APP_BASE}/bank-statement-csv-cleaner/"><code>parse_ofx_to_csv</code></a> — Convert bank OFX/QFX/QBO statements (single-pass XML entity decode) to QuickBooks/Xero CSV.</li>
               <li><a class="vf-mcp-link" href="${APP_BASE}/subtitle-srt-vtt-converter/"><code>shift_subtitles</code></a> — Convert SRT ↔ VTT ↔ TXT and shift timestamps by ±ms.</li>
               <li><a class="vf-mcp-link" href="${APP_BASE}/ics-calendar-generator/"><code>create_ics_invite</code></a> — Generate RFC 5545 TEXT-escaped calendar invite payloads.</li>
@@ -1754,7 +1756,7 @@ function renderGlobalHubPage() {
     { flag: "🇵🇱", name: "Poland (Polski)", badge: "RODO Lokalnie", toolUrl: "/files/pl/", feedUrl: "/files/feeds/pl.xml", desc: "56 darmowych narzędzi PDF, Bates, anonimizacji CSV RODO, czyszczenia HAR/.env i zdjęć Amazon działających lokalnie." },
     { flag: "🇪🇸", name: "Spain & LATAM (Español)", badge: "Sin Subidas", toolUrl: "/files/es/", feedUrl: "/files/feeds/es.xml", desc: "56 herramientas privadas de PDF, Bates legal, anonimización CSV RGPD, limpieza HAR/.env y fotos Amazon sin subir nada." },
     { flag: "🇧🇷", name: "Brazil (Português)", badge: "0 Bytes Enviados", toolUrl: "/files/pt/", feedUrl: "/files/feeds/pt.xml", desc: "56 ferramentas gratuitas de PDF, Bates, anonimização CSV LGPD, limpeza HAR/.env e fotos Amazon direto no navegador." },
-    { flag: "🇰🇷", name: "Korea (한국어)", badge: "뚝딱 파일금고", toolUrl: "/files/ko/", feedUrl: "/files/feeds/ko.xml", desc: "서버 전송 0바이트 56종 파일 스튜디오(823페이지) · 법률 베이츠·CSV 익명화·HAR 세탁·아마존/스마트스토어 상품사진 통합 허브." },
+    { flag: "🇰🇷", name: "Korea (한국어)", badge: "뚝딱 파일금고", toolUrl: "/files/ko/", feedUrl: "/files/feeds/ko.xml", desc: "서버 전송 0바이트 56종 파일 스튜디오(863페이지) · 법률 베이츠·CSV 익명화·HAR 세탁·아마존/스마트스토어 상품사진 통합 허브." },
   ];
 
   const ld = [
@@ -1763,7 +1765,7 @@ function renderGlobalHubPage() {
       "@type": "CollectionPage",
       name: "VaultFile by ddukkit — 10-Language Global Directory & Press Kit",
       url: canonical,
-      description: "Official 10-language directory, press review kit, and WebSub Atom feeds for VaultFile's 56 zero-upload browser tools (823 SSG pages) and open-source vaultfile-mcp server.",
+      description: "Official 10-language directory, press review kit, and WebSub Atom feeds for VaultFile's 56 zero-upload browser tools (863 SSG pages) and open-source vaultfile-mcp server.",
     },
     {
       "@context": "https://schema.org",
@@ -1782,7 +1784,7 @@ function renderGlobalHubPage() {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>VaultFile 10-Language Global Hub &amp; Press Kit — Zero-Upload 56 File Tools | ddukkit</title>
-  <meta name="description" content="Official 10-language directory, reviewer press kit, zero-upload verification steps, and WebSub Atom feeds for VaultFile (56 zero-upload browser file tools, 823 pages + open-source MCP server)." />
+  <meta name="description" content="Official 10-language directory, reviewer press kit, zero-upload verification steps, and WebSub Atom feeds for VaultFile (56 zero-upload browser file tools, 863 pages + open-source MCP server)." />
   <link rel="canonical" href="${canonical}" />
   ${LOCALE_KEYS.map((lc) => `<link rel="alternate" type="application/atom+xml" title="${esc(LOCALES[lc].label)} Feed" href="${SITE_ORIGIN}${APP_BASE}/feeds/${lc}.xml" />`).join("\n  ")}
   <link rel="icon" href="../icon.svg" type="image/svg+xml" />
@@ -1794,7 +1796,7 @@ function renderGlobalHubPage() {
 ${renderSharedNav(loc, "..")}
   <main class="vf-shell">
     <section class="vf-hero">
-      <div class="vf-badge">🌍 10 LANGUAGES · ${TOOLS.length} TOOLS · 823 SSG PAGES · PRESS &amp; REVIEWER KIT</div>
+      <div class="vf-badge">🌍 10 LANGUAGES · ${TOOLS.length} TOOLS · 863 SSG PAGES · PRESS &amp; REVIEWER KIT</div>
       <h1>VaultFile Global Hub &amp; Reviewer Press Kit</h1>
       <p>${TOOLS.length} browser-local file tools where <strong>0 bytes ever leave the user's device</strong> — verifiable in Chrome DevTools Offline Mode. Explore all 10 native language editions, localized guides, comparisons, Atom/WebSub feeds, and reviewer assets below.</p>
     </section>

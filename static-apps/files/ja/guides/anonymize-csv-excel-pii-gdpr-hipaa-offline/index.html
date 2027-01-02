@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>顧客・社員CSVの個人情報をGDPR/個人情報保護法準拠でオフライン匿名化・仮名加工する方法 | VaultFile Guide</title>
-  <meta name="description" content="顧客・社員CSVの個人情報をGDPR/個人情報保護法準拠でオフライン匿名化・仮名加工する方法 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。" />
+  <title>顧客CSV・Excelの個人情報を外部送信せずローカル匿名化・仮名加工する方法（2027年ガイド）</title>
+  <meta name="description" content="ChatGPTやClaudeへの分析投入、外部BI、検証DB向けにCSVの氏名・メール・電話番号・口座列を自動検出し、一貫トークン・ソルト付きSHA-256・ダミーデータへブラウザRAM内で安全に変換する方法を解説します。" />
   <link rel="canonical" href="https://ddukkit.com/files/ja/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
   <link rel="alternate" hreflang="en" href="https://ddukkit.com/files/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
   <link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
@@ -18,14 +18,14 @@
   <link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
   <link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="顧客・社員CSVの個人情報をGDPR/個人情報保護法準拠でオフライン匿名化・仮名加工する方法" />
-  <meta property="og:description" content="顧客・社員CSVの個人情報をGDPR/個人情報保護法準拠でオフライン匿名化・仮名加工する方法 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。" />
+  <meta property="og:title" content="個人情報保護法・GDPR準拠：顧客・社員CSV/Excelをサーバー送信0バイトでローカル匿名化・仮名加工する完全ガイド" />
+  <meta property="og:description" content="ChatGPTやClaudeへの分析投入、外部BI、検証DB向けにCSVの氏名・メール・電話番号・口座列を自動検出し、一貫トークン・ソルト付きSHA-256・ダミーデータへブラウザRAM内で安全に変換する方法を解説します。" />
   <meta property="og:url" content="https://ddukkit.com/files/ja/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
   <meta property="og:image" content="https://ddukkit.com/files/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="../../../icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../../../css/styles.css?v=20270102v7" />
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"顧客・社員CSVの個人情報をGDPR/個人情報保護法準拠でオフライン匿名化・仮名加工する方法","description":"顧客・社員CSVの個人情報をGDPR/個人情報保護法準拠でオフライン匿名化・仮名加工する方法 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。","inLanguage":"ja","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/ja/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/","datePublished":"2026-12-25","dateModified":"2026-12-31"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/ja/"},{"@type":"ListItem","position":2,"name":"実践ガイド","item":"https://ddukkit.com/files/ja/guides/"},{"@type":"ListItem","position":3,"name":"顧客・社員CSVの個人情報をGDPR/個人情報保護法準拠でオフライン匿名化・仮名加工する方法","item":"https://ddukkit.com/files/ja/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/"}]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"個人情報保護法・GDPR準拠：顧客・社員CSV/Excelをサーバー送信0バイトでローカル匿名化・仮名加工する完全ガイド","description":"ChatGPTやClaudeへの分析投入、外部BI、検証DB向けにCSVの氏名・メール・電話番号・口座列を自動検出し、一貫トークン・ソルト付きSHA-256・ダミーデータへブラウザRAM内で安全に変換する方法を解説します。","inLanguage":"ja","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/ja/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/","datePublished":"2026-12-25","dateModified":"2027-01-03"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/ja/"},{"@type":"ListItem","position":2,"name":"実践ガイド","item":"https://ddukkit.com/files/ja/guides/"},{"@type":"ListItem","position":3,"name":"個人情報保護法・GDPR準拠：顧客・社員CSV/Excelをサーバー送信0バイトでローカル匿名化・仮名加工する完全ガイド","item":"https://ddukkit.com/files/ja/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/"}]},{"@context":"https://schema.org","@type":"HowTo","name":"外部送信0バイトで顧客CSVを匿名化・仮名加工する6ステップ","description":"ChatGPTやClaudeへの分析投入、外部BI、検証DB向けにCSVの氏名・メール・電話番号・口座列を自動検出し、一貫トークン・ソルト付きSHA-256・ダミーデータへブラウザRAM内で安全に変換する方法を解説します。","step":[{"@type":"HowToStep","position":1,"text":"ブラウザでVaultFileの「GDPR・個人情報保護法 CSV匿名化ツール」を開きます（登録不要・機内モード検証可）。"},{"@type":"HowToStep","position":2,"text":"匿名化モード（一貫トークン / ソルト付きSHA-256 / 部分マスク / 合成ダミー / 列削除）を選択します。"},{"@type":"HowToStep","position":3,"text":"対象列を auto（自動判定）のままにするか、対象ヘッダー名をカンマ区切りで指定します（例：email, phone, 氏名）。"},{"@type":"HowToStep","position":4,"text":"SHA-256利用時は案件専用の秘密ソルトを入力し、ローカル復元マップ（.json）出力のON/OFFを選びます。"},{"@type":"HowToStep","position":5,"text":"CSV/TSVファイルをドラッグ＆ドロップするか、テキスト欄へ貼り付けて実行をクリックします。"},{"@type":"HowToStep","position":6,"text":"検出されたPII列とプレビューを確認し、UTF-8 BOM付き匿名化CSVを保存（復元JSONは別途社内管理）します。"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"顧客ID（customer_id）や売上金額などの分析用データまで消えませんか？","acceptedAnswer":{"@type":"Answer","text":"消えません。数値主キーや金額・プラン・日付列は保持したまま、氏名・メール・電話・住所・口座などの個人識別列だけを正確に匿名化します。"}},{"@type":"Question","name":"Excel（.xlsx）ファイルを処理したい場合はどうすればよいですか？","acceptedAnswer":{"@type":"Answer","text":"ExcelまたはGoogleスプレッドシートから「CSV UTF-8」形式で保存してドロップするだけで数ミリ秒で完了します。出力ファイルもUTF-8 BOM付きのためExcelでそのまま綺麗に開けます。"}},{"@type":"Question","name":"ソルト付きSHA-256を使えば2つのCSVを後でSQL結合できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。両方のCSVに同じ秘密ソルト文字列を指定すれば、WebCrypto SHA-256が同一メールに対して常に同一ハッシュを生成するため安全にJOINできます。"}},{"@type":"Question","name":"AIで分析した結果を後で元の顧客名と照合し直すことはできますか？","acceptedAnswer":{"@type":"Answer","text":"「ローカル専用復元マップ（.json）」をオンにしておけば、お使いのPC内のみに保存されるJSON照合表から元の値へ安全に突合できます。"}},{"@type":"Question","name":"数万行の顧客CSVでもブラウザだけで動きますか？","acceptedAnswer":{"@type":"Answer","text":"はい。サーバーへのアップロード待ち時間がゼロでローカルV8エンジンが直接処理するため、数万行のCSVも1秒未満で完了します。"}}]}]</script>
   <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
   <script>
     (function(){
@@ -72,34 +72,152 @@
       </div>
       <article class="vf-tool-shell">
         <span class="vf-card-badge">GDPR &amp; Data Privacy</span>
-        <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">顧客・社員CSVの個人情報をGDPR/個人情報保護法準拠でオフライン匿名化・仮名加工する方法</h1>
-        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">顧客・社員CSVの個人情報をGDPR/個人情報保護法準拠でオフライン匿名化・仮名加工する方法 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</p>
+        <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">個人情報保護法・GDPR準拠：顧客・社員CSV/Excelをサーバー送信0バイトでローカル匿名化・仮名加工する完全ガイド</h1>
+        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">ChatGPTやClaudeへの分析投入、外部BI、検証DB向けにCSVの氏名・メール・電話番号・口座列を自動検出し、一貫トークン・ソルト付きSHA-256・ダミーデータへブラウザRAM内で安全に変換する方法を解説します。</p>
 
         <div class="vf-partner-card" style="margin-bottom:26px;background:var(--vf-emerald-bg);border-color:rgba(16,185,129,0.4);">
           <div>
             <span class="vf-partner-tag" style="color:var(--vf-emerald);">⚡ 今すぐ使える無料ローカルツール</span>
-            <h4>🧪 GDPR・個人情報保護法対応 CSV/Excel列単位匿名化＆仮名加工</h4>
-            <p>顧客・社員CSVから氏名・メール・電話・口座列を自動検出しトークン・SHA-256・架空データへローカル変換。</p>
+            <h4>🧪 CSV・Excel 個人情報ローカル匿名化ツール（送信0バイト）</h4>
+            <p>数値の顧客IDは維持しつつ氏名・メール・電話・口座列を自動検出し、AI向けトークン・SQL結合可能なSHA-256ハッシュ・テスト用モック・列削除＋ローカル復元JSONを出力します。</p>
           </div>
-          <a class="vf-dl-btn" href="/files/ja/csv-pii-anonymizer/">無料でツールを開く →</a>
+          <a class="vf-dl-btn" href="https://ddukkit.com/files/ja/csv-pii-anonymizer/">無料でツールを開く →</a>
         </div>
 
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">10秒で確認できるオフライン動作テスト</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</p>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">なぜクラウド型CSVマスクサイトへのアップロードは情報漏洩リスクになるのか</h2>
+          <p class="vf-guide-p">データアナリスト、マーケター、人事・経理担当者、エンジニアの現場では、顧客CRMやアンケート結果のCSVをChatGPT・Claudeに読み込ませて分析したり、開発用の検証環境に投入したい場面が日常的に発生します。しかし売上やプラン情報のすぐ隣に氏名・メールアドレス・電話番号・マイナンバー関連番号・銀行口座などの個人識別情報（PII）が並んでいるため、そのまま外部ツールへ渡すことはできません。</p>
+          <p class="vf-guide-p">このとき検索上位の無料オンラインCSV加工サイトへ原本ファイルをアップロードしてしまうと、外部サービスBから個人情報を守るために未知のWebサーバーAへ顧客リスト全員分を平文で送信する本末転倒な状態になります。個人情報保護法（APPI）における第三者提供・委託先監督義務や社内情報セキュリティ規定に抵触する深刻なリスクを抱えることになります。</p>
+          <h3 class="vf-guide-h3">ブラウザRAM完結（送信0バイト）なら委託先へのデータ移転そのものがゼロ</h3>
+          <p class="vf-guide-p">VaultFileのCSV匿名化エンジンは、RFC 4180準拠パーサー・多言語ヘッダー自動判定・ブラウザ内蔵WebCrypto SHA-256ハッシュ演算をすべてお使いのPCメモリ内だけで実行します。ファイルは1バイトも外部へ送信されないため、Chrome DevTools（F12 → Network → Offline）や機内モードを有効にした完全オフライン状態でも同じ処理がミリ秒単位で完了します。</p>
+          <h3 class="vf-guide-h3">日本語・英語の列名とセル形式を自動検出し、顧客ID列は安全に保護</h3>
+          <p class="vf-guide-p">「氏名」「名前」「メール」「電話番号」「住所」「email」「full_name」「phone」などの多言語ヘッダーに加え、先頭行のデータ内容からメールアドレス・SSN・IBANパターンを自動判別します。同時に分析や集計に欠かせない数値主キー（customer_id、user_id等）は誤って消さずにそのまま保持します。</p>
         </section>
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">Pseudonymization vs. Anonymization Under GDPR Art. 4(5) &amp; HIPAA Safe Harbor</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">Choosing between consistent AI tokens, deterministic salted SHA-256 join keys, synthetic QA mocks, or irreversible column drops depends on whether your team needs cross-table joins or re-identification.</p>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">仮名加工情報（トークン・SHA-256）と完全匿名化（列削除）の使い分け</h2>
+          <p class="vf-guide-p">提出先や分析目的に応じて、5つの変換アルゴリズムを1クリックで切り替えられます。</p>
+          <h3 class="vf-guide-h3">1. 一貫トークン（[EMAIL_1], [NAME_1]）— ChatGPT・Claude分析に最適</h3>
+          <p class="vf-guide-p">同じ顧客が複数行に登場しても同一トークン（[NAME_1]・[EMAIL_1]）へ一貫置換されるため、AIによるリピート率や解約コホート分析の精度を落とさずに実名と連絡先を完全に遮断できます。</p>
+          <h3 class="vf-guide-h3">2. ソルト付きSHA-256仮名ハッシュ — 複数CSVのSQL・BigQuery・BI結合を維持</h3>
+          <p class="vf-guide-p">注文CSVと問い合わせCSVの2ファイルを後で結合（JOIN）したい場合、共通の秘密ソルト文字列を指定してSHA-256ハッシュ化すれば、異なるファイル間でも同一メールアドレスが必ず同じハッシュ値（email_a9f3c1...）へ変換され、平文を出さずにリレーショナル結合が成立します。</p>
+          <h3 class="vf-guide-h3">3. 部分マスク・リアルなテスト用ダミーデータ・不可逆な列削除</h3>
+          <p class="vf-guide-p">サポート確認画面向けの部分マスク（sa***@a***.io）、検証DBや自動テスト用のダミーデータ生成（alex.mercer1@example.test）、外部公開統計向けの完全列削除（Drop）まで用途別に完結します。</p>
         </section>
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">Zero-Upload Column Detection + Strictly Local Re-ID Key Map</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">VaultFile parses RFC 4180 CSVs locally in RAM, masks sensitive columns with 0 network transmission, and optionally downloads a local-only reid-key-map.local.json that never leaves your device.</p>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">CSV匿名化・仮名加工5方式の比較マトリクス</h2>
+          <p class="vf-guide-p">ローカル専用の照合表（reid-key-map.local.json）を出力する場合は、個人情報保護法の「削除情報等」として必ず匿名化CSVとは分離し、社内の暗号化ストレージのみで厳重管理してください。</p>
+          <div class="vf-vs-table-wrap vf-guide-table-wrap">
+            <table class="vf-vs-table">
+              <thead><tr><th>変換方式</th><th>出力サンプル</th><th>複数CSV間の結合</th><th>ローカル復元</th><th>おすすめの用途</th></tr></thead>
+              <tbody>
+                <tr><td><strong>一貫トークン</strong></td><td class="is-vf">[EMAIL_1] / [NAME_1]</td><td>単一ファイル内で一貫</td><td>可能（ローカルJSON）</td><td>ChatGPT・Claudeでの集計・要約</td></tr>
+                <tr><td><strong>ソルト付きSHA-256</strong></td><td class="is-vf">email_4f9b2c1a8e0d</td><td>可能（同一ソルト指定）</td><td>ローカルJSON保持時のみ</td><td>SQL・BigQuery・Power BI複数表結合</td></tr>
+                <tr><td><strong>部分マスク</strong></td><td class="is-vf">sa***@a***.io / ****0192</td><td>低い</td><td>ローカルJSON保持時</td><td>社内CS確認・資料キャプチャ</td></tr>
+                <tr><td><strong>合成ダミーデータ</strong></td><td class="is-vf">alex.mercer1@example.test</td><td>単一ファイル内で一貫</td><td>ローカルJSON保持時</td><td>検証DB投入・QAテストデータ作成</td></tr>
+                <tr><td><strong>列の完全削除（Drop）</strong></td><td class="is-vf">（対象PII列を除去）</td><td>非識別項目のみ残存</td><td>不可（不可逆）</td><td>外部公開統計・データ最小化</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">個人情報保護法（APPI）・社内セキュリティ実務チェックリスト</h2>
+          <p class="vf-guide-p">加工済みCSVをAIや外部パートナーへ共有する前に、次の5点を確認してください。</p>
+          <ul class="vf-guide-list">
+            <li>Excel日本語文字化け防止（UTF-8 BOM自動付与）：VaultFileはカンマ・セミコロン・タブ区切りを自動認識し、出力CSVへUTF-8 BOMを付与するためWindows版Excelで開いても日本語が文字化けしません。</li>
+            <li>照合表（reid-key-map.local.json）の厳格な分離：復元用JSONを出力した場合は、絶対に加工後CSVと同じフォルダやメール添付・AIチャットへ入れず、社内暗号化ドライブへ分離保管してください。</li>
+            <li>案件ごとの秘密ソルトローテーション：外部委託先ごとにVaultFileの「WebCrypto 256-bitキー生成器」で新規ソルトを発行すると、別案件データとの名寄せリスクを防げます。</li>
+            <li>自由記述（備考・メモ）列の二次チェック：備考欄の文章内に担当者が電話番号や口座を手入力している場合は、続けてVaultFileの「AIプロンプト個人情報マスク」でテキストスキャンを行ってください。</li>
+            <li>特異値・準識別子の確認：氏名とメールを消しても「郵便番号＋生年月日＋希少役職」の組み合わせで個人が特定され得る場合は、対象列指定に追加して同時に削除または一般化しましょう。</li>
+          </ul>
+        </section>
+        <section class="vf-guide-section vf-guide-callout">
+          <h2 class="vf-guide-h2">⚡ 外部送信0バイトで顧客CSVを匿名化・仮名加工する6ステップ</h2>
+          <ol class="vf-steps-list">
+            <li>ブラウザでVaultFileの「GDPR・個人情報保護法 CSV匿名化ツール」を開きます（登録不要・機内モード検証可）。</li>
+            <li>匿名化モード（一貫トークン / ソルト付きSHA-256 / 部分マスク / 合成ダミー / 列削除）を選択します。</li>
+            <li>対象列を auto（自動判定）のままにするか、対象ヘッダー名をカンマ区切りで指定します（例：email, phone, 氏名）。</li>
+            <li>SHA-256利用時は案件専用の秘密ソルトを入力し、ローカル復元マップ（.json）出力のON/OFFを選びます。</li>
+            <li>CSV/TSVファイルをドラッグ＆ドロップするか、テキスト欄へ貼り付けて実行をクリックします。</li>
+            <li>検出されたPII列とプレビューを確認し、UTF-8 BOM付き匿名化CSVを保存（復元JSONは別途社内管理）します。</li>
+          </ol>
+        </section>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">❓ よくある質問（FAQ：オフラインCSV・Excel匿名化）</h2>
+          <details class="vf-faq-item" open>
+            <summary>顧客ID（customer_id）や売上金額などの分析用データまで消えませんか？</summary>
+            <p>消えません。数値主キーや金額・プラン・日付列は保持したまま、氏名・メール・電話・住所・口座などの個人識別列だけを正確に匿名化します。</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>Excel（.xlsx）ファイルを処理したい場合はどうすればよいですか？</summary>
+            <p>ExcelまたはGoogleスプレッドシートから「CSV UTF-8」形式で保存してドロップするだけで数ミリ秒で完了します。出力ファイルもUTF-8 BOM付きのためExcelでそのまま綺麗に開けます。</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>ソルト付きSHA-256を使えば2つのCSVを後でSQL結合できますか？</summary>
+            <p>はい。両方のCSVに同じ秘密ソルト文字列を指定すれば、WebCrypto SHA-256が同一メールに対して常に同一ハッシュを生成するため安全にJOINできます。</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>AIで分析した結果を後で元の顧客名と照合し直すことはできますか？</summary>
+            <p>「ローカル専用復元マップ（.json）」をオンにしておけば、お使いのPC内のみに保存されるJSON照合表から元の値へ安全に突合できます。</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>数万行の顧客CSVでもブラウザだけで動きますか？</summary>
+            <p>はい。サーバーへのアップロード待ち時間がゼロでローカルV8エンジンが直接処理するため、数万行のCSVも1秒未満で完了します。</p>
+          </details>
+        </section>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">🛡️ あわせて使える VaultFile ゼロアップロードデータ保護ツール</h2>
+          <div class="vf-grid">
+            <a class="vf-card" href="https://ddukkit.com/files/ja/csv-pii-anonymizer/">
+              <div>
+                <h3>CSV・Excel 個人情報匿名化ツール</h3>
+                <p>列自動判定・トークン・ソルトSHA-256・モック・ローカル復元JSON。</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/ja/pii-text-redactor/">
+              <div>
+                <h3>AIプロンプト個人情報自動マスク</h3>
+                <p>文章やログ内のメール・カード・口座・APIキーをローカル置換。</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/ja/csv-encoding-fixer/">
+              <div>
+                <h3>Excel CSV文字化け修復ツール</h3>
+                <p>Shift-JIS / UTF-8文字化け修復と重複行の自動削除。</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/ja/har-secret-sanitizer/">
+              <div>
+                <h3>Chrome .HAR・.env 機密除去ツール</h3>
+                <p>サポート提出前のCookie・Authorization・JWT・パスワードを一括除去。</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/ja/secret-password-key-generator/">
+              <div>
+                <h3>WebCrypto 256-bit鍵・ソルト生成器</h3>
+                <p>SHA-256仮名加工用の高エントロピーソルトをオフライン生成。</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/ja/pro/">
+              <div>
+                <h3>VaultFile Pro 買い切り＆法人10席パック</h3>
+                <p>個人買い切り$29 / 法人10席$199（領収書・請求書対応）。</p>
+              </div>
+            </a>
+          </div>
+        </section>
+        <section class="vf-guide-section vf-guide-refs">
+          <h2 class="vf-guide-h2">📚 公式法令・データ保護ガイドライン・技術仕様</h2>
+          <ul class="vf-guide-list">
+            <li><a href="https://www.ppc.go.jp/personalinfo/legal/" target="_blank" rel="noopener">個人情報保護委員会（PPC）— 仮名加工情報・匿名加工情報 ガイドライン ↗</a></li>
+            <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">EUR-Lex — EU一般データ保護規則（GDPR 第4条(5) 仮名化定義） ↗</a></li>
+            <li><a href="https://datatracker.ietf.org/doc/html/rfc4180" target="_blank" rel="noopener">IETF RFC 4180 — CSVフォーマット標準仕様 ↗</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest" target="_blank" rel="noopener">MDN Web Docs — Web Crypto API SubtleCrypto.digest（SHA-256） ↗</a></li>
+          </ul>
         </section>
       </article>
     </main>
   <footer class="vf-footer">
-    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (56 Tools · 823 Pages).</div>
+    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (56 Tools · 863 Pages).</div>
     <div class="vf-footer-links">
       <a href="/files/ja/">全56ツール</a>
       <a href="/files/ja/pro/"><strong>料金 ($29買い切り)</strong></a>

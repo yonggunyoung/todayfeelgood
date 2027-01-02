@@ -48,16 +48,16 @@
     <main class="vf-workbench">
       <div class="vf-tool-shell">
         <header class="vf-install-intro">
-          <span class="vf-card-badge">MCP · v1.1.4 · MIT · GLAMA A</span>
+          <span class="vf-card-badge">MCP · v1.2.0 · MIT · GLAMA A · 7 LOCAL TOOLS</span>
           <h1>Set up VaultFile MCP</h1>
-          <p>Run five file tools locally from your coding assistant. You’ll need Node.js 20 or newer and npm. Choose the setup method for your client.</p>
-          <p>The first launch downloads a <a href="https://github.com/yonggunyoung/vaultfile-mcp/tree/c37611d458a496fa6a062aba2762122fa07dfe5a" rel="noopener" target="_blank">pinned revision from GitHub</a>. The server reads local files and returns results to your assistant. Check your client’s sharing settings before using sensitive data.</p>
+          <p>Run seven zero-upload privacy &amp; DevSecOps file tools locally from your coding assistant. You’ll need Node.js 20 or newer and npm. Choose the setup method for your client.</p>
+          <p>The first launch downloads a <a href="https://github.com/yonggunyoung/vaultfile-mcp/tree/33cd11fc5bd1f8e6f847f30a308cdd3dcf36c191" rel="noopener" target="_blank">pinned v1.2.0 revision from GitHub</a>. The server reads local files read-only and returns results to your assistant with 0 external API calls.</p>
         </header>
         <div class="vf-install-grid">
           <section class="vf-install-method">
             <h2>Claude Code</h2>
             <p>Run this command in your project’s terminal.</p>
-            <pre id="vf-command" class="vf-code-preview" tabindex="0"><code>claude mcp add vaultfile -- npx -y --package=https://github.com/yonggunyoung/vaultfile-mcp/archive/c37611d458a496fa6a062aba2762122fa07dfe5a.tar.gz vaultfile-mcp</code></pre>
+            <pre id="vf-command" class="vf-code-preview" tabindex="0"><code>claude mcp add vaultfile -- npx -y --package=https://github.com/yonggunyoung/vaultfile-mcp/archive/33cd11fc5bd1f8e6f847f30a308cdd3dcf36c191.tar.gz vaultfile-mcp</code></pre>
             <div class="vf-copy-row">
               <button type="button" class="vf-secondary-btn" data-copy-code="vf-command" hidden>Copy command</button>
               <span role="status"></span>
@@ -72,7 +72,7 @@
       &quot;command&quot;: &quot;npx&quot;,
       &quot;args&quot;: [
         &quot;-y&quot;,
-        &quot;--package=https://github.com/yonggunyoung/vaultfile-mcp/archive/c37611d458a496fa6a062aba2762122fa07dfe5a.tar.gz&quot;,
+        &quot;--package=https://github.com/yonggunyoung/vaultfile-mcp/archive/33cd11fc5bd1f8e6f847f30a308cdd3dcf36c191.tar.gz&quot;,
         &quot;vaultfile-mcp&quot;
       ]
     }
@@ -84,14 +84,16 @@
             </div>
           </section>
         </div>
-        <p class="vf-install-check"><strong>Check your setup</strong> — Reopen your client and check for five tools under <code>vaultfile</code>. Try <code>redact_pii</code> with <code>test@example.com</code> before using your own files. If the server is missing, check that your client can find <code>npx</code>.</p>
+        <p class="vf-install-check"><strong>Check your setup</strong> — Reopen your client and check for seven tools under <code>vaultfile</code>. Try <code>redact_pii</code>, <code>anonymize_csv_pii</code>, or <code>sanitize_har_env</code> on sample data before using your own files. If the server is missing, check that your client can find <code>npx</code>.</p>
 
         <div class="vf-seo-grid">
           <div class="vf-info-card">
-            <h2>Five MCP tools and their browser versions</h2>
+            <h2>Seven MCP tools and their browser versions</h2>
             <ul class="vf-steps-list">
-              <li><a class="vf-mcp-link" href="/files/pii-text-redactor/"><code>redact_pii</code></a> — Read-only local text or <code>filePath</code> scrubbing (returns <code>redactedText</code> without altering original file) for emails, SSNs, Luhn credit cards, Mod-97 EU IBANs & AWS/OpenAI/Stripe/GitHub keys.</li>
-              <li><a class="vf-mcp-link" href="/files/file-hash-checksum/"><code>hash_file_checksum</code></a> — Instant SHA-256, SHA-512 & MD5 verification on local binaries.</li>
+              <li><a class="vf-mcp-link" href="/files/pii-text-redactor/"><code>redact_pii</code></a> — Read-only local text or <code>filePath</code> scrubbing (returns <code>redactedText</code> without altering original file) for emails, SSNs, Luhn credit cards, Mod-97 EU IBANs &amp; AWS/OpenAI/Stripe/GitHub keys.</li>
+              <li><a class="vf-mcp-link" href="/files/csv-pii-anonymizer/"><code>anonymize_csv_pii</code></a> — GDPR/HIPAA column-aware CSV PII anonymizer (tokens, deterministic salted SHA-256 SQL join keys, partial masks, synthetic QA mocks, or column drops + local Re-ID JSON; read-only).</li>
+              <li><a class="vf-mcp-link" href="/files/har-secret-sanitizer/"><code>sanitize_har_env</code></a> — Structural Chrome/Datadog <code>.HAR 1.2</code> &amp; <code>.env</code> secret scrubber stripping <code>Authorization</code>, <code>Cookie</code>, <code>Set-Cookie</code>, OAuth query params, JWTs &amp; passwords while keeping HTTP diagnostics intact.</li>
+              <li><a class="vf-mcp-link" href="/files/file-hash-checksum/"><code>hash_file_checksum</code></a> — Instant SHA-256, SHA-512 &amp; MD5 verification on local binaries.</li>
               <li><a class="vf-mcp-link" href="/files/bank-statement-csv-cleaner/"><code>parse_ofx_to_csv</code></a> — Convert bank OFX/QFX/QBO statements (single-pass XML entity decode) to QuickBooks/Xero CSV.</li>
               <li><a class="vf-mcp-link" href="/files/subtitle-srt-vtt-converter/"><code>shift_subtitles</code></a> — Convert SRT ↔ VTT ↔ TXT and shift timestamps by ±ms.</li>
               <li><a class="vf-mcp-link" href="/files/ics-calendar-generator/"><code>create_ics_invite</code></a> — Generate RFC 5545 TEXT-escaped calendar invite payloads.</li>
@@ -119,7 +121,7 @@
       </div>
     </main>
   <footer class="vf-footer">
-    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (56 Tools · 823 Pages).</div>
+    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (56 Tools · 863 Pages).</div>
     <div class="vf-footer-links">
       <a href="/files/">All 56 Tools</a>
       <a href="/files/pro/"><strong>Pricing ($29)</strong></a>

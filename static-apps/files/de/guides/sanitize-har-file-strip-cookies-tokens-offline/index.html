@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Chrome .HAR-Datei &amp; .env offline bereinigen: Cookies, Bearer-Tokens &amp; JWTs entfernen | VaultFile Guide</title>
-  <meta name="description" content="Chrome .HAR-Datei &amp; .env offline bereinigen: Cookies, Bearer-Tokens &amp; JWTs entfernen — Öffnen Sie das Tool, aktivieren Sie in den Chrome DevTools (F12 → Netzwerk) den Offline-Modus und testen Sie eine Datei. Alle Berechnungen laufen zu 100 % lokal im RAM." />
+  <title>Chrome .HAR-Datei &amp; .env DSGVO-konform offline bereinigen: Cookies, Auth &amp; JWT entfernen (2027)</title>
+  <meta name="description" content="Jeder DevTools-.HAR-Export enthält aktive Session-Cookies, Authorization-Header und Passwörter im Klartext. Bereinigen Sie .HAR 1.2 und .env lokal im Browser-RAM (0 Bytes Upload) für Cloudflare-, AWS-, Datadog- und Zendesk-Tickets." />
   <link rel="canonical" href="https://ddukkit.com/files/de/guides/sanitize-har-file-strip-cookies-tokens-offline/" />
   <link rel="alternate" hreflang="en" href="https://ddukkit.com/files/guides/sanitize-har-file-strip-cookies-tokens-offline/" />
   <link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/guides/sanitize-har-file-strip-cookies-tokens-offline/" />
@@ -18,14 +18,14 @@
   <link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/guides/sanitize-har-file-strip-cookies-tokens-offline/" />
   <link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/guides/sanitize-har-file-strip-cookies-tokens-offline/" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Chrome .HAR-Datei &amp; .env offline bereinigen: Cookies, Bearer-Tokens &amp; JWTs entfernen" />
-  <meta property="og:description" content="Chrome .HAR-Datei &amp; .env offline bereinigen: Cookies, Bearer-Tokens &amp; JWTs entfernen — Öffnen Sie das Tool, aktivieren Sie in den Chrome DevTools (F12 → Netzwerk) den Offline-Modus und testen Sie eine Datei. Alle Berechnungen laufen zu 100 % lokal im RAM." />
+  <meta property="og:title" content="Chrome .HAR-Netzwerkdateien &amp; .env-Konfigurationen 100 % offline bereinigen (Cookies, Bearer-Tokens &amp; JWTs)" />
+  <meta property="og:description" content="Jeder DevTools-.HAR-Export enthält aktive Session-Cookies, Authorization-Header und Passwörter im Klartext. Bereinigen Sie .HAR 1.2 und .env lokal im Browser-RAM (0 Bytes Upload) für Cloudflare-, AWS-, Datadog- und Zendesk-Tickets." />
   <meta property="og:url" content="https://ddukkit.com/files/de/guides/sanitize-har-file-strip-cookies-tokens-offline/" />
   <meta property="og:image" content="https://ddukkit.com/files/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="../../../icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../../../css/styles.css?v=20270102v7" />
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Chrome .HAR-Datei & .env offline bereinigen: Cookies, Bearer-Tokens & JWTs entfernen","description":"Chrome .HAR-Datei & .env offline bereinigen: Cookies, Bearer-Tokens & JWTs entfernen — Öffnen Sie das Tool, aktivieren Sie in den Chrome DevTools (F12 → Netzwerk) den Offline-Modus und testen Sie eine Datei. Alle Berechnungen laufen zu 100 % lokal im RAM.","inLanguage":"de","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/de/guides/sanitize-har-file-strip-cookies-tokens-offline/","datePublished":"2026-12-25","dateModified":"2026-12-31"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/de/"},{"@type":"ListItem","position":2,"name":"Ratgeber","item":"https://ddukkit.com/files/de/guides/"},{"@type":"ListItem","position":3,"name":"Chrome .HAR-Datei & .env offline bereinigen: Cookies, Bearer-Tokens & JWTs entfernen","item":"https://ddukkit.com/files/de/guides/sanitize-har-file-strip-cookies-tokens-offline/"}]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Chrome .HAR-Netzwerkdateien & .env-Konfigurationen 100 % offline bereinigen (Cookies, Bearer-Tokens & JWTs)","description":"Jeder DevTools-.HAR-Export enthält aktive Session-Cookies, Authorization-Header und Passwörter im Klartext. Bereinigen Sie .HAR 1.2 und .env lokal im Browser-RAM (0 Bytes Upload) für Cloudflare-, AWS-, Datadog- und Zendesk-Tickets.","inLanguage":"de","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/de/guides/sanitize-har-file-strip-cookies-tokens-offline/","datePublished":"2026-12-25","dateModified":"2027-01-03"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/de/"},{"@type":"ListItem","position":2,"name":"Ratgeber","item":"https://ddukkit.com/files/de/guides/"},{"@type":"ListItem","position":3,"name":"Chrome .HAR-Netzwerkdateien & .env-Konfigurationen 100 % offline bereinigen (Cookies, Bearer-Tokens & JWTs)","item":"https://ddukkit.com/files/de/guides/sanitize-har-file-strip-cookies-tokens-offline/"}]},{"@context":"https://schema.org","@type":"HowTo","name":"Chrome .HAR- oder .env-Datei in 5 Schritten lokal bereinigen","description":"Jeder DevTools-.HAR-Export enthält aktive Session-Cookies, Authorization-Header und Passwörter im Klartext. Bereinigen Sie .HAR 1.2 und .env lokal im Browser-RAM (0 Bytes Upload) für Cloudflare-, AWS-, Datadog- und Zendesk-Tickets.","step":[{"@type":"HowToStep","position":1,"text":"Exportieren Sie den Netzwerkmitschnitt aus Chrome/Edge DevTools (F12 → Netzwerk → HAR exportieren) oder wählen Sie Ihre lokale .env-Datei."},{"@type":"HowToStep","position":2,"text":"Öffnen Sie den VaultFile HAR & .env Secret-Sanitizer im Browser (100 % offline, 0 Bytes Server-Upload)."},{"@type":"HowToStep","position":3,"text":"Lassen Sie POST-Payloads bereinigen aktiviert und schalten Sie bei sensiblen Portaldaten optional Alle Response-Bodies entfernen hinzu."},{"@type":"HowToStep","position":4,"text":"Ziehen Sie die .har- oder .env-Datei in das Feld (oder testen Sie sofort mit dem eingebauten Chrome-HAR-Beispieldatensatz)."},{"@type":"HowToStep","position":5,"text":"Prüfen Sie die Audit-Zahlen (Header, Cookies, Query-Parameter, Tokens) und laden Sie die bereinigte .sanitized.har oder .env.example herunter."}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Akzeptieren Cloudflare, AWS oder Datadog die bereinigte .sanitized.har-Datei?","acceptedAnswer":{"@type":"Answer","text":"Ja. Das Ergebnis ist vollständig valides HAR-1.2-JSON mit allen HTTP-Statuscodes, Pfaden, Request-IDs und Ladezeiten — nur Zugangsdaten, Cookies und Tokens werden durch [REDACTED] ersetzt."}},{"@type":"Question","name":"Reicht Chromes eigenes 'Export HAR (sanitized)' nicht bereits aus?","acceptedAnswer":{"@type":"Answer","text":"Chromes eingebaute Option entfernt oft nur Standard-Cookie- und Authorization-Header, übersieht aber benutzerdefinierte API-Header (X-Api-Key), OAuth-Query-Parameter sowie JWTs und Passwörter in POST- und Response-Bodies. VaultFile deckt alle Ebenen ab."}},{"@type":"Question","name":"Darf ich hier wirklich eine produktive .env-Datei mit Datenbank-Passwörtern bereinigen?","acceptedAnswer":{"@type":"Answer","text":"Ja — exakt 0 Bytes verlassen Ihren Browser. Sie können vor dem Ablegen der Datei das WLAN trennen und erhalten trotzdem lokal eine saubere .env.example."}},{"@type":"Question","name":"Verarbeitet VaultFile auch große 20–50 MB Chrome-HAR-Dateien zuverlässig?","acceptedAnswer":{"@type":"Answer","text":"Ja. Da das JSON-Parsing direkt in Ihrer lokalen Desktop-Browser-Engine ohne Upload-Latenz stattfindet, werden selbst große Mitschnitte meist in unter einer Sekunde bereinigt."}},{"@type":"Question","name":"Kann ich zusätzlich einen JWT lokal decodieren oder zwei .env-Dateien vergleichen?","acceptedAnswer":{"@type":"Answer","text":"Ja — wechseln Sie direkt zum lokalen VaultFile JSON/YAML/JWT-Decoder oder zum Offline Text- & Code-Diff im selben Zero-Upload-Studio."}}]}]</script>
   <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
   <script>
     (function(){
@@ -72,34 +72,147 @@
       </div>
       <article class="vf-tool-shell">
         <span class="vf-card-badge">DevOps &amp; AppSec</span>
-        <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">Chrome .HAR-Datei &amp; .env offline bereinigen: Cookies, Bearer-Tokens &amp; JWTs entfernen</h1>
-        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">Chrome .HAR-Datei &amp; .env offline bereinigen: Cookies, Bearer-Tokens &amp; JWTs entfernen — Öffnen Sie das Tool, aktivieren Sie in den Chrome DevTools (F12 → Netzwerk) den Offline-Modus und testen Sie eine Datei. Alle Berechnungen laufen zu 100 % lokal im RAM.</p>
+        <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">Chrome .HAR-Netzwerkdateien &amp; .env-Konfigurationen 100 % offline bereinigen (Cookies, Bearer-Tokens &amp; JWTs)</h1>
+        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">Jeder DevTools-.HAR-Export enthält aktive Session-Cookies, Authorization-Header und Passwörter im Klartext. Bereinigen Sie .HAR 1.2 und .env lokal im Browser-RAM (0 Bytes Upload) für Cloudflare-, AWS-, Datadog- und Zendesk-Tickets.</p>
 
         <div class="vf-partner-card" style="margin-bottom:26px;background:var(--vf-emerald-bg);border-color:rgba(16,185,129,0.4);">
           <div>
             <span class="vf-partner-tag" style="color:var(--vf-emerald);">⚡ PASSENDES ZERO-UPLOAD-TOOL STARTEN</span>
-            <h4>🧼 HAR-Netzwerkdatei &amp; .env-Secret-Bereiniger (Cookies/JWT)</h4>
-            <p>Cookies, Authorization-Header, JWTs &amp; Passwörter aus Chrome .HAR-Traces oder .env vor Support-Tickets lokal entfernen.</p>
+            <h4>🧼 Chrome .HAR &amp; .env Secret-Sanitizer (0 Bytes Upload)</h4>
+            <p>Bereinigt strukturell Authorization-, Cookie-, Set-Cookie-Header, OAuth-Query-Parameter, JWTs, API-Keys &amp; .env-Secrets im Browser-RAM bei vollständigem Erhalt gültiger HAR-1.2-Diagnosedaten.</p>
           </div>
-          <a class="vf-dl-btn" href="/files/de/har-secret-sanitizer/">Tool kostenlos öffnen →</a>
+          <a class="vf-dl-btn" href="https://ddukkit.com/files/de/har-secret-sanitizer/">Tool kostenlos öffnen →</a>
         </div>
 
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">10-Sekunden-Flugmodus-Verifizierung (DSGVO)</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">Öffnen Sie das Tool, aktivieren Sie in den Chrome DevTools (F12 → Netzwerk) den Offline-Modus und testen Sie eine Datei. Alle Berechnungen laufen zu 100 % lokal im RAM.</p>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">Warum unbereinigte .HAR-Dateien in Support-Tickets zu Account-Übernahmen führen</h2>
+          <p class="vf-guide-p">Sobald DevOps-, SRE- oder Support-Teams ein Ticket bei Cloudflare, AWS, Okta, Datadog, Stripe oder einem SaaS-Anbieter öffnen, lautet die erste Rückfrage fast immer: 'Bitte reproduzieren Sie den Fehler in den Chrome DevTools und senden Sie uns einen .HAR-Netzwerkmitschnitt.'</p>
+          <p class="vf-guide-p">Das unterschätzte Risiko: Eine HTTP-Archive-Datei (.har) speichert standardmäßig den vollständigen Klartext sämtlicher Requests und Responses — inklusive aktiver Session-Cookies, Set-Cookie-Header, Authorization-Bearer-JWTs, OAuth-access_token-Parametern, CSRF-Tokens und Login-POST-Payloads. Mehrere prominente Sicherheitsvorfälle bei Cloud-Anbietern begannen mit einer einzigen unbereinigten .HAR-Datei in einem Support-Ticket, über deren Session-Cookie Angreifer MFA komplett umgehen konnten.</p>
+          <h3 class="vf-guide-h3">Niemals eine sensible .HAR-Datei an einen Online-Cloud-Sanitizer hochladen</h3>
+          <p class="vf-guide-p">Wer seine aktive Admin-Session erst auf einen fremden Online-Sanitizer hochlädt, um sie vor dem Versand an den Support zu säubern, verlagert das Risiko lediglich auf einen noch weniger vertrauenswürdigen Server. Der VaultFile HAR-Sanitizer durchläuft den gesamten HAR-1.2-JSON-Baum zu 100 % lokal im RAM Ihres Browsers — 0 Bytes verlassen jemals den Rechner, vollständig DSGVO-konform und im Flugmodus verifizierbar.</p>
+          <h3 class="vf-guide-h3">Strukturelle HAR-1.2-Bereinigung erhält Statuscodes, Timings &amp; Wasserfall-Diagnose</h3>
+          <p class="vf-guide-p">Grobe Suchen-und-Ersetzen-Skripte zerstören häufig JSON-Escaping oder löschen hilfreiche Diagnosefelder. VaultFile bereinigt gezielt sensible Request- und Response-Header (Authorization, Cookie, Set-Cookie, X-Api-Key, X-Auth-Token, X-CSRF-Token, X-Amz-Security-Token, CF-Access-Jwt-Assertion), leert Cookie-Arrays, maskiert sensible URL-Parameter (access_token, id_token, code, sig, api_key, session_id) und ersetzt eingebettete JWTs, AWS-/Stripe-/GitHub-Keys sowie Passwort-Felder durch [REDACTED] — während alle Endpunktpfade, HTTP-Statuscodes, Request-IDs und Antwortzeiten für den Support zu 100 % intakt bleiben.</p>
         </section>
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">Why Raw .HAR Files Lead to Full Account Takeover in Support Tickets</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">Chrome and Firefox .HAR files store complete Authorization headers, Cookie jars, Set-Cookie tokens, OAuth query params, and POST login JSON in plaintext.</p>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">Bonus-Workflow: Produktive .env-Dateien sicher in .env.example umwandeln</h2>
+          <p class="vf-guide-p">Dasselbe lokale Modul bereinigt auch .env- und YAML-Konfigurationsdateien vor dem Onboarding neuer Entwickler, vor GitHub-Bug-Reports oder vor KI-Debugging-Prompts. Unkritische Betriebs-Variablen wie NODE_ENV, PORT, HOST, REGION, TZ und LOG_LEVEL bleiben unverändert, während DATABASE_URL, REDIS_URL, STRIPE_WEBHOOK_SECRET, JWT_SIGNING_KEY und Passwörter sauber in &lt;REDACTED_SCHLÜSSELNAME&gt; umgewandelt werden.</p>
+          <h3 class="vf-guide-h3">Wann 'Alle HTTP-Response-Bodies entfernen' aktiviert werden sollte</h3>
+          <p class="vf-guide-p">Standardmäßig bereinigt VaultFile Response-Bodies gezielt von JWTs, Bearer-Tokens, Cloud-Keys und Passwortfeldern, behält aber harmlose API-Fehlermeldungen für den Support bei. Stammt Ihr Mitschnitt aus einem Banking-, HR- oder Patientenportal mit sensiblen Kundendaten in der JSON-Antwort, aktivieren Sie zusätzlich die Option zum vollständigen Entfernen aller Response-Bodies.</p>
         </section>
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">Structural HAR 1.2 Scrubbing + Safe .env.example Export</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">VaultFile walks every request/response node locally to redact credentials while keeping exact status codes, URLs, and waterfall timings valid for Cloudflare, AWS, Datadog, and Zendesk support.</p>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">Was VaultFile in jeder .HAR-1.2-Datei automatisch prüft und bereinigt</h2>
+          <p class="vf-guide-p">Nach jeder Ausführung zeigt der Audit-Bericht auf einen Blick, wie viele HTTP-Einträge erhalten blieben und wie viele Header, Cookies, Query-Parameter und Tokens entfernt wurden.</p>
+          <div class="vf-vs-table-wrap vf-guide-table-wrap">
+            <table class="vf-vs-table">
+              <thead><tr><th>HAR-1.2-Bereich</th><th>Bereinigte sensible Artefakte</th><th>Erhaltene Diagnosedaten für Support</th></tr></thead>
+              <tbody>
+                <tr><td><strong>request / response.headers</strong></td><td class="is-vf">Authorization, Cookie, Set-Cookie, X-Api-Key, CSRF, AWS &amp; Cloudflare Access JWT</td><td>Host, Method, Cache-Control, Content-Type, X-Request-Id, Ray-ID</td></tr>
+                <tr><td><strong>request / response.cookies</strong></td><td class="is-vf">Vollständige Cookie-Arrays geleert (0 aktive Session-Tokens)</td><td>Valide HAR-1.2-JSON-Struktur bleibt erhalten</td></tr>
+                <tr><td><strong>request.url &amp; queryString</strong></td><td class="is-vf">access_token, id_token, refresh_token, api_key, code, sig, session_id</td><td>Domain, Pfad und unkritische Filter-/Paging-Parameter</td></tr>
+                <tr><td><strong>request.postData</strong></td><td class="is-vf">Eingebettete JWTs, Bearer-Strings, Cloud-Keys, Passwort-JSON-Felder</td><td>Allgemeines JSON-Schema &amp; GraphQL-Operationsnamen</td></tr>
+                <tr><td><strong>response.content.text</strong></td><td class="is-vf">Inline-Tokens standardmäßig maskiert — optional kompletter Body entfernbar</td><td>HTTP-Statuscode, Timings, Weiterleitungen, MIME-Typ</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">DevOps- &amp; Security-Checkliste für Support-Mitschnitte</h2>
+          <p class="vf-guide-p">Mit diesen fünf Routinen schließen Sie Credential-Lecks in Support-Fällen dauerhaft aus.</p>
+          <ul class="vf-guide-list">
+            <li>Mitschnitt im Inkognito-Fenster aufzeichnen: So landen keine fremden Session-Cookies aus anderen Browser-Tabs in der .HAR-Datei.</li>
+            <li>Vor dem Anhängen immer lokal bereinigen: Laden Sie die Datei im Offline-Modus in den VaultFile HAR-Sanitizer und prüfen Sie die Audit-Zusammenfassung.</li>
+            <li>Bei Kundendaten im UI 'Response-Bodies komplett entfernen' aktivieren, damit keine DSGVO-relevanten Datensätze im Antwort-JSON verbleiben.</li>
+            <li>Kurze Stichprobe per Strg+F nach dem Download: Suchen Sie in der .sanitized.har nach dem Namen Ihres Session-Cookies, bevor Sie sie in Zendesk oder Jira anhängen.</li>
+            <li>Automatisierung in Claude Code &amp; Cursor: Nutzen Sie das Open-Source-MCP-Paket vaultfile-mcp v1.2.0 (sanitize_har_env), um .HAR- und .env-Dateien direkt im Terminal lokal zu säubern.</li>
+          </ul>
+        </section>
+        <section class="vf-guide-section vf-guide-callout">
+          <h2 class="vf-guide-h2">⚡ Chrome .HAR- oder .env-Datei in 5 Schritten lokal bereinigen</h2>
+          <ol class="vf-steps-list">
+            <li>Exportieren Sie den Netzwerkmitschnitt aus Chrome/Edge DevTools (F12 → Netzwerk → HAR exportieren) oder wählen Sie Ihre lokale .env-Datei.</li>
+            <li>Öffnen Sie den VaultFile HAR &amp; .env Secret-Sanitizer im Browser (100 % offline, 0 Bytes Server-Upload).</li>
+            <li>Lassen Sie POST-Payloads bereinigen aktiviert und schalten Sie bei sensiblen Portaldaten optional Alle Response-Bodies entfernen hinzu.</li>
+            <li>Ziehen Sie die .har- oder .env-Datei in das Feld (oder testen Sie sofort mit dem eingebauten Chrome-HAR-Beispieldatensatz).</li>
+            <li>Prüfen Sie die Audit-Zahlen (Header, Cookies, Query-Parameter, Tokens) und laden Sie die bereinigte .sanitized.har oder .env.example herunter.</li>
+          </ol>
+        </section>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">❓ Häufige Fragen (Offline HAR- &amp; .env-Bereinigung)</h2>
+          <details class="vf-faq-item" open>
+            <summary>Akzeptieren Cloudflare, AWS oder Datadog die bereinigte .sanitized.har-Datei?</summary>
+            <p>Ja. Das Ergebnis ist vollständig valides HAR-1.2-JSON mit allen HTTP-Statuscodes, Pfaden, Request-IDs und Ladezeiten — nur Zugangsdaten, Cookies und Tokens werden durch [REDACTED] ersetzt.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>Reicht Chromes eigenes 'Export HAR (sanitized)' nicht bereits aus?</summary>
+            <p>Chromes eingebaute Option entfernt oft nur Standard-Cookie- und Authorization-Header, übersieht aber benutzerdefinierte API-Header (X-Api-Key), OAuth-Query-Parameter sowie JWTs und Passwörter in POST- und Response-Bodies. VaultFile deckt alle Ebenen ab.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>Darf ich hier wirklich eine produktive .env-Datei mit Datenbank-Passwörtern bereinigen?</summary>
+            <p>Ja — exakt 0 Bytes verlassen Ihren Browser. Sie können vor dem Ablegen der Datei das WLAN trennen und erhalten trotzdem lokal eine saubere .env.example.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>Verarbeitet VaultFile auch große 20–50 MB Chrome-HAR-Dateien zuverlässig?</summary>
+            <p>Ja. Da das JSON-Parsing direkt in Ihrer lokalen Desktop-Browser-Engine ohne Upload-Latenz stattfindet, werden selbst große Mitschnitte meist in unter einer Sekunde bereinigt.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>Kann ich zusätzlich einen JWT lokal decodieren oder zwei .env-Dateien vergleichen?</summary>
+            <p>Ja — wechseln Sie direkt zum lokalen VaultFile JSON/YAML/JWT-Decoder oder zum Offline Text- &amp; Code-Diff im selben Zero-Upload-Studio.</p>
+          </details>
+        </section>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">🛡️ Verwandte DevOps- &amp; AppSec-Zero-Upload-Tools auf VaultFile</h2>
+          <div class="vf-grid">
+            <a class="vf-card" href="https://ddukkit.com/files/de/har-secret-sanitizer/">
+              <div>
+                <h3>Chrome .HAR &amp; .env Secret-Sanitizer</h3>
+                <p>Cookies, Authorization, JWTs &amp; .env-Passwörter lokal entfernen.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/de/json-jwt-formatter/">
+              <div>
+                <h3>Offline JSON / YAML &amp; JWT-Decoder</h3>
+                <p>Produktive JWT-Payloads lokal prüfen ohne Cloud-Upload auf jwt.io.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/de/text-code-diff-checker/">
+              <div>
+                <h3>Offline Code- &amp; .env-Diff-Prüfer</h3>
+                <p>Staging vs. Produktion zeilenweise vergleichen inkl. HTML-Report.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/de/secret-password-key-generator/">
+              <div>
+                <h3>WebCrypto 256-Bit Secret &amp; UUID v7</h3>
+                <p>Kompromittierte API-Keys und Secrets offline rotieren.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/de/pii-text-redactor/">
+              <div>
+                <h3>KI-Prompt PII &amp; API-Key-Schwärzer</h3>
+                <p>Fehlermeldungen und Incident-Logs vor KI-Prompts bereinigen.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/mcp/">
+              <div>
+                <h3>VaultFile MCP Server (7 lokale Tools)</h3>
+                <p>sanitize_har_env &amp; anonymize_csv_pii direkt in Claude Code und Cursor.</p>
+              </div>
+            </a>
+          </div>
+        </section>
+        <section class="vf-guide-section vf-guide-refs">
+          <h2 class="vf-guide-h2">📚 Offizielle Sicherheits- &amp; HAR-1.2-Spezifikationen</h2>
+          <ul class="vf-guide-list">
+            <li><a href="https://w3c.github.io/web-performance/specs/HAR/Overview.html" target="_blank" rel="noopener">W3C Web Performance — HTTP Archive (HAR) 1.2 Spezifikation ↗</a></li>
+            <li><a href="https://developers.cloudflare.com/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites/" target="_blank" rel="noopener">Cloudflare Docs — HAR-Dateien sicher erstellen und bereinigen ↗</a></li>
+            <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Cheat Sheet — Session Management &amp; Credential Protection ↗</a></li>
+            <li><a href="https://developer.chrome.com/docs/devtools/network/reference" target="_blank" rel="noopener">Chrome for Developers — Network Panel &amp; HAR-Referenz ↗</a></li>
+          </ul>
         </section>
       </article>
     </main>
   <footer class="vf-footer">
-    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (56 Tools · 823 Pages).</div>
+    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (56 Tools · 863 Pages).</div>
     <div class="vf-footer-links">
       <a href="/files/de/">Alle 56 Tools</a>
       <a href="/files/de/pro/"><strong>Preise ($29)</strong></a>

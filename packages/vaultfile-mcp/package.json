@@ -1,6 +1,6 @@
-﻿{
+{
   "name": "vaultfile-mcp",
-  "version": "1.1.3",
+  "version": "1.2.0",
   "type": "module",
   "description": "Zero-upload local file & privacy MCP Server for Claude Code, Cursor, Antigravity & Windsurf — by VaultFile (https://ddukkit.com/files/)",
   "homepage": "https://ddukkit.com/files/mcp/",
@@ -11,7 +11,15 @@
   "bin": {
     "vaultfile-mcp": "./index.mjs"
   },
-  "keywords": ["mcp", "mcp-server", "claude-code", "cursor", "antigravity", "pii-redaction", "privacy", "ofx", "csv", "srt", "ics", "zero-upload"],
+  "scripts": {
+    "test": "node --test test.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": ["mcp", "mcp-server", "claude-code", "cursor", "antigravity", "pii-redaction", "gdpr", "csv-anonymizer", "har-sanitizer", "env-sanitizer", "privacy", "ofx", "csv", "srt", "ics", "zero-upload"],
   "license": "MIT",
   "engines": {
     "node": ">=20.0.0"

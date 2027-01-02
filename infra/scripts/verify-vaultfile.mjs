@@ -21,6 +21,13 @@ import {
   formatJsonYamlJwt,
   generateSecretsAndKeys,
 } from "../../static-apps/files/js/engines/dev-text-pro.js";
+import { parseBankStatementToCsv, redactPiiText } from "../../static-apps/files/js/engines/global-pro.js";
+import {
+  convertMarkdownDocument,
+  fixGarbledCsv,
+  generateQrCodeFiles,
+  processBase64File,
+} from "../../static-apps/files/js/engines/data-dev.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, "..", "..");
@@ -65,6 +72,7 @@ assert.deepEqual(parsePageRanges("1-3, 5", 6), [0, 1, 2, 4], "Normal range mappi
 assert.deepEqual(parsePageRanges("4-2", 6), [1, 2, 3], "Reversed range clamped/mapped safely");
 assert.deepEqual(parsePageRanges("", 4), [0, 1, 2, 3], "None/empty range defaults to all pages");
 assert.deepEqual(parsePageRanges("999, -5, abc", 3), [0, 1, 2], "Tampered/out-of-bounds input falls back safely");
+assert.notDeepEqual(parsePageRanges("99-105", 5), [4], "Out-of-range 99-105 must never silently extract only page 5");
 
 // 3. SSG SEO Parity Audit across all 733 HTML pages (52 tools x 10 + 10 hubs + 70 vs + 130 guides + mcp + licenses + global-hub)
 assert.equal(TOOLS.length, 52, "Expected exactly 52 tools in catalog");
@@ -156,7 +164,7 @@ for (const lc of localeKeys) {
   }
 }
 
-// 3b. Verify all 8 Flagship Longform Pillar Guides render deep content + HowTo + FAQPage JSON-LD
+// 3b. Verify all 16 Flagship Longform Pillar Guides (12/12 EN + KO/JA/DE) render deep content + HowTo + FAQPage JSON-LD
 const REQUIRED_LONGFORM = [
   ["en", "compress-pdf-under-100kb-without-uploading"],
   ["ja", "compress-pdf-under-100kb-without-uploading"],
@@ -166,6 +174,14 @@ const REQUIRED_LONGFORM = [
   ["ko", "scrub-pii-ssn-api-keys-before-chatgpt"],
   ["en", "convert-qbo-ofx-bank-statements-to-csv"],
   ["en", "strip-iphone-gps-exif-metadata-photos"],
+  ["en", "permanent-pdf-redaction-flatten-security"],
+  ["en", "visual-compare-two-pdf-contracts-free"],
+  ["en", "heic-vs-jpg-vs-webp-vs-avif-benchmarks"],
+  ["en", "free-freelance-pdf-invoice-usd-eur"],
+  ["en", "fix-garbled-csv-encoding-excel-utf8-bom"],
+  ["en", "mp4-screen-recording-to-animated-gif-offline"],
+  ["en", "us-visa-eu-passport-photo-size-guide"],
+  ["en", "client-side-browser-processing-gdpr-hipaa-audit"],
 ];
 for (const [lc, slug] of REQUIRED_LONGFORM) {
   const prefix = LOCALES[lc].prefix.replace(/^\//, "");
@@ -200,10 +216,61 @@ assert.ok(diffRes[0].previewText.includes("- old") && diffRes[0].previewText.inc
 assert.equal(diffRes.length, 2, "Diff engine must return both .diff and .html report");
 const countRes = await analyzeWordByteTokens({ rawText: "Hello 안녕" });
 assert.ok(countRes[0].previewText.includes("UTF-8 Exact Bytes"), "Word/byte/token counter must output UTF-8 metrics");
-const secRes = await generateSecretsAndKeys({ mode: "uuid-v7", count: 5 });
-assert.equal(secRes[0].previewText.trim().split("\n").length, 5, "UUID v7 generator must emit exact count");
+const secRes = await generateSecretsAndKeys({ mode: "uuid-v7", count: 20 });
+const uuidLines = secRes[0].previewText.trim().split("\n");
+assert.equal(uuidLines.length, 20, "UUID v7 generator must emit exact count");
+for (let i = 1; i < uuidLines.length; i++) {
+  assert.ok(uuidLines[i] > uuidLines[i - 1], "UUID v7 batch must stay strictly monotonically sorted");
+}
+const passRes = await generateSecretsAndKeys({ mode: "passphrase", count: 3 });
+assert.ok(passRes[0].note.includes("bits total") && !passRes[0].note.includes("bits/word"), "Passphrase entropy must report total bits accurately");
 const envRes = await generateSecretsAndKeys({ mode: "api-hex256", count: 2 });
 assert.ok(envRes[0].previewText.includes("SECRET_HEX_1="), "256-bit .env secret generator must emit hex/b64 pairs");
+
+// 4c. P0/P1 Engine Quality Regression Suite (Financial CSV, PII Secrets, >600-line Diff, QR XSS, EU CSV, Base64, Markdown, YAML)
+const bankCsvFile = new File(['Date,Payee,Amount\n2026-01-01,"ACME, INC.","$1,234.56"\n2026-01-02,Refund,"($250.00)"\n'], "bank.csv");
+const bankCsvOut = await parseBankStatementToCsv(bankCsvFile, { accountingPreset: "quickbooks" });
+const bankCsvText = await bankCsvOut[0].blob.text();
+assert.ok(bankCsvText.includes("1234.56") && bankCsvText.includes("-250.00"), "Bank CSV must preserve $1,234.56 and ($250.00) accounting amounts");
+const bankOfxFile = new File(["<OFX><STMTTRN><DTPOSTED>20261205<TRNAMT>-120,50<NAME>AT&amp;T Wireless</STMTTRN></OFX>"], "eu.ofx");
+const bankOfxText = await (await parseBankStatementToCsv(bankOfxFile, { accountingPreset: "quickbooks" }))[0].blob.text();
+assert.ok(bankOfxText.includes("-120.50") && bankOfxText.includes("AT&T Wireless"), "Bank OFX must decode XML entities and EU comma decimals");
+
+const fakeStripe = ["sk", "live", "51DemoTestVaultFile99887766"].join("_");
+const fakeGh = ["github", "pat", "11ABCDEF1234567890", "demo"].join("_");
+const fakeAws = "ASIA" + "IOSFODNN7EXAMPLE";
+const piiOut = await redactPiiText([], {
+  inputText: `Stripe ${fakeStripe} GH ${fakeGh} AWS ${fakeAws} IBAN DE89 3704 0044 0532 0130 00 EUR`,
+});
+const piiTxt = await piiOut[0].blob.text();
+assert.ok(!piiTxt.includes(fakeStripe) && !piiTxt.includes(fakeGh) && !piiTxt.includes(fakeAws), "PII scrubber must redact Stripe, GitHub PAT, and AWS STS keys");
+assert.ok(piiTxt.includes("[IBAN_1]") && piiTxt.includes("EUR"), "PII scrubber must validate Mod-97 IBAN while preserving EUR currency label");
+
+const linesA = Array.from({ length: 700 }, (_, i) => `line ${i + 1}`);
+const linesB = linesA.slice();
+linesB[649] = "line 650 MODIFIED";
+const bigDiff = await diffTwoTexts({ textA: linesA.join("\n"), textB: linesB.join("\n") });
+assert.ok(bigDiff[0].note.includes("+1 added · -1 removed"), "Diff checker must detect edits beyond line 600");
+
+const xssQr = await generateQrCodeFiles({ payload: "https://ddukkit.com/files/", fgColor: '"><script>alert(1)</script>', outputFormat: "svg" });
+const xssSvg = await xssQr[0].blob.text();
+assert.ok(!xssSvg.includes("<script>"), "QR SVG generator must sanitize malicious color inputs");
+
+const frBytes = new Uint8Array([0x63, 0x6f, 0x6c, 0x31, 0x2c, 0x63, 0x6f, 0x6c, 0x32, 0x0a, 0x31, 0x2c, 0x63, 0x72, 0xe9, 0xe9]); // col1,col2\n1,créé (Windows-1252)
+const frFixed = await fixGarbledCsv(new File([frBytes], "fr.csv"));
+const frText = await frFixed[0].blob.text();
+assert.ok(frText.includes("créé"), `EU Windows-1252 CSV must decode as créé, got: ${frText}`);
+
+const b64SvgFile = new File(["data:image/svg+xml;base64,PHN2Zz48L3N2Zz4="], "icon.txt");
+const b64SvgOut = await processBase64File(b64SvgFile, { direction: "decode" });
+assert.equal(b64SvgOut[0].name, "icon.svg", "Base64 SVG decode must emit .svg extension");
+
+const mdOut = await convertMarkdownDocument(new File(["# Hi\n```js\nconst a = 1;\n```\n- item 1\n"], "doc.md"), { outputFormat: "html" });
+const mdHtml = await mdOut[0].blob.text();
+assert.ok(mdHtml.includes("<pre><code>const a = 1;</code></pre>") && mdHtml.includes("<ul>\n<li>item 1</li>\n</ul>"), "Markdown HTML must render fenced code and wrapped lists");
+
+const yamlQuoteRes = await formatJsonYamlJwt({ mode: "json-to-yaml", rawInput: '{"flag":"true","zip":"01234"}' });
+assert.ok(yamlQuoteRes[0].previewText.includes('"true"') && yamlQuoteRes[0].previewText.includes('"01234"'), "JSON->YAML must quote boolean/numeric-like strings");
 
 const mcpOut = execFileSync(process.execPath, [resolve(repoRoot, "packages", "vaultfile-mcp", "index.mjs")], {
   input:

@@ -23,13 +23,17 @@ export async function processAudioFile(file, options = {}) {
     const totalSec = audioBuf.duration;
 
     const s0 = Math.max(0, Math.min(totalSec - 0.05, Number(startSec) || 0));
-    const s1 = Number(endSec) > s0 ? Math.min(totalSec, Number(endSec)) : totalSec;
+    const parsedEnd = Number(endSec) || 0;
+    if (parsedEnd > 0 && parsedEnd <= s0) {
+      throw new Error(`End time (${parsedEnd}s) must be greater than start time (${s0}s).`);
+    }
+    const s1 = parsedEnd > s0 ? Math.min(totalSec, parsedEnd) : totalSec;
     const startSample = Math.floor(s0 * sr);
     const endSample = Math.max(startSample + 1, Math.floor(s1 * sr));
     const length = endSample - startSample;
 
     const channels = [];
-    let peak = 0.0001;
+    let peak = 0;
     for (let ch = 0; ch < numChannels; ch++) {
       const src = audioBuf.getChannelData(ch).subarray(startSample, endSample);
       const copy = new Float32Array(length);
@@ -41,7 +45,9 @@ export async function processAudioFile(file, options = {}) {
       channels.push(copy);
     }
 
-    const linearGain = Math.pow(10, (Number(gainDb) || 0) / 20) * (normalize ? 0.96 / peak : 1.0);
+    // Silence gate: never boost pure digital silence (+80dB static blast protection!)
+    const normFactor = normalize && peak >= 0.001 ? 0.96 / peak : 1.0;
+    const linearGain = Math.pow(10, (Number(gainDb) || 0) / 20) * normFactor;
     const fadeSamples = Math.min(Math.floor(length / 3), Math.floor(Math.max(0, Number(fadeSec) || 0) * sr));
 
     for (let ch = 0; ch < numChannels; ch++) {
@@ -116,8 +122,11 @@ async function openVideoElement(file) {
   video.preload = "auto";
 
   await new Promise((resolve, reject) => {
-    video.onloadedmetadata = () => resolve();
-    video.onerror = () => reject(new Error("Browser could not decode this video container/codec."));
+    video.onloadeddata = () => resolve();
+    video.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("Browser could not decode this video container/codec."));
+    };
     video.src = url;
   });
 
@@ -303,9 +312,10 @@ function encodeAnimatedGif89a(width, height, frames, delayCs = 10) {
 
   const pixelCount = width * height;
   const indexed = new Uint8Array(pixelCount);
+  const sharedTrie = new Int32Array(4096 * 256);
 
   for (const rgba of frames) {
-    // Map RGBA pixels with light ordered 2x2 Bayer dithering for smooth gradients
+    // Map RGBA pixels with light ordered 2x2 Bayer dithering; use grayscale slots 216..255 for neutral shades
     for (let p = 0; p < pixelCount; p++) {
       const x = p % width;
       const y = (p / width) | 0;
@@ -313,10 +323,16 @@ function encodeAnimatedGif89a(width, height, frames, delayCs = 10) {
       const r = Math.max(0, Math.min(255, rgba[p * 4] + dither));
       const g = Math.max(0, Math.min(255, rgba[p * 4 + 1] + dither));
       const b = Math.max(0, Math.min(255, rgba[p * 4 + 2] + dither));
-      const ri = Math.round((r * 5) / 255);
-      const gi = Math.round((g * 5) / 255);
-      const bi = Math.round((b * 5) / 255);
-      indexed[p] = ri * 36 + gi * 6 + bi;
+      const maxC = Math.max(r, g, b);
+      const minC = Math.min(r, g, b);
+      if (maxC - minC < 10) {
+        indexed[p] = 216 + Math.round(((r + g + b) / 3 / 255) * 39);
+      } else {
+        const ri = Math.round((r * 5) / 255);
+        const gi = Math.round((g * 5) / 255);
+        const bi = Math.round((b * 5) / 255);
+        indexed[p] = ri * 36 + gi * 6 + bi;
+      }
     }
 
     // Graphic Control Extension
@@ -339,7 +355,7 @@ function encodeAnimatedGif89a(width, height, frames, delayCs = 10) {
     // LZW Minimum Code Size = 8
     const minCodeSize = 8;
     pushByte(minCodeSize);
-    const lzwBytes = lzwEncodeGif(indexed, minCodeSize);
+    const lzwBytes = lzwEncodeGif(indexed, minCodeSize, sharedTrie);
     for (let pos = 0; pos < lzwBytes.length; pos += 255) {
       const chunkLen = Math.min(255, lzwBytes.length - pos);
       pushByte(chunkLen);
@@ -352,14 +368,15 @@ function encodeAnimatedGif89a(width, height, frames, delayCs = 10) {
   return new Uint8Array(out);
 }
 
-function lzwEncodeGif(indices, minCodeSize) {
+function lzwEncodeGif(indices, minCodeSize, sharedTrie) {
   const clearCode = 1 << minCodeSize;
   const endCode = clearCode + 1;
   let codeSize = minCodeSize + 1;
   let nextCode = endCode + 1;
 
-  // Trie table: 4096 nodes * 256 children (-1 if empty)
-  const trie = new Int32Array(4096 * 256).fill(-1);
+  // Reuse single 4MB Trie table across frames (zero GC churn!)
+  const trie = sharedTrie || new Int32Array(4096 * 256);
+  trie.fill(-1);
   const bytes = [];
   let bitBuf = 0;
   let bitCount = 0;

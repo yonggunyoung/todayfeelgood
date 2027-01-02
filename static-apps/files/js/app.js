@@ -4,7 +4,7 @@
  * live 0-Byte Upload telemetry verification, Command-K search, and 3-engine monetization.
  */
 
-import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20270102v2";
+import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20270102v3";
 import { getToolLocalized } from "./catalog-i18n.js";
 import {
   MONETIZE_CONFIG,
@@ -17,7 +17,7 @@ import {
   saveWorkflowRecipe,
   trackEvent,
   verifyAndActivateGumroadLicense,
-} from "./monetize-config.js?v=20270102v2";
+} from "./monetize-config.js?v=20270102v3";
 import { compressImageToTargetKB, inspectImageExif, stripJpegSegmentsLossless, transformImage } from "./engines/image-exif.js";
 import {
   compressPdfToTarget,
@@ -61,7 +61,7 @@ import {
   diffTwoTexts,
   formatJsonYamlJwt,
   generateSecretsAndKeys,
-} from "./engines/dev-text-pro.js?v=20261225v3";
+} from "./engines/dev-text-pro.js?v=20270102v3";
 
 const state = {
   locale: document.documentElement.dataset.vfLocale || "en",
@@ -75,6 +75,7 @@ const state = {
   results: [],
   busy: false,
   errorMsg: "",
+  noticeMsg: "",
   revision: 0,
 };
 
@@ -449,6 +450,7 @@ function clearWorkspace(tool) {
   state.queuedFiles = [];
   state.exifReport = null;
   state.errorMsg = "";
+  state.noticeMsg = "";
   state.busy = false;
   initControlDefaults(tool);
   renderDynamicMount();
@@ -459,29 +461,70 @@ async function handleFilesSelected(fileList) {
   const incoming = Array.from(fileList || []);
   if (incoming.length === 0) return;
 
-  const pro = getProStatus();
-  const maxBatch = pro.active ? MONETIZE_CONFIG.proBatchLimit : MONETIZE_CONFIG.freeBatchLimit;
-  if (incoming.length > maxBatch) {
-    state.errorMsg = getRuntimeCopy().batchLimit(maxBatch);
-    openProModal();
-    state.queuedFiles = incoming.slice(0, maxBatch);
-  } else {
-    state.errorMsg = "";
-    state.queuedFiles = incoming;
+  const tool = TOOLS.find((t) => t.slug === state.activeSlug);
+  const validFiles = incoming.filter((f) => f && f.size > 0);
+  if (validFiles.length === 0) {
+    state.errorMsg = "Empty (0-byte) file cannot be processed. Please drop a non-empty file.";
+    renderDynamicMount();
+    return;
   }
 
+  // Append to queue for multi-file tools (e.g. pdf-compare-diff Rev A + Rev B from different folders, merge-pdf)
+  const combined =
+    tool?.multiple && state.queuedFiles.length > 0 && validFiles.length === 1 && state.results.length === 0
+      ? [...state.queuedFiles, ...validFiles]
+      : tool?.multiple && tool.slug === "pdf-compare-diff" && state.queuedFiles.length === 1 && validFiles.length === 1
+        ? [...state.queuedFiles, ...validFiles]
+        : validFiles;
+
+  const pro = getProStatus();
+  const maxBatch = pro.active ? MONETIZE_CONFIG.proBatchLimit : MONETIZE_CONFIG.freeBatchLimit;
+  if (combined.length > maxBatch) {
+    state.noticeMsg = getRuntimeCopy().batchLimit(maxBatch);
+    openProModal();
+    state.queuedFiles = combined.slice(0, maxBatch);
+  } else {
+    state.noticeMsg = "";
+    state.queuedFiles = combined;
+  }
+
+  state.errorMsg = "";
   discardResults();
   const revision = state.revision;
   state.exifReport = null;
 
-  const tool = TOOLS.find((t) => t.slug === state.activeSlug);
-  if (tool && (tool.slug === "remove-exif-metadata" || tool.slug === "workflow-pipeline") && state.queuedFiles[0]) {
+  // On 2-PDF comparison, guide user cleanly when only 1 PDF is queued instead of throwing immediately!
+  if (tool && tool.slug === "pdf-compare-diff" && state.queuedFiles.length < 2) {
+    state.noticeMsg =
+      state.locale === "ko"
+        ? "📄 1 / 2 PDF가 추가되었습니다 — 비교할 두 번째 수정본 PDF(Rev B)를 드롭하거나 선택하세요."
+        : "📄 1 of 2 PDFs added — drop or select the second PDF revision (Rev B) to compare.";
+    renderDynamicMount();
+    return;
+  }
+
+  if (tool && (tool.slug === "remove-exif-metadata" || tool.slug === "workflow-pipeline") && state.queuedFiles.length > 0) {
     state.busy = true;
     renderDynamicMount();
     try {
-      const report = await inspectImageExif(state.queuedFiles[0]);
-      if (revision !== state.revision) return;
-      state.exifReport = report;
+      // Scan ALL queued JPEGs so photo #2+ GPS leaks are never missed!
+      const allTags = [];
+      let anyJpeg = false;
+      let anyExif = false;
+      for (const f of state.queuedFiles.slice(0, 25)) {
+        const report = await inspectImageExif(f).catch(() => null);
+        if (revision !== state.revision) return;
+        if (report?.isJpeg) {
+          anyJpeg = true;
+          if (report.hasExif) anyExif = true;
+          for (const t of report.tags || []) {
+            if (allTags.length < 18) allTags.push(t);
+          }
+        }
+      }
+      if (anyJpeg) {
+        state.exifReport = { isJpeg: true, hasExif: anyExif, tags: allTags };
+      }
     } catch {
       if (revision !== state.revision) return;
     }
@@ -530,13 +573,15 @@ async function runCurrentConversion() {
 async function downloadAllAsZip() {
   if (!window.fflate || state.results.length === 0) return;
   const revision = state.revision;
+  const nonZip = state.results.filter((r) => !/\.zip$/i.test(r.name));
+  // Avoid double-zipping when workflow-pipeline already returned [bundle.zip, ...individualFiles]
+  const targets = nonZip.length > 0 ? nonZip : state.results;
+  if (targets.length === 1 && /\.zip$/i.test(targets[0].name)) {
+    triggerBlobDownload(targets[0].url, targets[0].name);
+    return;
+  }
   const map = Object.create(null);
-  for (const r of state.results) {
-    if (/\.zip$/i.test(r.name) && state.results.length === 1) {
-      triggerBlobDownload(r.url, r.name);
-      return;
-    }
-    // File pickers can return the same name from different directories.
+  for (const r of targets) {
     let name = r.name;
     let index = 2;
     while (Object.hasOwn(map, name)) name = r.name.replace(/(\.[^.]+)?$/, ` (${index++})$1`);
@@ -545,7 +590,7 @@ async function downloadAllAsZip() {
   }
   const zipped = window.fflate.zipSync(map, { level: 6 });
   const url = URL.createObjectURL(new Blob([zipped], { type: "application/zip" }));
-  triggerBlobDownload(url, `vaultfile-${state.activeSlug || "batch"}-${state.results.length}.zip`);
+  triggerBlobDownload(url, `vaultfile-${state.activeSlug || "batch"}-${targets.length}.zip`);
   setTimeout(() => URL.revokeObjectURL(url), 15000);
 }
 
@@ -566,8 +611,10 @@ async function chainResultToPipeline(resultIdx = 0) {
   const pipeTool = TOOLS.find((t) => t.slug === "workflow-pipeline");
   initControlDefaults(pipeTool);
   state.queuedFiles = [file];
+  state.exifReport = null;
+  state.noticeMsg = "";
   discardResults();
-  window.history.pushState({}, "", localeHref(state.locale, "workflow-pipeline"));
+  window.history.pushState({ vfSlug: "workflow-pipeline" }, "", localeHref(state.locale, "workflow-pipeline"));
   renderFullPageClientSwitch();
 }
 
@@ -648,19 +695,21 @@ function renderDynamicMount() {
         </div>`
       : "";
 
-  const dropzoneHtml = tool.noFileNeeded
-    ? `<div style="display:flex;justify-content:flex-end;margin-top:6px;">
-         <button type="button" class="vf-primary-btn" id="vf-run-now-btn" ${state.busy ? "disabled" : ""}>
-           ${state.busy ? esc(rt.processing) : esc(loc.generateNow)}
-         </button>
-       </div>`
-    : `<div class="vf-dropzone" id="vf-dropzone" tabindex="0" role="button" aria-label="${esc(loc.dropTitle)}">
+  const dropzoneBoxHtml = `<div class="vf-dropzone" id="vf-dropzone" tabindex="0" role="button" aria-label="${esc(loc.dropTitle)}">
          <div class="vf-drop-shield">🛡️ ${esc(loc.zeroUploadLive)}</div>
          <h2>${esc(loc.dropTitle)}</h2>
          <p>${esc(loc.dropSub)}</p>
          <button type="button" class="vf-primary-btn" id="vf-browse-btn">${esc(loc.chooseFiles)}</button>
          <input type="file" id="vf-file-input" hidden ${tool.accept ? `accept="${esc(tool.accept)}"` : ""} ${tool.multiple ? "multiple" : ""} />
        </div>`;
+
+  const dropzoneHtml = tool.noFileNeeded
+    ? `<div style="display:flex;justify-content:flex-end;margin-top:6px;">
+         <button type="button" class="vf-primary-btn" id="vf-run-now-btn" ${state.busy ? "disabled" : ""}>
+           ${state.busy ? esc(rt.processing) : esc(loc.generateNow)}
+         </button>
+       </div>${tool.allowOptionalFile ? `<div style="margin-top:12px;">${dropzoneBoxHtml}</div>` : ""}`
+    : dropzoneBoxHtml;
 
   const exifHtml =
     state.exifReport && state.exifReport.isJpeg
@@ -681,11 +730,14 @@ function renderDynamicMount() {
       : "";
 
   const queueHtml =
-    !tool.noFileNeeded && state.queuedFiles.length > 0
+    state.queuedFiles.length > 0
       ? `<div class="vf-queue">
            <div class="vf-queue-list">
              ${state.queuedFiles
-               .map((f) => `<span class="vf-file-chip">📄 ${esc(f.name)} <small>${formatBytes(f.size)}</small></span>`)
+               .map(
+                 (f, fi) =>
+                   `<span class="vf-file-chip">📄 ${esc(f.name)} <small>${formatBytes(f.size)}</small><button type="button" class="vf-chip-rm" data-rm-file="${fi}" aria-label="Remove">×</button></span>`
+               )
                .join("")}
            </div>
            <button type="button" class="vf-primary-btn" id="vf-rerun-btn" ${state.busy ? "disabled" : ""}>
@@ -693,6 +745,10 @@ function renderDynamicMount() {
            </button>
          </div>`
       : "";
+
+  const noticeHtml = state.noticeMsg
+    ? `<div class="vf-notice-banner"><strong>${esc(state.noticeMsg)}</strong></div>`
+    : "";
 
   const errHtml = state.errorMsg
     ? `<div class="vf-exif-alert" style="border-color:#dc2626;color:#dc2626;margin-top:14px;"><strong>⚠️ ${esc(state.errorMsg)}</strong></div>`
@@ -720,6 +776,19 @@ function renderDynamicMount() {
                  r.originalSize && r.blob.size < r.originalSize
                    ? Math.round((1 - r.blob.size / r.originalSize) * 100)
                    : 0;
+               const isImg = /^image\//.test(r.blob.type);
+               const isAudio = /^audio\//.test(r.blob.type);
+               const isTextual =
+                 Boolean(r.previewText) ||
+                 /^(text\/|application\/(json|xml|javascript))/.test(r.blob.type) ||
+                 /\.(txt|json|csv|tsv|yaml|yml|md|diff|env|ics|vcf|srt|vtt|sql)$/i.test(r.name);
+               const imgPreviewHtml =
+                 isImg && i < 4
+                   ? `<div class="vf-img-preview-wrap"><img class="vf-img-preview" src="${r.url}" alt="${esc(r.name)}" loading="lazy" /></div>`
+                   : "";
+               const audioPreviewHtml = isAudio
+                 ? `<div class="vf-audio-preview"><audio controls preload="metadata" src="${r.url}"></audio></div>`
+                 : "";
                return `<div class="vf-result-row">
                  <div class="vf-result-meta">
                    <strong>${esc(r.name)} ${savedPct > 0 ? `<span class="vf-savings-pill">${esc(rt.savedPct(savedPct))}</span>` : ""}</strong>
@@ -727,14 +796,19 @@ function renderDynamicMount() {
                  </div>
                  <div class="vf-result-actions">
                    ${
-                     /^image\//.test(r.blob.type) && tool.slug !== "workflow-pipeline"
+                     isTextual
+                       ? `<button type="button" class="vf-secondary-btn vf-copy-out-btn" data-copy-result="${i}">📋 ${isKo ? "복사" : "Copy"}</button>`
+                       : ""
+                   }
+                   ${
+                     /^image\/(?!gif)/.test(r.blob.type) && tool.slug !== "workflow-pipeline"
                        ? `<button type="button" class="vf-secondary-btn" data-chain-idx="${i}">${esc(loc.chainNextBtn)}</button>`
                        : ""
                    }
                    <a class="vf-dl-btn" href="${r.url}" download="${esc(r.name)}">⬇️ ${esc(loc.downloadBtn)}</a>
                  </div>
                </div>
-               ${r.previewText ? `<pre class="vf-code-preview">${esc(r.previewText)}</pre>` : ""}`;
+               ${imgPreviewHtml}${audioPreviewHtml}${r.previewText ? `<pre class="vf-code-preview">${esc(r.previewText)}</pre>` : ""}`;
              })
              .join("")}
 
@@ -774,12 +848,42 @@ function renderDynamicMount() {
          </div>`
       : "";
 
-  const clearHtml = (tool.noFileNeeded || state.queuedFiles.length || state.results.length || state.errorMsg || state.busy)
+  const clearHtml = (tool.noFileNeeded || state.queuedFiles.length || state.results.length || state.errorMsg || state.noticeMsg || state.busy)
     ? `<div class="vf-clear-row"><button type="button" id="vf-clear-workspace" class="vf-secondary-btn">${esc((WORKSPACE_COPY[state.locale] || WORKSPACE_COPY.en)[3])}</button></div>`
     : "";
-  mount.innerHTML = `${clearHtml}${recipeBarHtml}${controlsHtml}${dropzoneHtml}${exifHtml}${queueHtml}${errHtml}${resultsHtml}`;
+  mount.innerHTML = `${clearHtml}${recipeBarHtml}${controlsHtml}${dropzoneHtml}${noticeHtml}${exifHtml}${queueHtml}${errHtml}${resultsHtml}`;
 
   document.getElementById("vf-clear-workspace")?.addEventListener("click", () => clearWorkspace(tool));
+
+  mount.querySelectorAll("[data-rm-file]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.getAttribute("data-rm-file"));
+      state.queuedFiles = state.queuedFiles.filter((_, i) => i !== idx);
+      discardResults();
+      state.noticeMsg = "";
+      state.errorMsg = "";
+      renderDynamicMount();
+    });
+  });
+
+  mount.querySelectorAll("[data-copy-result]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const idx = Number(btn.getAttribute("data-copy-result"));
+      const item = state.results[idx];
+      if (!item) return;
+      const origLabel = btn.textContent;
+      try {
+        const fullText = await item.blob.text();
+        await navigator.clipboard.writeText(fullText);
+        btn.textContent = isKo ? "✅ 복사됨!" : "✅ Copied!";
+        setTimeout(() => {
+          btn.textContent = origLabel;
+        }, 1800);
+      } catch {
+        btn.textContent = isKo ? "복사 실패" : "Copy failed";
+      }
+    });
+  });
 
   document.getElementById("vf-save-recipe-btn")?.addEventListener("click", () => {
     if (!getProStatus().active) {
@@ -1072,9 +1176,12 @@ function renderFullPageClientSwitch() {
   const titleH1 = document.querySelector(".vf-tool-head h1");
   const descP = document.querySelector(".vf-tool-head p");
   const iconBox = document.querySelector(".vf-tool-big-icon");
+  const crumbStrong = document.querySelector(".vf-breadcrumb strong");
   if (titleH1) titleH1.textContent = seo.name;
   if (descP) descP.textContent = seo.desc;
   if (iconBox) iconBox.textContent = tool.icon;
+  if (crumbStrong) crumbStrong.textContent = seo.name;
+  document.title = `${seo.name} — VaultFile`;
   renderDynamicMount();
   runCurrentConversion();
 }
@@ -1395,6 +1502,10 @@ function bootstrap() {
     }
   });
 
+  window.addEventListener("popstate", () => {
+    window.location.reload();
+  });
+
   if (state.activeSlug) {
     const tool = TOOLS.find((t) => t.slug === state.activeSlug);
     if (tool) {
@@ -1405,7 +1516,7 @@ function bootstrap() {
         try {
           if (state.busy) return;
           const activeTool = TOOLS.find(t => t.slug === state.activeSlug);
-          if (activeTool.noFileNeeded) return runCurrentConversion();
+          if (activeTool.noFileNeeded && !activeTool.allowOptionalFile) return runCurrentConversion();
           state.busy = true;
           renderDynamicMount();
           const sampleFiles = await createSampleFilesForTool(activeTool);

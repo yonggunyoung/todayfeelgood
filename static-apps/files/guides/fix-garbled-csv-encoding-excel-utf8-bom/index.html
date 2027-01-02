@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Why International Characters Break in Excel CSVs (UTF-8 BOM, EUC-KR, Shift-JIS Fixed in 1 Click) | VaultFile Guide</title>
-  <meta name="description" content="Microsoft Excel defaults to legacy local codepages when a CSV lacks a 3-byte UTF-8 BOM signature. Auto-detect charsets, deduplicate rows, and export Excel-ready CSV." />
+  <title>Fix Garbled CSV Encoding in Excel (UTF-8 BOM, EUC-KR, Shift-JIS, Accents) Offline (2027)</title>
+  <meta name="description" content="Solve broken umlauts (ä, ö, ü), French accents (é, ç), Polish diacritics, and garbled CJK characters (`Ã©`, `ì•ˆë…•`, `æ–‡å­—åŒ–ã‘`) in Excel CSV exports permanently using UTF-8 BOM (`EF BB BF`) auto-repair and local row deduplication with 0 rows uploaded." />
   <link rel="canonical" href="https://ddukkit.com/files/guides/fix-garbled-csv-encoding-excel-utf8-bom/" />
   <link rel="alternate" hreflang="en" href="https://ddukkit.com/files/guides/fix-garbled-csv-encoding-excel-utf8-bom/" />
   <link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/guides/fix-garbled-csv-encoding-excel-utf8-bom/" />
@@ -18,14 +18,14 @@
   <link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/guides/fix-garbled-csv-encoding-excel-utf8-bom/" />
   <link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/guides/fix-garbled-csv-encoding-excel-utf8-bom/" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Why International Characters Break in Excel CSVs (UTF-8 BOM, EUC-KR, Shift-JIS Fixed in 1 Click)" />
-  <meta property="og:description" content="Microsoft Excel defaults to legacy local codepages when a CSV lacks a 3-byte UTF-8 BOM signature. Auto-detect charsets, deduplicate rows, and export Excel-ready CSV." />
+  <meta property="og:title" content="Why Microsoft Excel Turns CSV Accents, Korean, Japanese &amp; Chinese Into Garbled Text — And How to Fix It in 1 Click Offline" />
+  <meta property="og:description" content="Solve broken umlauts (ä, ö, ü), French accents (é, ç), Polish diacritics, and garbled CJK characters (`Ã©`, `ì•ˆë…•`, `æ–‡å­—åŒ–ã‘`) in Excel CSV exports permanently using UTF-8 BOM (`EF BB BF`) auto-repair and local row deduplication with 0 rows uploaded." />
   <meta property="og:url" content="https://ddukkit.com/files/guides/fix-garbled-csv-encoding-excel-utf8-bom/" />
   <meta property="og:image" content="https://ddukkit.com/files/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="../../icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../../css/styles.css?v=20270102v2" />
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Why International Characters Break in Excel CSVs (UTF-8 BOM, EUC-KR, Shift-JIS Fixed in 1 Click)","description":"Microsoft Excel defaults to legacy local codepages when a CSV lacks a 3-byte UTF-8 BOM signature. Auto-detect charsets, deduplicate rows, and export Excel-ready CSV.","inLanguage":"en","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/guides/fix-garbled-csv-encoding-excel-utf8-bom/","datePublished":"2026-12-25","dateModified":"2026-12-31"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://ddukkit.com/files/guides/"},{"@type":"ListItem","position":3,"name":"Why International Characters Break in Excel CSVs (UTF-8 BOM, EUC-KR, Shift-JIS Fixed in 1 Click)","item":"https://ddukkit.com/files/guides/fix-garbled-csv-encoding-excel-utf8-bom/"}]}]</script>
+  <link rel="stylesheet" href="../../css/styles.css?v=20270102v3" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Why Microsoft Excel Turns CSV Accents, Korean, Japanese & Chinese Into Garbled Text — And How to Fix It in 1 Click Offline","description":"Solve broken umlauts (ä, ö, ü), French accents (é, ç), Polish diacritics, and garbled CJK characters (`Ã©`, `ì•ˆë…•`, `æ–‡å­—åŒ–ã‘`) in Excel CSV exports permanently using UTF-8 BOM (`EF BB BF`) auto-repair and local row deduplication with 0 rows uploaded.","inLanguage":"en","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/guides/fix-garbled-csv-encoding-excel-utf8-bom/","datePublished":"2026-12-25","dateModified":"2027-01-02"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://ddukkit.com/files/guides/"},{"@type":"ListItem","position":3,"name":"Why Microsoft Excel Turns CSV Accents, Korean, Japanese & Chinese Into Garbled Text — And How to Fix It in 1 Click Offline","item":"https://ddukkit.com/files/guides/fix-garbled-csv-encoding-excel-utf8-bom/"}]},{"@context":"https://schema.org","@type":"HowTo","name":"Step-by-Step: Repair Broken Excel CSV Encoding & Deduplicate Rows Locally","description":"Solve broken umlauts (ä, ö, ü), French accents (é, ç), Polish diacritics, and garbled CJK characters (`Ã©`, `ì•ˆë…•`, `æ–‡å­—åŒ–ã‘`) in Excel CSV exports permanently using UTF-8 BOM (`EF BB BF`) auto-repair and local row deduplication with 0 rows uploaded.","step":[{"@type":"HowToStep","position":1,"text":"Open VaultFile's Garbled CSV Encoding Fixer & Row Deduplicator (0 customer rows ever leave your browser)."},{"@type":"HowToStep","position":2,"text":"Select the source encoding (`UTF-8` if your modern export looks garbled in Excel; or `EUC-KR`, `Shift-JIS`, `Big5`, `Windows-1252` for legacy ERP exports)."},{"@type":"HowToStep","position":3,"text":"Toggle 'Remove Duplicate Rows' and 'Trim Leading/Trailing Spaces' if cleaning CRM or mailing lists."},{"@type":"HowToStep","position":4,"text":"Drop your `.csv` or `.tsv` file into the dropzone and verify the crisp decoded text right inside the live preview box."},{"@type":"HowToStep","position":5,"text":"Download the fixed UTF-8 BOM `.csv` and double-click straight in Microsoft Excel — every accent and CJK character renders cleanly."}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it safe to fix customer CRM or payroll CSV files containing personal emails and phones?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every byte is decoded and re-encoded inside your browser's local RAM with 0 bytes transmitted over the network (verifiable in Offline Mode)."}},{"@type":"Question","name":"Will adding a UTF-8 BOM break Google Sheets, Python pandas, or PostgreSQL?","acceptedAnswer":{"@type":"Answer","text":"Google Sheets, Excel, and modern importers handle UTF-8 BOM seamlessly. In Python pandas simply pass `encoding='utf-8-sig'`, or toggle BOM off when exporting strictly for legacy UNIX CLI pipelines."}},{"@type":"Question","name":"Can I also convert JSON API exports into Excel-safe CSV or SQL INSERT queries?","acceptedAnswer":{"@type":"Answer","text":"Yes — VaultFile's JSON ↔ CSV / SQL / Markdown Converter automatically flattens nested JSON and prepends UTF-8 BOM for desktop Excel."}},{"@type":"Question","name":"Does the deduplicator preserve my header row and column order?","acceptedAnswer":{"@type":"Answer","text":"Yes — the header row stays pinned at line 1 and duplicate subsequent rows are dropped in original encounter order."}},{"@type":"Question","name":"Why does Excel also turn long product SKUs or phone numbers into `1.23E+11`?","acceptedAnswer":{"@type":"Answer","text":"That happens when Excel auto-casts unquoted numeric strings on double-click; keep leading-zero IDs formatted cleanly or import via Excel's Data → From Text/CSV wizard when preserving raw string types."}}]}]</script>
   <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
   <script>
     (function(){
@@ -68,33 +68,125 @@
           <a href="/files/guides/">Guides</a> /
           <strong>Data &amp; Spreadsheets</strong>
         </div>
-        <span>⏱️ 4 min read</span>
+        <span>⏱️ 9 min read</span>
       </div>
       <article class="vf-tool-shell">
         <span class="vf-card-badge">Data &amp; Spreadsheets</span>
-        <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">Why International Characters Break in Excel CSVs (UTF-8 BOM, EUC-KR, Shift-JIS Fixed in 1 Click)</h1>
-        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">Microsoft Excel defaults to legacy local codepages when a CSV lacks a 3-byte UTF-8 BOM signature. Auto-detect charsets, deduplicate rows, and export Excel-ready CSV.</p>
+        <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">Why Microsoft Excel Turns CSV Accents, Korean, Japanese &amp; Chinese Into Garbled Text — And How to Fix It in 1 Click Offline</h1>
+        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">Solve broken umlauts (ä, ö, ü), French accents (é, ç), Polish diacritics, and garbled CJK characters (`Ã©`, `ì•ˆë…•`, `æ–‡å­—åŒ–ã‘`) in Excel CSV exports permanently using UTF-8 BOM (`EF BB BF`) auto-repair and local row deduplication with 0 rows uploaded.</p>
 
         <div class="vf-partner-card" style="margin-bottom:26px;background:var(--vf-emerald-bg);border-color:rgba(16,185,129,0.4);">
           <div>
             <span class="vf-partner-tag" style="color:var(--vf-emerald);">⚡ TRY THIS ZERO-UPLOAD TOOL NOW</span>
-            <h4>🩹 Garbled CSV Encoding Fixer &amp; Row Deduplicator</h4>
-            <p>Auto-detect EUC-KR, Shift-JIS, Windows-1252, or UTF-8 CSVs, trim messy whitespace, remove duplicates &amp; add Excel BOM.</p>
+            <h4>🩹 Garbled CSV Encoding Fixer &amp; Row Deduplicator (0 Bytes Uploaded)</h4>
+            <p>Auto-detect UTF-8, EUC-KR, Shift-JIS, Big5, and Windows-1252 CSVs, remove duplicate rows, and re-export Excel-safe UTF-8 BOM CSV locally.</p>
           </div>
-          <a class="vf-dl-btn" href="/files/csv-encoding-fixer/">Open Tool Free →</a>
+          <a class="vf-dl-btn" href="https://ddukkit.com/files/csv-encoding-fixer/">Open Tool Free →</a>
         </div>
 
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">The 3-Byte Secret Behind Excel's Garbled Characters</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">When you double-click a UTF-8 CSV without a Byte Order Mark (EF BB BF), Microsoft Excel misinterprets non-ASCII characters (Korean, Japanese, German umlauts, Spanish accents) as Windows-1252 mojibake.</p>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">The Exact Root Cause of Excel CSV Mojibake (`Ã©`, `Å‚`, `ì•ˆë…•`)</h2>
+          <p class="vf-guide-p">Every data analyst, e-commerce seller, and marketer knows the panic of double-clicking a freshly exported Shopify, Stripe, HubSpot, or database `.csv` file in Microsoft Excel only to see customer names, street addresses, and product titles mangled into unreadable mojibake (`MÃ¼ller`, `CafÃ©`, `ì•ˆë…•í•˜ì„¸ìš”`, or `æ±äº¬`).</p>
+          <p class="vf-guide-p">The CSV itself is almost never corrupted—it is valid UTF-8. The culprit is a decades-old Microsoft Excel quirk: when you double-click a `.csv` file directly from Windows Explorer or macOS Finder, Excel ignores UTF-8 unless the file begins with the exact 3-byte **UTF-8 Byte Order Mark (`0xEF 0xBB 0xBF`)**. Without those three bytes, desktop Excel guesses your operating system's legacy 1990s ANSI codepage (`Windows-1252`, `CP949/EUC-KR`, `Shift-JIS`, or `Windows-1250`), misinterpreting every multi-byte UTF-8 sequence as two or three gibberish Latin symbols.</p>
+          <h3 class="vf-guide-h3">Legacy Codepage CSVs (EUC-KR, Shift-JIS, Windows-1252) Break Modern Cloud Importers</h3>
+          <p class="vf-guide-p">The reverse problem happens just as often: legacy bank portals, ERP exports, and Korean/Japanese government databases still export CSVs in `EUC-KR` (CP949), `Shift-JIS`, `Big5`, or `Windows-1252`. When you import those files into Notion, Airtable, BigQuery, or PostgreSQL, modern UTF-8 parsers choke or drop rows. VaultFile decodes legacy codepages cleanly via the browser's native `TextDecoder` API and writes clean RFC 4180 UTF-8 with an optional Excel BOM header.</p>
         </section>
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">Automatic Charset Detection + Row Deduplication</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">VaultFile tests UTF-8, EUC-KR, Shift-JIS, and Windows-1252 locally, trims stray whitespace, removes duplicate rows, and prepends a proper UTF-8 BOM so double-clicking opens cleanly in Excel.</p>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">Encoding Repair Matrix: Diagnosing Your Broken CSV in 5 Seconds</h2>
+          <p class="vf-guide-p">Match the garbled symptom you see in Excel to the exact source encoding and repair setting:</p>
+          <div class="vf-vs-table-wrap vf-guide-table-wrap">
+            <table class="vf-vs-table">
+              <thead><tr><th>What You See in Excel</th><th>Actual File Encoding</th><th>VaultFile 1-Click Fix</th><th>Result After Re-Opening in Excel</th></tr></thead>
+              <tbody>
+                <tr><td><strong>`MÃ¼ller`, `CafÃ©`, `JosÃ©`</strong></td><td class="is-vf">UTF-8 without BOM read as Windows-1252</td><td>Source: UTF-8 → Add UTF-8 BOM</td><td>Crisp `Müller`, `Café`, `José` on double-click</td></tr>
+                <tr><td><strong>`ì•ˆë…•`, `ê¹€ì² ìˆ˜`</strong></td><td class="is-vf">UTF-8 without BOM read as CP949/Latin1</td><td>Source: UTF-8 → Add UTF-8 BOM</td><td>Crisp Korean (`안녕`, `김철수`)</td></tr>
+                <tr><td><strong>`` diamond question marks on Korean/JP ERP export</strong></td><td class="is-vf">Legacy `EUC-KR` / `Shift-JIS` / `Big5`</td><td>Source: EUC-KR or Shift-JIS → UTF-8 BOM</td><td>100% recovered CJK text + cloud-compatible UTF-8</td></tr>
+                <tr><td><strong>Duplicate customer rows from merged CRM exports</strong></td><td class="is-vf">Mixed exports with repeated records</td><td>Enable 'Deduplicate Identical Rows'</td><td>Clean unique rows ready for CRM/Ads import</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">10-Second DevTools Offline Verification</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">Open this tool in any desktop browser, press F12 → Network → check Offline (or turn on Airplane Mode), then run your file. Everything completes locally in RAM with exactly 0 bytes sent to any server.</p>
+        <section class="vf-guide-section vf-guide-callout">
+          <h2 class="vf-guide-h2">⚡ Step-by-Step: Repair Broken Excel CSV Encoding &amp; Deduplicate Rows Locally</h2>
+          <ol class="vf-steps-list">
+            <li>Open VaultFile's Garbled CSV Encoding Fixer &amp; Row Deduplicator (0 customer rows ever leave your browser).</li>
+            <li>Select the source encoding (`UTF-8` if your modern export looks garbled in Excel; or `EUC-KR`, `Shift-JIS`, `Big5`, `Windows-1252` for legacy ERP exports).</li>
+            <li>Toggle 'Remove Duplicate Rows' and 'Trim Leading/Trailing Spaces' if cleaning CRM or mailing lists.</li>
+            <li>Drop your `.csv` or `.tsv` file into the dropzone and verify the crisp decoded text right inside the live preview box.</li>
+            <li>Download the fixed UTF-8 BOM `.csv` and double-click straight in Microsoft Excel — every accent and CJK character renders cleanly.</li>
+          </ol>
+        </section>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">❓ Frequently Asked Questions (Excel CSV Encoding &amp; UTF-8 BOM)</h2>
+          <details class="vf-faq-item" open>
+            <summary>Is it safe to fix customer CRM or payroll CSV files containing personal emails and phones?</summary>
+            <p>Yes. Every byte is decoded and re-encoded inside your browser's local RAM with 0 bytes transmitted over the network (verifiable in Offline Mode).</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>Will adding a UTF-8 BOM break Google Sheets, Python pandas, or PostgreSQL?</summary>
+            <p>Google Sheets, Excel, and modern importers handle UTF-8 BOM seamlessly. In Python pandas simply pass `encoding='utf-8-sig'`, or toggle BOM off when exporting strictly for legacy UNIX CLI pipelines.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>Can I also convert JSON API exports into Excel-safe CSV or SQL INSERT queries?</summary>
+            <p>Yes — VaultFile's JSON ↔ CSV / SQL / Markdown Converter automatically flattens nested JSON and prepends UTF-8 BOM for desktop Excel.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>Does the deduplicator preserve my header row and column order?</summary>
+            <p>Yes — the header row stays pinned at line 1 and duplicate subsequent rows are dropped in original encounter order.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>Why does Excel also turn long product SKUs or phone numbers into `1.23E+11`?</summary>
+            <p>That happens when Excel auto-casts unquoted numeric strings on double-click; keep leading-zero IDs formatted cleanly or import via Excel's Data → From Text/CSV wizard when preserving raw string types.</p>
+          </details>
+        </section>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">🛡️ Related Local CSV, Data &amp; Developer Tools</h2>
+          <div class="vf-grid">
+            <a class="vf-card" href="https://ddukkit.com/files/csv-encoding-fixer/">
+              <div>
+                <h3>Garbled CSV Encoding Fixer &amp; Deduplicator</h3>
+                <p>Fix broken accents &amp; CJK mojibake in Excel with UTF-8 BOM locally.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/json-to-csv/">
+              <div>
+                <h3>JSON ↔ CSV / SQL / Markdown Converter</h3>
+                <p>Flatten API JSON into Excel CSV, SQL INSERT, or Markdown tables.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/bank-statement-csv-cleaner/">
+              <div>
+                <h3>Bank Statement QBO/OFX → CSV Cleaner</h3>
+                <p>Convert bank exports to QuickBooks, Xero &amp; Excel UTF-8 BOM CSV.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/pii-text-redactor/">
+              <div>
+                <h3>AI Prompt PII Scrubber (CSV-Safe)</h3>
+                <p>Scrub customer emails, cards &amp; phones from CSVs before AI analysis.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/text-code-diff-checker/">
+              <div>
+                <h3>Offline Text &amp; Code Diff Checker</h3>
+                <p>Compare two CSV or config exports line-by-line locally.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/zip-extractor-maker/">
+              <div>
+                <h3>Instant ZIP Extractor &amp; Creator</h3>
+                <p>Unzip compressed data exports privately without WinRAR.</p>
+              </div>
+            </a>
+          </div>
+        </section>
+        <section class="vf-guide-section vf-guide-refs">
+          <h2 class="vf-guide-h2">📚 Character Encoding &amp; CSV Technical Standards</h2>
+          <ul class="vf-guide-list">
+            <li><a href="https://encoding.spec.whatwg.org/" target="_blank" rel="noopener">WHATWG Encoding Standard — Browser Native TextDecoder Specification (UTF-8, EUC-KR, Shift-JIS, Windows-1252) ↗</a></li>
+            <li><a href="https://unicode.org/faq/utf_bom.html" target="_blank" rel="noopener">Unicode Consortium — FAQ: UTF-8, UTF-16, UTF-32 &amp; Byte Order Mark (BOM) ↗</a></li>
+            <li><a href="https://datatracker.ietf.org/doc/html/rfc4180" target="_blank" rel="noopener">IETF RFC 4180 — Common Format and MIME Type for Comma-Separated Values (CSV) ↗</a></li>
+          </ul>
         </section>
       </article>
     </main>
@@ -130,6 +222,6 @@
     </nav>
   </footer>
   </div>
-  <script type="module" src="../../js/app.js?v=20270102v2"></script>
+  <script type="module" src="../../js/app.js?v=20270102v3"></script>
 </body>
 </html>

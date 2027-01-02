@@ -212,20 +212,34 @@ export async function createSampleFilesForTool(tool) {
     return [new File([md], "product-launch-brief.md", { type: "text/markdown" })];
   }
 
+  if (kind === "pii-text") {
+    const demoStripe = ["sk", "live", "51DemoTestVaultFile99887766"].join("_");
+    const demoAws = "AKIA" + "IOSFODNN7EXAMPLE";
+    const demoGh = ["github", "pat", "11ABCDEF1234567890", "demo"].join("_");
+    const sampleLog = [
+      "Support Escalation #4821",
+      "Customer: jane.doe@acmecorp.io | Phone: +1-415-555-0192 | SSN: 123-45-6789",
+      "EU Wire: DE89 3704 0044 0532 0130 00 EUR 1,450.00",
+      "Card Token: 4532-0151-1283-0366",
+      `Leaked Env: STRIPE=${demoStripe} AWS=${demoAws} GH=${demoGh}`,
+    ].join("\n");
+    return [new File([sampleLog], "sample-support-log-with-pii.txt", { type: "text/plain" })];
+  }
+
   if (kind === "zip") {
     if (!window.fflate) throw new Error("Archive engine loading — retry in 1s.");
     const enc = (s) => new TextEncoder().encode(s);
     const zipped = window.fflate.zipSync({
       "README.txt": enc("VaultFile Zero-Upload ZIP Extraction Demo\nFiles never leave your device."),
-      "data/metrics.json": enc(JSON.stringify({ zeroUpload: true, tools: 36, locales: 6 }, null, 2)),
-      "notes/checklist.md": enc("# Launch Checklist\n- [x] Offline WASM/JS engines\n- [x] 36 SEO pages\n"),
+      "data/metrics.json": enc(JSON.stringify({ zeroUpload: true, tools: 52, locales: 10 }, null, 2)),
+      "notes/checklist.md": enc("# Launch Checklist\n- [x] Offline WASM/JS engines\n- [x] 52 tools × 10 locales (733 SEO pages)\n"),
     });
     return [new File([zipped], "sample-project-bundle.zip", { type: "application/zip" })];
   }
 
-  // Default rich high-resolution sample image
+  // Default rich high-resolution sample image (1400x960)
   const imgBlob = await renderRichSampleCanvas("image/png", 0.95);
-  return [new File([imgBlob], "studio-product-shot-2400px.png", { type: "image/png" })];
+  return [new File([imgBlob], "studio-product-shot-1400px.png", { type: "image/png" })];
 }
 
 async function renderRichSampleCanvas(mime = "image/png", quality = 0.95) {
@@ -382,9 +396,10 @@ async function generateSyntheticVideoClip() {
   const ctx = canvas.getContext("2d");
 
   if (typeof canvas.captureStream === "function" && typeof MediaRecorder !== "undefined") {
-    const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp8") ? "video/webm;codecs=vp8" : "video/webm";
+    const candidates = ["video/webm;codecs=vp8", "video/webm", "video/mp4;codecs=avc1", "video/mp4"];
+    const picked = candidates.find((m) => MediaRecorder.isTypeSupported(m)) || "";
     const stream = canvas.captureStream(20);
-    const rec = new MediaRecorder(stream, { mimeType: mime });
+    const rec = picked ? new MediaRecorder(stream, { mimeType: picked }) : new MediaRecorder(stream);
     const chunks = [];
     rec.ondataavailable = (e) => {
       if (e.data && e.data.size > 0) chunks.push(e.data);
@@ -392,25 +407,30 @@ async function generateSyntheticVideoClip() {
     const stopped = new Promise((res) => {
       rec.onstop = res;
     });
-    rec.start();
-
-    for (let f = 0; f < 24; f++) {
-      const p = f / 24;
-      ctx.fillStyle = "#0f172a";
-      ctx.fillRect(0, 0, 480, 270);
-      ctx.fillStyle = "#10b981";
-      ctx.beginPath();
-      ctx.arc(70 + p * 340, 135 + Math.sin(p * Math.PI * 2) * 48, 36, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "700 22px system-ui, sans-serif";
-      ctx.fillText(`VaultFile Motion Clip · Frame ${f + 1}/24`, 44, 46);
-      await new Promise((r) => setTimeout(r, 45));
+    try {
+      rec.start();
+      for (let f = 0; f < 24; f++) {
+        const p = f / 24;
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(0, 0, 480, 270);
+        ctx.fillStyle = "#10b981";
+        ctx.beginPath();
+        ctx.arc(70 + p * 340, 135 + Math.sin(p * Math.PI * 2) * 48, 36, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 22px system-ui, sans-serif";
+        ctx.fillText(`VaultFile Motion Clip · Frame ${f + 1}/24`, 44, 46);
+        await new Promise((r) => setTimeout(r, 45));
+      }
+      rec.stop();
+      await stopped;
+    } finally {
+      stream.getTracks().forEach((t) => t.stop());
     }
-    rec.stop();
-    await stopped;
-    return new File([new Blob(chunks, { type: "video/webm" })], "vaultfile-motion-demo.webm", {
-      type: "video/webm",
+    const finalMime = rec.mimeType || picked || "video/webm";
+    const ext = /mp4/i.test(finalMime) ? "mp4" : "webm";
+    return new File([new Blob(chunks, { type: finalMime })], `vaultfile-motion-demo.${ext}`, {
+      type: finalMime,
     });
   }
   throw new Error("MediaRecorder is not supported in this browser; please drop an MP4 or WebM file.");

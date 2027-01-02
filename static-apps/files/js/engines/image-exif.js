@@ -121,47 +121,87 @@ function parseTiffDirectory(view, tiffStart, findings) {
   readIfd(firstIfd, false);
 }
 
-/** Losslessly strips all JPEG APP1..APP15 & COM metadata markers without re-encoding pixels when keeping JPG */
+/**
+ * Losslessly strips JPEG EXIF/XMP/IPTC/Comment privacy markers while:
+ * - Preserving ICC Color Profiles (APP2 "ICC_PROFILE\0") so iPhone Display P3 colors stay accurate
+ * - Requiring a valid SOS (0xFFDA) marker so malformed/truncated JPEGs never output corrupt 0-pixel files
+ * - Returning null when Orientation != 1 so caller bakes portrait orientation upright cleanly via Canvas
+ */
 export async function stripJpegSegmentsLossless(file) {
   const buf = await file.arrayBuffer();
   const view = new DataView(buf);
   if (view.byteLength < 4 || view.getUint16(0, false) !== 0xffd8) return null;
 
+  // Check if JPEG relies on non-normal EXIF Orientation (2..8); if so, return null to bake orientation upright via Canvas
+  const meta = await inspectImageExif(file).catch(() => null);
+  const orientTag = meta?.tags?.find((t) => t.key === "Orientation");
+  if (orientTag && Number(orientTag.value) > 1) return null;
+
   const chunks = [new Uint8Array([0xff, 0xd8])];
   let offset = 2;
+  let foundSos = false;
   while (offset + 2 <= view.byteLength) {
+    // Skip any 0xFF padding fill bytes before marker code
+    while (offset + 1 < view.byteLength && view.getUint8(offset) === 0xff && view.getUint8(offset + 1) === 0xff) {
+      offset++;
+    }
+    if (offset + 2 > view.byteLength) break;
     const marker = view.getUint16(offset, false);
+    if ((marker & 0xff00) !== 0xff00) break;
     if (marker === 0xffda) {
-      // Start of Scan — copy raw compressed entropy stream to end of file intact!
       chunks.push(new Uint8Array(buf, offset));
+      foundSos = true;
       break;
+    }
+    if (marker === 0xffd9) break;
+    // Standalone markers without payload length (TEM 0xFF01, RST0..RST7 0xFFD0..0xFFD7)
+    if (marker === 0xff01 || (marker >= 0xffd0 && marker <= 0xffd7)) {
+      chunks.push(new Uint8Array(buf, offset, 2));
+      offset += 2;
+      continue;
     }
     if (offset + 4 > view.byteLength) break;
     const segLen = view.getUint16(offset + 2, false);
     if (segLen < 2 || offset + 2 + segLen > view.byteLength) break;
 
-    // Keep JFIF APP0 (0xFFE0), quantization/Huffman/SOF tables; strip EXIF/XMP/IPTC/ICC/Comments (0xFFE1..0xFFEF, 0xFFFE)
-    const isPrivacyMetadata = (marker >= 0xffe1 && marker <= 0xffef) || marker === 0xfffe;
+    // Preserve APP2 ICC_PROFILE (0xFFE2 starting with "ICC_PROFILE\0") to avoid Display P3 washout
+    let isIccProfile = false;
+    if (marker === 0xffe2 && segLen >= 14) {
+      const sig = String.fromCharCode(...new Uint8Array(buf, offset + 4, 11));
+      if (sig === "ICC_PROFILE") isIccProfile = true;
+    }
+    const isPrivacyMetadata = ((marker >= 0xffe1 && marker <= 0xffef) && !isIccProfile) || marker === 0xfffe;
     if (!isPrivacyMetadata) {
       chunks.push(new Uint8Array(buf, offset, 2 + segLen));
     }
     offset += 2 + segLen;
   }
+  if (!foundSos) return null;
   return new Blob(chunks, { type: "image/jpeg" });
 }
 
 /** Loads any browser-decodable image (including SVG, WebP, PNG, JPG, GIF, BMP, AVIF, and supported HEIC) into HTMLImageElement */
 export async function decodeImageFile(file) {
-  // SVG special handling to preserve crisp vector scaling
-  if (file.type === "image/svg+xml" || /\.svg$/i.test(file.name)) {
-    const text = await file.text();
-    const svgBlob = new Blob([text], { type: "image/svg+xml;charset=utf-8" });
-    return loadBlobAsImage(svgBlob);
+  if (!file || file.size === 0) {
+    throw new Error("Empty (0-byte) file cannot be decoded. Please select a valid image file.");
   }
-  return loadBlobAsImage(file);
+  // SVG special handling: inject explicit width/height from viewBox when missing (fixes Firefox blank/distorted SVGs)
+  if (file.type === "image/svg+xml" || /\.svg$/i.test(file.name)) {
+    let text = await file.text();
+    const openSvg = /<svg\b[^>]*>/i.exec(text);
+    if (openSvg && !/\bwidth\s*=/i.test(openSvg[0]) && !/\bheight\s*=/i.test(openSvg[0])) {
+      const vb = /viewBox\s*=\s*["']\s*[\d.-]+\s+[\d.-]+\s+([\d.]+)\s+([\d.]+)\s*["']/i.exec(openSvg[0]);
+      if (vb) {
+        text = text.replace(openSvg[0], openSvg[0].replace(/>$/, ` width="${vb[1]}" height="${vb[2]}">`));
+      }
+    }
+    const svgBlob = new Blob([text], { type: "image/svg+xml;charset=utf-8" });
+    return loadBlobAsImage(svgBlob, file.name);
+  }
+  return loadBlobAsImage(file, file.name);
 }
 
-function loadBlobAsImage(blob) {
+function loadBlobAsImage(blob, fileName = "") {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(blob);
     const img = new Image();
@@ -171,9 +211,12 @@ function loadBlobAsImage(blob) {
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
+      const isHeic = /\.(heic|heif)$/i.test(fileName) || /hei[cf]/i.test(blob.type || "");
       reject(
         new Error(
-          "This browser could not natively decode the image format. For Apple HEIC on older Windows browsers, install HEIF Image Extensions or drop PNG/JPG/WebP/SVG."
+          isHeic
+            ? "Apple HEIC decoding is supported natively on Safari (macOS/iOS). On Chrome/Firefox/Windows, export as JPG/PNG or open this page in Safari."
+            : `Unsupported or corrupted image file (${fileName || "input"}). Please drop a valid JPG, PNG, WebP, GIF, AVIF, or SVG file.`
         )
       );
     };
@@ -261,6 +304,16 @@ export async function transformImage(file, options = {}) {
     outH = Math.max(1, Math.round(outH * ratio));
   }
 
+  // Clamp oversized canvas area safely inside Safari's 16.7MP limit
+  const MAX_CANVAS_PIXELS = 16_000_000;
+  let clampedNote = "";
+  if (outW * outH > MAX_CANVAS_PIXELS) {
+    const down = Math.sqrt(MAX_CANVAS_PIXELS / (outW * outH));
+    outW = Math.max(1, Math.round(outW * down));
+    outH = Math.max(1, Math.round(outH * down));
+    clampedNote = " · Scaled to browser 16MP canvas limit";
+  }
+
   const { mime, ext } = resolveMime(format);
   const canvas = document.createElement("canvas");
   canvas.width = outW;
@@ -281,11 +334,26 @@ export async function transformImage(file, options = {}) {
   }
 
   let blob = await canvasToBlob(canvas, mime, quality);
+  canvas.width = 0;
+  canvas.height = 0;
   // Fallback to WebP if browser doesn't encode AVIF
   let finalExt = ext;
+  let fallbackNote = "";
   if (mime === "image/avif" && blob.type !== "image/avif") {
-    blob = await canvasToBlob(canvas, "image/webp", quality);
+    blob = await canvasToBlob(canvas, "image/webp", quality).catch(() => blob);
+    if (blob.type !== "image/webp") {
+      // Rebuild canvas briefly if width=0 prevented fallback
+      const c2 = document.createElement("canvas");
+      c2.width = outW;
+      c2.height = outH;
+      const ctx2 = c2.getContext("2d");
+      ctx2.drawImage(img, srcX, srcY, srcW, srcH, 0, 0, outW, outH);
+      blob = await canvasToBlob(c2, "image/webp", quality);
+      c2.width = 0;
+      c2.height = 0;
+    }
     finalExt = "webp";
+    fallbackNote = " · Browser lacks AVIF encode, saved as WebP";
   }
 
   return {
@@ -294,12 +362,13 @@ export async function transformImage(file, options = {}) {
     width: outW,
     height: outH,
     originalSize: file.size,
+    note: `${outW}×${outH}px${fallbackNote}${clampedNote}`,
   };
 }
 
 function drawWatermark(ctx, w, h, text, mode, opacity) {
   ctx.save();
-  const fontSize = Math.max(16, Math.round(Math.min(w, h) * 0.045));
+  let fontSize = Math.max(16, Math.round(Math.min(w, h) * 0.045));
   ctx.font = `700 ${fontSize}px system-ui, -apple-system, sans-serif`;
   ctx.globalAlpha = Math.max(0.08, Math.min(0.95, Number(opacity) || 0.32));
 
@@ -320,13 +389,20 @@ function drawWatermark(ctx, w, h, text, mode, opacity) {
     }
   } else {
     const pad = Math.round(fontSize * 0.9);
-    const tw = ctx.measureText(text).width;
+    let tw = ctx.measureText(text).width;
+    if (tw > w - pad * 2.4) {
+      fontSize = Math.max(11, Math.floor((fontSize * (w - pad * 2.4)) / Math.max(1, tw)));
+      ctx.font = `700 ${fontSize}px system-ui, -apple-system, sans-serif`;
+      tw = ctx.measureText(text).width;
+    }
+    const boxX = Math.max(8, w - tw - pad * 1.8);
+    const boxW = Math.min(w - 16, tw + pad * 1.2);
     ctx.fillStyle = "rgba(15, 23, 42, 0.62)";
     ctx.beginPath();
-    ctx.roundRect(w - tw - pad * 1.8, h - fontSize - pad * 1.5, tw + pad * 1.2, fontSize + pad * 0.9, 8);
+    ctx.roundRect(boxX, h - fontSize - pad * 1.5, boxW, fontSize + pad * 0.9, 8);
     ctx.fill();
     ctx.fillStyle = "#ffffff";
-    ctx.fillText(text, w - tw - pad * 1.2, h - pad * 0.95);
+    ctx.fillText(text, boxX + pad * 0.6, h - pad * 0.95);
   }
   ctx.restore();
 }
@@ -346,11 +422,11 @@ export async function compressImageToTargetKB(file, targetKB = 100, preferredFor
   let bestBlob = null;
   let bestDims = { w: origW, h: origH };
 
-  // Try progressive dimension scales if ultra-tiny target (e.g. 20KB) cannot be reached at 100% dimensions
-  const scales = [1, 0.82, 0.65, 0.5, 0.36, 0.25];
+  // Try progressive dimension scales down to 12% so even 20KB exam-photo targets fit cleanly
+  const scales = [1, 0.82, 0.65, 0.5, 0.36, 0.25, 0.18, 0.12];
   for (const scale of scales) {
-    const w = Math.max(64, Math.round(origW * scale));
-    const h = Math.max(64, Math.round(origH * scale));
+    const w = Math.max(48, Math.round(origW * scale));
+    const h = Math.max(48, Math.round(origH * scale));
     const canvas = document.createElement("canvas");
     canvas.width = w;
     canvas.height = h;
@@ -366,6 +442,8 @@ export async function compressImageToTargetKB(file, targetKB = 100, preferredFor
     if (minProbe.size > targetBytes && scale !== scales[scales.length - 1]) {
       bestBlob = minProbe;
       bestDims = { w, h };
+      canvas.width = 0;
+      canvas.height = 0;
       continue;
     }
 
@@ -383,17 +461,20 @@ export async function compressImageToTargetKB(file, targetKB = 100, preferredFor
         hi = mid;
       }
     }
+    canvas.width = 0;
+    canvas.height = 0;
     bestBlob = fit;
     bestDims = { w, h };
     if (bestBlob.size <= targetBytes) break;
   }
 
+  const exceeded = bestBlob.size > targetBytes ? ` · ⚠️ Closest legible size (${Math.ceil(bestBlob.size / 1024)} KB)` : "";
   return {
     blob: bestBlob,
     name: replaceExt(file.name, ext),
     width: bestDims.w,
     height: bestDims.h,
     originalSize: file.size,
-    note: `${bestDims.w}×${bestDims.h}px · Target ≤ ${targetKB} KB`,
+    note: `${bestDims.w}×${bestDims.h}px · Target ≤ ${targetKB} KB${exceeded}`,
   };
 }

@@ -7,6 +7,14 @@
 
 import { compressImageToTargetKB, resolveMime, stripJpegSegmentsLossless, transformImage } from "./image-exif.js";
 
+function mimeToExt(mime, fallbackExt) {
+  if (mime === "image/jpeg") return "jpg";
+  if (mime === "image/png") return "png";
+  if (mime === "image/webp") return "webp";
+  if (mime === "image/avif") return "avif";
+  return fallbackExt;
+}
+
 export async function runWorkflowPipeline(files, options = {}) {
   const {
     outputFormat = "webp",
@@ -17,8 +25,9 @@ export async function runWorkflowPipeline(files, options = {}) {
     bundleZip = true,
   } = options;
 
-  const { ext } = resolveMime(outputFormat);
+  const { ext: requestedExt } = resolveMime(outputFormat);
   const processed = [];
+  const usedNames = new Set();
   let totalInputBytes = 0;
 
   for (let idx = 0; idx < files.length; idx++) {
@@ -35,39 +44,54 @@ export async function runWorkflowPipeline(files, options = {}) {
     });
 
     let finalBlob = step1.blob;
-    // Step 4: Optional strict Target-KB fit
+    let formatSwitchedNote = "";
+    // Step 4: Optional strict Target-KB fit (match actual encoded MIME extension so PNG never contains WebP bytes!)
     if (Number(targetKB) > 0 && finalBlob.size > Number(targetKB) * 1024) {
       const tempFile = new File([finalBlob], step1.name, { type: finalBlob.type });
       const fitted = await compressImageToTargetKB(tempFile, Number(targetKB), outputFormat);
       finalBlob = fitted.blob;
+      if (outputFormat === "png" && finalBlob.type === "image/webp") {
+        formatSwitchedNote = " · Auto-WebP for KB cap";
+      }
     }
 
+    const actualExt = mimeToExt(finalBlob.type, requestedExt);
+
     // Step 5: Guarantee 0 APP1/EXIF markers if output is JPEG
-    if (ext === "jpg") {
+    if (actualExt === "jpg") {
       const cleanJpg = await stripJpegSegmentsLossless(new File([finalBlob], step1.name, { type: "image/jpeg" }));
       if (cleanJpg) finalBlob = cleanJpg;
     }
 
-    // Step 6: Pattern rename ({name}, {n}, {date})
+    // Step 6: Pattern rename ({name}, {n}, {date}) preserving Unicode letters/numbers & preventing collisions
     const origStem = file.name.replace(/\.[^.]+$/, "");
     const numStr = String(idx + 1).padStart(2, "0");
     const dateStr = new Date().toISOString().slice(0, 10);
-    const stem = (renamePattern || "{name}-clean")
-      .replace(/\{name\}/gi, origStem)
-      .replace(/\{n\}/gi, numStr)
-      .replace(/\{date\}/gi, dateStr)
-      .replace(/[^a-zA-Z0-9._-]+/g, "-");
+    const stem =
+      (renamePattern || "{name}-clean")
+        .replace(/\{name\}/gi, origStem)
+        .replace(/\{n\}/gi, numStr)
+        .replace(/\{date\}/gi, dateStr)
+        .replace(/[^\p{L}\p{N}._-]+/gu, "-")
+        .replace(/^-+|-+$/g, "") || `asset-${numStr}`;
+
+    let finalName = `${stem}.${actualExt}`;
+    let dup = 2;
+    while (usedNames.has(finalName)) {
+      finalName = `${stem}-${dup++}.${actualExt}`;
+    }
+    usedNames.add(finalName);
 
     processed.push({
       blob: finalBlob,
-      name: `${stem}.${ext}`,
+      name: finalName,
       originalSize: file.size,
-      note: `Chained: ${ext.toUpperCase()}${maxWidth ? ` · ≤${maxWidth}px` : ""}${targetKB ? ` · ≤${targetKB}KB` : ""} · EXIF Stripped`,
+      note: `Chained: ${actualExt.toUpperCase()}${maxWidth ? ` · ≤${maxWidth}px` : ""}${targetKB ? ` · ≤${targetKB}KB` : ""}${formatSwitchedNote} · EXIF Stripped`,
     });
   }
 
   if (bundleZip && processed.length > 1 && window.fflate) {
-    const zipMap = {};
+    const zipMap = Object.create(null);
     for (const item of processed) {
       zipMap[item.name] = new Uint8Array(await item.blob.arrayBuffer());
     }

@@ -701,7 +701,7 @@ export const TOOLS = [
     descKo: "화면 녹화 영상이나 제품 데모 MP4·WebM 클립을 무거운 엔진 다운로드 대기 없이 즉시 부드러운 무한반복 GIF로 변환합니다.",
     keywords: ["mp4 to gif no upload", "private screen recording to gif", "browser gif encoder", "동영상 gif 변환 무업로드"],
     controls: [
-      { key: "width", labelEn: "GIF Width (px)", labelKo: "가로 해상도 (px)", type: "select", default: "420", options: [["320", "320px (Slack / Discord)"], ["480", "480px (GitHub / Docs)"], ["640", "640px (Product Hunt HD)"]] },
+      { key: "width", labelEn: "GIF Width (px)", labelKo: "가로 해상도 (px)", type: "select", default: "480", options: [["320", "320px (Slack / Discord)"], ["480", "480px (GitHub / Docs)"], ["640", "640px (Product Hunt HD)"]] },
       { key: "fps", labelEn: "Frame Rate (FPS)", labelKo: "초당 프레임 (FPS)", type: "select", default: "10", options: [["8", "8 FPS (Compact)"], ["10", "10 FPS (Balanced)"], ["14", "14 FPS (Smooth)"]] },
       { key: "maxDurationSec", labelEn: "Clip Duration (sec)", labelKo: "변환 길이 (초)", type: "number", default: 4, min: 1, max: 12 },
     ],
@@ -744,7 +744,7 @@ export const TOOLS = [
     descKo: "MP4·WebM 영상에서 화질 저하 없는 원본 해상도 정지 프레임(PNG·WebP)을 최대 24장 연속 추출해 ZIP으로 내려받습니다.",
     keywords: ["extract frames from video offline", "video to png sequence browser", "동영상 프레임 추출 썸네일"],
     controls: [
-      { key: "frameCount", labelEn: "Frames to Capture", labelKo: "추출할 프레임 수", type: "select", default: "8", options: [["1", "1 Cover Thumbnail"], ["6", "6 Storyboard Stills"], ["12", "12 Frame Burst (.ZIP)"], ["24", "24 Frame Sequence (.ZIP)"]] },
+      { key: "frameCount", labelEn: "Frames to Capture", labelKo: "추출할 프레임 수", type: "select", default: "6", options: [["1", "1 Cover Thumbnail"], ["6", "6 Storyboard Stills"], ["12", "12 Frame Burst (.ZIP)"], ["24", "24 Frame Sequence (.ZIP)"]] },
       { key: "format", labelEn: "Image Format", labelKo: "저장 포맷", type: "select", default: "png", options: [["png", "PNG (Lossless)"], ["webp", "WebP"], ["jpg", "JPG"]] },
     ],
   },
@@ -1038,6 +1038,7 @@ export const TOOLS = [
     badge: "AI SAFE",
     featured: true,
     noFileNeeded: true,
+    allowOptionalFile: true,
     engine: "pii-redactor",
     sampleType: "pii-text",
     accept: ".txt,.csv,.json,.log,.md,text/plain",
@@ -1213,7 +1214,7 @@ export const TOOLS = [
     keywords: ["free ics calendar invite generator", "create ics file for email newsletter", "ics 캘린더 초대장 만들기"],
     controls: [
       { key: "eventTitle", labelEn: "Event Title", labelKo: "일정 제목", type: "text", default: "Q1 Global Launch Strategy Sync" },
-      { key: "startDateTime", labelEn: "Start Date & Time (Local)", labelKo: "시작 일시 (YYYY-MM-DDTHH:MM)", type: "text", default: "2026-12-30T15:00" },
+      { key: "startDateTime", labelEn: "Start Date & Time (Local)", labelKo: "시작 일시 (로컬 시간)", type: "datetime-local", default: "2027-01-15T15:00" },
       { key: "durationMinutes", labelEn: "Duration (minutes)", labelKo: "소요 시간 (분)", type: "number", default: 45, min: 5, max: 1440 },
       { key: "locationOrUrl", labelEn: "Meeting URL or Physical Address", labelKo: "화상회의 링크 또는 장소", type: "text", default: "https://meet.google.com/vaultfile-sync" },
       { key: "description", labelEn: "Agenda / Notes", labelKo: "일정 메모", type: "textarea", default: "Review live SEO indexing metrics and Product Hunt launch checklist." },

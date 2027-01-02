@@ -14,7 +14,12 @@ function toYaml(value, indent = 0) {
   if (value === null) return "null";
   if (typeof value === "boolean" || typeof value === "number") return String(value);
   if (typeof value === "string") {
-    if (value === "" || /[:#\-\n\r{}\[\],&*?|>!%@`]|^\s|\s$/.test(value)) {
+    if (
+      value === "" ||
+      /^(?:true|false|yes|no|on|off|null|~)$/i.test(value) ||
+      /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(value) ||
+      /^['"]|[:#\-\n\r{}\[\],&*?|>!%@`]|^\s|\s$/.test(value)
+    ) {
       return JSON.stringify(value);
     }
     return value;
@@ -157,14 +162,31 @@ export async function diffTwoTexts(opts = {}) {
 
   const a = String(opts.textA || "").replace(/\r\n/g, "\n").split("\n");
   const b = String(opts.textB || "").replace(/\r\n/g, "\n").split("\n");
-  const m = Math.min(a.length, 600);
-  const n = Math.min(b.length, 600);
 
-  // LCS DP table
+  // Trim identical prefix & suffix lines first so edits anywhere in 10,000-line files diff accurately!
+  let prefix = 0;
+  while (prefix < a.length && prefix < b.length && norm(a[prefix]) === norm(b[prefix])) prefix++;
+  let suffix = 0;
+  while (
+    suffix < a.length - prefix &&
+    suffix < b.length - prefix &&
+    norm(a[a.length - 1 - suffix]) === norm(b[b.length - 1 - suffix])
+  ) {
+    suffix++;
+  }
+
+  const midA = a.slice(prefix, a.length - suffix);
+  const midB = b.slice(prefix, b.length - suffix);
+  const MAX_LCS = 1200;
+  const truncated = midA.length > MAX_LCS || midB.length > MAX_LCS;
+  const m = Math.min(midA.length, MAX_LCS);
+  const n = Math.min(midB.length, MAX_LCS);
+
+  // LCS DP table on changed middle region
   const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
   for (let i = m - 1; i >= 0; i--) {
     for (let j = n - 1; j >= 0; j--) {
-      if (norm(a[i]) === norm(b[j])) {
+      if (norm(midA[i]) === norm(midB[j])) {
         dp[i][j] = dp[i + 1][j + 1] + 1;
       } else {
         dp[i][j] = dp[i + 1][j] >= dp[i][j + 1] ? dp[i + 1][j] : dp[i][j + 1];
@@ -173,40 +195,62 @@ export async function diffTwoTexts(opts = {}) {
   }
 
   const ops = [];
-  let i = 0;
-  let j = 0;
   let added = 0;
   let removed = 0;
   let same = 0;
+
+  for (let k = 0; k < prefix; k++) {
+    ops.push({ type: "same", lineA: k + 1, lineB: k + 1, text: b[k] });
+    same++;
+  }
+
+  let i = 0;
+  let j = 0;
   while (i < m && j < n) {
-    if (norm(a[i]) === norm(b[j])) {
-      ops.push({ type: "same", lineA: i + 1, lineB: j + 1, text: b[j] });
+    if (norm(midA[i]) === norm(midB[j])) {
+      ops.push({ type: "same", lineA: prefix + i + 1, lineB: prefix + j + 1, text: midB[j] });
       same++;
       i++;
       j++;
     } else if (dp[i + 1][j] >= dp[i][j + 1]) {
-      ops.push({ type: "del", lineA: i + 1, lineB: "", text: a[i] });
+      ops.push({ type: "del", lineA: prefix + i + 1, lineB: "", text: midA[i] });
       removed++;
       i++;
     } else {
-      ops.push({ type: "add", lineA: "", lineB: j + 1, text: b[j] });
+      ops.push({ type: "add", lineA: "", lineB: prefix + j + 1, text: midB[j] });
       added++;
       j++;
     }
   }
   while (i < m) {
-    ops.push({ type: "del", lineA: i + 1, lineB: "", text: a[i++] });
+    ops.push({ type: "del", lineA: prefix + i + 1, lineB: "", text: midA[i++] });
     removed++;
   }
   while (j < n) {
-    ops.push({ type: "add", lineA: "", lineB: j + 1, text: b[j++] });
+    ops.push({ type: "add", lineA: "", lineB: prefix + j + 1, text: midB[j++] });
     added++;
+  }
+  if (truncated) {
+    for (let k = m; k < midA.length; k++) {
+      ops.push({ type: "del", lineA: prefix + k + 1, lineB: "", text: midA[k] });
+      removed++;
+    }
+    for (let k = n; k < midB.length; k++) {
+      ops.push({ type: "add", lineA: "", lineB: prefix + k + 1, text: midB[k] });
+      added++;
+    }
+  }
+  for (let k = 0; k < suffix; k++) {
+    const idxA = a.length - suffix + k;
+    const idxB = b.length - suffix + k;
+    ops.push({ type: "same", lineA: idxA + 1, lineB: idxB + 1, text: b[idxB] });
+    same++;
   }
 
   const unified = [
     `--- Original (v1: ${a.length} lines)`,
     `+++ Revised  (v2: ${b.length} lines)`,
-    `@@ Summary: +${added} added, -${removed} removed, =${same} unchanged @@`,
+    `@@ Summary: +${added} added, -${removed} removed, =${same} unchanged${truncated ? " (large diff tail linearized)" : ""} @@`,
     ...ops.map((o) => `${o.type === "add" ? "+ " : o.type === "del" ? "- " : "  "}${o.text}`),
   ].join("\n");
 
@@ -262,16 +306,19 @@ export async function analyzeWordByteTokens(opts = {}) {
     }
   }
 
-  const words = text.trim().split(/\s+/).filter(Boolean);
-  const wordCount = words.length;
+  // Separate non-CJK space-delimited words from CJK characters so reading time never double-counts Korean
+  // and space-less Japanese/Chinese text reports accurate word/unit counts.
+  const nonCjkText = text.replace(/[\uAC00-\uD7AF\u3040-\u9FFF]/g, " ");
+  const nonCjkWords = nonCjkText.trim().split(/\s+/).filter(Boolean).length;
+  const wordCount = nonCjkWords + Math.round(cjkChars / 2);
   const lines = text.replace(/\r\n/g, "\n").split("\n").length;
   const paragraphs = text.trim().split(/\n\s*\n/).filter(Boolean).length;
   const sentences = text.split(/[.!?。！？]+/).map((s) => s.trim()).filter(Boolean).length;
 
-  // Estimated LLM tokens (GPT-4o / Claude / Gemini heuristic: ~1.5 CJK chars/tok, ~4 Latin chars/tok)
+  // Estimated LLM tokens (GPT-4o / Claude / Gemini heuristic: ~1.4 CJK chars/tok, ~4 Latin chars/tok)
   const latinChars = Math.max(0, charsWithSpaces - cjkChars);
   const estTokens = Math.max(1, Math.round(latinChars / 4 + cjkChars / 1.4));
-  const readSec = Math.max(1, Math.round((wordCount / 220 + cjkChars / 500) * 60));
+  const readSec = Math.max(1, Math.round((nonCjkWords / 220 + cjkChars / 500) * 60));
 
   // Top 8 keyword density (tokens >= 2 chars)
   const freq = new Map();
@@ -329,14 +376,24 @@ export async function analyzeWordByteTokens(opts = {}) {
   ];
 }
 
+// 256 distinct easy-to-type words (8.0 bits/word): 6 words + 2-digit number = ~54.5 bits total CSPRNG entropy
 const DICE_WORDS = [
-  "amber", "atlas", "badge", "birch", "cedar", "cipher", "cliff", "cobalt", "comet", "coral",
-  "crane", "delta", "drift", "ember", "falcon", "fjord", "flint", "frost", "glade", "granite",
-  "harbor", "haven", "indigo", "ivory", "jasper", "kelp", "lantern", "linden", "lotus", "maple",
-  "meadow", "mesa", "nebula", "nickel", "oasis", "obsidian", "olive", "onyx", "orbit", "osprey",
-  "pebble", "photon", "pine", "prism", "pulse", "quartz", "raven", "ridge", "river", "saffron",
-  "sequoia", "signal", "slate", "solar", "spruce", "summit", "timber", "topaz", "velvet", "vertex",
-  "voyage", "willow", "zenith", "zephyr",
+  "acorn", "agate", "alder", "amber", "anchor", "anise", "anvil", "apex", "apricot", "arbor", "arrow", "aspen", "aster", "atlas", "atoll", "aurora",
+  "badge", "balsa", "bamboo", "basalt", "basil", "beacon", "beech", "berry", "bison", "birch", "blade", "bloom", "bluff", "boulder", "branch", "breeze",
+  "briar", "brook", "cairn", "canyon", "caper", "carob", "cedar", "chalk", "chime", "cider", "cinder", "cipher", "citron", "cliff", "clover", "cobalt",
+  "comet", "condor", "copper", "coral", "crane", "creek", "crest", "crisp", "crocus", "crown", "cypress", "dahlia", "dawn", "delta", "dewdrop", "drift",
+  "dune", "eagle", "echo", "eddy", "elder", "elm", "ember", "emerald", "ermine", "estuary", "fable", "falcon", "fennel", "fern", "field", "finch",
+  "fjord", "flame", "flint", "flora", "flute", "foothill", "forest", "forge", "fossil", "foxglove", "frost", "gable", "garnet", "geyser", "ginger", "glacier",
+  "glade", "gleam", "glen", "granite", "grove", "gull", "harbor", "harvest", "haven", "hazel", "heath", "hemlock", "heron", "hickory", "hollow", "horizon",
+  "ibis", "icicle", "indigo", "inlet", "iris", "island", "ivory", "jade", "jasper", "juniper", "kayak", "kelp", "kestrel", "kettle", "lagoon", "lantern",
+  "larch", "lark", "laurel", "lava", "leaf", "lichen", "lilac", "linden", "linnet", "lotus", "lupine", "lynx", "magpie", "mallow", "maple", "marble",
+  "marsh", "meadow", "merlin", "mesa", "mica", "millet", "mint", "mist", "monarch", "moss", "mulberry", "myrtle", "narwhal", "nebula", "nectar", "nettle",
+  "nickel", "nimbus", "north", "nutmeg", "oak", "oasis", "obsidian", "ochre", "olive", "onyx", "opal", "orbit", "orchid", "oriole", "osprey", "otter",
+  "owl", "oyster", "paddle", "palm", "papaya", "parrot", "pebble", "pecan", "pelican", "peony", "pepper", "perch", "petal", "pewter", "photon", "pine",
+  "pipit", "plover", "plum", "poplar", "poppy", "prairie", "prism", "puffin", "pulse", "pumice", "quail", "quartz", "quince", "quiver", "radish", "rain",
+  "rapids", "raven", "redwood", "reed", "reef", "ridge", "ripple", "river", "robin", "rowan", "ruby", "russet", "sable", "saffron", "sage", "salmon",
+  "sandal", "sapphire", "savanna", "scarlet", "sequoia", "serval", "shale", "shell", "shimmer", "signal", "silver", "siskin", "slate", "snow", "solar", "sorrel",
+  "sparrow", "spruce", "starling", "summit", "sundial", "swallow", "sycamore", "tamarind", "thistle", "thrush", "thyme", "timber", "topaz", "tulip", "velvet", "zephyr",
 ];
 
 function randInt(max) {
@@ -359,17 +416,28 @@ function makeUuidV4() {
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 }
 
+let _lastUuidV7Ms = 0n;
+let _uuidV7Seq = 0;
+
 function makeUuidV7() {
   const b = new Uint8Array(16);
   crypto.getRandomValues(b);
-  const ts = BigInt(Date.now());
+  let ts = BigInt(Date.now());
+  if (ts === _lastUuidV7Ms) {
+    _uuidV7Seq = (_uuidV7Seq + 1) & 0x0fff;
+    if (_uuidV7Seq === 0) ts = _lastUuidV7Ms + 1n;
+  } else {
+    _lastUuidV7Ms = ts;
+    _uuidV7Seq = ((b[6] & 0x0f) << 8) | b[7];
+  }
   b[0] = Number((ts >> 40n) & 0xffn);
   b[1] = Number((ts >> 32n) & 0xffn);
   b[2] = Number((ts >> 24n) & 0xffn);
   b[3] = Number((ts >> 16n) & 0xffn);
   b[4] = Number((ts >> 8n) & 0xffn);
   b[5] = Number(ts & 0xffn);
-  b[6] = (b[6] & 0x0f) | 0x70;
+  b[6] = 0x70 | ((_uuidV7Seq >> 8) & 0x0f);
+  b[7] = _uuidV7Seq & 0xff;
   b[8] = (b[8] & 0x3f) | 0x80;
   const h = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
@@ -397,12 +465,13 @@ export async function generateSecretsAndKeys(opts = {}) {
     }
     note = `${count} × 256-bit WebCrypto CSPRNG .env secret pairs (256 bits entropy)`;
   } else if (mode === "passphrase") {
+    const bitsTotal = (6 * Math.log2(DICE_WORDS.length) + Math.log2(90)).toFixed(1);
     for (let i = 0; i < count; i++) {
-      const words = [0, 1, 2, 3].map(() => DICE_WORDS[randInt(DICE_WORDS.length)]);
+      const words = [0, 1, 2, 3, 4, 5].map(() => DICE_WORDS[randInt(DICE_WORDS.length)]);
       const num = 10 + randInt(90);
       lines.push(`${words.join("-")}-${num}`);
     }
-    note = `${count} Diceware passphrases (~30.5+ bits/word CSPRNG)`;
+    note = `${count} Diceware passphrases (~${bitsTotal} bits total CSPRNG)`;
   } else if (mode === "uuid-v4") {
     filename = "uuids-v4.txt";
     for (let i = 0; i < count; i++) lines.push(makeUuidV4());

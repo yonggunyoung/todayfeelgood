@@ -23,8 +23,8 @@ const repoRoot = resolve(__dirname, "..", "..");
 const outRoot = resolve(repoRoot, "static-apps", "files");
 const SITE_ORIGIN = "https://ddukkit.com";
 const APP_BASE = "/files";
-const ASSET_VER = "20270102v2";
-const HUB_VER = "20270102v2";
+const ASSET_VER = "20270102v3";
+const HUB_VER = "20270102v3";
 const MCP_REPO = "https://github.com/yonggunyoung/vaultfile-mcp";
 const MCP_REVISION = "c37611d458a496fa6a062aba2762122fa07dfe5a";
 const MCP_ARGS = ["-y", `--package=${MCP_REPO}/archive/${MCP_REVISION}.tar.gz`, "vaultfile-mcp"];
@@ -477,7 +477,7 @@ ${renderSharedNav(loc, rel, tool.slug)}
             </div>
           </div>
           ${
-            !tool.noFileNeeded
+            !tool.noFileNeeded || tool.allowOptionalFile
               ? `<button type="button" class="vf-sample-btn" id="vf-try-sample-btn">${esc(loc.trySample)}</button>`
               : ""
           }

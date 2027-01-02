@@ -58,9 +58,9 @@ export async function redactPiiText(files, options = {}) {
   let out = sourceText;
 
   if (redactSecrets) {
-    // OpenAI / Anthropic / Stripe / AWS / GitHub / Slack tokens
+    // OpenAI / Anthropic / Stripe (sk_live_/sk_test_/pk_live_/rk_live_) / AWS (AKIA/ASIA) / GitHub (ghp/gho/ghu/ghs/github_pat) / Slack / Google
     out = out.replace(
-      /\b(sk-(?:proj-|live-|test-)?[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{12,}|AIza[0-9A-Za-z\-_]{30,})\b/g,
+      /\b((?:sk|pk|rk)_(?:live|test)_[A-Za-z0-9]{16,}|sk-(?:proj-|ant-[a-z0-9-]+-)?[A-Za-z0-9_-]{20,}|(?:AKIA|ASIA)[0-9A-Z]{16}|github_pat_[A-Za-z0-9_]{22,}|(?:ghp|gho|ghu|ghs)_[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{12,}|AIza[0-9A-Za-z\-_]{30,})\b/g,
       (m) => replaceEntity("API_KEY", m)
     );
   }
@@ -72,10 +72,11 @@ export async function redactPiiText(files, options = {}) {
   // US SSN (XXX-XX-XXXX)
   out = out.replace(/\b(?!000|666|9\d\d)\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b/g, (m) => replaceEntity("SSN", m));
 
-  // EU IBAN
-  out = out.replace(/\b[A-Z]{2}\d{2}(?:[\s-]?[A-Z0-9]{4}){3,7}(?:[\s-]?[A-Z0-9]{1,4})?\b/g, (m) =>
-    m.replace(/[\s-]/g, "").length >= 15 ? replaceEntity("IBAN", m) : m
-  );
+  // EU IBAN (ISO 13616 Mod-97 validated — preserves adjacent currency tags like EUR/GBP!)
+  out = out.replace(/\b[A-Z]{2}\d{2}(?:[\s-]?[A-Z0-9]{4}){2,7}(?:[\s-]?[A-Z0-9]{1,4})?\b/g, (m) => {
+    const compact = m.replace(/[\s-]/g, "");
+    return compact.length >= 15 && compact.length <= 34 && ibanMod97Valid(compact) ? replaceEntity("IBAN", m) : m;
+  });
 
   // Credit Cards (13-19 digits, Luhn validated to avoid false positives!)
   out = out.replace(/\b(?:\d[ -]*?){13,19}\b/g, (m) => {
@@ -115,6 +116,23 @@ export async function redactPiiText(files, options = {}) {
   ];
 }
 
+function ibanMod97Valid(compact) {
+  const rearranged = compact.slice(4) + compact.slice(0, 4);
+  let rem = 0;
+  for (let i = 0; i < rearranged.length; i++) {
+    const ch = rearranged.charCodeAt(i);
+    if (ch >= 48 && ch <= 57) {
+      rem = (rem * 10 + (ch - 48)) % 97;
+    } else if (ch >= 65 && ch <= 90) {
+      const val = ch - 55;
+      rem = (rem * 100 + val) % 97;
+    } else {
+      return false;
+    }
+  }
+  return rem === 1;
+}
+
 function luhnValid(digits) {
   let sum = 0;
   let alt = false;
@@ -133,8 +151,10 @@ function luhnValid(digits) {
 /** 2. Edge-Aware Background Remover & Passport / E-Commerce Background Replacer */
 export async function removeBackgroundChroma(files, options = {}) {
   const { tolerance = 38, feather = 14, replacementBg = "transparent" } = options;
-  const tol = Math.max(8, Math.min(120, Number(tolerance) || 38));
-  const soft = Math.max(0, Math.min(40, Number(feather) || 14));
+  const parsedTol = Number(tolerance);
+  const tol = Number.isFinite(parsedTol) ? Math.max(8, Math.min(120, parsedTol)) : 38;
+  const parsedFeather = Number(feather);
+  const soft = Number.isFinite(parsedFeather) ? Math.max(0, Math.min(40, parsedFeather)) : 14;
   const results = [];
 
   for (const file of files) {
@@ -150,24 +170,26 @@ export async function removeBackgroundChroma(files, options = {}) {
     const imgData = ctx.getImageData(0, 0, w, h);
     const data = imgData.data;
 
-    // Sample average background RGB from the 4 outer corners
-    const corners = [
+    // Sample median background RGB across 8 perimeter points (robust if subject touches 1 corner)
+    const samplePts = [
       0,
       (w - 1) * 4,
       (h - 1) * w * 4,
       ((h - 1) * w + (w - 1)) * 4,
+      Math.floor(w / 2) * 4,
+      ((h - 1) * w + Math.floor(w / 2)) * 4,
+      Math.floor(h / 2) * w * 4,
+      (Math.floor(h / 2) * w + (w - 1)) * 4,
     ];
-    let bgR = 0, bgG = 0, bgB = 0;
-    for (const c of corners) {
-      bgR += data[c];
-      bgG += data[c + 1];
-      bgB += data[c + 2];
-    }
-    bgR /= 4;
-    bgG /= 4;
-    bgB /= 4;
+    const medianOf = (arr) => {
+      const s = arr.slice().sort((a, b) => a - b);
+      return s[Math.floor(s.length / 2)];
+    };
+    const bgR = medianOf(samplePts.map((c) => data[c]));
+    const bgG = medianOf(samplePts.map((c) => data[c + 1]));
+    const bgB = medianOf(samplePts.map((c) => data[c + 2]));
 
-    // BFS flood-fill from image border so inner highlights matching bg color stay protected!
+    // BFS flood-fill from image border — only expand through core bg pixels (d <= tol) to stop bleed into subject!
     const visited = new Uint8Array(w * h);
     const queue = new Int32Array(w * h);
     let head = 0;
@@ -210,6 +232,7 @@ export async function removeBackgroundChroma(files, options = {}) {
       } else {
         const alphaRatio = Math.min(1, Math.max(0, (d - tol) / Math.max(1, soft)));
         data[o + 3] = Math.round(data[o + 3] * alphaRatio);
+        continue; // Do not flood further past soft feather boundary
       }
 
       const cx = cur % w;
@@ -259,6 +282,95 @@ export async function removeBackgroundChroma(files, options = {}) {
   return results;
 }
 
+function decodeXmlEntitiesSinglePass(str) {
+  const MAP = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
+  return String(str || "").replace(/&(amp|lt|gt|quot|apos|#\d+|#x[0-9a-f]+);/gi, (m, code) => {
+    const lc = code.toLowerCase();
+    if (MAP[lc]) return MAP[lc];
+    if (lc.startsWith("#x")) return String.fromCodePoint(parseInt(lc.slice(2), 16));
+    if (lc.startsWith("#")) return String.fromCodePoint(parseInt(lc.slice(1), 10));
+    return m;
+  });
+}
+
+function parseFinancialAmount(rawVal) {
+  let s = String(rawVal ?? "").trim();
+  if (!s) return 0;
+  let negative = false;
+  if (/^\(.*\)$/.test(s)) {
+    negative = true;
+    s = s.slice(1, -1).trim();
+  }
+  if (s.startsWith("-")) {
+    negative = true;
+    s = s.slice(1).trim();
+  } else if (s.startsWith("+")) {
+    s = s.slice(1).trim();
+  }
+  s = s.replace(/[^\d.,]/g, "");
+  // Distinguish European decimal comma ("1.234,50" or "120,50") vs US thousands comma ("1,234.56")
+  if (s.includes(",") && s.includes(".")) {
+    if (s.lastIndexOf(",") > s.lastIndexOf(".")) {
+      s = s.replace(/\./g, "").replace(",", ".");
+    } else {
+      s = s.replace(/,/g, "");
+    }
+  } else if (s.includes(",")) {
+    if (/,\d{1,2}$/.test(s) && !/,\d{3}(?:,|$)/.test(s)) {
+      s = s.replace(",", ".");
+    } else {
+      s = s.replace(/,/g, "");
+    }
+  }
+  const num = parseFloat(s);
+  if (!Number.isFinite(num)) return 0;
+  return negative ? -Math.abs(num) : num;
+}
+
+function parseQuotedCsvRows(text) {
+  const clean = text.replace(/^\uFEFF/, "");
+  const firstLine = clean.split(/\r?\n/)[0] || "";
+  const semiCount = (firstLine.match(/;/g) || []).length;
+  const commaCount = (firstLine.match(/,/g) || []).length;
+  const tabCount = (firstLine.match(/\t/g) || []).length;
+  const delim = tabCount > commaCount && tabCount >= semiCount ? "\t" : semiCount > commaCount ? ";" : ",";
+  const rows = [];
+  let row = [];
+  let cur = "";
+  let inQ = false;
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i];
+    if (inQ) {
+      if (ch === '"' && clean[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else if (ch === '"') {
+        inQ = false;
+      } else {
+        cur += ch;
+      }
+    } else if (ch === '"') {
+      inQ = true;
+    } else if (ch === delim) {
+      row.push(cur.trim());
+      cur = "";
+    } else if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && clean[i + 1] === "\n") i++;
+      row.push(cur.trim());
+      if (row.some((c) => c !== "")) rows.push(row);
+      row = [];
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  if (cur.length > 0 || row.length > 0) {
+    row.push(cur.trim());
+    if (row.some((c) => c !== "")) rows.push(row);
+  }
+  return rows;
+}
+
 /** 3. Bank Statement OFX / QFX / QBO / Messy CSV -> QuickBooks / Xero / Excel Clean CSV */
 export async function parseBankStatementToCsv(file, options = {}) {
   const { accountingPreset = "quickbooks" } = options;
@@ -266,34 +378,34 @@ export async function parseBankStatementToCsv(file, options = {}) {
   const txns = [];
 
   if (/<STMTTRN>/i.test(raw)) {
-    // Parse OFX / QFX / QBO SGML/XML transaction blocks
+    // Parse OFX / QFX / QBO SGML/XML transaction blocks with single-pass entity decode & EU decimal support
     const blocks = raw.split(/<STMTTRN>/i).slice(1);
     for (const blk of blocks) {
       const end = blk.split(/<\/STMTTRN>/i)[0];
       const tag = (name) => {
         const m = new RegExp(`<${name}>([^<\\r\\n]+)`, "i").exec(end);
-        return m ? m[1].trim() : "";
+        return m ? decodeXmlEntitiesSinglePass(m[1].trim()) : "";
       };
       const dtRaw = tag("DTPOSTED");
       const isoDate =
         dtRaw.length >= 8 ? `${dtRaw.slice(0, 4)}-${dtRaw.slice(4, 6)}-${dtRaw.slice(6, 8)}` : dtRaw;
-      const amount = parseFloat(tag("TRNAMT") || "0") || 0;
+      const amount = parseFinancialAmount(tag("TRNAMT"));
       const payee = tag("NAME") || tag("MEMO") || "Bank Transaction";
       const memo = tag("MEMO");
       const type = tag("TRNTYPE") || (amount >= 0 ? "CREDIT" : "DEBIT");
       txns.push({ date: isoDate, description: payee, memo, type, amount });
     }
   } else {
-    // Fallback messy bank CSV normalizer
-    const lines = raw.replace(/^\uFEFF/, "").split(/\r?\n/).filter((l) => l.trim());
-    for (let i = 1; i < lines.length; i++) {
-      const cols = lines[i].split(",").map((c) => c.replace(/^"|"$/g, "").trim());
+    // RFC 4180 quote-aware bank CSV normalizer (preserves "$1,234.56", "($250.00)", and EU "-120,50"!)
+    const rows = parseQuotedCsvRows(raw);
+    for (let i = 1; i < rows.length; i++) {
+      const cols = rows[i];
       if (cols.length < 3) continue;
-      const amt = parseFloat(String(cols[cols.length - 1]).replace(/[$,\s]/g, "")) || 0;
+      const amt = parseFinancialAmount(cols[cols.length - 1]);
       txns.push({
         date: cols[0],
         description: cols[1] || "Transaction",
-        memo: cols.length > 3 ? cols[2] : "",
+        memo: cols.length > 3 ? cols.slice(2, -1).join(" - ") : "",
         type: amt >= 0 ? "CREDIT" : "DEBIT",
         amount: amt,
       });
@@ -370,92 +482,103 @@ export async function compareTwoPdfsVisual(files, options = {}) {
     pdfjsLib.getDocument({ data: await files[1].arrayBuffer() }).promise,
   ]);
 
-  const renderPage = async (pdf, num) => {
-    const p = await pdf.getPage(Math.min(num, pdf.numPages));
-    const vp = p.getViewport({ scale: 1.35 });
-    const c = document.createElement("canvas");
-    c.width = Math.round(vp.width);
-    c.height = Math.round(vp.height);
-    const ctx = c.getContext("2d", { willReadFrequently: true });
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, c.width, c.height);
-    await p.render({ canvasContext: ctx, viewport: vp }).promise;
-    return c;
-  };
+  try {
+    if (pageNum > pdfA.numPages || pageNum > pdfB.numPages) {
+      throw new Error(
+        `Requested Page ${pageNum}, but "${files[0].name}" has ${pdfA.numPages} page(s) and "${files[1].name}" has ${pdfB.numPages} page(s). Choose a page between 1 and ${Math.min(pdfA.numPages, pdfB.numPages)}.`
+      );
+    }
 
-  const [cA, cB] = await Promise.all([renderPage(pdfA, pageNum), renderPage(pdfB, pageNum)]);
-  const w = Math.max(cA.width, cB.width);
-  const h = Math.max(cA.height, cB.height);
+    const renderPage = async (pdf, num) => {
+      const p = await pdf.getPage(num);
+      const vp = p.getViewport({ scale: 1.35 });
+      const c = document.createElement("canvas");
+      c.width = Math.round(vp.width);
+      c.height = Math.round(vp.height);
+      const ctx = c.getContext("2d", { willReadFrequently: true });
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, c.width, c.height);
+      await p.render({ canvasContext: ctx, viewport: vp }).promise;
+      return c;
+    };
 
-  const imgA = cA.getContext("2d").getImageData(0, 0, cA.width, cA.height).data;
-  const imgB = cB.getContext("2d").getImageData(0, 0, cB.width, cB.height).data;
+    const [cA, cB] = await Promise.all([renderPage(pdfA, pageNum), renderPage(pdfB, pageNum)]);
+    const w = Math.max(cA.width, cB.width);
+    const h = Math.max(cA.height, cB.height);
 
-  // Build composite 2-panel report: Left = Diff Highlight Overlay, Right = Rev B clean
-  const out = document.createElement("canvas");
-  out.width = w * 2 + 24;
-  out.height = h + 48;
-  const octx = out.getContext("2d");
-  octx.fillStyle = "#0f172a";
-  octx.fillRect(0, 0, out.width, out.height);
+    const imgA = cA.getContext("2d").getImageData(0, 0, cA.width, cA.height).data;
+    const imgB = cB.getContext("2d").getImageData(0, 0, cB.width, cB.height).data;
 
-  const diffCanvas = document.createElement("canvas");
-  diffCanvas.width = w;
-  diffCanvas.height = h;
-  const dctx = diffCanvas.getContext("2d");
-  const diffImg = dctx.createImageData(w, h);
-  const d = diffImg.data;
+    // Build composite 2-panel report: Left = Diff Highlight Overlay, Right = Rev B clean
+    const out = document.createElement("canvas");
+    out.width = w * 2 + 24;
+    out.height = h + 48;
+    const octx = out.getContext("2d");
+    octx.fillStyle = "#0f172a";
+    octx.fillRect(0, 0, out.width, out.height);
 
-  let changedPx = 0;
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const idx = (y * w + x) * 4;
-      const inA = x < cA.width && y < cA.height;
-      const inB = x < cB.width && y < cB.height;
-      const aOff = (y * cA.width + x) * 4;
-      const bOff = (y * cB.width + x) * 4;
-      const rA = inA ? imgA[aOff] : 255;
-      const gA = inA ? imgA[aOff + 1] : 255;
-      const bA = inA ? imgA[aOff + 2] : 255;
-      const rB = inB ? imgB[bOff] : 255;
-      const gB = inB ? imgB[bOff + 1] : 255;
-      const bB = inB ? imgB[bOff + 2] : 255;
+    const diffCanvas = document.createElement("canvas");
+    diffCanvas.width = w;
+    diffCanvas.height = h;
+    const dctx = diffCanvas.getContext("2d");
+    const diffImg = dctx.createImageData(w, h);
+    const d = diffImg.data;
 
-      const delta = Math.abs(rA - rB) + Math.abs(gA - gB) + Math.abs(bA - bB);
-      if (delta > 45) {
-        changedPx++;
-        d[idx] = 239;
-        d[idx + 1] = 42;
-        d[idx + 2] = 68;
-        d[idx + 3] = 255;
-      } else {
-        // Softened original pixel so red changes pop vividly
-        d[idx] = Math.round(rB * 0.72 + 70);
-        d[idx + 1] = Math.round(gB * 0.72 + 70);
-        d[idx + 2] = Math.round(bB * 0.72 + 70);
-        d[idx + 3] = 255;
+    let changedPx = 0;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const idx = (y * w + x) * 4;
+        const inA = x < cA.width && y < cA.height;
+        const inB = x < cB.width && y < cB.height;
+        const aOff = (y * cA.width + x) * 4;
+        const bOff = (y * cB.width + x) * 4;
+        const rA = inA ? imgA[aOff] : 255;
+        const gA = inA ? imgA[aOff + 1] : 255;
+        const bA = inA ? imgA[aOff + 2] : 255;
+        const rB = inB ? imgB[bOff] : 255;
+        const gB = inB ? imgB[bOff + 1] : 255;
+        const bB = inB ? imgB[bOff + 2] : 255;
+
+        const delta = Math.abs(rA - rB) + Math.abs(gA - gB) + Math.abs(bA - bB);
+        if (delta > 45) {
+          changedPx++;
+          d[idx] = 239;
+          d[idx + 1] = 42;
+          d[idx + 2] = 68;
+          d[idx + 3] = 255;
+        } else {
+          // Softened original pixel so red changes pop vividly
+          d[idx] = Math.round(rB * 0.72 + 70);
+          d[idx + 1] = Math.round(gB * 0.72 + 70);
+          d[idx + 2] = Math.round(bB * 0.72 + 70);
+          d[idx + 3] = 255;
+        }
       }
     }
+    dctx.putImageData(diffImg, 0, 0);
+
+    octx.fillStyle = "#34d399";
+    octx.font = "700 18px system-ui, sans-serif";
+    octx.fillText(`VISUAL DIFF HIGHLIGHTS (RED = CHANGED) · Page ${pageNum}`, 16, 30);
+    octx.fillStyle = "#e2e8f0";
+    octx.fillText(`REVISED DOCUMENT: ${files[1].name}`, w + 32, 30);
+    octx.drawImage(diffCanvas, 8, 42);
+    octx.drawImage(cB, w + 16, 42);
+
+    const pct = ((changedPx / (w * h)) * 100).toFixed(2);
+    const blob = await new Promise((r) => out.toBlob(r, "image/png"));
+    cA.width = cB.width = diffCanvas.width = out.width = 0;
+    return [
+      {
+        blob,
+        name: `pdf-diff-page-${pageNum}.png`,
+        originalSize: files[0].size + files[1].size,
+        note: `Page ${pageNum}: ${changedPx.toLocaleString()} changed pixels (${pct}% visual delta)`,
+      },
+    ];
+  } finally {
+    await Promise.all([pdfA.destroy(), pdfB.destroy()]);
   }
-  dctx.putImageData(diffImg, 0, 0);
-
-  octx.fillStyle = "#34d399";
-  octx.font = "700 18px system-ui, sans-serif";
-  octx.fillText(`VISUAL DIFF HIGHLIGHTS (RED = CHANGED) · Page ${pageNum}`, 16, 30);
-  octx.fillStyle = "#e2e8f0";
-  octx.fillText(`REVISED DOCUMENT: ${files[1].name}`, w + 32, 30);
-  octx.drawImage(diffCanvas, 8, 42);
-  octx.drawImage(cB, w + 16, 42);
-
-  const pct = ((changedPx / (w * h)) * 100).toFixed(2);
-  const blob = await new Promise((r) => out.toBlob(r, "image/png"));
-  return [
-    {
-      blob,
-      name: `pdf-diff-page-${pageNum}.png`,
-      originalSize: files[0].size + files[1].size,
-      note: `Page ${pageNum}: ${changedPx.toLocaleString()} changed pixels (${pct}% visual delta)`,
-    },
-  ];
 }
 
 /** 5. Permanent Visual Blackout PDF Redactor & Signature Flattener (Destroys underlying text!) */
@@ -476,50 +599,57 @@ export async function redactFlattenPdfVisual(file, options = {}) {
   } = options;
 
   const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+  const numPages = pdf.numPages;
   const outDoc = await PDFLib.PDFDocument.create();
 
-  for (let p = 1; p <= pdf.numPages; p++) {
-    const page = await pdf.getPage(p);
-    const origVp = page.getViewport({ scale: 1.0 });
-    const renderVp = page.getViewport({ scale: 1.6 });
+  try {
+    for (let p = 1; p <= numPages; p++) {
+      const page = await pdf.getPage(p);
+      const origVp = page.getViewport({ scale: 1.0 });
+      const renderVp = page.getViewport({ scale: 1.6 });
 
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(renderVp.width);
-    canvas.height = Math.round(renderVp.height);
-    const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    await page.render({ canvasContext: ctx, viewport: renderVp }).promise;
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(renderVp.width);
+      canvas.height = Math.round(renderVp.height);
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport: renderVp }).promise;
 
-    // Burn permanent black redaction bars directly into pixels (underlying PDF text is physically gone!)
-    ctx.fillStyle = "#000000";
-    if (Array.isArray(customBoxes) && customBoxes.length > 0 && p === 1) {
-      for (const b of customBoxes) {
-        ctx.fillRect(b.x * canvas.width, b.y * canvas.height, b.w * canvas.width, b.h * canvas.height);
+      // Burn permanent black redaction bars directly into pixels (underlying PDF text is physically gone!)
+      ctx.fillStyle = "#000000";
+      if (Array.isArray(customBoxes) && customBoxes.length > 0 && p === 1) {
+        for (const b of customBoxes) {
+          ctx.fillRect(b.x * canvas.width, b.y * canvas.height, b.w * canvas.width, b.h * canvas.height);
+        }
+      } else if (p === 1 && redactionPreset !== "none") {
+        const rx = canvas.width * 0.07;
+        const ry = redactionPreset === "top-header" ? canvas.height * 0.16 : canvas.height * 0.42;
+        const rw = canvas.width * 0.56;
+        const rh = canvas.height * 0.045;
+        ctx.fillRect(rx, ry, rw, rh);
+        if (redactionLabel) {
+          ctx.fillStyle = "#ffffff";
+          ctx.font = `700 ${Math.round(rh * 0.48)}px system-ui, sans-serif`;
+          ctx.fillText(redactionLabel.slice(0, 32), rx + 10, ry + rh * 0.68);
+        }
       }
-    } else if (p === 1 && redactionPreset !== "none") {
-      const rx = canvas.width * 0.07;
-      const ry = redactionPreset === "top-header" ? canvas.height * 0.16 : canvas.height * 0.42;
-      const rw = canvas.width * 0.56;
-      const rh = canvas.height * 0.045;
-      ctx.fillRect(rx, ry, rw, rh);
-      if (redactionLabel) {
-        ctx.fillStyle = "#ffffff";
-        ctx.font = `700 ${Math.round(rh * 0.48)}px system-ui, sans-serif`;
-        ctx.fillText(redactionLabel.slice(0, 32), rx + 10, ry + rh * 0.68);
+
+      if (noteText && noteText.trim() && p === 1) {
+        ctx.fillStyle = "#047857";
+        ctx.font = "700 20px system-ui, sans-serif";
+        ctx.fillText(`✓ ${noteText.trim().slice(0, 64)}`, canvas.width * 0.07, canvas.height * 0.93);
       }
-    }
 
-    if (noteText && noteText.trim() && p === 1) {
-      ctx.fillStyle = "#047857";
-      ctx.font = "700 20px system-ui, sans-serif";
-      ctx.fillText(`✓ ${noteText.trim().slice(0, 64)}`, canvas.width * 0.07, canvas.height * 0.93);
+      const jpgBlob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.88));
+      canvas.width = 0;
+      canvas.height = 0;
+      const embedded = await outDoc.embedJpg(await jpgBlob.arrayBuffer());
+      const outPage = outDoc.addPage([origVp.width, origVp.height]);
+      outPage.drawImage(embedded, { x: 0, y: 0, width: origVp.width, height: origVp.height });
     }
-
-    const jpgBlob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.88));
-    const embedded = await outDoc.embedJpg(await jpgBlob.arrayBuffer());
-    const outPage = outDoc.addPage([origVp.width, origVp.height]);
-    outPage.drawImage(embedded, { x: 0, y: 0, width: origVp.width, height: origVp.height });
+  } finally {
+    await pdf.destroy();
   }
 
   const outBytes = await outDoc.save({ useObjectStreams: true });
@@ -528,7 +658,7 @@ export async function redactFlattenPdfVisual(file, options = {}) {
       blob: new Blob([outBytes], { type: "application/pdf" }),
       name: replaceExt(file.name, "permanently-redacted.pdf"),
       originalSize: file.size,
-      note: `${pdf.numPages} page(s) flattened — underlying hidden text layers permanently destroyed`,
+      note: `${numPages} page(s) flattened — underlying hidden text layers permanently destroyed`,
     },
   ];
 }
@@ -543,31 +673,45 @@ export async function extractBrandColorPalette(file) {
   ctx.drawImage(img, 0, 0, 96, 96);
   const data = ctx.getImageData(0, 0, 96, 96).data;
 
-  // Quantize RGB into 5-bit buckets & score by frequency + saturation diversity
+  // Quantize into buckets while accumulating true average RGB (prevents #FFFFFF shifting to #F0F0F0!)
   const buckets = new Map();
   for (let i = 0; i < data.length; i += 4) {
     if (data[i + 3] < 180) continue;
-    const r = data[i] & 0xf0;
-    const g = data[i + 1] & 0xf0;
-    const b = data[i + 2] & 0xf0;
-    const key = (r << 16) | (g << 8) | b;
-    buckets.set(key, (buckets.get(key) || 0) + 1);
+    const r = data[i];
+    const g = data[i + 1];
+    const b = data[i + 2];
+    const key = ((r & 0xf0) << 16) | ((g & 0xf0) << 8) | (b & 0xf0);
+    const acc = buckets.get(key);
+    if (acc) {
+      acc.count++;
+      acc.r += r;
+      acc.g += g;
+      acc.b += b;
+    } else {
+      buckets.set(key, { count: 1, r, g, b });
+    }
   }
 
-  const sorted = [...buckets.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .map(([k]) => [(k >> 16) & 255, (k >> 8) & 255, k & 255]);
+  const sorted = [...buckets.values()]
+    .sort((a, b) => b.count - a.count)
+    .map((acc) => [Math.round(acc.r / acc.count), Math.round(acc.g / acc.count), Math.round(acc.b / acc.count)]);
 
-  // Pick 6 visually distinct dominant swatches
+  if (sorted.length === 0) {
+    sorted.push([15, 23, 42], [16, 185, 129], [248, 250, 252]);
+  }
+
+  // Pick up to 6 visually distinct dominant swatches without duplicates
   const palette = [];
   for (const rgb of sorted) {
     if (palette.length >= 6) break;
-    const tooClose = palette.some(
-      (p) => Math.hypot(p[0] - rgb[0], p[1] - rgb[1], p[2] - rgb[2]) < 48
-    );
+    const tooClose = palette.some((p) => Math.hypot(p[0] - rgb[0], p[1] - rgb[1], p[2] - rgb[2]) < 48);
     if (!tooClose) palette.push(rgb);
   }
-  while (palette.length < 6 && sorted[palette.length]) palette.push(sorted[palette.length]);
+  for (const rgb of sorted) {
+    if (palette.length >= 6) break;
+    const dup = palette.some((p) => p[0] === rgb[0] && p[1] === rgb[1] && p[2] === rgb[2]);
+    if (!dup) palette.push(rgb);
+  }
 
   const toHex = ([r, g, b]) =>
     `#${[r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("").toUpperCase()}`;
@@ -644,7 +788,7 @@ export async function extractBrandColorPalette(file) {
 /** 7. SRT <-> VTT <-> Transcript Subtitle Converter & Millisecond Time-Shifter */
 export async function convertSubtitlesSrtVtt(file, options = {}) {
   const { targetFormat = "vtt", shiftMs = 0, stripHtmlTags = true } = options;
-  const raw = (await file.text()).replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
+  const raw = (await file.text()).replace(/^\uFEFF/, "").replace(/\r\n|\r/g, "\n");
   const shift = Number(shiftMs) || 0;
 
   const toMs = (h, m, s, ms) => ((Number(h) * 60 + Number(m)) * 60 + Number(s)) * 1000 + Number(ms);
@@ -668,16 +812,19 @@ export async function convertSubtitlesSrtVtt(file, options = {}) {
     const m = timeRe.exec(lines[tIdx]);
     const start = toMs(m[1] || 0, m[2], m[3], m[4]) + shift;
     const end = toMs(m[5] || 0, m[6], m[7], m[8]) + shift;
+    if (end <= 0) continue; // Skip cues completely shifted before 00:00:00.000
     let text = lines.slice(tIdx + 1).join("\n").trim();
     if (stripHtmlTags) text = text.replace(/<[^>]+>/g, "");
-    if (text) cues.push({ start, end, text });
+    if (text) cues.push({ start: Math.max(0, start), end, text });
   }
 
   if (cues.length === 0) throw new Error("No valid SRT or WebVTT subtitle cues found.");
 
   let output = "";
   let ext = targetFormat;
+  let mime = "text/plain;charset=utf-8";
   if (targetFormat === "vtt") {
+    mime = "text/vtt;charset=utf-8";
     output =
       "WEBVTT\n\n" +
       cues.map((c) => `${fmtTime(c.start, ".")} --> ${fmtTime(c.end, ".")}\n${c.text}`).join("\n\n") +
@@ -694,7 +841,7 @@ export async function convertSubtitlesSrtVtt(file, options = {}) {
 
   return [
     {
-      blob: new Blob([output], { type: "text/plain;charset=utf-8" }),
+      blob: new Blob([output], { type: mime }),
       name: replaceExt(file.name, ext),
       originalSize: file.size,
       note: `${cues.length} cues → ${ext.toUpperCase()}${shift !== 0 ? ` (shifted ${shift > 0 ? "+" : ""}${shift} ms)` : ""}`,
@@ -703,18 +850,36 @@ export async function convertSubtitlesSrtVtt(file, options = {}) {
   ];
 }
 
+function foldIcsLine(line) {
+  if (line.length <= 75) return line;
+  const parts = [];
+  for (let i = 0; i < line.length; i += 72) {
+    parts.push((i === 0 ? "" : " ") + line.slice(i, i + 72));
+  }
+  return parts.join("\r\n");
+}
+
 /** 8. Universal RFC 5545 Calendar Invite (.ICS) Creator */
 export async function generateIcsCalendarEvent(options = {}) {
   const {
     eventTitle = "Global Product Kickoff Call",
-    startDateTime = "2026-12-30T15:00",
+    startDateTime = "",
     durationMinutes = 45,
     locationOrUrl = "https://meet.google.com/vaultfile-demo",
     description = "Agenda: Q1 global growth roadmap & launch review.",
   } = options;
 
-  const start = new Date(startDateTime || Date.now() + 86400000);
-  const safeStart = Number.isNaN(start.getTime()) ? new Date(Date.now() + 86400000) : start;
+  const rawDt = String(startDateTime || "").trim();
+  let safeStart;
+  if (!rawDt) {
+    safeStart = new Date(Date.now() + 86400000);
+  } else {
+    const parsed = new Date(rawDt);
+    if (Number.isNaN(parsed.getTime())) {
+      throw new Error(`Invalid start date/time "${rawDt}". Use format YYYY-MM-DDTHH:MM (e.g. 2027-01-15T15:00).`);
+    }
+    safeStart = parsed;
+  }
   const end = new Date(safeStart.getTime() + Math.max(5, Number(durationMinutes) || 45) * 60000);
 
   const fmtIcsUtc = (d) =>
@@ -725,30 +890,31 @@ export async function generateIcsCalendarEvent(options = {}) {
   const escIcs = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/\r?\n/g, "\\n");
 
   const uid = `vf-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@ddukkit.com`;
-  const ics = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//VaultFile by ddukkit//Global ICS Generator//EN",
-    "CALSCALE:GREGORIAN",
-    "METHOD:PUBLISH",
-    "BEGIN:VEVENT",
-    `UID:${uid}`,
-    `DTSTAMP:${fmtIcsUtc(new Date())}`,
-    `DTSTART:${fmtIcsUtc(safeStart)}`,
-    `DTEND:${fmtIcsUtc(end)}`,
-    `SUMMARY:${escIcs(eventTitle)}`,
-    `LOCATION:${escIcs(locationOrUrl)}`,
-    `DESCRIPTION:${escIcs(description)}`,
-    "BEGIN:VALARM",
-    "TRIGGER:-PT15M",
-    "ACTION:DISPLAY",
-    `DESCRIPTION:Reminder: ${escIcs(eventTitle)}`,
-    "END:VALARM",
-    "END:VEVENT",
-    "END:VCALENDAR",
-  ].join("\r\n") + "\r\n";
+  const ics =
+    [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//VaultFile by ddukkit//Global ICS Generator//EN",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      `UID:${uid}`,
+      `DTSTAMP:${fmtIcsUtc(new Date())}`,
+      `DTSTART:${fmtIcsUtc(safeStart)}`,
+      `DTEND:${fmtIcsUtc(end)}`,
+      foldIcsLine(`SUMMARY:${escIcs(eventTitle)}`),
+      foldIcsLine(`LOCATION:${escIcs(locationOrUrl)}`),
+      foldIcsLine(`DESCRIPTION:${escIcs(description)}`),
+      "BEGIN:VALARM",
+      "TRIGGER:-PT15M",
+      "ACTION:DISPLAY",
+      foldIcsLine(`DESCRIPTION:Reminder: ${escIcs(eventTitle)}`),
+      "END:VALARM",
+      "END:VEVENT",
+      "END:VCALENDAR",
+    ].join("\r\n") + "\r\n";
 
-  const slug = String(eventTitle).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "event-invite";
+  const slug = String(eventTitle).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "event-invite";
   return [
     {
       blob: new Blob([ics], { type: "text/calendar;charset=utf-8" }),
@@ -758,6 +924,27 @@ export async function generateIcsCalendarEvent(options = {}) {
       previewText: ics,
     },
   ];
+}
+
+function fitUtf8Mecard(fields, maxBytes = 220) {
+  const enc = new TextEncoder();
+  const escMe = (s) => String(s || "").replace(/[\r\n]+/g, " ").replace(/([\\;,:])/g, "\\$1").trim();
+  const build = (list) => `MECARD:${list.filter(([, v]) => v).map(([k, v]) => `${k}:${escMe(v)}`).join(";")};;`;
+  let active = fields.slice();
+  let out = build(active);
+  while (enc.encode(out).length > maxBytes && active.length > 2) {
+    active.pop();
+    out = build(active);
+  }
+  if (enc.encode(out).length > maxBytes) {
+    // Trim cleanly by code points before closing ;;
+    let trimmed = out.slice(0, -2);
+    while (enc.encode(trimmed + ";;").length > maxBytes && trimmed.length > 10) {
+      trimmed = [...trimmed].slice(0, -1).join("");
+    }
+    out = trimmed + ";;";
+  }
+  return out;
 }
 
 /** 9. Digital Business Card (.VCF vCard 3.0 + Scannable Contact QR PNG) */
@@ -771,30 +958,41 @@ export async function generateVcardContactAndQr(options = {}) {
     website = "https://ddukkit.com/files/",
   } = options;
 
+  const escVcf = (s) => String(s || "").replace(/[\r\n]+/g, " ").replace(/([\\;,])/g, "\\$1").trim();
   const parts = String(fullName || "Alex Kim").trim().split(/\s+/);
-  const first = parts[0] || "";
-  const last = parts.slice(1).join(" ");
+  const first = escVcf(parts[0] || "");
+  const last = escVcf(parts.slice(1).join(" "));
 
   const vcf = [
     "BEGIN:VCARD",
     "VERSION:3.0",
     `N:${last};${first};;;`,
-    `FN:${fullName}`,
-    organization ? `ORG:${organization}` : "",
-    jobTitle ? `TITLE:${jobTitle}` : "",
-    phone ? `TEL;TYPE=CELL:${phone}` : "",
-    email ? `EMAIL:${email}` : "",
-    website ? `URL:${website}` : "",
+    `FN:${escVcf(fullName)}`,
+    organization ? `ORG:${escVcf(organization)}` : "",
+    jobTitle ? `TITLE:${escVcf(jobTitle)}` : "",
+    phone ? `TEL;TYPE=CELL:${escVcf(phone)}` : "",
+    email ? `EMAIL:${escVcf(email)}` : "",
+    website ? `URL:${escVcf(website)}` : "",
     "END:VCARD",
   ]
     .filter(Boolean)
     .join("\r\n") + "\r\n";
 
-  // Compact MECARD string keeps QR density super crisp & instantly scannable on iOS/Android camera!
-  const mecard = `MECARD:N:${fullName};ORG:${organization};TEL:${phone};EMAIL:${email};URL:${website};;`;
-  const [qrFile] = await generateQrCodeFiles({ payload: mecard.slice(0, 148), outputFormat: "png", sizePx: 1024 });
+  // UTF-8 byte-safe MECARD string (supports Korean/Japanese/Chinese contacts cleanly up to 220 bytes!)
+  const mecard = fitUtf8Mecard([
+    ["N", fullName],
+    ["TEL", phone],
+    ["EMAIL", email],
+    ["ORG", organization],
+    ["URL", website],
+  ]);
+  const [qrFile] = await generateQrCodeFiles({ payload: mecard, outputFormat: "png", sizePx: 1024 });
 
-  const slug = String(fullName).toLowerCase().replace(/[^a-z0-9]+/g, "-") || "contact";
+  const slug =
+    String(fullName)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "contact";
   return [
     {
       blob: new Blob([vcf], { type: "text/vcard;charset=utf-8" }),
@@ -811,7 +1009,7 @@ export async function generateVcardContactAndQr(options = {}) {
   ];
 }
 
-/** 10. Podcast & Voice Memo Dead-Air Silence Trimmer + Speed Resampler */
+/** 10. Podcast & Voice Memo Dead-Air Silence Trimmer + Speed Resampler (Stereo-Downmixed, Zero-OOM, Click-Free) */
 export async function trimAudioSilenceAndSpeed(file, options = {}) {
   const { silenceDb = -38, speedMultiplier = 1.0 } = options;
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -821,7 +1019,18 @@ export async function trimAudioSilenceAndSpeed(file, options = {}) {
   try {
     const audioBuf = await ctx.decodeAudioData(await file.arrayBuffer());
     const sr = audioBuf.sampleRate;
-    const chData = audioBuf.getChannelData(0);
+    const len = audioBuf.length;
+    // Properly downmix stereo L+R so split-track podcast guests on channel 2 are never lost!
+    let chData;
+    if (audioBuf.numberOfChannels >= 2) {
+      const L = audioBuf.getChannelData(0);
+      const R = audioBuf.getChannelData(1);
+      chData = new Float32Array(len);
+      for (let i = 0; i < len; i++) chData[i] = (L[i] + R[i]) * 0.5;
+    } else {
+      chData = audioBuf.getChannelData(0);
+    }
+
     const thresh = Math.pow(10, (Number(silenceDb) || -38) / 20);
     const win = Math.max(256, Math.floor(sr * 0.025)); // 25ms RMS window
     const keepPadWindows = 4; // keep 100ms natural breath padding
@@ -840,15 +1049,36 @@ export async function trimAudioSilenceAndSpeed(file, options = {}) {
       }
     }
 
-    const kept = [];
+    // Two-pass allocation into typed Float32Array (zero JS Array GC/OOM spike on 30-min podcasts!)
+    let keptCount = 0;
     for (let wIdx = 0; wIdx < active.length; wIdx++) {
       if (active[wIdx]) {
         const start = wIdx * win;
-        const end = Math.min(chData.length, start + win);
-        for (let i = start; i < end; i++) kept.push(chData[i]);
+        keptCount += Math.min(chData.length, start + win) - start;
       }
     }
-    const cleanArr = kept.length > sr * 0.1 ? Float32Array.from(kept) : chData;
+    let cleanArr;
+    if (keptCount > sr * 0.1) {
+      cleanArr = new Float32Array(keptCount);
+      const fadeSamples = Math.min(Math.floor(sr * 0.005), Math.floor(win / 2)); // 5ms click-free micro-fade
+      let writePos = 0;
+      for (let wIdx = 0; wIdx < active.length; wIdx++) {
+        if (!active[wIdx]) continue;
+        const start = wIdx * win;
+        const end = Math.min(chData.length, start + win);
+        const segLen = end - start;
+        cleanArr.set(chData.subarray(start, end), writePos);
+        if (wIdx > 0 && !active[wIdx - 1]) {
+          for (let f = 0; f < Math.min(fadeSamples, segLen); f++) cleanArr[writePos + f] *= f / fadeSamples;
+        }
+        if (wIdx + 1 < active.length && !active[wIdx + 1]) {
+          for (let f = 0; f < Math.min(fadeSamples, segLen); f++) cleanArr[writePos + segLen - 1 - f] *= f / fadeSamples;
+        }
+        writePos += segLen;
+      }
+    } else {
+      cleanArr = chData;
+    }
 
     // Speed adjustment via linear interpolation resampling
     const speed = Math.max(0.5, Math.min(2.2, Number(speedMultiplier) || 1.0));
@@ -945,14 +1175,16 @@ export async function generateSocialOgCard(options = {}) {
   ctx.roundRect(36, 36, w - 72, h - 72, 28);
   ctx.stroke();
 
-  // Badge pill
+  // Badge pill (measured via canvas metrics + WCAG contrast)
+  const badgeUpper = String(badge || "").toUpperCase().slice(0, 42);
+  ctx.font = "800 18px ui-monospace, monospace";
+  const badgeW = Math.min(w - 180, Math.ceil(ctx.measureText(badgeUpper).width) + 48);
   ctx.fillStyle = th.accent;
   ctx.beginPath();
-  ctx.roundRect(84, 92, Math.min(w - 180, badge.length * 14 + 48), 44, 22);
+  ctx.roundRect(84, 92, badgeW, 44, 22);
   ctx.fill();
-  ctx.fillStyle = "#041b13";
-  ctx.font = "800 18px ui-monospace, monospace";
-  ctx.fillText(String(badge).toUpperCase().slice(0, 42), 108, 121);
+  ctx.fillStyle = theme === "editorial" ? "#ffffff" : "#041b13";
+  ctx.fillText(badgeUpper, 108, 121);
 
   // Wrapped Headline
   ctx.fillStyle = th.ink;
@@ -981,24 +1213,53 @@ export async function generateSocialOgCard(options = {}) {
 }
 
 function wrapText(ctx, text, x, y, maxW, lineH, maxLines) {
-  const words = text.split(/\s+/);
-  let line = "";
-  let drawn = 0;
-  for (const w of words) {
-    const test = line ? `${line} ${w}` : w;
-    if (ctx.measureText(test).width > maxW && line) {
-      ctx.fillText(line, x, y + drawn * lineH);
-      drawn++;
-      line = w;
-      if (drawn >= maxLines - 1) break;
+  const tokens = [];
+  for (const part of String(text || "").trim().split(/\s+/)) {
+    if (!part) continue;
+    if (ctx.measureText(part).width <= maxW) {
+      tokens.push(part);
     } else {
-      line = test;
+      // Character-level split for CJK (Japanese/Chinese/Korean) or unspaced long URLs
+      let chunk = "";
+      for (const ch of [...part]) {
+        if (chunk && ctx.measureText(chunk + ch).width > maxW) {
+          tokens.push(chunk);
+          chunk = ch;
+        } else {
+          chunk += ch;
+        }
+      }
+      if (chunk) tokens.push(chunk);
     }
   }
-  if (line && drawn < maxLines) ctx.fillText(line, x, y + drawn * lineH);
+
+  const lines = [];
+  let cur = "";
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i];
+    const sep = cur && !/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(cur.slice(-1)) ? " " : "";
+    const test = cur ? `${cur}${sep}${t}` : t;
+    if (ctx.measureText(test).width > maxW && cur) {
+      if (lines.length === maxLines - 1) {
+        let ell = cur;
+        while (ell.length > 1 && ctx.measureText(ell + "…").width > maxW) {
+          ell = [...ell].slice(0, -1).join("");
+        }
+        lines.push(ell + "…");
+        cur = "";
+        break;
+      }
+      lines.push(cur);
+      cur = t;
+    } else {
+      cur = test;
+    }
+  }
+  if (cur && lines.length < maxLines) lines.push(cur);
+  lines.forEach((ln, idx) => ctx.fillText(ln, x, y + idx * lineH));
 }
 
-/** 12. Bulk File Renamer, Regex Pattern Cleaner & Auto-ZIP Packager */
+/** 12. Bulk File Renamer, Pattern Cleaner & Auto-ZIP Packager */
 export async function bulkRenameAndZipFiles(files, options = {}) {
   if (!window.fflate) throw new Error("Archive engine (fflate) still loading.");
   const {
@@ -1009,7 +1270,7 @@ export async function bulkRenameAndZipFiles(files, options = {}) {
   } = options;
 
   const dateStr = new Date().toISOString().slice(0, 10);
-  const zipEntries = {};
+  const zipEntries = Object.create(null);
   const mappingLog = [];
   let totalBytes = 0;
 
@@ -1031,11 +1292,16 @@ export async function bulkRenameAndZipFiles(files, options = {}) {
     if (slugify) {
       nextStem = nextStem
         .toLowerCase()
-        .replace(/[^a-z0-9._-]+/g, "-")
+        .replace(/[^\p{L}\p{N}._-]+/gu, "-")
         .replace(/-+/g, "-")
         .replace(/^-|-$/g, "");
     }
-    const finalName = `${nextStem || `file-${i + 1}`}${ext}`;
+    const baseStem = nextStem || `file-${i + 1}`;
+    let finalName = `${baseStem}${ext}`;
+    let dup = 2;
+    while (Object.hasOwn(zipEntries, finalName)) {
+      finalName = `${baseStem}-${dup++}${ext}`;
+    }
     zipEntries[finalName] = new Uint8Array(await f.arrayBuffer());
     mappingLog.push(`${f.name}  →  ${finalName}`);
   }

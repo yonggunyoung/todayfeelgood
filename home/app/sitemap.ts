@@ -162,7 +162,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         alternates: { languages: legalLangs(doc) },
       },
     ]),
-    // VaultFile (/files/) — 10개 국어 글로벌 허브 + 52종 무업로드 도구 프로그래매틱 SEO 경로
+    // VaultFile (/files/) — 10개 국어 글로벌 허브 + 56종 무업로드 도구 프로그래매틱 SEO 경로
     {
       url: `${base}/files/mcp/`,
       lastModified: now,
@@ -230,6 +230,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "text-code-diff-checker",
       "word-byte-token-counter",
       "secret-password-key-generator",
+      "bates-stamp-pdf",
+      "csv-pii-anonymizer",
+      "har-secret-sanitizer",
+      "ecommerce-product-photo-studio",
       "guides",
       "vs",
       "vs/ilovepdf",

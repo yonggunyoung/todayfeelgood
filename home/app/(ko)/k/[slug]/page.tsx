@@ -81,7 +81,7 @@ export default function KeywordHubPage({ params }: { params: { slug: string } })
         <div className={styles.crumbs}>
           <a href={isKo ? "/" : "/en"}>← {isKo ? "뚝딱 홈" : "ddukkit Home"}</a>
           <span>/</span>
-          <a href={isKo ? "/files/ko/" : "/files/"}>{isKo ? "파일금고 52종" : "VaultFile 52"}</a>
+          <a href={isKo ? "/files/ko/" : "/files/"}>{isKo ? "파일금고 56종" : "VaultFile 56"}</a>
           <span>·</span>
           <a href={isKo ? "/files/ko/word-byte-token-counter/" : "/files/word-byte-token-counter/"}>{isKo ? "글자수·토큰" : "Word/Token"}</a>
           <span>·</span>
@@ -210,7 +210,7 @@ export default function KeywordHubPage({ params }: { params: { slug: string } })
             </a>
           ))}
           <a href={isKo ? "/files/ko/" : "/files/"} className={styles.relatedChip}>
-            {isKo ? "🔒 파일금고 52종 (10개국 · 743페이지)" : "🔒 VaultFile 52 Tools (10 Langs · 743 Pages)"}
+            {isKo ? "🔒 파일금고 56종 (10개국 · 823페이지)" : "🔒 VaultFile 56 Tools (10 Langs · 823 Pages)"}
           </a>
           <a href={isKo ? "/files/ko/pro/" : "/files/pro/"} className={styles.relatedChip}>
             {isKo ? "⚡ VaultFile Pro 평생 패스 ($29 · 500개 일괄·무광고)" : "⚡ VaultFile Pro Lifetime Pass ($29 · No Sub)"}

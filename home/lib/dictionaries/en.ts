@@ -9,7 +9,7 @@ export const en: typeof ko = {
   seo: {
     title: "ddukkit — Turn your handwriting into a real font",
     description:
-      "Draw your own letters and turn them into a real TTF/WOFF font you actually own, plus 52 zero-upload file tools (733 pages), fancy Instagram fonts, kaomoji & offline games.",
+      "Draw your own letters and turn them into a real TTF/WOFF font you actually own, plus 56 zero-upload file tools (823 pages), fancy Instagram fonts, kaomoji & offline games.",
     keywords: [
       "handwriting font generator",
       "make your own font",
@@ -21,15 +21,15 @@ export const en: typeof ko = {
   jsonLd: {
     name: "ddukkit",
     description:
-      "52 zero-upload browser file tools (10 languages · 733 pages), handwriting font workshop, fancy text & kaomoji hub, offline indie games, and self-hosted remote desktop suite.",
+      "56 zero-upload browser file tools (10 languages · 823 pages), handwriting font workshop, fancy text & kaomoji hub, offline indie games, and self-hosted remote desktop suite.",
   },
   // Neutral hub home (root `/`) — landing that gathers the web apps.
   hub: {
     brand: "ddukkit",
     seo: {
-      title: "ddukkit — 52 Zero-Upload File Tools, Fancy Fonts, Kaomoji, Offline Games & Remote Hub",
+      title: "ddukkit — 56 Zero-Upload File Tools, Fancy Fonts, Kaomoji, Offline Games & Remote Hub",
       description:
-        "Zero-upload VaultFile 52 browser suite (733 pages across 10 languages: PDF 100KB, Word/LLM token counter, Diff, offline JWT, AI PII scrubber, EXIF remover, QBO→CSV), 42 Instagram fancy fonts, 300+ kaomoji, free handwriting TTF maker, offline pixel games & 30fps self-hosted remote desktop.",
+        "Zero-upload VaultFile 56 browser suite (823 pages across 10 languages: Legal Bates PDF, GDPR CSV Anonymizer, HAR/.env Sanitizer, Amazon Product Photo Studio, PDF 100KB, Word/LLM tokens, Diff, offline JWT, EXIF remover, QBO→CSV), 42 Instagram fancy fonts, 300+ kaomoji, free handwriting TTF maker, offline pixel games & 30fps self-hosted remote desktop.",
       keywords: [
         "zero upload pdf tools",
         "fancy text generator",
@@ -41,7 +41,7 @@ export const en: typeof ko = {
     },
     jsonLd: {
       name: "ddukkit × SummonPet Studio",
-      description: "Unified hub for 52 zero-upload browser tools (733 pages), creative font/kaomoji utilities, offline pixel games & remote desktop software.",
+      description: "Unified hub for 56 zero-upload browser tools (823 pages), creative font/kaomoji utilities, offline pixel games & remote desktop software.",
     },
     nav: { apps: "Apps", partner: "Partner", partnerCta: "Partner with us" },
     theme: { toLight: "Switch to light", toDark: "Switch to dark" },
@@ -49,7 +49,7 @@ export const en: typeof ko = {
       kick: "Web App Studio",
       titleA: "Games, Remote & File Tools,",
       titleB: "all in one hub.",
-      lede: "Offline indie games, 30fps remote desktop + AI fleet hub, 52 zero-upload file tools (10 languages · 733 pages), and instant creative web apps.",
+      lede: "Offline indie games, 30fps remote desktop + AI fleet hub, 56 zero-upload file tools (10 languages · 823 pages), and instant creative web apps.",
       searchPlaceholder: "Search — PDF 100KB, Startrawl Cats, SummonPet, FleetAI Remote, PII …",
     },
     search: {
@@ -57,13 +57,17 @@ export const en: typeof ko = {
       web: "Web",
       webGo: "Search on Google…",
       tools: [
-        { name: "VaultFile — 52 Zero-Upload File Tools", href: "/files/", keywords: ["file", "pdf", "convert", "compress", "vaultfile"] },
+        { name: "VaultFile — 56 Zero-Upload File Tools", href: "/files/", keywords: ["file", "pdf", "convert", "compress", "vaultfile"] },
+        { name: "Legal Bates Numbering & Exhibit PDF Stamper (+ CSV)", href: "/files/bates-stamp-pdf/", keywords: ["bates", "legal", "discovery", "exhibit", "pdf stamp"] },
+        { name: "GDPR / HIPAA CSV & Excel PII Anonymizer (SHA-256)", href: "/files/csv-pii-anonymizer/", keywords: ["anonymize csv", "gdpr", "hipaa", "pseudonymize", "pii"] },
+        { name: "Chrome .HAR Network & .env Secret Sanitizer", href: "/files/har-secret-sanitizer/", keywords: ["har", "sanitize", "cookie", "jwt", "env"] },
+        { name: "Amazon / Shopify / Etsy Pure-White Product Photo Studio", href: "/files/ecommerce-product-photo-studio/", keywords: ["amazon", "shopify", "etsy", "product photo", "white background"] },
         { name: "Word, Character, UTF-8 Byte & LLM Token Counter", href: "/files/word-byte-token-counter/", keywords: ["word counter", "character", "byte", "llm", "token", "chatgpt"] },
         { name: "Offline Text, Code & Contract Diff Checker", href: "/files/text-code-diff-checker/", keywords: ["diff", "compare text", "code diff", "contract"] },
         { name: "Offline JSON / YAML Formatter & JWT Decoder", href: "/files/json-jwt-formatter/", keywords: ["json", "yaml", "jwt", "decoder", "formatter"] },
         { name: "Cryptographic Password, .env Secret & UUID v7 Generator", href: "/files/secret-password-key-generator/", keywords: ["password", "secret key", "uuid", "webcrypto"] },
         { name: "VaultFile vs Cloud Converters (iLovePDF · Smallpdf · Adobe)", href: "/files/vs/", keywords: ["compare", "ilovepdf", "smallpdf", "alternative", "vs"] },
-        { name: "12 Practical Zero-Upload Guides (10 Languages)", href: "/files/guides/", keywords: ["guides", "tutorial", "privacy", "100kb"] },
+        { name: "16 Practical Zero-Upload Guides (10 Languages)", href: "/files/guides/", keywords: ["guides", "tutorial", "privacy", "100kb"] },
         { name: "AI & ChatGPT Prompt Privacy Scrubber (PII)", href: "/files/pii-text-redactor/", keywords: ["pii", "chatgpt", "redact", "ssn", "api key", "privacy"] },
         { name: "Visual PDF Contract Comparator (Diff)", href: "/files/pdf-compare-diff/", keywords: ["compare pdf", "pdf diff", "contract", "redline"] },
         { name: "Bank Statement OFX / QBO to QuickBooks CSV", href: "/files/bank-statement-csv-cleaner/", keywords: ["ofx", "qbo", "qfx", "quickbooks", "xero", "bank"] },
@@ -82,7 +86,7 @@ export const en: typeof ko = {
         { name: "Emoticon Workshop", href: "/textmoji", keywords: ["emoji", "emoticon", "kaomoji", "text", "이모티콘"] },
       ],
     },
-    rank: { head: "Trending", comingSoon: "Soon", vaultName: "VaultFile · 52 Private Tools", geulName: "Geulkkumi" },
+    rank: { head: "Trending", comingSoon: "Soon", vaultName: "VaultFile · 56 Private Tools", geulName: "Geulkkumi" },
     apps: {
       sectionTitle: "Browse web apps",
       sectionSub: "Drag or use the arrows",

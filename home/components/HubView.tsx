@@ -18,11 +18,11 @@ export function HubView({ locale }: { locale: Locale }) {
     ? [
         {
           q: "뚝딱(ddukkit.com)의 파일 변환·폰트·특수문자 도구는 정말 무료인가요?",
-          a: "네. 파일금고(VaultFile) 52종 도구(10개국 743페이지), 손글씨 폰트공방, 이모티콘·카오모지·인스타 폰트 변환기, 글꾸미, 냉비서, 광클대전의 핵심 기능은 가입·워터마크 없이 무료로 이용할 수 있습니다. 별그물 고양이단·FleetAI Pro·VaultFile Pro 등 별도 패키징된 PC 게임·프로 패스는 투명하게 가격을 표기해 제공합니다.",
+          a: "네. 파일금고(VaultFile) 56종 도구(10개국 823페이지), 손글씨 폰트공방, 이모티콘·카오모지·인스타 폰트 변환기, 글꾸미, 냉비서, 광클대전의 핵심 기능은 가입·워터마크 없이 무료로 이용할 수 있습니다. 별그물 고양이단·FleetAI Pro·VaultFile Pro 등 별도 패키징된 PC 게임·프로 패스는 투명하게 가격을 표기해 제공합니다.",
         },
         {
           q: "PDF·사진·은행 CSV 파일을 넣으면 외부 서버에 저장되나요?",
-          a: "아니요. VaultFile(파일금고)의 52종 도구는 100% 브라우저 내부 메모리(WebAssembly·Canvas·WebCrypto·WebAudio)에서만 실행되며 외부 서버로 파일이 단 1바이트도 전송되지 않습니다. 페이지를 연 뒤 오프라인(비행기 모드)으로 바꿔도 동일하게 작동합니다.",
+          a: "아니요. VaultFile(파일금고)의 56종 도구는 100% 브라우저 내부 메모리(WebAssembly·Canvas·WebCrypto·WebAudio)에서만 실행되며 외부 서버로 파일이 단 1바이트도 전송되지 않습니다. 페이지를 연 뒤 오프라인(비행기 모드)으로 바꿔도 동일하게 작동합니다.",
         },
         {
           q: "인스타 폰트·카오모지·특수문자가 아이폰이나 게임에서 □□로 깨지지 않나요?",
@@ -45,7 +45,7 @@ export function HubView({ locale }: { locale: Locale }) {
     : [
         {
           q: "Are VaultFile, Font Workshop, and Kaomoji/Fancy Text tools really free?",
-          a: "Yes. All 52 zero-upload file tools (743 pages across 10 languages), handwriting font creation, Instagram fancy text, kaomoji, blank characters, and web utilities run free with no signup or watermarks. Paid desktop games (Startrawl Cats) and Pro passes (FleetAI Pro / VaultFile Pro) are clearly labeled with transparent pricing.",
+          a: "Yes. All 56 zero-upload file tools (823 pages across 10 languages), handwriting font creation, Instagram fancy text, kaomoji, blank characters, and web utilities run free with no signup or watermarks. Paid desktop games (Startrawl Cats) and Pro passes (FleetAI Pro / VaultFile Pro) are clearly labeled with transparent pricing.",
         },
         {
           q: "Do files uploaded to VaultFile ever touch an external server?",
@@ -113,6 +113,10 @@ export function HubView({ locale }: { locale: Locale }) {
         { icon: "art", label: "사진 도트·아스키 아트", href: "/k/dot-ascii-art", kws: ["도트아트", "아스키아트", "사진 특수문자"] },
         { icon: "chat", label: "디스코드·스레드 바이오 템플릿", href: "/k/discord-bio", kws: ["디스코드 프로필", "바이오 꾸미기", "구분선 특수문자"] },
         { icon: "pdf", label: "PDF 100KB 무업로드 압축", href: "/files/ko/compress-pdf-to-100kb/", kws: ["pdf 100kb", "pdf 압축"] },
+        { icon: "scale", label: "법률 PDF 베이츠 번호 스탬핑 (+CSV)", href: "/files/ko/bates-stamp-pdf/", kws: ["베이츠 번호", "bates", "법률 pdf", "증거 번호"] },
+        { icon: "lock", label: "GDPR CSV 개인정보 익명화·가명처리", href: "/files/ko/csv-pii-anonymizer/", kws: ["csv 익명화", "가명처리", "gdpr", "엑셀 개인정보"] },
+        { icon: "code", label: "HAR 네트워크·.env 시크릿 세탁기", href: "/files/ko/har-secret-sanitizer/", kws: ["har 파일", "쿠키 제거", ".env 시크릿", "jwt 제거"] },
+        { icon: "art", label: "아마존·스마트스토어 순백 상품사진 스튜디오", href: "/files/ko/ecommerce-product-photo-studio/", kws: ["아마존 상품사진", "스마트스토어 흰배경", "쇼피파이 webp"] },
         { icon: "count", label: "글자수·바이트·LLM 토큰 계산기", href: "/files/ko/word-byte-token-counter/", kws: ["글자수 세기", "바이트 계산기", "자소서 글자수", "llm 토큰"] },
         { icon: "diff", label: "텍스트·계약서 Diff 비교기", href: "/files/ko/text-code-diff-checker/", kws: ["텍스트 비교", "코드 diff", "계약서 비교"] },
         { icon: "code", label: "로컬 JWT·JSON·YAML 포맷터", href: "/files/ko/json-jwt-formatter/", kws: ["jwt 디코더", "json 포맷터", "yaml 변환"] },
@@ -120,13 +124,17 @@ export function HubView({ locale }: { locale: Locale }) {
         { icon: "lock", label: "ChatGPT 개인정보·API키 마스킹", href: "/files/ko/pii-text-redactor/", kws: ["chatgpt 개인정보", "pii", "api키 마스킹"] },
         { icon: "scale", label: "iLovePDF·Smallpdf 비교 (vs)", href: "/files/ko/vs/", kws: ["ilovepdf 대체", "smallpdf 대체", "무료 pdf 비교"] },
         { icon: "key", label: "VaultFile Pro 평생 패스 ($29 · 구독없음)", href: "/files/ko/pro/", kws: ["vaultfile pro", "pdf 구독 대체", "평생 패스", "500개 일괄"] },
-        { icon: "book", label: "무업로드 실전 가이드 12편", href: "/files/ko/guides/", kws: ["pdf 100kb 방법", "exif 삭제 가이드", "실전 가이드"] },
+        { icon: "book", label: "무업로드 실전 가이드 16편", href: "/files/ko/guides/", kws: ["pdf 100kb 방법", "exif 삭제 가이드", "실전 가이드"] },
       ]
     : [
         { icon: "type", label: "Fancy Text & IG Fonts (40+)", href: "/k/fancy-text-en", kws: ["fancy text", "instagram font", "cursive", "aesthetic fonts"] },
         { icon: "face", label: "Cute Kaomoji Copy Paste", href: "/k/kaomoji-en", kws: ["kaomoji", "text emoticons", "lenny face", "shrug"] },
         { icon: "space", label: "Invisible & Blank Text Copy", href: "/k/invisible-text-en", kws: ["invisible text", "blank character", "empty text"] },
         { icon: "pen", label: "Free Handwriting Font Maker", href: "/k/handwriting-font-en", kws: ["handwriting font", "make your own font", "calligraphr alternative"] },
+        { icon: "scale", label: "Legal Bates Numbering PDF (+ CSV)", href: "/files/bates-stamp-pdf/", kws: ["bates numbering", "legal pdf", "exhibit stamp"] },
+        { icon: "lock", label: "GDPR / HIPAA CSV PII Anonymizer", href: "/files/csv-pii-anonymizer/", kws: ["anonymize csv", "gdpr", "hipaa", "sha256 pseudonym"] },
+        { icon: "code", label: "HAR Network & .env Secret Sanitizer", href: "/files/har-secret-sanitizer/", kws: ["sanitize har", "strip cookies", "env example"] },
+        { icon: "art", label: "Amazon / Shopify Pure-White Photo Studio", href: "/files/ecommerce-product-photo-studio/", kws: ["amazon 2000x2000", "shopify webp", "etsy product photo"] },
         { icon: "count", label: "Word, Byte & LLM Token Counter", href: "/files/word-byte-token-counter/", kws: ["word counter", "token counter", "utf8 byte counter"] },
         { icon: "diff", label: "Offline Text & Code Diff", href: "/files/text-code-diff-checker/", kws: ["diff checker", "compare text offline", "contract diff"] },
         { icon: "code", label: "Offline JSON/YAML & JWT Decoder", href: "/files/json-jwt-formatter/", kws: ["jwt decoder offline", "json formatter", "json to yaml"] },

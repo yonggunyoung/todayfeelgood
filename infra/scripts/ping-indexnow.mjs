@@ -56,6 +56,7 @@ const urls = [
     `https://${HOST}/files/mcp/`,
     `https://${HOST}/files/licenses/`,
     ...LOCALE_KEYS.map((lc) => `https://${HOST}/files${LOCALES[lc].prefix}/`),
+    ...LOCALE_KEYS.map((lc) => `https://${HOST}/files${LOCALES[lc].prefix}/pro/`),
     ...LOCALE_KEYS.map((lc) => `https://${HOST}/files/feeds/${lc}.xml`),
     ...LOCALE_KEYS.map((lc) => `https://${HOST}/files${LOCALES[lc].prefix}/vs/`),
     ...COMPETITORS.flatMap((c) =>
@@ -91,6 +92,20 @@ async function main() {
     }),
   });
   console.log(`[IndexNow] Response HTTP ${res.status} ${res.statusText}`);
+
+  let webSubOk = 0;
+  for (const lc of LOCALE_KEYS) {
+    const feedUrl = `https://${HOST}/files/feeds/${lc}.xml`;
+    try {
+      const ws = await fetch("https://pubsubhubbub.appspot.com/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ "hub.mode": "publish", "hub.url": feedUrl }).toString(),
+      });
+      if (ws.status === 204 || ws.status === 200) webSubOk++;
+    } catch { /* non-fatal */ }
+  }
+  console.log(`[WebSub] Pinged ${webSubOk}/${LOCALE_KEYS.length} Atom RSS feeds (HTTP 204)`);
 }
 
 main().catch((err) => {

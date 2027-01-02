@@ -81,7 +81,7 @@ export default function FaqPage() {
       </p>
       <h1 className="display" style={{ fontSize: "2.05rem" }}>자주 묻는 질문 (FAQ)</h1>
       <p style={{ marginTop: 10, opacity: 0.85 }}>
-        뚝딱(ddukkit.com)의 56종 무업로드 파일 도구(10개국 823페이지), 폰트·특수문자·카오모지 공방, 그리고 SummonPet Studio의 게임·원격 유틸리티 이용 시 자주 물어보시는 내용을 정리했습니다.
+        뚝딱(ddukkit.com)의 56종 무업로드 파일 도구(10개국 863페이지), 폰트·특수문자·카오모지 공방, 그리고 SummonPet Studio의 게임·원격 유틸리티 이용 시 자주 물어보시는 내용을 정리했습니다.
       </p>
 
       {FAQ_DATA.map((item) => (

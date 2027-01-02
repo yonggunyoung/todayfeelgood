@@ -210,7 +210,7 @@ export default function KeywordHubPage({ params }: { params: { slug: string } })
             </a>
           ))}
           <a href={isKo ? "/files/ko/" : "/files/"} className={styles.relatedChip}>
-            {isKo ? "🔒 파일금고 56종 (10개국 · 823페이지)" : "🔒 VaultFile 56 Tools (10 Langs · 823 Pages)"}
+            {isKo ? "🔒 파일금고 56종 (10개국 · 863페이지)" : "🔒 VaultFile 56 Tools (10 Langs · 863 Pages)"}
           </a>
           <a href={isKo ? "/files/ko/pro/" : "/files/pro/"} className={styles.relatedChip}>
             {isKo ? "⚡ VaultFile Pro 평생 패스 ($29 · 500개 일괄·무광고)" : "⚡ VaultFile Pro Lifetime Pass ($29 · No Sub)"}

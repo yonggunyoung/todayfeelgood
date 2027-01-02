@@ -9,7 +9,7 @@ export const en: typeof ko = {
   seo: {
     title: "ddukkit — Turn your handwriting into a real font",
     description:
-      "Draw your own letters and turn them into a real TTF/WOFF font you actually own, plus 56 zero-upload file tools (823 pages), fancy Instagram fonts, kaomoji & offline games.",
+      "Draw your own letters and turn them into a real TTF/WOFF font you actually own, plus 56 zero-upload file tools (863 pages), fancy Instagram fonts, kaomoji & offline games.",
     keywords: [
       "handwriting font generator",
       "make your own font",
@@ -21,7 +21,7 @@ export const en: typeof ko = {
   jsonLd: {
     name: "ddukkit",
     description:
-      "56 zero-upload browser file tools (10 languages · 823 pages), handwriting font workshop, fancy text & kaomoji hub, offline indie games, and self-hosted remote desktop suite.",
+      "56 zero-upload browser file tools (10 languages · 863 pages), handwriting font workshop, fancy text & kaomoji hub, offline indie games, and self-hosted remote desktop suite.",
   },
   // Neutral hub home (root `/`) — landing that gathers the web apps.
   hub: {
@@ -29,7 +29,7 @@ export const en: typeof ko = {
     seo: {
       title: "ddukkit — 56 Zero-Upload File Tools, Fancy Fonts, Kaomoji, Offline Games & Remote Hub",
       description:
-        "Zero-upload VaultFile 56 browser suite (823 pages across 10 languages: Legal Bates PDF, GDPR CSV Anonymizer, HAR/.env Sanitizer, Amazon Product Photo Studio, PDF 100KB, Word/LLM tokens, Diff, offline JWT, EXIF remover, QBO→CSV), 42 Instagram fancy fonts, 300+ kaomoji, free handwriting TTF maker, offline pixel games & 30fps self-hosted remote desktop.",
+        "Zero-upload VaultFile 56 browser suite (863 pages across 10 languages: Legal Bates PDF, GDPR CSV Anonymizer, HAR/.env Sanitizer, Amazon Product Photo Studio, PDF 100KB, Word/LLM tokens, Diff, offline JWT, EXIF remover, QBO→CSV), 42 Instagram fancy fonts, 300+ kaomoji, free handwriting TTF maker, offline pixel games & 30fps self-hosted remote desktop.",
       keywords: [
         "zero upload pdf tools",
         "fancy text generator",
@@ -41,7 +41,7 @@ export const en: typeof ko = {
     },
     jsonLd: {
       name: "ddukkit × SummonPet Studio",
-      description: "Unified hub for 56 zero-upload browser tools (823 pages), creative font/kaomoji utilities, offline pixel games & remote desktop software.",
+      description: "Unified hub for 56 zero-upload browser tools (863 pages), creative font/kaomoji utilities, offline pixel games & remote desktop software.",
     },
     nav: { apps: "Apps", partner: "Partner", partnerCta: "Partner with us" },
     theme: { toLight: "Switch to light", toDark: "Switch to dark" },
@@ -49,7 +49,7 @@ export const en: typeof ko = {
       kick: "Web App Studio",
       titleA: "Games, Remote & File Tools,",
       titleB: "all in one hub.",
-      lede: "Offline indie games, 30fps remote desktop + AI fleet hub, 56 zero-upload file tools (10 languages · 823 pages), and instant creative web apps.",
+      lede: "Offline indie games, 30fps remote desktop + AI fleet hub, 56 zero-upload file tools (10 languages · 863 pages), and instant creative web apps.",
       searchPlaceholder: "Search — PDF 100KB, Startrawl Cats, SummonPet, FleetAI Remote, PII …",
     },
     search: {

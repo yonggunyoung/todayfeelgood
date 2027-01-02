@@ -5,7 +5,7 @@ import { siteUrl } from "@webapp/seo";
 export const metadata: Metadata = {
   title: "스튜디오 소개 — 뚝딱 (ddukkit × SummonPet Studio)",
   description:
-    "뚝딱(ddukkit.com)과 SummonPet Studio가 직접 설계·운영하는 56종 무업로드 파일금고(VaultFile · 10개국 823페이지), 손글씨 폰트·카오모지·인스타 폰트 허브, 오프라인 유료 도트 게임(별그물 고양이단·서몬펫), 30fps 원격+AI 허브(FleetAI Console)와 운영 철학을 소개합니다.",
+    "뚝딱(ddukkit.com)과 SummonPet Studio가 직접 설계·운영하는 56종 무업로드 파일금고(VaultFile · 10개국 863페이지), 손글씨 폰트·카오모지·인스타 폰트 허브, 오프라인 유료 도트 게임(별그물 고양이단·서몬펫), 30fps 원격+AI 허브(FleetAI Console)와 운영 철학을 소개합니다.",
   alternates: { canonical: "/about" },
 };
 
@@ -62,7 +62,7 @@ export default function AboutPage() {
 
       <h2 style={h2}>운영 중인 핵심 서비스 라인업</h2>
 
-      <h3 style={h3}>1. 🔒 파일금고 (VaultFile Studio) — 56종 무업로드 파일·프라이버시 도구 (10개국 823페이지)</h3>
+      <h3 style={h3}>1. 🔒 파일금고 (VaultFile Studio) — 56종 무업로드 파일·프라이버시 도구 (10개국 863페이지)</h3>
       <p>
         여권·계약서 PDF 100KB 정밀 압축, PDF 수정본 시각적 Diff 비교, ChatGPT/Claude 프롬프트 개인정보(주민번호·카드번호·API키) 자동 마스킹,
         아이폰 사진 GPS/EXIF 무손실 삭제, 은행 OFX/QBO → 회계 CSV 변환, 동영상 MP4 → GIF 변환, 배경 제거, 로컬 JWT·Diff·글자수·암호학 키 생성 등 56종 도구를{" "}

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Anonymiser emails, IBAN et clés API localement avant ChatGPT ou Claude | VaultFile Guide</title>
-  <meta name="description" content="Anonymiser emails, IBAN et clés API localement avant ChatGPT ou Claude — Ouvrez l'outil, passez l'onglet Réseau des DevTools (F12) en mode Hors ligne et lancez la conversion : 0 octet ne quitte jamais votre appareil." />
+  <title>Anonymiser PII, IBAN &amp; Clés API en 1 ms avant ChatGPT / Claude — RGPD 100 % Local (2027)</title>
+  <meta name="description" content="Stoppez le Shadow AI et les fuites de secrets en entreprise (CNIL / RGPD Art. 32) sans proxy DLP payant. Pourquoi la tokenisation cohérente [EMAIL_1] préserve la précision du LLM, comment Luhn + ISO 13616 Mod-97 évitent les faux positifs, et comment brancher vaultfile-mcp (Glama A)." />
   <link rel="canonical" href="https://ddukkit.com/files/fr/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
   <link rel="alternate" hreflang="en" href="https://ddukkit.com/files/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
   <link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
@@ -18,14 +18,14 @@
   <link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
   <link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Anonymiser emails, IBAN et clés API localement avant ChatGPT ou Claude" />
-  <meta property="og:description" content="Anonymiser emails, IBAN et clés API localement avant ChatGPT ou Claude — Ouvrez l'outil, passez l'onglet Réseau des DevTools (F12) en mode Hors ligne et lancez la conversion : 0 octet ne quitte jamais votre appareil." />
+  <meta property="og:title" content="Comment anonymiser données personnelles, IBAN FR/UE et clés API localement avant de les coller dans ChatGPT ou Claude" />
+  <meta property="og:description" content="Stoppez le Shadow AI et les fuites de secrets en entreprise (CNIL / RGPD Art. 32) sans proxy DLP payant. Pourquoi la tokenisation cohérente [EMAIL_1] préserve la précision du LLM, comment Luhn + ISO 13616 Mod-97 évitent les faux positifs, et comment brancher vaultfile-mcp (Glama A)." />
   <meta property="og:url" content="https://ddukkit.com/files/fr/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
   <meta property="og:image" content="https://ddukkit.com/files/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="../../../icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../../../css/styles.css?v=20270102v5" />
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Anonymiser emails, IBAN et clés API localement avant ChatGPT ou Claude","description":"Anonymiser emails, IBAN et clés API localement avant ChatGPT ou Claude — Ouvrez l'outil, passez l'onglet Réseau des DevTools (F12) en mode Hors ligne et lancez la conversion : 0 octet ne quitte jamais votre appareil.","inLanguage":"fr","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/fr/guides/scrub-pii-ssn-api-keys-before-chatgpt/","datePublished":"2026-12-25","dateModified":"2026-12-31"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://ddukkit.com/files/fr/guides/"},{"@type":"ListItem","position":3,"name":"Anonymiser emails, IBAN et clés API localement avant ChatGPT ou Claude","item":"https://ddukkit.com/files/fr/guides/scrub-pii-ssn-api-keys-before-chatgpt/"}]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Comment anonymiser données personnelles, IBAN FR/UE et clés API localement avant de les coller dans ChatGPT ou Claude","description":"Stoppez le Shadow AI et les fuites de secrets en entreprise (CNIL / RGPD Art. 32) sans proxy DLP payant. Pourquoi la tokenisation cohérente [EMAIL_1] préserve la précision du LLM, comment Luhn + ISO 13616 Mod-97 évitent les faux positifs, et comment brancher vaultfile-mcp (Glama A).","inLanguage":"fr","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/fr/guides/scrub-pii-ssn-api-keys-before-chatgpt/","datePublished":"2026-12-25","dateModified":"2027-01-02"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://ddukkit.com/files/fr/guides/"},{"@type":"ListItem","position":3,"name":"Comment anonymiser données personnelles, IBAN FR/UE et clés API localement avant de les coller dans ChatGPT ou Claude","item":"https://ddukkit.com/files/fr/guides/scrub-pii-ssn-api-keys-before-chatgpt/"}]},{"@context":"https://schema.org","@type":"HowTo","name":"Anonymiser un prompt ou log en 5 étapes avant ChatGPT / Claude","description":"Stoppez le Shadow AI et les fuites de secrets en entreprise (CNIL / RGPD Art. 32) sans proxy DLP payant. Pourquoi la tokenisation cohérente [EMAIL_1] préserve la précision du LLM, comment Luhn + ISO 13616 Mod-97 évitent les faux positifs, et comment brancher vaultfile-mcp (Glama A).","step":[{"@type":"HowToStep","position":1,"text":"Ouvrez l'outil VaultFile « Anonymiseur PII & Clés API » dans votre navigateur (fonctionne même hors ligne)."},{"@type":"HowToStep","position":2,"text":"Collez votre texte confidentiel ou glissez un fichier `.log`/`.txt`/`.csv` dans la zone de dépôt."},{"@type":"HowToStep","position":3,"text":"Choisissez le mode « Jetons cohérents (`[EMAIL_1]`, `[IBAN_1]`) » pour garder tout le contexte analytique du LLM."},{"@type":"HowToStep","position":4,"text":"Vérifiez le compteur détaillé des e-mails, IBAN, cartes bancaires et secrets cloud neutralisés."},{"@type":"HowToStep","position":5,"text":"Cliquez sur « 📋 Copy » et collez votre texte 100 % assaini en toute sérénité dans ChatGPT ou Claude."}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Un autre modèle d'IA est-il appelé pour détecter mes données sensibles ?","acceptedAnswer":{"@type":"Answer","text":"Non. La détection repose uniquement sur des expressions déterministes locales + contrôles mathématiques Luhn et ISO 13616 Mod-97 dans votre navigateur (0 appel réseau)."}},{"@type":"Question","name":"Le serveur MCP `vaultfile-mcp` modifie-t-il mes fichiers locaux lors de l'analyse ?","acceptedAnswer":{"@type":"Answer","text":"Jamais. L'outil `redact_pii` est strictement en lecture seule : il lit le fichier local et renvoie le texte anonymisé sans toucher au fichier source."}},{"@type":"Question","name":"Que faire si j'ai déjà collé une vraie clé API Stripe ou AWS dans un chat ?","acceptedAnswer":{"@type":"Answer","text":"Révoquez immédiatement la clé dans votre console fournisseur puis générez un nouveau secret 256 bits hors ligne via notre générateur WebCrypto CSPRNG."}},{"@type":"Question","name":"Puis-je aussi vérifier un JWT de production sans l'envoyer sur jwt.io ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Notre outil « Formateur JSON/YAML & Décodeur JWT hors ligne » inspecte l'en-tête et le payload localement avec 0 octet envoyé."}},{"@type":"Question","name":"Comment équiper toute mon équipe sans publicité ni abonnement mensuel ?","acceptedAnswer":{"@type":"Answer","text":"Le Pass Pro à vie coûte $29 une seule fois (500 fichiers/lot, sans pub) et le Pack Équipe 10 postes est disponible à $199 une seule fois avec facture."}}]}]</script>
   <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
   <script>
     (function(){
@@ -68,37 +68,134 @@
           <a href="/files/fr/guides/">Guides</a> /
           <strong>AI Privacy &amp; Security</strong>
         </div>
-        <span>⏱️ 5 min read</span>
+        <span>⏱️ 10 min read</span>
       </div>
       <article class="vf-tool-shell">
         <span class="vf-card-badge">AI Privacy &amp; Security</span>
-        <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">Anonymiser emails, IBAN et clés API localement avant ChatGPT ou Claude</h1>
-        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">Anonymiser emails, IBAN et clés API localement avant ChatGPT ou Claude — Ouvrez l'outil, passez l'onglet Réseau des DevTools (F12) en mode Hors ligne et lancez la conversion : 0 octet ne quitte jamais votre appareil.</p>
+        <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">Comment anonymiser données personnelles, IBAN FR/UE et clés API localement avant de les coller dans ChatGPT ou Claude</h1>
+        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">Stoppez le Shadow AI et les fuites de secrets en entreprise (CNIL / RGPD Art. 32) sans proxy DLP payant. Pourquoi la tokenisation cohérente [EMAIL_1] préserve la précision du LLM, comment Luhn + ISO 13616 Mod-97 évitent les faux positifs, et comment brancher vaultfile-mcp (Glama A).</p>
 
         <div class="vf-partner-card" style="margin-bottom:26px;background:var(--vf-emerald-bg);border-color:rgba(16,185,129,0.4);">
           <div>
             <span class="vf-partner-tag" style="color:var(--vf-emerald);">⚡ ESSAYER L'OUTIL LOCAL GRATUIT</span>
-            <h4>🔒 Anonymiseur PII &amp; Clés API pour ChatGPT / Claude</h4>
-            <p>Masquez emails, IBAN UE, cartes bancaires, téléphones et clés AWS/OpenAI localement avant vos prompts IA.</p>
+            <h4>🔒 Anonymiseur PII &amp; Clés API pour IA (1 ms Local)</h4>
+            <p>Masque e-mails, cartes bancaires (Luhn), IBAN européens (Mod-97, conserve EUR), téléphones et clés AWS/OpenAI/Stripe/GitHub avec 0 octet envoyé.</p>
           </div>
-          <a class="vf-dl-btn" href="/files/fr/pii-text-redactor/">Ouvrir l'outil →</a>
+          <a class="vf-dl-btn" href="https://ddukkit.com/files/fr/pii-text-redactor/">Ouvrir l'outil →</a>
         </div>
 
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">Vérification hors ligne en 10 secondes (RGPD)</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">Ouvrez l'outil, passez l'onglet Réseau des DevTools (F12) en mode Hors ligne et lancez la conversion : 0 octet ne quitte jamais votre appareil.</p>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">Shadow AI &amp; CNIL : pourquoi coller des logs ou dossiers clients bruts dans un LLM expose votre entreprise</h2>
+          <p class="vf-guide-p">Dans la pratique quotidienne, développeurs, juristes, RH et équipes finance copient régulièrement des traces serveur contenant des clés de production (`sk_live_...`, `AKIA...`, `github_pat_...`), des tableaux clients remplis d'e-mails et d'IBAN français (`FR76...`), ou des contrats confidentiels directement dans ChatGPT, Claude ou Gemini.</p>
+          <p class="vf-guide-p">Même lorsque l'option d'entraînement est désactivée, la transmission brute vers une API externe constitue un transfert de données personnelles au sens du RGPD et expose vos clés API dans l'historique d'équipe ou les extensions de navigateur. La CNIL recommande explicitement la minimisation et la pseudonymisation préalable sur le poste local avant toute soumission à une IA générative.</p>
+          <p class="vf-guide-p">VaultFile neutralise instantanément ces identifiants dans la RAM de votre navigateur en 1 à 4 millisecondes — ou directement dans Claude Code et Cursor via notre serveur MCP open-source en lecture seule `vaultfile-mcp` (noté A sur Glama, zéro dépendance npm).</p>
+          <h3 class="vf-guide-h3">Pourquoi `[EMAIL_1]` / `[IBAN_1]` surpasse largement le masquage par étoiles (`****`)</h3>
+          <p class="vf-guide-p">Remplacer toutes les adresses par `****` détruit la structure relationnelle de vos logs ou contrats : l'IA ne sait plus si l'utilisateur de la ligne 12 est le même que celui de la ligne 180. VaultFile attribue des jetons déterministes et cohérents (`[EMAIL_1]`, `[EMAIL_2]`, `[IBAN_1]`, `[API_KEY_1]`), ce qui permet à ChatGPT ou Claude de diagnostiquer un bug ou de résumer un litige avec 100 % de précision tout en exposant exactement 0 donnée réelle.</p>
+          <h3 class="vf-guide-h3">Validation mathématique Luhn + ISO 13616 Mod-97 (sans casser les montants `EUR`)</h3>
+          <p class="vf-guide-p">Les simples scripts regex détruisent souvent les numéros de commande ou horodatages. VaultFile applique l'algorithme de Luhn sur les numéros de carte bancaire et la vérification modulo-97 ISO 13616 sur les IBAN européens tout en préservant intactes les devises adjacentes comme `EUR` ou `CHF`.</p>
         </section>
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">The Hidden Risk of Copy-Pasting Work Docs Into AI Chats</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">Enterprise security audits consistently find employees pasting production error logs containing AWS keys, customer spreadsheets with emails/phones, and contracts containing IBANs or SSNs directly into consumer AI interfaces.</p>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">Comparatif : Anonymisation locale VaultFile + MCP vs Proxy DLP Cloud vs Nettoyage manuel</h2>
+          <p class="vf-guide-p">Comparaison opérationnelle pour RSSI, DPO, développeurs et cabinets conseil :</p>
+          <ul class="vf-guide-list">
+            <li>Clés cloud détectées automatiquement : OpenAI (`sk-`, `sk-proj-`), Anthropic (`sk-ant-`), Stripe (`sk_live_`, `sk_test_`), AWS (`AKIA`, `ASIA`), GitHub (`ghp_`, `github_pat_`), Slack et Google API.</li>
+            <li>Mode hybride texte + fichiers : collez votre extrait ou déposez directement un fichier `.log`, `.txt`, `.csv` ou `.json`.</li>
+            <li>Bouton « 📋 Copy » en un clic pour coller immédiatement le texte assaini dans votre prompt IA.</li>
+          </ul>
+          <div class="vf-vs-table-wrap vf-guide-table-wrap">
+            <table class="vf-vs-table">
+              <thead><tr><th>Critère</th><th>VaultFile Web + vaultfile-mcp (Local)</th><th>Proxy DLP IA Cloud (SaaS)</th><th>Masquage manuel dans un éditeur</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Fuite vers un intermédiaire</strong></td><td class="is-vf">0 octet (RAM navigateur / stdio local)</td><td>100 % transite par un proxy tiers</td><td>0 octet jusqu'au premier oubli</td></tr>
+                <tr><td><strong>Vitesse sur un log de 100 Ko</strong></td><td class="is-vf">1 à 4 ms en local</td><td>150 à 800 ms de latence réseau</td><td>5 à 15 min de travail répétitif</td></tr>
+                <tr><td><strong>Détection Luhn + IBAN Mod-97</strong></td><td class="is-vf">Intégrée (préserve `EUR`)</td><td>Réservée aux offres Enterprise</td><td>Aucune</td></tr>
+                <tr><td><strong>Intégration agents IA (MCP)</strong></td><td class="is-vf">Serveur MIT open-source (Glama Note A)</td><td>Nécessite VPN/certificat d'entreprise</td><td>Impossible</td></tr>
+                <tr><td><strong>Coût</strong></td><td class="is-vf">Gratuit (ou $29 Pass à vie / $199 Équipe)</td><td>$15 à $45 / utilisateur / mois</td><td>Temps ingénieur gaspillé</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">Placeholder Tokens Preserve AI Reasoning Quality</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">Blacking out data with random stars confuses LLMs. VaultFile's AI Prompt Privacy Scrubber replaces identical entities consistently — e.g. john@acme.com becomes [EMAIL_1] everywhere — so ChatGPT or Claude still understands relationships without ever seeing real PII.</p>
+        <section class="vf-guide-section vf-guide-callout">
+          <h2 class="vf-guide-h2">⚡ Anonymiser un prompt ou log en 5 étapes avant ChatGPT / Claude</h2>
+          <ol class="vf-steps-list">
+            <li>Ouvrez l'outil VaultFile « Anonymiseur PII &amp; Clés API » dans votre navigateur (fonctionne même hors ligne).</li>
+            <li>Collez votre texte confidentiel ou glissez un fichier `.log`/`.txt`/`.csv` dans la zone de dépôt.</li>
+            <li>Choisissez le mode « Jetons cohérents (`[EMAIL_1]`, `[IBAN_1]`) » pour garder tout le contexte analytique du LLM.</li>
+            <li>Vérifiez le compteur détaillé des e-mails, IBAN, cartes bancaires et secrets cloud neutralisés.</li>
+            <li>Cliquez sur « 📋 Copy » et collez votre texte 100 % assaini en toute sérénité dans ChatGPT ou Claude.</li>
+          </ol>
         </section>
-        <section style="margin-bottom:22px;">
-          <h2 style="font-size:20px;margin:0 0 8px;">100% Verifiable Offline Execution</h2>
-          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">Because our Luhn credit-card validator and regex detector run strictly inside local JavaScript memory, zero characters of your raw text ever touch our servers.</p>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">❓ Questions fréquentes (RGPD, IA générative &amp; vaultfile-mcp)</h2>
+          <details class="vf-faq-item" open>
+            <summary>Un autre modèle d'IA est-il appelé pour détecter mes données sensibles ?</summary>
+            <p>Non. La détection repose uniquement sur des expressions déterministes locales + contrôles mathématiques Luhn et ISO 13616 Mod-97 dans votre navigateur (0 appel réseau).</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>Le serveur MCP `vaultfile-mcp` modifie-t-il mes fichiers locaux lors de l'analyse ?</summary>
+            <p>Jamais. L'outil `redact_pii` est strictement en lecture seule : il lit le fichier local et renvoie le texte anonymisé sans toucher au fichier source.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>Que faire si j'ai déjà collé une vraie clé API Stripe ou AWS dans un chat ?</summary>
+            <p>Révoquez immédiatement la clé dans votre console fournisseur puis générez un nouveau secret 256 bits hors ligne via notre générateur WebCrypto CSPRNG.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>Puis-je aussi vérifier un JWT de production sans l'envoyer sur jwt.io ?</summary>
+            <p>Oui. Notre outil « Formateur JSON/YAML &amp; Décodeur JWT hors ligne » inspecte l'en-tête et le payload localement avec 0 octet envoyé.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>Comment équiper toute mon équipe sans publicité ni abonnement mensuel ?</summary>
+            <p>Le Pass Pro à vie coûte $29 une seule fois (500 fichiers/lot, sans pub) et le Pack Équipe 10 postes est disponible à $199 une seule fois avec facture.</p>
+          </details>
+        </section>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">🛡️ Boîte à outils confidentialité IA &amp; développeurs (0 octet envoyé)</h2>
+          <div class="vf-grid">
+            <a class="vf-card" href="https://ddukkit.com/files/fr/pii-text-redactor/">
+              <div>
+                <h3>Anonymiseur PII, IBAN &amp; Clés API</h3>
+                <p>Pseudonymisation déterministe en 1 ms avant ChatGPT.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/mcp/">
+              <div>
+                <h3>Serveur VaultFile MCP (Glama A)</h3>
+                <p>Installation 1 commande pour Claude Code, Cursor &amp; Antigravity.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/fr/json-jwt-formatter/">
+              <div>
+                <h3>Décodeur JWT &amp; JSON/YAML hors ligne</h3>
+                <p>Inspectez vos tokens JWT en RAM sans les exposer en ligne.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/fr/secret-password-key-generator/">
+              <div>
+                <h3>Générateur de secrets 256 bits &amp; UUID v7</h3>
+                <p>Clés .env et phrases secrètes via WebCrypto CSPRNG.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/fr/pdf-editor-annotate/">
+              <div>
+                <h3>Biffure noire permanente sur PDF</h3>
+                <p>Tracez vos zones noires et aplatissez tout le texte caché.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/fr/pro/">
+              <div>
+                <h3>Tarifs VaultFile Pro ($29 à vie)</h3>
+                <p>Comparatif 3 ans &amp; Pack Équipe 10 postes avec facture.</p>
+              </div>
+            </a>
+          </div>
+        </section>
+        <section class="vf-guide-section vf-guide-refs">
+          <h2 class="vf-guide-h2">📚 Références CNIL, OWASP &amp; Standards IA</h2>
+          <ul class="vf-guide-list">
+            <li><a href="https://www.cnil.fr/fr/intelligence-artificielle" target="_blank" rel="noopener">CNIL — Recommandations pour un déploiement conforme de l'IA générative ↗</a></li>
+            <li><a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications (LLM02: Sensitive Information Disclosure) ↗</a></li>
+            <li><a href="https://glama.ai/mcp/servers/yonggunyoung/vaultfile-mcp" target="_blank" rel="noopener">Glama — Fiche qualité VaultFile MCP (Note A) ↗</a></li>
+          </ul>
         </section>
       </article>
     </main>

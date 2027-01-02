@@ -3,13 +3,13 @@
 > **Zero-upload local privacy & file utility MCP Server for AI Coding Agents** — official open-source companion to **[VaultFile by ddukkit (https://ddukkit.com/files/)](https://ddukkit.com/files/)** (52 100% browser-executed file tools in 10 languages with 0 bytes uploaded).
 
 [![Live Web Studio](https://img.shields.io/badge/Live_Web_Tools-52_Zero--Upload_Tools-10b981?style=for-the-badge)](https://ddukkit.com/files/)
-[![10 Languages](https://img.shields.io/badge/Languages-10_Locales_733_Pages-4f46e5?style=for-the-badge)](https://ddukkit.com/files/global-hub/)
+[![10 Languages](https://img.shields.io/badge/Languages-10_Locales_743_Pages-4f46e5?style=for-the-badge)](https://ddukkit.com/files/global-hub/)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0_npm_deps-0ea5e9?style=for-the-badge)](./package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-334155?style=for-the-badge)](./LICENSE)
 
 [![VaultFile MCP server](https://glama.ai/mcp/servers/yonggunyoung/vaultfile-mcp/badges/score.svg)](https://glama.ai/mcp/servers/yonggunyoung/vaultfile-mcp)
 
-> **🌐 Quick Language Launch**: [🇺🇸 English (52 Tools)](https://ddukkit.com/files/) · [🇯🇵 日本語 (52種・送信0バイト)](https://ddukkit.com/files/ja/) · [🇰🇷 한국어 (52종)](https://ddukkit.com/files/ko/) · [🇹🇼 繁體中文](https://ddukkit.com/files/zh-tw/) · [🇩🇪 Deutsch (DSGVO)](https://ddukkit.com/files/de/) · [🇫🇷 Français (RGPD)](https://ddukkit.com/files/fr/) · [⚡ Pro Lifetime Pass ($29)](https://yonggun6.gumroad.com/l/vaultfile-pro)
+> **🌐 Quick Language Launch**: [🇺🇸 English (52 Tools)](https://ddukkit.com/files/) · [🇯🇵 日本語 (52種・送信0バイト)](https://ddukkit.com/files/ja/) · [🇰🇷 한국어 (52종)](https://ddukkit.com/files/ko/) · [🇹🇼 繁體中文](https://ddukkit.com/files/zh-tw/) · [🇩🇪 Deutsch (DSGVO)](https://ddukkit.com/files/de/) · [🇫🇷 Français (RGPD)](https://ddukkit.com/files/fr/) · [⚡ Pricing & 3-Year ROI ($29 Lifetime / $199 Team)](https://ddukkit.com/files/pro/)
 
 ---
 

@@ -1482,7 +1482,7 @@ ${renderSharedNav(loc, rel)}
           <strong>🏆 Verdict:</strong> ${esc(c.verdict)}
         </div>
 
-        <div class="vf-vs-banner" aria-label="Switch to Lifetime Pass" style="margin-top:18px;border-color:rgba(79,70,229,0.4);background:var(--vf-indigo-bg);">
+        <section class="vf-vs-banner" aria-label="Switch to Lifetime Pass" style="margin-top:18px;border-color:rgba(79,70,229,0.4);background:var(--vf-indigo-bg);">
           <div>
             <span class="vf-card-badge">${esc(proLoc.switchBannerBadge)}</span>
             <h2 style="margin:6px 0 4px;font-size:17px;">${esc(proLoc.switchBannerTitle)}</h2>
@@ -1492,7 +1492,7 @@ ${renderSharedNav(loc, rel)}
             <a class="vf-primary-btn" href="${MONETIZE_CONFIG.pricing.checkoutUrlLifetime}" target="_blank" rel="noopener">${esc(proLoc.switchBannerCta)}</a>
             <a class="vf-secondary-btn" href="${pagePath(localeCode, "pro")}">${esc(proLoc.switchBannerCompare)}</a>
           </div>
-        </div>
+        </section>
       </article>
 
       <section class="vf-section-block" style="margin-top:28px;">

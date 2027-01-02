@@ -4,16 +4,16 @@
 
 ---
 
-## 1. 검색엔진 & AI 검색 자동 노출 파이프라인 (2026-12-31 업데이트)
+## 1. 검색엔진 & AI 검색 자동 노출 파이프라인 (2027-01-02 업데이트)
 
 | 채널 | 대상 URL / 수단 | 상태 | 비고 |
 | :--- | :--- | :--- | :--- |
-| **IndexNow (Bing·Yandex·Naver·DuckDuckGo)** | `node infra/promo/run-website-promo.mjs --live-ping` (**전 페이지 ~773 URL** + 10개 국어 WebSub Atom RSS) | 배포 직후 자동 실행 (HTTP 200 / 204 확인) | 검증 키 `https://ddukkit.com/d4f8e2a91c6b40739e5a12c8b0f74e31.txt` (HTTP 200) |
+| **IndexNow (Bing·Yandex·Naver·DuckDuckGo)** | `node infra/scripts/ping-indexnow.mjs` (**전 페이지 783 URL** + 10개 국어 WebSub Atom RSS) | 배포 직후 자동 실행 (HTTP 200 / 204 확인) | 검증 키 `https://ddukkit.com/d4f8e2a91c6b40739e5a12c8b0f74e31.txt` (HTTP 200) |
 | **robots.txt 듀얼 사이트맵 + AI 크롤러 허용** | `https://ddukkit.com/robots.txt` → `/sitemap.xml` & `/files/sitemap.xml` | 자동 배포 반영 | GPTBot·OAI-SearchBot·PerplexityBot·ClaudeBot 허용 |
-| **10개 국어 전 도구(52×10)·카테고리·Pro 배너 100% 현지화 + 크롤링 링크** | 8개 비영·비한 언어(`ja/zh-tw/de/fr/it/pl/es/pt`) 52종 제목·설명·카테고리·Pro 배너·RSS 100% 현지화 + 10개 국어 푸터 + 520도구 가이드/vs/Pro 크로스링크 | 2027-01-02 반영 | 8개 언어 영어 폴백 중복 제거 → 이탈리아·폴란드·스페인·브라질 색인 돌파 및 애드센스 언어 일치도 극대화 |
-| **AI 답변엔진 GEO 매니페스트** | `https://ddukkit.com/files/llms.txt` | 자동 배포 반영 | 52종 도구 + 12편 가이드 + 60 비교페이지 + MCP 서버 구조화 |
-| **Google Search Console** | `https://ddukkit.com/files/sitemap.xml` (733p) & `/sitemap.xml` 제출 완료 (2026-12-26) | `site:ddukkit.com/files/` **52종·`/ja/`·`/de/`·`/vs/`·`/mcp/` 구글 실색인 확인** (2026-12-31) | `/zh-tw/`·`/fr/`·`/guides/` 추가 색인 가속 중 |
-| **Google AdSense & Gumroad Pro Pass** | `ca-pub-9828999554814217` (12-26 재심사 대기) + Gumroad `$29` 평생 패스 라이브 | 실서버 `/api/vaultfile/verify-license` 검증 완료 | 토스 WebView·Pro 사용자 자동 광고 제외 |
+| **10개 국어 전 도구(52×10)·컨트롤·Pro 모달·`/files/pro/` 100% 현지화 + 24편 장문 필러** | 10개 언어 52종 도구·컨트롤 라벨·Pro 결제 모달·`/files/{locale}/pro/`(3년 ROI 계산기)·60개 `vs/*` 전환 배너 + **24편 장문 권위 필러** (`EN 12 + KO 2 + JA 3 + DE 3 + FR 2 + ZH-TW 2`) | 2027-01-02 반영 (**743 SSG 페이지**) | 영어 절벽 0% · 중복도 81.4%→52.1% 감축 · 애드센스·해외 전환 극대화 |
+| **AI 답변엔진 GEO 매니페스트** | `https://ddukkit.com/files/llms.txt` | 자동 배포 반영 | 52종 도구 + `$29` 평생 요금제 + 24편 장문 필러 + 60 비교페이지 + MCP 서버 |
+| **Google Search Console** | `https://ddukkit.com/files/sitemap.xml` (743p) & `/sitemap.xml` 제출 완료 (2026-12-26) | `site:ddukkit.com/files/` **52종·`/ja/`·`/de/`·`/vs/`·`/mcp/` 구글 실색인 확인** | `/files/pro/`·`/fr/`·`/zh-tw/`·`/guides/` 신규 색인 가속 중 |
+| **Google AdSense & Gumroad Pro Pass** | `ca-pub-9828999554814217` (12-26 재심사 대기) + Gumroad `$29` 평생 패스 & `$199` 팀 10좌석 팩 라이브 | 실서버 `/api/vaultfile/verify-license` + 54/54 라이브 체크 | 토스 WebView·Pro 사용자 자동 광고 제외 |
 
 ---
 
@@ -22,7 +22,7 @@
 | 순위 | 플랫폼 | 유형 / DR | 제출 URL / 현황 | 우선 타깃 훅 |
 | :---: | :--- | :--- | :--- | :--- |
 | 1 | **Glama / MCPServers.org / MCP.so / PulseMCP** | MCP 생태계 (DR 55~65) | **✅ Glama LIVE (등급 A 달성!)** (`https://glama.ai/mcp/servers/yonggunyoung/vaultfile-mcp`, `v1.1.4` 5도구 스키마 검증·Deploy Server 활성화) · **✅ MCPServers.org LIVE** (`wong2` 4.4k★, 구글 색인 진입) · **✅ MCP.so LIVE** · ⬜ PulseMCP (`https://www.pulsemcp.com/submit`, 피클 2단계 위임 완료) | 3/4 MCP 디렉터리 라이브 + Glama **A등급** 승격 완료 |
-| 2 | **GitHub Awesome Lists (무가입 PR)** | 오픈소스 (DR 96) | **✅ `TensorBlock/awesome-mcp-servers#12492` MERGED** · **✅ `rohitg00/awesome-claude-code-toolkit#1459` MERGED** · **🟡 `punkpeye/awesome-mcp-servers#25275` (99.6k★) OPEN·CLEAN** · **🟡 `yzfly/Awesome-MCP-ZH#1967` OPEN·CLEAN** · **🟡 `YSGStudyHards/Awesome-Tools#730` (1.2k★) OPEN·CLEAN (2027-01-01 신규 제출)** · ⏳ `hesreallyhim/awesome-claude-code` (2027-01-08 자격 도달) | `vaultfile-mcp v1.1.4` — 14일 누적 클론 **140회(고유 82명)**·`mcpservers.org` 구글 검색 색인 확인 |
+| 2 | **GitHub Awesome Lists (무가입 PR)** | 오픈소스 (DR 96) | **✅ `TensorBlock/awesome-mcp-servers#12492` MERGED** · **✅ `rohitg00/awesome-claude-code-toolkit#1459` MERGED** · **🟡 `punkpeye/awesome-mcp-servers#25275` (99.6k★) OPEN·CLEAN** · **🟡 `yzfly/Awesome-MCP-ZH#1967` OPEN·CLEAN** · **🟡 `YSGStudyHards/Awesome-Tools#730` (1.2k★) OPEN·CLEAN** · ⏳ `hesreallyhim/awesome-claude-code` (2027-01-08 자격 도달) | `vaultfile-mcp v1.1.4` — 14일 누적 클론 **208회(고유 115명)**·포크 1·Glama A등급 |
 | 3 | **AlternativeTo** | 소프트웨어 대안 (DR 81) | ⬜ `https://alternativeto.net/` (피클/대표님 로그인 제출 대기) | iLovePDF, Smallpdf, Adobe Acrobat, TinyPNG, ezpzfile의 *Zero-Upload Offline Alternative* |
 | 4 | **SaaSHub** | SaaS 비교 (DR 74) | ⬜ `https://www.saashub.com/services/submit` | 52 Private Browser Tools + 1-Click Pipeline + AI PII Redactor |
 | 5 | **cursor.directory** | MCP 디렉터리 (DR 68) | ⬜ `https://cursor.directory/mcp` | `vaultfile-mcp` (Local PII Redactor, OFX→CSV, SHA-256, SRT Shift) |

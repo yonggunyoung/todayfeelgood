@@ -160,7 +160,7 @@ for (const lc of localeKeys) {
     assert.equal(existsSync(vsFile), true, `Missing vs page HTML: ${vsFile}`);
     const vsHtml = readFileSync(vsFile, "utf8");
     assert.ok(vsHtml.includes('google-adsense-account" content="ca-pub-9828999554814217"'), `VS ${comp.slug} (${lc}) missing AdSense meta`);
-    assert.ok(vsHtml.includes('aria-label="Switch to Lifetime Pass"') && vsHtml.includes("yonggun6.gumroad.com/l/vaultfile-pro"), `VS ${comp.slug} (${lc}) missing BOFU Switch to Lifetime Pass banner`);
+    assert.ok(vsHtml.includes('<section class="vf-vs-banner" aria-label="Switch to Lifetime Pass"') && vsHtml.includes("yonggun6.gumroad.com/l/vaultfile-pro"), `VS ${comp.slug} (${lc}) missing semantic <section> BOFU Switch to Lifetime Pass banner`);
     const vsLd = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(vsHtml);
     assert.ok(vsLd, `VS ${comp.slug} (${lc}) missing JSON-LD`);
     assert.equal(JSON.parse(vsLd[1]).length, 3, `VS ${comp.slug} (${lc}) must have 3 JSON-LD blocks (WebPage, FAQPage, BreadcrumbList)`);
@@ -182,16 +182,20 @@ for (const lc of localeKeys) {
   }
 }
 
-// 3b. Verify all 20 Flagship Longform Pillar Guides (12/12 EN + 2 KO + 3 JA + 3 DE) render deep content + HowTo + FAQPage JSON-LD
+// 3b. Verify all 24 Flagship Longform Pillar Guides (12/12 EN + 2 KO + 3 JA + 3 DE + 2 FR + 2 ZH-TW) render deep content + HowTo + FAQPage JSON-LD
 const REQUIRED_LONGFORM = [
   ["en", "compress-pdf-under-100kb-without-uploading"],
   ["ja", "compress-pdf-under-100kb-without-uploading"],
   ["ko", "compress-pdf-under-100kb-without-uploading"],
   ["de", "compress-pdf-under-100kb-without-uploading"],
+  ["fr", "compress-pdf-under-100kb-without-uploading"],
+  ["zh-tw", "compress-pdf-under-100kb-without-uploading"],
   ["en", "scrub-pii-ssn-api-keys-before-chatgpt"],
   ["ko", "scrub-pii-ssn-api-keys-before-chatgpt"],
   ["ja", "scrub-pii-ssn-api-keys-before-chatgpt"],
   ["de", "scrub-pii-ssn-api-keys-before-chatgpt"],
+  ["fr", "scrub-pii-ssn-api-keys-before-chatgpt"],
+  ["zh-tw", "scrub-pii-ssn-api-keys-before-chatgpt"],
   ["en", "convert-qbo-ofx-bank-statements-to-csv"],
   ["ja", "convert-qbo-ofx-bank-statements-to-csv"],
   ["de", "convert-qbo-ofx-bank-statements-to-csv"],

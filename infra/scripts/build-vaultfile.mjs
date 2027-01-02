@@ -16,6 +16,7 @@ import { getToolDeepSpec } from "../../static-apps/files/js/tool-deep-specs.js";
 import { COMPETITORS, VS_INDEX_LOCALE, localizeComparison } from "../../static-apps/files/js/comparisons-data.js";
 import { EDITORIAL_GUIDES } from "../../static-apps/files/js/guides-data.js";
 import { GUIDES_HUB_LOCALE, localizeGuide } from "../../static-apps/files/js/guides-i18n.js";
+import { getProPageLocale } from "../../static-apps/files/js/pro-page-i18n.js";
 import { MONETIZE_CONFIG } from "../../static-apps/files/js/monetize-config.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -23,8 +24,8 @@ const repoRoot = resolve(__dirname, "..", "..");
 const outRoot = resolve(repoRoot, "static-apps", "files");
 const SITE_ORIGIN = "https://ddukkit.com";
 const APP_BASE = "/files";
-const ASSET_VER = "20270102v4";
-const HUB_VER = "20270102v4";
+const ASSET_VER = "20270102v5";
+const HUB_VER = "20270102v5";
 const MCP_REPO = "https://github.com/yonggunyoung/vaultfile-mcp";
 const MCP_REVISION = "c37611d458a496fa6a062aba2762122fa07dfe5a";
 const MCP_ARGS = ["-y", `--package=${MCP_REPO}/archive/${MCP_REVISION}.tar.gz`, "vaultfile-mcp"];
@@ -94,6 +95,8 @@ function renderSharedFooter(loc, subPath = "") {
   const guidesLabel = (GUIDES_HUB_LOCALE[loc.code] || GUIDES_HUB_LOCALE.en).navLabel;
   const vsHref = pagePath(loc.code, "vs");
   const vsLabel = (VS_INDEX_LOCALE[loc.code] || VS_INDEX_LOCALE.en).navLabel;
+  const proHref = pagePath(loc.code, "pro");
+  const proLabel = getProPageLocale(loc.code).navLabel;
   const kLinks = isKo
     ? `<a href="/k/insta-font">인스타 폰트</a>
       <a href="/k/kaomoji">카오모지</a>
@@ -108,9 +111,10 @@ function renderSharedFooter(loc, subPath = "") {
     return `<a href="${href}" hreflang="${item.hreflang}"${curAttr}>${item.flag} ${esc(item.label)}</a>`;
   }).join("\n      ");
   return `  <footer class="vf-footer">
-    <div>© 2026 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (${TOOLS.length} Tools · 733 Pages).</div>
+    <div>© 2026 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (${TOOLS.length} Tools · 743 Pages).</div>
     <div class="vf-footer-links">
       <a href="${pagePath(loc.code)}">${esc(loc.allTools)}</a>
+      <a href="${proHref}"><strong>${esc(proLabel)}</strong></a>
       <a href="${vsHref}">${esc(vsLabel)}</a>
       <a href="${guidesHref}">${esc(guidesLabel)}</a>
       ${kLinks}
@@ -1041,6 +1045,7 @@ ${xDef}
   };
 
   pushLocalizedSet("", "1.0");
+  pushLocalizedSet("pro", "0.95");
   for (const tool of TOOLS) {
     pushLocalizedSet(tool.slug, tool.featured ? "0.9" : "0.85");
   }
@@ -1091,6 +1096,7 @@ function buildLlmsTxt() {
     `- **Exact Target-KB Compression**: Binary-search quality fitting for strict 20KB, 50KB, 100KB, 200KB, and 500KB government/visa/portal upload limits.`,
     `- **Zero-Upload Media & B2B Suite**: Includes MP4/WebM to Animated GIF89a, WebAudio Trimmer/Normalizer to WAV, Instant USD/EUR Freelance PDF Invoice Generator, and Lossless JPEG EXIF/GPS Scrubber.`,
     `- **Supported Languages (10)**: English (/files/), Korean (/files/ko/), Japanese (/files/ja/), Italian (/files/it/), French (/files/fr/), German (/files/de/), Traditional Chinese (/files/zh-tw/), Polish (/files/pl/), Spanish (/files/es/), Portuguese (/files/pt/).`,
+    `- **Transparent Lifetime Pricing (No Subscriptions)**: All 52 tools free forever (25 files/batch). Optional $29 one-time Lifetime Pass (500 files/batch, saved recipes, ad-free) & $199 10-Seat Team Pack at ${SITE_ORIGIN}${APP_BASE}/pro/.`,
     `- **Global Directory, Press Kit & RSS Hub**: ${SITE_ORIGIN}${APP_BASE}/global-hub/ (10-language Atom/WebSub RSS feeds at /files/feeds/{en,ko,ja,it,fr,de,zh-tw,pl,es,pt}.xml).`,
     ``,
     `## AI Agent MCP Server`,
@@ -1370,6 +1376,7 @@ function renderVsCompetitorPage(localeCode, comp) {
   const loc = LOCALES[localeCode];
   const isKo = localeCode === "ko";
   const c = localizeComparison(comp, localeCode);
+  const proLoc = getProPageLocale(localeCode);
   const rel = localeCode === "en" ? "../.." : "../../..";
   const slugPath = `vs/${comp.slug}`;
   const canonical = pageUrl(localeCode, slugPath);
@@ -1474,6 +1481,18 @@ ${renderSharedNav(loc, rel)}
         <div class="vf-vs-verdict">
           <strong>🏆 Verdict:</strong> ${esc(c.verdict)}
         </div>
+
+        <div class="vf-vs-banner" aria-label="Switch to Lifetime Pass" style="margin-top:18px;border-color:rgba(79,70,229,0.4);background:var(--vf-indigo-bg);">
+          <div>
+            <span class="vf-card-badge">${esc(proLoc.switchBannerBadge)}</span>
+            <h2 style="margin:6px 0 4px;font-size:17px;">${esc(proLoc.switchBannerTitle)}</h2>
+            <p style="margin:0;font-size:13px;color:var(--vf-ink-soft);">${esc(proLoc.switchBannerDesc)}</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <a class="vf-primary-btn" href="${MONETIZE_CONFIG.pricing.checkoutUrlLifetime}" target="_blank" rel="noopener">${esc(proLoc.switchBannerCta)}</a>
+            <a class="vf-secondary-btn" href="${pagePath(localeCode, "pro")}">${esc(proLoc.switchBannerCompare)}</a>
+          </div>
+        </div>
       </article>
 
       <section class="vf-section-block" style="margin-top:28px;">
@@ -1532,6 +1551,180 @@ ${renderSharedFooter(loc, slugPath)}
 </html>`;
 }
 
+function renderProPricingPage(localeCode) {
+  const loc = LOCALES[localeCode] || LOCALES.en;
+  const p = getProPageLocale(localeCode);
+  const rel = localeCode === "en" ? ".." : "../..";
+  const canonical = pageUrl(localeCode, "pro");
+  const teamMailto = `mailto:${MONETIZE_CONFIG.contactEmail}?subject=${encodeURIComponent("VaultFile Team & Compliance Pack (10 Lifetime Seats - $199)")}&body=${encodeURIComponent("Hi DDUkkit Team,\n\nWe would like to purchase the 10-seat VaultFile Team & Compliance Pack ($199 one-time) and receive an invoice.\n\nCompany Name:\nBilling Email:\n")}`;
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: "VaultFile Pro by ddukkit",
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Any (100% Local Web Browser)",
+      url: canonical,
+      inLanguage: loc.hreflang,
+      offers: [
+        { "@type": "Offer", name: "Free Forever (52 Tools)", price: "0", priceCurrency: "USD" },
+        { "@type": "Offer", name: "VaultFile Pro Lifetime Pass", price: "29", priceCurrency: "USD", url: MONETIZE_CONFIG.pricing.checkoutUrlLifetime },
+        { "@type": "Offer", name: "VaultFile Team Pack (10 Lifetime Seats)", price: "199", priceCurrency: "USD" },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: p.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "ddukkit", item: SITE_ORIGIN },
+        { "@type": "ListItem", position: 2, name: "VaultFile", item: pageUrl(localeCode) },
+        { "@type": "ListItem", position: 3, name: p.navLabel, item: canonical },
+      ],
+    },
+  ];
+
+  return `<!DOCTYPE html>
+<html lang="${loc.hreflang}" data-vf-locale="${loc.code}" data-vf-tool="" data-vf-subpath="pro" data-vf-root="${APP_BASE}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${esc(p.metaTitle)}</title>
+  <meta name="description" content="${esc(p.metaDesc)}" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="canonical" href="${canonical}" />
+${buildHreflangTags("pro")}
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="${esc(p.metaTitle)}" />
+  <meta property="og:description" content="${esc(p.metaDesc)}" />
+  <meta property="og:url" content="${canonical}" />
+  <meta property="og:image" content="${SITE_ORIGIN}${APP_BASE}/og.png" />
+  <link rel="icon" href="${rel}/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="${rel}/css/styles.css?v=${ASSET_VER}" />
+  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+${renderGaScript()}
+</head>
+<body>
+  <div class="vf-ambient" aria-hidden="true"></div>
+  <div class="vf-container">
+${renderSharedNav(loc, rel)}
+    <main class="vf-workbench">
+      <header class="vf-hero" style="padding-bottom:22px;">
+        <div class="vf-hero-badge">⚡ ${esc(p.badge)}</div>
+        <h1>${esc(p.h1)}</h1>
+        <p>${esc(p.sub)}</p>
+      </header>
+
+      <section class="vf-pro-grid-3" aria-label="VaultFile Pricing Plans">
+        <article class="vf-pro-card">
+          <span class="vf-card-badge">${esc(p.freeTag)}</span>
+          <div class="vf-pro-price">${esc(p.freePrice)} <span>/ ${esc(p.freeUnit)}</span></div>
+          <ul class="vf-pro-list">
+            ${p.freeBullets.map((b) => `<li>✓ ${esc(b)}</li>`).join("\n            ")}
+          </ul>
+          <a class="vf-secondary-btn vf-pro-full-btn" href="${pagePath(localeCode)}">${esc(p.freeCta)}</a>
+        </article>
+
+        <article class="vf-pro-card is-best">
+          <span class="vf-card-badge" style="background:var(--vf-indigo);color:#fff;">★ ${esc(p.proTag)}</span>
+          <h2 style="margin:10px 0 0;font-size:18px;">${esc(p.proTitle)}</h2>
+          <div class="vf-pro-price">${esc(p.proPrice)} <span>· ${esc(p.proUnit)}</span></div>
+          <ul class="vf-pro-list">
+            ${p.proBullets.map((b) => `<li>✅ ${esc(b)}</li>`).join("\n            ")}
+          </ul>
+          <a class="vf-primary-btn vf-pro-full-btn" href="${MONETIZE_CONFIG.pricing.checkoutUrlLifetime}" target="_blank" rel="noopener">${esc(p.proCta)}</a>
+          <button type="button" id="vf-open-pro-inline" class="vf-secondary-btn vf-pro-full-btn" style="margin-top:8px;">🔑 ${esc(p.activateCta)}</button>
+        </article>
+
+        <article class="vf-pro-card">
+          <span class="vf-card-badge">${esc(p.teamTag)}</span>
+          <h2 style="margin:10px 0 0;font-size:18px;">${esc(p.teamTitle)}</h2>
+          <div class="vf-pro-price">${esc(p.teamPrice)} <span>· ${esc(p.teamUnit)}</span></div>
+          <ul class="vf-pro-list">
+            ${p.teamBullets.map((b) => `<li>🛡️ ${esc(b)}</li>`).join("\n            ")}
+          </ul>
+          <a class="vf-secondary-btn vf-pro-full-btn" href="${teamMailto}">${esc(p.teamCta)}</a>
+        </article>
+      </section>
+
+      <section class="vf-info-card vf-roi-box" aria-label="Savings Calculator" style="margin-top:24px;">
+        <h2>${esc(p.calcHeading)}</h2>
+        <p style="margin:0 0 14px;color:var(--vf-ink-soft);font-size:14px;">${esc(p.calcSub)}</p>
+        <div class="vf-roi-controls">
+          <label class="vf-field">
+            <span>${esc(p.calcSeats)}</span>
+            <select id="vf-roi-seats">
+              <option value="1" selected>1 user (Solo / Freelancer)</option>
+              <option value="5">5 users (Small Studio)</option>
+              <option value="10">10 users (Team Pack $199)</option>
+              <option value="25">25 users (Agency / Dept)</option>
+            </select>
+          </label>
+          <label class="vf-field">
+            <span>${esc(p.calcCompetitor)}</span>
+            <select id="vf-roi-comp">
+              <option value="239.88" selected>Adobe Acrobat Pro ($239.88/yr)</option>
+              <option value="144">Smallpdf Pro ($144/yr)</option>
+              <option value="84">iLovePDF Premium ($84/yr)</option>
+              <option value="39">TinyPNG Pro ($39/yr)</option>
+            </select>
+          </label>
+          <div class="vf-roi-result">
+            <span>${esc(p.calcSaveLabel)}</span>
+            <strong id="vf-roi-output">$690.64</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="vf-info-card" style="margin-top:22px;">
+        <h2>⚖️ ${esc(p.vsHeading)}</h2>
+        <div class="vf-vs-table-wrap">
+          <table class="vf-vs-table">
+            <thead>
+              <tr>${p.vsHeaders.map((h) => `<th>${esc(h)}</th>`).join("")}</tr>
+            </thead>
+            <tbody>
+              ${p.vsRows
+                .map(
+                  (row, ri) =>
+                    `<tr>${row
+                      .map((cell, ci) => `<td${ri === 0 ? ' class="is-vf"' : ""}>${ci === 0 ? `<strong>${esc(cell)}</strong>` : esc(cell)}</td>`)
+                      .join("")}</tr>`
+                )
+                .join("\n              ")}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="vf-info-card" style="margin-top:22px;">
+        <h2>❓ ${esc(loc.faqHeading)}</h2>
+        ${p.faqs
+          .map(
+            (f, idx) => `<details class="vf-faq-item" ${idx === 0 ? "open" : ""}>
+          <summary>${esc(f.q)}</summary>
+          <p>${esc(f.a)}</p>
+        </details>`
+          )
+          .join("\n        ")}
+      </section>
+    </main>
+${renderSharedFooter(loc, "pro")}
+  </div>
+  <script type="module" src="${rel}/js/app.js?v=${ASSET_VER}"></script>
+</body>
+</html>`;
+}
+
 function renderGlobalHubPage() {
   const loc = LOCALES.en;
   const canonical = `${SITE_ORIGIN}${APP_BASE}/global-hub/`;
@@ -1545,7 +1738,7 @@ function renderGlobalHubPage() {
     { flag: "🇵🇱", name: "Poland (Polski)", badge: "RODO Lokalnie", toolUrl: "/files/pl/", feedUrl: "/files/feeds/pl.xml", desc: "52 darmowe narzędzia PDF, Diff, JWT, EXIF i konwersji działające lokalnie zgodnie z RODO." },
     { flag: "🇪🇸", name: "Spain & LATAM (Español)", badge: "Sin Subidas", toolUrl: "/files/es/", feedUrl: "/files/feeds/es.xml", desc: "52 herramientas privadas de PDF, Diff, JWT, EXIF, facturas y GIF sin subir archivos a la nube." },
     { flag: "🇧🇷", name: "Brazil (Português)", badge: "0 Bytes Enviados", toolUrl: "/files/pt/", feedUrl: "/files/feeds/pt.xml", desc: "52 ferramentas gratuitas de PDF, imagens, Diff, JWT, EXIF e áudio rodando direto no navegador." },
-    { flag: "🇰🇷", name: "Korea (한국어)", badge: "뚝딱 파일금고", toolUrl: "/files/ko/", feedUrl: "/files/feeds/ko.xml", desc: "서버 전송 0바이트 52종 파일 스튜디오(733페이지) · 글자수/Diff/JWT · 폰트·특수문자·카오모지 통합 허브." },
+    { flag: "🇰🇷", name: "Korea (한국어)", badge: "뚝딱 파일금고", toolUrl: "/files/ko/", feedUrl: "/files/feeds/ko.xml", desc: "서버 전송 0바이트 52종 파일 스튜디오(743페이지) · 글자수/Diff/JWT · 폰트·특수문자·카오모지 통합 허브." },
   ];
 
   const ld = [
@@ -1554,7 +1747,7 @@ function renderGlobalHubPage() {
       "@type": "CollectionPage",
       name: "VaultFile by ddukkit — 10-Language Global Directory & Press Kit",
       url: canonical,
-      description: "Official 10-language directory, press review kit, and WebSub Atom feeds for VaultFile's 52 zero-upload browser tools (733 SSG pages) and open-source vaultfile-mcp server.",
+      description: "Official 10-language directory, press review kit, and WebSub Atom feeds for VaultFile's 52 zero-upload browser tools (743 SSG pages) and open-source vaultfile-mcp server.",
     },
     {
       "@context": "https://schema.org",
@@ -1573,7 +1766,7 @@ function renderGlobalHubPage() {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>VaultFile 10-Language Global Hub &amp; Press Kit — Zero-Upload 52 File Tools | ddukkit</title>
-  <meta name="description" content="Official 10-language directory, reviewer press kit, zero-upload verification steps, and WebSub Atom feeds for VaultFile (52 zero-upload browser file tools, 733 pages + open-source MCP server)." />
+  <meta name="description" content="Official 10-language directory, reviewer press kit, zero-upload verification steps, and WebSub Atom feeds for VaultFile (52 zero-upload browser file tools, 743 pages + open-source MCP server)." />
   <link rel="canonical" href="${canonical}" />
   ${LOCALE_KEYS.map((lc) => `<link rel="alternate" type="application/atom+xml" title="${esc(LOCALES[lc].label)} Feed" href="${SITE_ORIGIN}${APP_BASE}/feeds/${lc}.xml" />`).join("\n  ")}
   <link rel="icon" href="../icon.svg" type="image/svg+xml" />
@@ -1585,7 +1778,7 @@ function renderGlobalHubPage() {
 ${renderSharedNav(loc, "..")}
   <main class="vf-shell">
     <section class="vf-hero">
-      <div class="vf-badge">🌍 10 LANGUAGES · ${TOOLS.length} TOOLS · 733 SSG PAGES · PRESS &amp; REVIEWER KIT</div>
+      <div class="vf-badge">🌍 10 LANGUAGES · ${TOOLS.length} TOOLS · 743 SSG PAGES · PRESS &amp; REVIEWER KIT</div>
       <h1>VaultFile Global Hub &amp; Reviewer Press Kit</h1>
       <p>${TOOLS.length} browser-local file tools where <strong>0 bytes ever leave the user's device</strong> — verifiable in Chrome DevTools Offline Mode. Explore all 10 native language editions, localized guides, comparisons, Atom/WebSub feeds, and reviewer assets below.</p>
     </section>
@@ -1671,6 +1864,9 @@ function buildAll() {
     const baseDir = locPrefix ? resolve(outRoot, locPrefix) : outRoot;
 
     writeFileEnsureDir(resolve(baseDir, "index.html"), renderCatalogPage(lc));
+    htmlCount++;
+
+    writeFileEnsureDir(resolve(baseDir, "pro", "index.html"), renderProPricingPage(lc));
     htmlCount++;
 
     for (const tool of TOOLS) {

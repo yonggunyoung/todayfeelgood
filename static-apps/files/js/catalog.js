@@ -4,8 +4,8 @@
  * so UI cards, JSON-LD `ItemList`, `sitemap.xml`, `llms.txt`, and `hreflang` tags are 100% synchronized.
  */
 
-import { getToolLocalized } from "./catalog-i18n.js?v=20270102v4";
-import { getToolDeepSpec } from "./tool-deep-specs.js?v=20270102v4";
+import { getToolLocalized } from "./catalog-i18n.js?v=20270102v5";
+import { getToolDeepSpec } from "./tool-deep-specs.js?v=20270102v5";
 
 export const LOCALES = {
   en: {

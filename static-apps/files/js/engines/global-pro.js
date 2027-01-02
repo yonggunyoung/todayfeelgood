@@ -15,8 +15,8 @@
  * 12. Bulk Regex File Renamer & Auto-ZIP Packager
  */
 
-import { decodeImageFile, replaceExt } from "./image-exif.js?v=20270102v4";
-import { generateQrCodeFiles } from "./data-dev.js?v=20270102v4";
+import { decodeImageFile, replaceExt } from "./image-exif.js?v=20270102v5";
+import { generateQrCodeFiles } from "./data-dev.js?v=20270102v5";
 
 /** 1. AI & ChatGPT PII / Secret Redactor */
 export async function redactPiiText(files, options = {}) {
@@ -617,12 +617,22 @@ export async function redactFlattenPdfVisual(file, options = {}) {
       await page.render({ canvasContext: ctx, viewport: renderVp }).promise;
 
       // Burn permanent black redaction bars directly into pixels (underlying PDF text is physically gone!)
-      ctx.fillStyle = "#000000";
       if (Array.isArray(customBoxes) && customBoxes.length > 0 && p === 1) {
         for (const b of customBoxes) {
-          ctx.fillRect(b.x * canvas.width, b.y * canvas.height, b.w * canvas.width, b.h * canvas.height);
+          const rx = b.x * canvas.width;
+          const ry = b.y * canvas.height;
+          const rw = b.w * canvas.width;
+          const rh = b.h * canvas.height;
+          ctx.fillStyle = "#000000";
+          ctx.fillRect(rx, ry, rw, rh);
+          if (redactionLabel && rh >= 20 && rw >= 60) {
+            ctx.fillStyle = "#ffffff";
+            ctx.font = `700 ${Math.min(18, Math.max(10, Math.round(rh * 0.42)))}px system-ui, sans-serif`;
+            ctx.fillText(redactionLabel.slice(0, 28), rx + 6, ry + rh * 0.65);
+          }
         }
       } else if (p === 1 && redactionPreset !== "none") {
+        ctx.fillStyle = "#000000";
         const rx = canvas.width * 0.07;
         const ry = redactionPreset === "top-header" ? canvas.height * 0.16 : canvas.height * 0.42;
         const rw = canvas.width * 0.56;
@@ -658,7 +668,10 @@ export async function redactFlattenPdfVisual(file, options = {}) {
       blob: new Blob([outBytes], { type: "application/pdf" }),
       name: replaceExt(file.name, "permanently-redacted.pdf"),
       originalSize: file.size,
-      note: `${numPages} page(s) flattened — underlying hidden text layers permanently destroyed`,
+      note:
+        Array.isArray(customBoxes) && customBoxes.length > 0
+          ? `${numPages} page(s) flattened · ${customBoxes.length} custom blackout region(s) burned permanently into pixels`
+          : `${numPages} page(s) flattened — underlying hidden text layers permanently destroyed`,
     },
   ];
 }

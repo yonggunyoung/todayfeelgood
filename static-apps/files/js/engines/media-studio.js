@@ -5,7 +5,7 @@
  * - Pure-JS 256-Color Quantized LZW GIF89a Animated Encoder (Zero 30MB FFmpeg download needed!)
  */
 
-import { replaceExt, resolveMime } from "./image-exif.js?v=20270102v4";
+import { replaceExt, resolveMime } from "./image-exif.js?v=20270102v5";
 
 /** 1. Audio Trimmer, Normalizer & WAV Converter */
 export async function processAudioFile(file, options = {}) {

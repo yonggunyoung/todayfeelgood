@@ -11,6 +11,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { LOCALES, TOOLS } from "../../static-apps/files/js/catalog.js";
 import { getToolLocalized } from "../../static-apps/files/js/catalog-i18n.js";
+import { localizeControlLabel, PRO_MODAL_TIERS_I18N } from "../../static-apps/files/js/controls-i18n.js";
 import { COMPETITORS } from "../../static-apps/files/js/comparisons-data.js";
 import { EDITORIAL_GUIDES } from "../../static-apps/files/js/guides-data.js";
 import { getLocalizedPartner, isGumroadLicenseFormat, MONETIZE_CONFIG, verifyLicenseChecksum } from "../../static-apps/files/js/monetize-config.js";
@@ -60,12 +61,17 @@ assert.equal(isGumroadLicenseFormat("550e8400-e29b-41d4-a716-446655440000"), tru
 assert.equal(isGumroadLicenseFormat("VFPRO-2026-GLBL-C3D0"), false, "Legacy VFPRO key is not a Gumroad UUID");
 assert.equal(isGumroadLicenseFormat(""), false, "Empty key fails Gumroad format check");
 
-// 1c. 10-Language High-Intent Partner & Pro Funnel Alignment
+// 1c. 10-Language High-Intent Partner, Controls Localization & Pro Modal Tier Alignment
 const jaImagePartner = getLocalizedPartner("image", "ja");
 assert.equal(jaImagePartner.href, "#pro-upgrade", "Image vertical post-conversion card must funnel to VaultFile Pro");
 assert.ok(jaImagePartner.cta.includes("$29") && !jaImagePartner.cta.includes("Unlock"), "JA post-conversion card must be localized in Japanese");
 const dePdfPartner = getLocalizedPartner("pdf", "de");
 assert.ok(dePdfPartner.title.includes("500") && dePdfPartner.desc.includes("DSGVO"), "DE post-conversion card must be localized in German");
+assert.equal(localizeControlLabel("targetKB", "Target Max Size (KB)", "목표 최대 용량 (KB)", "ja"), "目標最大サイズ (KB)", "JA control label must localize");
+assert.equal(localizeControlLabel("accountingPreset", "Accounting CSV Format", "회계 CSV 포맷", "de"), "Buchhaltungs-CSV-Format", "DE control label must localize");
+for (const lc of Object.keys(LOCALES)) {
+  assert.ok(PRO_MODAL_TIERS_I18N[lc]?.comparePlans, `PRO_MODAL_TIERS_I18N missing locale ${lc}`);
+}
 
 // 2. 4-Class Boundary Test: PDF Page Range Parser
 assert.deepEqual(parsePageRanges("1-3, 5", 6), [0, 1, 2, 4], "Normal range mapping");
@@ -74,7 +80,7 @@ assert.deepEqual(parsePageRanges("", 4), [0, 1, 2, 3], "None/empty range default
 assert.deepEqual(parsePageRanges("999, -5, abc", 3), [0, 1, 2], "Tampered/out-of-bounds input falls back safely");
 assert.notDeepEqual(parsePageRanges("99-105", 5), [4], "Out-of-range 99-105 must never silently extract only page 5");
 
-// 3. SSG SEO Parity Audit across all 733 HTML pages (52 tools x 10 + 10 hubs + 70 vs + 130 guides + mcp + licenses + global-hub)
+// 3. SSG SEO Parity Audit across all 743 HTML pages (52 tools x 10 + 10 hubs + 10 pro pricing + 70 vs + 130 guides + mcp + licenses + global-hub)
 assert.equal(TOOLS.length, 52, "Expected exactly 52 tools in catalog");
 assert.equal(EDITORIAL_GUIDES.length, 12, "Expected 12 editorial SEO guides across 10 locales");
 const localeKeys = Object.keys(LOCALES);
@@ -129,6 +135,17 @@ for (const lc of localeKeys) {
     checkedPages++;
   }
 
+  // Verify localized /files/{locale}/pro/ Pricing & ROI Calculator page (10 total)
+  const proFile = prefix ? resolve(filesRoot, prefix, "pro", "index.html") : resolve(filesRoot, "pro", "index.html");
+  assert.equal(existsSync(proFile), true, `Missing pro pricing HTML: ${proFile}`);
+  const proHtml = readFileSync(proFile, "utf8");
+  assert.ok(proHtml.includes('id="vf-roi-seats"') && proHtml.includes('id="vf-roi-output"'), `Pro pricing ${lc} missing ROI calculator`);
+  assert.ok(proHtml.includes("yonggun6.gumroad.com/l/vaultfile-pro"), `Pro pricing ${lc} missing Gumroad checkout CTA`);
+  assert.equal((proHtml.match(/rel="alternate" hreflang="/g) || []).length, 11, `Pro pricing ${lc} must have 11 hreflang alternates`);
+  const proLd = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(proHtml);
+  assert.ok(proLd && JSON.parse(proLd[1]).length === 3, `Pro pricing ${lc} must have 3 JSON-LD blocks (SoftwareApplication, FAQPage, BreadcrumbList)`);
+  checkedPages++;
+
   // Verify 7 Competitor Comparison ("VS") pages per locale (1 index + 6 competitors = 70 total)
   const vsIndexFile = prefix ? resolve(filesRoot, prefix, "vs", "index.html") : resolve(filesRoot, "vs", "index.html");
   assert.equal(existsSync(vsIndexFile), true, `Missing vs index HTML: ${vsIndexFile}`);
@@ -143,6 +160,7 @@ for (const lc of localeKeys) {
     assert.equal(existsSync(vsFile), true, `Missing vs page HTML: ${vsFile}`);
     const vsHtml = readFileSync(vsFile, "utf8");
     assert.ok(vsHtml.includes('google-adsense-account" content="ca-pub-9828999554814217"'), `VS ${comp.slug} (${lc}) missing AdSense meta`);
+    assert.ok(vsHtml.includes('aria-label="Switch to Lifetime Pass"') && vsHtml.includes("yonggun6.gumroad.com/l/vaultfile-pro"), `VS ${comp.slug} (${lc}) missing BOFU Switch to Lifetime Pass banner`);
     const vsLd = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(vsHtml);
     assert.ok(vsLd, `VS ${comp.slug} (${lc}) missing JSON-LD`);
     assert.equal(JSON.parse(vsLd[1]).length, 3, `VS ${comp.slug} (${lc}) must have 3 JSON-LD blocks (WebPage, FAQPage, BreadcrumbList)`);
@@ -164,7 +182,7 @@ for (const lc of localeKeys) {
   }
 }
 
-// 3b. Verify all 16 Flagship Longform Pillar Guides (12/12 EN + KO/JA/DE) render deep content + HowTo + FAQPage JSON-LD
+// 3b. Verify all 20 Flagship Longform Pillar Guides (12/12 EN + 2 KO + 3 JA + 3 DE) render deep content + HowTo + FAQPage JSON-LD
 const REQUIRED_LONGFORM = [
   ["en", "compress-pdf-under-100kb-without-uploading"],
   ["ja", "compress-pdf-under-100kb-without-uploading"],
@@ -172,7 +190,11 @@ const REQUIRED_LONGFORM = [
   ["de", "compress-pdf-under-100kb-without-uploading"],
   ["en", "scrub-pii-ssn-api-keys-before-chatgpt"],
   ["ko", "scrub-pii-ssn-api-keys-before-chatgpt"],
+  ["ja", "scrub-pii-ssn-api-keys-before-chatgpt"],
+  ["de", "scrub-pii-ssn-api-keys-before-chatgpt"],
   ["en", "convert-qbo-ofx-bank-statements-to-csv"],
+  ["ja", "convert-qbo-ofx-bank-statements-to-csv"],
+  ["de", "convert-qbo-ofx-bank-statements-to-csv"],
   ["en", "strip-iphone-gps-exif-metadata-photos"],
   ["en", "permanent-pdf-redaction-flatten-security"],
   ["en", "visual-compare-two-pdf-contracts-free"],

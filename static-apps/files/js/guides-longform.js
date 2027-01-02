@@ -10,6 +10,7 @@
 
 import { GUIDES_LONGFORM_PILLARS } from "./guides-longform-pillars.js";
 import { GUIDES_LONGFORM_PILLARS_EXT } from "./guides-longform-pillars-ext.js";
+import { GUIDES_LONGFORM_INTL } from "./guides-longform-intl.js";
 
 const BASE_GUIDES_LONGFORM = {
   "compress-pdf-under-100kb-without-uploading": {
@@ -544,6 +545,7 @@ export const GUIDES_LONGFORM = Object.fromEntries(
       ...Object.keys(BASE_GUIDES_LONGFORM),
       ...Object.keys(GUIDES_LONGFORM_PILLARS),
       ...Object.keys(GUIDES_LONGFORM_PILLARS_EXT),
+      ...Object.keys(GUIDES_LONGFORM_INTL),
     ])
   ).map((slug) => [
     slug,
@@ -551,6 +553,7 @@ export const GUIDES_LONGFORM = Object.fromEntries(
       ...(BASE_GUIDES_LONGFORM[slug] || {}),
       ...(GUIDES_LONGFORM_PILLARS[slug] || {}),
       ...(GUIDES_LONGFORM_PILLARS_EXT[slug] || {}),
+      ...(GUIDES_LONGFORM_INTL[slug] || {}),
     },
   ])
 );

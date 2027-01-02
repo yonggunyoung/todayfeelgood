@@ -4,8 +4,9 @@
  * live 0-Byte Upload telemetry verification, Command-K search, and 3-engine monetization.
  */
 
-import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20270102v4";
-import { getToolLocalized } from "./catalog-i18n.js?v=20270102v4";
+import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20270102v5";
+import { getToolLocalized } from "./catalog-i18n.js?v=20270102v5";
+import { localizeControlLabel, PRO_MODAL_TIERS_I18N } from "./controls-i18n.js?v=20270102v5";
 import {
   MONETIZE_CONFIG,
   deactivateProLicense,
@@ -17,8 +18,8 @@ import {
   saveWorkflowRecipe,
   trackEvent,
   verifyAndActivateGumroadLicense,
-} from "./monetize-config.js?v=20270102v4";
-import { compressImageToTargetKB, inspectImageExif, stripJpegSegmentsLossless, transformImage } from "./engines/image-exif.js?v=20270102v4";
+} from "./monetize-config.js?v=20270102v5";
+import { compressImageToTargetKB, inspectImageExif, stripJpegSegmentsLossless, transformImage } from "./engines/image-exif.js?v=20270102v5";
 import {
   compressPdfToTarget,
   generateInvoicePdf,
@@ -29,8 +30,8 @@ import {
   rotateReorderPdf,
   signWatermarkPdf,
   splitPdfFile,
-} from "./engines/pdf-studio.js?v=20270102v4";
-import { extractVideoFrames, processAudioFile, videoToAnimatedGif } from "./engines/media-studio.js?v=20270102v4";
+} from "./engines/pdf-studio.js?v=20270102v5";
+import { extractVideoFrames, processAudioFile, videoToAnimatedGif } from "./engines/media-studio.js?v=20270102v5";
 import {
   computeFileChecksums,
   convertMarkdownDocument,
@@ -39,9 +40,9 @@ import {
   generateQrCodeFiles,
   processBase64File,
   processZipArchive,
-} from "./engines/data-dev.js?v=20270102v4";
-import { runWorkflowPipeline } from "./engines/pipeline.js?v=20270102v4";
-import { createSampleFilesForTool } from "./engines/samples.js?v=20270102v4";
+} from "./engines/data-dev.js?v=20270102v5";
+import { runWorkflowPipeline } from "./engines/pipeline.js?v=20270102v5";
+import { createSampleFilesForTool } from "./engines/samples.js?v=20270102v5";
 import {
   bulkRenameAndZipFiles,
   compareTwoPdfsVisual,
@@ -55,13 +56,13 @@ import {
   redactPiiText,
   removeBackgroundChroma,
   trimAudioSilenceAndSpeed,
-} from "./engines/global-pro.js?v=20270102v4";
+} from "./engines/global-pro.js?v=20270102v5";
 import {
   analyzeWordByteTokens,
   diffTwoTexts,
   formatJsonYamlJwt,
   generateSecretsAndKeys,
-} from "./engines/dev-text-pro.js?v=20270102v4";
+} from "./engines/dev-text-pro.js?v=20270102v5";
 
 const state = {
   locale: document.documentElement.dataset.vfLocale || "en",
@@ -71,6 +72,7 @@ const state = {
   categoryFilter: "all",
   queuedFiles: [],
   controlValues: {},
+  redactionBoxes: [],
   exifReport: null,
   results: [],
   busy: false,
@@ -78,6 +80,83 @@ const state = {
   noticeMsg: "",
   revision: 0,
 };
+
+let redactBaseCanvas = null;
+let redactBaseFileKey = "";
+
+const PIPELINE_STARTER_PRESETS = [
+  {
+    id: "shopify",
+    icon: "🛒",
+    labels: {
+      en: "Shopify 2048px WebP",
+      ko: "쇼핑몰 2048px WebP",
+      ja: "EC商品 2048px WebP",
+      de: "Shop 2048px WebP",
+      fr: "Boutique 2048px WebP",
+      "zh-tw": "電商 2048px WebP",
+    },
+    values: { outputFormat: "webp", maxWidth: 2048, targetKB: 0, watermarkText: "", renamePattern: "shop-{n}", bundleZip: true },
+  },
+  {
+    id: "portal100",
+    icon: "📄",
+    labels: {
+      en: "Portal ≤100KB",
+      ko: "관공서 ≤100KB",
+      ja: "申請用 ≤100KB",
+      de: "Behörde ≤100KB",
+      fr: "Portail ≤100Ko",
+      "zh-tw": "機關申報 ≤100KB",
+    },
+    values: { outputFormat: "jpg", maxWidth: 1400, targetKB: 100, watermarkText: "", renamePattern: "portal-{n}", bundleZip: false },
+  },
+  {
+    id: "proof",
+    icon: "🔒",
+    labels: {
+      en: "Proof Watermark",
+      ko: "시안 워터마크",
+      ja: "校正透かし",
+      de: "Entwurf-Wasserzeichen",
+      fr: "Filigrane Brouillon",
+      "zh-tw": "校稿浮水印",
+    },
+    values: { outputFormat: "jpg", maxWidth: 1600, targetKB: 0, watermarkText: "CONFIDENTIAL PROOF", renamePattern: "proof-{n}", bundleZip: true },
+  },
+];
+
+function getLocalRunCount() {
+  try {
+    return Math.max(0, Number(localStorage.getItem("vf_local_runs_v1")) || 0);
+  } catch {
+    return 0;
+  }
+}
+
+function incrementLocalRunCount() {
+  try {
+    const next = getLocalRunCount() + 1;
+    localStorage.setItem("vf_local_runs_v1", String(next));
+    return next;
+  } catch {
+    return 0;
+  }
+}
+
+function isMilestoneDismissed() {
+  try {
+    return sessionStorage.getItem("vf_milestone_dismissed") === "1";
+  } catch {
+    return false;
+  }
+}
+
+function resetRedactionState() {
+  state.redactionBoxes = [];
+  redactBaseCanvas = null;
+  redactBaseFileKey = "";
+}
 
 const UI_RUNTIME_COPY = {
   en: {
@@ -406,7 +485,7 @@ async function executeToolEngine(tool, files, opts) {
     case "pdf-compare":
       return compareTwoPdfsVisual(files, opts);
     case "pdf-redact-visual":
-      return redactFlattenPdfVisual(files[0], opts);
+      return redactFlattenPdfVisual(files[0], { ...opts, customBoxes: state.redactionBoxes });
     case "bank-ofx":
       return parseBankStatementToCsv(files[0], opts);
     case "bg-remover":
@@ -448,6 +527,7 @@ function discardResults() {
 function clearWorkspace(tool) {
   discardResults();
   state.queuedFiles = [];
+  resetRedactionState();
   state.exifReport = null;
   state.errorMsg = "";
   state.noticeMsg = "";
@@ -489,6 +569,7 @@ async function handleFilesSelected(fileList) {
   }
 
   state.errorMsg = "";
+  resetRedactionState();
   discardResults();
   const revision = state.revision;
   state.exifReport = null;
@@ -554,6 +635,7 @@ async function runCurrentConversion() {
       url: URL.createObjectURL(item.blob),
       elapsedMs,
     }));
+    incrementLocalRunCount();
     trackEvent("file_processed", {
       tool_slug: tool.slug,
       category: tool.category,
@@ -630,27 +712,40 @@ function renderDynamicMount() {
   const proStatus = getProStatus();
   const savedRecipes = tool.slug === "workflow-pipeline" ? getSavedWorkflowRecipes() : [];
 
+  const starterPresetsHtml =
+    tool.slug === "workflow-pipeline"
+      ? `<div class="vf-starter-presets">
+           <span class="vf-recipe-title">${isKo ? "⚡ 1클릭 실무 프리셋:" : state.locale === "ja" ? "⚡ ワンクリックプリセット:" : state.locale === "de" ? "⚡ 1-Klick-Vorlagen:" : "⚡ 1-Click Presets:"}</span>
+           ${PIPELINE_STARTER_PRESETS.map(
+             (pr) => `<button type="button" class="vf-preset-chip" data-starter-preset="${pr.id}">${pr.icon} ${esc(pr.labels[state.locale] || pr.labels.en)}</button>`
+           ).join("")}
+         </div>`
+      : "";
+
   const recipeBarHtml =
     tool.slug === "workflow-pipeline"
       ? `<div class="vf-recipe-bar">
-           <div class="vf-recipe-list">
-             <span class="vf-recipe-title">${esc(rt.recipesLabel)}</span>
-             ${
-               savedRecipes.length > 0
-                 ? savedRecipes
-                     .map(
-                       (rec) => `<span class="vf-recipe-chip">
-                         <button type="button" class="vf-recipe-load" data-load-recipe="${esc(rec.name)}">⚡ ${esc(rec.name)}</button>
-                         <button type="button" class="vf-recipe-del" data-del-recipe="${esc(rec.name)}" aria-label="Delete">×</button>
-                       </span>`
-                     )
-                     .join("")
-                 : `<span style="font-size:12px;color:var(--vf-ink-faint);">${proStatus.active ? "—" : "500-file bulk + saved presets"}</span>`
-             }
+           ${starterPresetsHtml}
+           <div class="vf-recipe-row-bottom">
+             <div class="vf-recipe-list">
+               <span class="vf-recipe-title">${esc(rt.recipesLabel)}</span>
+               ${
+                 savedRecipes.length > 0
+                   ? savedRecipes
+                       .map(
+                         (rec) => `<span class="vf-recipe-chip">
+                           <button type="button" class="vf-recipe-load" data-load-recipe="${esc(rec.name)}">⚡ ${esc(rec.name)}</button>
+                           <button type="button" class="vf-recipe-del" data-del-recipe="${esc(rec.name)}" aria-label="Delete">×</button>
+                         </span>`
+                       )
+                       .join("")
+                   : `<span style="font-size:12px;color:var(--vf-ink-faint);">${proStatus.active ? "—" : "500-file bulk + saved presets"}</span>`
+               }
+             </div>
+             <button type="button" id="vf-save-recipe-btn" class="vf-secondary-btn">
+               ${esc(proStatus.active ? rt.saveRecipeBtn : rt.saveRecipePro)}
+             </button>
            </div>
-           <button type="button" id="vf-save-recipe-btn" class="vf-secondary-btn">
-             ${esc(proStatus.active ? rt.saveRecipeBtn : rt.saveRecipePro)}
-           </button>
          </div>`
       : "";
 
@@ -659,7 +754,7 @@ function renderDynamicMount() {
       ? `<div class="vf-controls-panel">
           ${tool.controls
             .map((c) => {
-              const label = isKo ? c.labelKo : c.labelEn;
+              const label = localizeControlLabel(c.key, c.labelEn, c.labelKo, state.locale);
               const val = state.controlValues[c.key] ?? c.default;
               if (c.type === "select") {
                 return `<div class="vf-field">
@@ -746,6 +841,34 @@ function renderDynamicMount() {
          </div>`
       : "";
 
+  const redactStageHtml =
+    tool.slug === "pdf-editor-annotate" && state.queuedFiles.length > 0
+      ? `<div class="vf-redact-stage" id="vf-redact-stage">
+           <div class="vf-redact-bar">
+             <div>
+               <strong>⬛ ${isKo ? "1페이지 드래그 영구 마스킹 (검은 박스 직접 그리기)" : state.locale === "ja" ? "1ページ目ドラッグ黒塗り（永久ピクセル焼付）" : state.locale === "de" ? "Seite-1 Drag-Schwärzung (Dauerhaft)" : "Interactive Page-1 Visual Redaction (Drag to Blackout)"}</strong>
+               <span id="vf-redact-count" class="vf-redact-count">${
+                 state.redactionBoxes.length > 0
+                   ? isKo
+                     ? `${state.redactionBoxes.length}개 커스텀 영역 지정됨`
+                     : `${state.redactionBoxes.length} custom blackout box(es)`
+                   : isKo
+                     ? "아래 1페이지 미리보기에서 민감 정보를 드래그해 가리세요"
+                     : "Drag across any text below to draw permanent pixel blackout boxes"
+               }</span>
+             </div>
+             <div style="display:flex;gap:6px;flex-wrap:wrap;">
+               <button type="button" class="vf-secondary-btn" id="vf-redact-undo" ${state.redactionBoxes.length === 0 ? "disabled" : ""}>↩ ${isKo ? "되돌리기" : "Undo"}</button>
+               <button type="button" class="vf-secondary-btn" id="vf-redact-clear" ${state.redactionBoxes.length === 0 ? "disabled" : ""}>🗑️ ${isKo ? "지우기" : "Clear"}</button>
+               <button type="button" class="vf-dl-btn" id="vf-redact-apply" ${state.busy ? "disabled" : ""}>⬛ ${isKo ? "영구 소각 적용" : "Apply Blackout"}</button>
+             </div>
+           </div>
+           <div class="vf-redact-canvas-wrap">
+             <canvas id="vf-redact-canvas" class="vf-redact-canvas"></canvas>
+           </div>
+         </div>`
+      : "";
+
   const noticeHtml = state.noticeMsg
     ? `<div class="vf-notice-banner"><strong>${esc(state.noticeMsg)}</strong></div>`
     : "";
@@ -758,6 +881,27 @@ function renderDynamicMount() {
   const showPartner = !isTossEnvironment() && !proStatus.active;
   const nextStepTools = TOOLS.filter((t) => t.slug !== tool.slug && t.category === tool.category).slice(0, 3);
   const partnerIsExternal = /^https?:\/\//.test(partner.href);
+
+  const localRuns = getLocalRunCount();
+  const showMilestone = !proStatus.active && !isTossEnvironment() && localRuns >= 3 && !isMilestoneDismissed();
+  const milestoneText = isKo
+    ? `🎉 지금까지 서버 전송 0바이트로 ${localRuns}회 로컬 처리했습니다! 연 $144+ PDF 구독 대신 1회 $29 평생 패스로 500개 일괄·무광고 워크벤치를 여세요.`
+    : state.locale === "ja"
+      ? `🎉 これまで送信0バイトで ${localRuns} 回ローカル処理しました！月額PDFサブスク不要の買い切り$29パスで500件一括＆広告ゼロへ。`
+      : state.locale === "de"
+        ? `🎉 Bereits ${localRuns} Aufgaben lokal mit 0 Bytes Upload erledigt! Sparen Sie $144+/Jahr mit dem einmaligen $29 Lifetime-Pass.`
+        : `🎉 You've completed ${localRuns} local tasks with 0 bytes uploaded! Replace $144+/yr PDF subscriptions with the one-time $29 Pro Pass.`;
+
+  const milestoneHtml = showMilestone
+    ? `<div class="vf-milestone-bar" id="vf-milestone-bar">
+         <div class="vf-milestone-msg">${esc(milestoneText)}</div>
+         <div class="vf-milestone-actions">
+           <a class="vf-dl-btn" href="${localeHref(state.locale, "pro")}">${isKo ? "요금·절감 계산 ($29) →" : state.locale === "ja" ? "料金比較 ($29) →" : state.locale === "de" ? "Preise ($29) →" : "Compare Plans ($29) →"}</a>
+           <button type="button" class="vf-secondary-btn" id="vf-milestone-pro-btn">⚡ ${esc(loc.proBadge)}</button>
+           <button type="button" class="vf-chip-rm" id="vf-milestone-dismiss" aria-label="Dismiss">×</button>
+         </div>
+       </div>`
+    : "";
 
   const resultsHtml =
     state.results.length > 0
@@ -812,6 +956,8 @@ function renderDynamicMount() {
              })
              .join("")}
 
+           ${milestoneHtml}
+
            <div class="vf-growth-strip">
              <div class="vf-growth-row">
                <div class="vf-next-pills">
@@ -851,14 +997,38 @@ function renderDynamicMount() {
   const clearHtml = (tool.noFileNeeded || state.queuedFiles.length || state.results.length || state.errorMsg || state.noticeMsg || state.busy)
     ? `<div class="vf-clear-row"><button type="button" id="vf-clear-workspace" class="vf-secondary-btn">${esc((WORKSPACE_COPY[state.locale] || WORKSPACE_COPY.en)[3])}</button></div>`
     : "";
-  mount.innerHTML = `${clearHtml}${recipeBarHtml}${controlsHtml}${dropzoneHtml}${noticeHtml}${exifHtml}${queueHtml}${errHtml}${resultsHtml}`;
+  mount.innerHTML = `${clearHtml}${recipeBarHtml}${controlsHtml}${dropzoneHtml}${noticeHtml}${exifHtml}${queueHtml}${redactStageHtml}${errHtml}${resultsHtml}`;
 
   document.getElementById("vf-clear-workspace")?.addEventListener("click", () => clearWorkspace(tool));
+
+  mount.querySelectorAll("[data-starter-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const preset = PIPELINE_STARTER_PRESETS.find((p) => p.id === btn.getAttribute("data-starter-preset"));
+      if (!preset) return;
+      state.controlValues = { ...state.controlValues, ...preset.values };
+      trackEvent("preset_apply", { preset_id: preset.id, locale: state.locale });
+      renderDynamicMount();
+      if (state.queuedFiles.length) runCurrentConversion();
+    });
+  });
+
+  if (tool.slug === "pdf-editor-annotate" && state.queuedFiles.length > 0) {
+    initInteractivePdfRedactionStage(state.queuedFiles[0]);
+  }
+
+  document.getElementById("vf-milestone-pro-btn")?.addEventListener("click", () => openProModal("milestone"));
+  document.getElementById("vf-milestone-dismiss")?.addEventListener("click", () => {
+    try {
+      sessionStorage.setItem("vf_milestone_dismissed", "1");
+    } catch { /* ignore */ }
+    document.getElementById("vf-milestone-bar")?.remove();
+  });
 
   mount.querySelectorAll("[data-rm-file]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const idx = Number(btn.getAttribute("data-rm-file"));
       state.queuedFiles = state.queuedFiles.filter((_, i) => i !== idx);
+      if (idx === 0) resetRedactionState();
       discardResults();
       state.noticeMsg = "";
       state.errorMsg = "";
@@ -998,9 +1168,21 @@ function renderDynamicMount() {
   };
   document.getElementById("vf-copy-share-btn")?.addEventListener("click", async () => {
     const shareUrl = `${window.location.origin}${window.location.pathname}`;
+    const elapsedMs = state.results[0]?.elapsedMs || 0;
+    const maxSavedPct = state.results.reduce((best, r) => {
+      if (r.originalSize && r.blob.size < r.originalSize) {
+        return Math.max(best, Math.round((1 - r.blob.size / r.originalSize) * 100));
+      }
+      return best;
+    }, 0);
+    const statPart = elapsedMs
+      ? isKo
+        ? ` (${elapsedMs}ms${maxSavedPct > 0 ? `, -${maxSavedPct}% 절감` : ""})`
+        : ` (${elapsedMs}ms${maxSavedPct > 0 ? `, -${maxSavedPct}% smaller` : ""})`
+      : "";
     const txt = isKo
-      ? `🔒 서버 전송 0바이트 무료 파일도구 VaultFile (${tool.nameKo}): ${shareUrl}`
-      : `🔒 Processed locally with 0 bytes uploaded via VaultFile (${getToolLocalized(tool, state.locale).name}): ${shareUrl}`;
+      ? `🔒 서버 전송 0바이트 무료 파일도구 VaultFile (${tool.nameKo})${statPart}: ${shareUrl}`
+      : `🔒 Processed locally with 0 bytes uploaded via VaultFile (${getToolLocalized(tool, state.locale).name})${statPart}: ${shareUrl}`;
     try {
       await navigator.clipboard.writeText(txt);
       trackEvent("viral_share_copy", { tool_slug: tool.slug, type: "link" });
@@ -1018,6 +1200,173 @@ function renderDynamicMount() {
     } catch {
       showShareMsg(md);
     }
+  });
+}
+
+/** Renders Page 1 onto #vf-redact-canvas and enables drag-to-draw permanent blackout boxes */
+async function initInteractivePdfRedactionStage(file) {
+  const canvas = document.getElementById("vf-redact-canvas");
+  if (!canvas || !file) return;
+  const pdfjsLib = window.pdfjsLib;
+  if (!pdfjsLib) return;
+  if (!pdfjsLib.GlobalWorkerOptions.workerSrc) {
+    const tag = document.querySelector("script[data-vf-pdfjs]");
+    if (tag?.src) pdfjsLib.GlobalWorkerOptions.workerSrc = tag.src.replace(/pdf\.min\.js.*$/, "pdf.worker.min.js");
+  }
+
+  const fileKey = `${file.name}:${file.size}:${file.lastModified}`;
+  const isKo = state.locale === "ko";
+
+  if (!redactBaseCanvas || redactBaseFileKey !== fileKey) {
+    let pdf = null;
+    try {
+      pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+      const page = await pdf.getPage(1);
+      const vp1 = page.getViewport({ scale: 1.0 });
+      const scale = Math.min(1.4, 720 / Math.max(1, vp1.width));
+      const vp = page.getViewport({ scale });
+      const off = document.createElement("canvas");
+      off.width = Math.round(vp.width);
+      off.height = Math.round(vp.height);
+      const octx = off.getContext("2d");
+      octx.fillStyle = "#ffffff";
+      octx.fillRect(0, 0, off.width, off.height);
+      await page.render({ canvasContext: octx, viewport: vp }).promise;
+      redactBaseCanvas = off;
+      redactBaseFileKey = fileKey;
+    } catch {
+      return;
+    } finally {
+      if (pdf) await pdf.destroy().catch(() => {});
+    }
+  }
+
+  const liveCanvas = document.getElementById("vf-redact-canvas");
+  if (!liveCanvas || !redactBaseCanvas) return;
+  liveCanvas.width = redactBaseCanvas.width;
+  liveCanvas.height = redactBaseCanvas.height;
+  const ctx = liveCanvas.getContext("2d");
+
+  const updateStageButtons = () => {
+    const countEl = document.getElementById("vf-redact-count");
+    const undoBtn = document.getElementById("vf-redact-undo");
+    const clearBtn = document.getElementById("vf-redact-clear");
+    if (countEl) {
+      countEl.textContent =
+        state.redactionBoxes.length > 0
+          ? isKo
+            ? `${state.redactionBoxes.length}개 커스텀 영역 지정됨`
+            : `${state.redactionBoxes.length} custom blackout box(es)`
+          : isKo
+            ? "아래 1페이지 미리보기에서 민감 정보를 드래그해 가리세요"
+            : "Drag across any text below to draw permanent pixel blackout boxes";
+    }
+    if (undoBtn) undoBtn.disabled = state.redactionBoxes.length === 0;
+    if (clearBtn) clearBtn.disabled = state.redactionBoxes.length === 0;
+  };
+
+  const redraw = (draft = null) => {
+    ctx.clearRect(0, 0, liveCanvas.width, liveCanvas.height);
+    ctx.drawImage(redactBaseCanvas, 0, 0);
+    state.redactionBoxes.forEach((b, idx) => {
+      const rx = b.x * liveCanvas.width;
+      const ry = b.y * liveCanvas.height;
+      const rw = b.w * liveCanvas.width;
+      const rh = b.h * liveCanvas.height;
+      ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+      ctx.fillRect(rx, ry, rw, rh);
+      ctx.strokeStyle = "#ef4444";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(rx, ry, rw, rh);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 12px system-ui, sans-serif";
+      ctx.fillText(`#${idx + 1}`, rx + 5, ry + 15);
+    });
+    if (draft) {
+      ctx.fillStyle = "rgba(239, 68, 68, 0.28)";
+      ctx.fillRect(draft.x * liveCanvas.width, draft.y * liveCanvas.height, draft.w * liveCanvas.width, draft.h * liveCanvas.height);
+      ctx.strokeStyle = "#dc2626";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 4]);
+      ctx.strokeRect(draft.x * liveCanvas.width, draft.y * liveCanvas.height, draft.w * liveCanvas.width, draft.h * liveCanvas.height);
+      ctx.setLineDash([]);
+    }
+  };
+
+  redraw();
+
+  let dragging = false;
+  let startPt = null;
+  let activeDraft = null;
+
+  const toNormPoint = (ev) => {
+    const rect = liveCanvas.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (ev.clientX - rect.left) / Math.max(1, rect.width)));
+    const y = Math.min(1, Math.max(0, (ev.clientY - rect.top) / Math.max(1, rect.height)));
+    return { x, y };
+  };
+
+  liveCanvas.addEventListener("pointerdown", (ev) => {
+    ev.preventDefault();
+    dragging = true;
+    startPt = toNormPoint(ev);
+    activeDraft = null;
+    try {
+      liveCanvas.setPointerCapture(ev.pointerId);
+    } catch { /* fallback for synthetic events */ }
+  });
+
+  liveCanvas.addEventListener("pointermove", (ev) => {
+    if (!dragging || !startPt) return;
+    const cur = toNormPoint(ev);
+    activeDraft = {
+      x: Math.min(startPt.x, cur.x),
+      y: Math.min(startPt.y, cur.y),
+      w: Math.abs(cur.x - startPt.x),
+      h: Math.abs(cur.y - startPt.y),
+    };
+    redraw(activeDraft);
+  });
+
+  const finishDrag = (ev) => {
+    if (!dragging || !startPt) return;
+    dragging = false;
+    const cur = toNormPoint(ev);
+    const box = {
+      x: Math.min(startPt.x, cur.x),
+      y: Math.min(startPt.y, cur.y),
+      w: Math.abs(cur.x - startPt.x),
+      h: Math.abs(cur.y - startPt.y),
+    };
+    startPt = null;
+    activeDraft = null;
+    if (box.w >= 0.015 && box.h >= 0.012) {
+      state.redactionBoxes.push(box);
+      updateStageButtons();
+    }
+    redraw();
+  };
+
+  liveCanvas.addEventListener("pointerup", finishDrag);
+  liveCanvas.addEventListener("pointercancel", () => {
+    dragging = false;
+    startPt = null;
+    activeDraft = null;
+    redraw();
+  });
+
+  document.getElementById("vf-redact-undo")?.addEventListener("click", () => {
+    state.redactionBoxes.pop();
+    updateStageButtons();
+    redraw();
+  });
+  document.getElementById("vf-redact-clear")?.addEventListener("click", () => {
+    state.redactionBoxes = [];
+    updateStageButtons();
+    redraw();
+  });
+  document.getElementById("vf-redact-apply")?.addEventListener("click", () => {
+    runCurrentConversion();
   });
 }
 
@@ -1319,8 +1668,9 @@ function openProModal(reason = "") {
   const pro = getProStatus();
   const isKo = state.locale === "ko";
   const copy = PRO_MODAL_COPY[state.locale] || PRO_MODAL_COPY.en;
+  const tiers = PRO_MODAL_TIERS_I18N[state.locale] || PRO_MODAL_TIERS_I18N.en;
   const rt = getRuntimeCopy();
-  const { monthlyUsd, lifetimeUsd, checkoutUrlMonthly, checkoutUrlLifetime } = MONETIZE_CONFIG.pricing;
+  const { lifetimeUsd, checkoutUrlLifetime } = MONETIZE_CONFIG.pricing;
   const studioApps = MONETIZE_CONFIG.studioProducts || [];
   const recipeNotice =
     cleanReason === "recipe"
@@ -1342,23 +1692,27 @@ function openProModal(reason = "") {
 
       <div class="vf-pricing-cards">
         <div class="vf-tier-box">
-          <div style="font-size:12px;font-weight:800;color:var(--vf-ink-faint);">MONTHLY PRO</div>
-          <div class="vf-price-big">$${monthlyUsd}<span style="font-size:13px;font-weight:600;">/mo</span></div>
-          <div style="font-size:12px;color:var(--vf-ink-soft);margin-bottom:12px;">500 files/batch · Ad-free · Priority formats</div>
-          <button type="button" class="vf-secondary-btn" style="width:100%;" data-checkout="monthly">
+          <div style="font-size:12px;font-weight:800;color:var(--vf-ink-faint);">${esc(tiers.teamLabel)}</div>
+          <div class="vf-price-big">$199<span style="font-size:13px;font-weight:600;"> ${esc(tiers.teamPriceUnit)}</span></div>
+          <div style="font-size:12px;color:var(--vf-ink-soft);margin-bottom:12px;">${esc(tiers.teamDesc)}</div>
+          <button type="button" class="vf-secondary-btn" style="width:100%;" data-checkout="team">
             ${esc(copy.monthlyBtn)}
           </button>
         </div>
         <div class="vf-tier-box is-featured">
-          <div style="font-size:12px;font-weight:800;color:var(--vf-indigo);">LIFETIME PASS · GUMROAD LIVE</div>
-          <div class="vf-price-big">$${lifetimeUsd}<span style="font-size:13px;font-weight:600;"> once</span></div>
-          <div style="font-size:12px;color:var(--vf-ink-soft);margin-bottom:12px;">Pay once, own forever · Instant Gumroad License Key (1 seat)</div>
+          <div style="font-size:12px;font-weight:800;color:var(--vf-indigo);">${esc(tiers.lifetimeLabel)}</div>
+          <div class="vf-price-big">$${lifetimeUsd}<span style="font-size:13px;font-weight:600;"> ${esc(tiers.lifetimePriceUnit)}</span></div>
+          <div style="font-size:12px;color:var(--vf-ink-soft);margin-bottom:12px;">${esc(tiers.lifetimeDesc)}</div>
           ${
             checkoutUrlLifetime
               ? `<a class="vf-primary-btn" style="width:100%;padding:9px 12px;display:inline-flex;justify-content:center;text-align:center;" href="${esc(checkoutUrlLifetime)}" target="_blank" rel="noopener noreferrer" data-checkout="lifetime">${esc(copy.lifetimeBtn)}</a>`
               : `<button type="button" class="vf-primary-btn" style="width:100%;padding:9px 12px;" data-checkout="lifetime">${esc(copy.lifetimeBtn)}</button>`
           }
         </div>
+      </div>
+
+      <div style="text-align:center;margin:-6px 0 14px;">
+        <a href="${localeHref(state.locale, "pro")}" style="font-size:12.5px;font-weight:700;color:var(--vf-indigo);text-decoration:underline;text-underline-offset:3px;">${esc(tiers.comparePlans)}</a>
       </div>
 
       <div style="padding-top:12px;border-top:1px solid var(--vf-border);">
@@ -1407,13 +1761,13 @@ function openProModal(reason = "") {
       const plan = btn.getAttribute("data-checkout");
       trackEvent("checkout_click", { plan });
       if (btn.tagName === "A") return;
-      const url = plan === "lifetime" ? checkoutUrlLifetime : checkoutUrlMonthly;
+      const url = plan === "lifetime" ? checkoutUrlLifetime : "";
       if (url) {
         window.open(url, "_blank", "noopener");
       } else {
-        const subj = encodeURIComponent(`VaultFile Pro (${plan.toUpperCase()}) Team / Monthly Inquiry`);
+        const subj = encodeURIComponent("VaultFile Team 10-Seat Pack ($199) Invoice Inquiry");
         const body = encodeURIComponent(
-          `Hi DDUkkit Team,\n\nI'd like to inquire about VaultFile Pro (${plan}) seats.\n`
+          `Hi DDUkkit Team,\n\nI'd like an invoice for the VaultFile Pro 10-Seat Team Pack ($199 one-time).\nCompany / Billing Name:\n`
         );
         window.location.href = `mailto:${MONETIZE_CONFIG.contactEmail}?subject=${subj}&body=${body}`;
       }
@@ -1480,9 +1834,32 @@ function esc(str) {
     .replace(/"/g, "&quot;");
 }
 
+function bindProPricingPage() {
+  const seatsEl = document.getElementById("vf-roi-seats");
+  const compEl = document.getElementById("vf-roi-comp");
+  const outEl = document.getElementById("vf-roi-output");
+  if (seatsEl && compEl && outEl) {
+    const updateRoi = () => {
+      const seats = Math.max(1, Number(seatsEl.value) || 1);
+      const annual = Math.max(0, Number(compEl.value) || 0);
+      const vfCost = seats >= 10 ? Math.ceil(seats / 10) * 199 : seats * 29;
+      const saved = Math.max(0, annual * 3 * seats - vfCost);
+      outEl.textContent = `$${saved.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })}`;
+    };
+    seatsEl.addEventListener("change", updateRoi);
+    compEl.addEventListener("change", updateRoi);
+    updateRoi();
+  }
+  document.getElementById("vf-open-pro-inline")?.addEventListener("click", () => openProModal("pricing"));
+}
+
 function bootstrap() {
   initTheme();
   updateProButtonBadge();
+  bindProPricingPage();
 
   document.getElementById("vf-theme-toggle")?.addEventListener("click", toggleTheme);
   document.getElementById("vf-open-pro")?.addEventListener("click", openProModal);

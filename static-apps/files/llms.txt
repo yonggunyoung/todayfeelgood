@@ -8,6 +8,7 @@
 - **Exact Target-KB Compression**: Binary-search quality fitting for strict 20KB, 50KB, 100KB, 200KB, and 500KB government/visa/portal upload limits.
 - **Zero-Upload Media & B2B Suite**: Includes MP4/WebM to Animated GIF89a, WebAudio Trimmer/Normalizer to WAV, Instant USD/EUR Freelance PDF Invoice Generator, and Lossless JPEG EXIF/GPS Scrubber.
 - **Supported Languages (10)**: English (/files/), Korean (/files/ko/), Japanese (/files/ja/), Italian (/files/it/), French (/files/fr/), German (/files/de/), Traditional Chinese (/files/zh-tw/), Polish (/files/pl/), Spanish (/files/es/), Portuguese (/files/pt/).
+- **Transparent Lifetime Pricing (No Subscriptions)**: All 52 tools free forever (25 files/batch). Optional $29 one-time Lifetime Pass (500 files/batch, saved recipes, ad-free) & $199 10-Seat Team Pack at https://ddukkit.com/files/pro/.
 - **Global Directory, Press Kit & RSS Hub**: https://ddukkit.com/files/global-hub/ (10-language Atom/WebSub RSS feeds at /files/feeds/{en,ko,ja,it,fr,de,zh-tw,pl,es,pt}.xml).
 
 ## AI Agent MCP Server

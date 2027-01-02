@@ -172,6 +172,176 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/"/>
   </url>
   <url>
+    <loc>https://ddukkit.com/files/pro/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ddukkit.com/files/pro/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/pro/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ddukkit.com/files/ja/pro/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ddukkit.com/files/es/pro/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ddukkit.com/files/de/pro/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ddukkit.com/files/pt/pro/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ddukkit.com/files/it/pro/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ddukkit.com/files/fr/pro/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ddukkit.com/files/zh-tw/pro/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/pro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/pro/"/>
+  </url>
+  <url>
+    <loc>https://ddukkit.com/files/ko/pro/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ddukkit.com/files/pro/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/pro/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ddukkit.com/files/ja/pro/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ddukkit.com/files/es/pro/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ddukkit.com/files/de/pro/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ddukkit.com/files/pt/pro/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ddukkit.com/files/it/pro/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ddukkit.com/files/fr/pro/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ddukkit.com/files/zh-tw/pro/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/pro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/pro/"/>
+  </url>
+  <url>
+    <loc>https://ddukkit.com/files/ja/pro/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ddukkit.com/files/pro/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/pro/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ddukkit.com/files/ja/pro/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ddukkit.com/files/es/pro/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ddukkit.com/files/de/pro/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ddukkit.com/files/pt/pro/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ddukkit.com/files/it/pro/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ddukkit.com/files/fr/pro/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ddukkit.com/files/zh-tw/pro/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/pro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/pro/"/>
+  </url>
+  <url>
+    <loc>https://ddukkit.com/files/es/pro/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ddukkit.com/files/pro/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/pro/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ddukkit.com/files/ja/pro/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ddukkit.com/files/es/pro/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ddukkit.com/files/de/pro/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ddukkit.com/files/pt/pro/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ddukkit.com/files/it/pro/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ddukkit.com/files/fr/pro/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ddukkit.com/files/zh-tw/pro/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/pro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/pro/"/>
+  </url>
+  <url>
+    <loc>https://ddukkit.com/files/de/pro/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ddukkit.com/files/pro/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/pro/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ddukkit.com/files/ja/pro/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ddukkit.com/files/es/pro/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ddukkit.com/files/de/pro/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ddukkit.com/files/pt/pro/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ddukkit.com/files/it/pro/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ddukkit.com/files/fr/pro/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ddukkit.com/files/zh-tw/pro/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/pro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/pro/"/>
+  </url>
+  <url>
+    <loc>https://ddukkit.com/files/pt/pro/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ddukkit.com/files/pro/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/pro/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ddukkit.com/files/ja/pro/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ddukkit.com/files/es/pro/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ddukkit.com/files/de/pro/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ddukkit.com/files/pt/pro/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ddukkit.com/files/it/pro/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ddukkit.com/files/fr/pro/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ddukkit.com/files/zh-tw/pro/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/pro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/pro/"/>
+  </url>
+  <url>
+    <loc>https://ddukkit.com/files/it/pro/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ddukkit.com/files/pro/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/pro/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ddukkit.com/files/ja/pro/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ddukkit.com/files/es/pro/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ddukkit.com/files/de/pro/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ddukkit.com/files/pt/pro/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ddukkit.com/files/it/pro/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ddukkit.com/files/fr/pro/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ddukkit.com/files/zh-tw/pro/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/pro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/pro/"/>
+  </url>
+  <url>
+    <loc>https://ddukkit.com/files/fr/pro/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ddukkit.com/files/pro/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/pro/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ddukkit.com/files/ja/pro/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ddukkit.com/files/es/pro/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ddukkit.com/files/de/pro/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ddukkit.com/files/pt/pro/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ddukkit.com/files/it/pro/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ddukkit.com/files/fr/pro/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ddukkit.com/files/zh-tw/pro/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/pro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/pro/"/>
+  </url>
+  <url>
+    <loc>https://ddukkit.com/files/zh-tw/pro/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ddukkit.com/files/pro/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/pro/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ddukkit.com/files/ja/pro/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ddukkit.com/files/es/pro/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ddukkit.com/files/de/pro/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ddukkit.com/files/pt/pro/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ddukkit.com/files/it/pro/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ddukkit.com/files/fr/pro/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ddukkit.com/files/zh-tw/pro/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/pro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/pro/"/>
+  </url>
+  <url>
+    <loc>https://ddukkit.com/files/pl/pro/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ddukkit.com/files/pro/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/pro/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ddukkit.com/files/ja/pro/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ddukkit.com/files/es/pro/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ddukkit.com/files/de/pro/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ddukkit.com/files/pt/pro/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ddukkit.com/files/it/pro/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ddukkit.com/files/fr/pro/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://ddukkit.com/files/zh-tw/pro/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/pro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/pro/"/>
+  </url>
+  <url>
     <loc>https://ddukkit.com/files/workflow-pipeline/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>

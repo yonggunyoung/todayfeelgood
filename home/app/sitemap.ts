@@ -241,7 +241,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "vs/adobe-acrobat",
       "vs/ezpzfile",
       "vs/tinypng",
-      "vs/cloudconvert",`n      "vs/sejda",`n      "vs/remove-bg",`n      "vs/photoroom",`n      "vs/jwt-io",
+      "vs/cloudconvert",
+      "vs/sejda",
+      "vs/remove-bg",
+      "vs/photoroom",
+      "vs/jwt-io",
     ].flatMap((slug) => {
       const s = slug ? `${slug}/` : "";
       const langs = {

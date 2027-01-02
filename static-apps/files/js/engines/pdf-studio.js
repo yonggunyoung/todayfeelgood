@@ -3,7 +3,7 @@
  * Powered by self-hosted pdf-lib + pdf.js + fflate (0 bytes leave the browser).
  */
 
-import { decodeImageFile, replaceExt, resolveMime } from "./image-exif.js";
+import { decodeImageFile, replaceExt, resolveMime } from "./image-exif.js?v=20270102v4";
 
 function isWinAnsiSafe(str) {
   return /^[\x09\x0A\x0D\x20-\x7E\xA0-\xFF]*$/.test(String(str || ""));

@@ -10,7 +10,7 @@
  * - Markdown -> Styled HTML & Clean PDF Exporter
  */
 
-import { replaceExt } from "./image-exif.js";
+import { replaceExt } from "./image-exif.js?v=20270102v4";
 
 const EXT_MIME = {
   png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", gif: "image/gif", svg: "image/svg+xml",

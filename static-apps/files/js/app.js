@@ -4,8 +4,8 @@
  * live 0-Byte Upload telemetry verification, Command-K search, and 3-engine monetization.
  */
 
-import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20270102v3";
-import { getToolLocalized } from "./catalog-i18n.js";
+import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20270102v4";
+import { getToolLocalized } from "./catalog-i18n.js?v=20270102v4";
 import {
   MONETIZE_CONFIG,
   deactivateProLicense,
@@ -17,8 +17,8 @@ import {
   saveWorkflowRecipe,
   trackEvent,
   verifyAndActivateGumroadLicense,
-} from "./monetize-config.js?v=20270102v3";
-import { compressImageToTargetKB, inspectImageExif, stripJpegSegmentsLossless, transformImage } from "./engines/image-exif.js";
+} from "./monetize-config.js?v=20270102v4";
+import { compressImageToTargetKB, inspectImageExif, stripJpegSegmentsLossless, transformImage } from "./engines/image-exif.js?v=20270102v4";
 import {
   compressPdfToTarget,
   generateInvoicePdf,
@@ -29,8 +29,8 @@ import {
   rotateReorderPdf,
   signWatermarkPdf,
   splitPdfFile,
-} from "./engines/pdf-studio.js";
-import { extractVideoFrames, processAudioFile, videoToAnimatedGif } from "./engines/media-studio.js";
+} from "./engines/pdf-studio.js?v=20270102v4";
+import { extractVideoFrames, processAudioFile, videoToAnimatedGif } from "./engines/media-studio.js?v=20270102v4";
 import {
   computeFileChecksums,
   convertMarkdownDocument,
@@ -39,9 +39,9 @@ import {
   generateQrCodeFiles,
   processBase64File,
   processZipArchive,
-} from "./engines/data-dev.js";
-import { runWorkflowPipeline } from "./engines/pipeline.js";
-import { createSampleFilesForTool } from "./engines/samples.js";
+} from "./engines/data-dev.js?v=20270102v4";
+import { runWorkflowPipeline } from "./engines/pipeline.js?v=20270102v4";
+import { createSampleFilesForTool } from "./engines/samples.js?v=20270102v4";
 import {
   bulkRenameAndZipFiles,
   compareTwoPdfsVisual,
@@ -55,13 +55,13 @@ import {
   redactPiiText,
   removeBackgroundChroma,
   trimAudioSilenceAndSpeed,
-} from "./engines/global-pro.js";
+} from "./engines/global-pro.js?v=20270102v4";
 import {
   analyzeWordByteTokens,
   diffTwoTexts,
   formatJsonYamlJwt,
   generateSecretsAndKeys,
-} from "./engines/dev-text-pro.js?v=20270102v3";
+} from "./engines/dev-text-pro.js?v=20270102v4";
 
 const state = {
   locale: document.documentElement.dataset.vfLocale || "en",

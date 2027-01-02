@@ -6,12 +6,12 @@
   <link rel="hub" href="https://pubsubhubbub.appspot.com/" />
   <link rel="alternate" href="https://ddukkit.com/files/zh-tw/" />
   <id>https://ddukkit.com/files/feeds/zh-tw.xml</id>
-  <updated>2027-01-02T02:54:41.033Z</updated>
+  <updated>2027-01-02T03:01:32.236Z</updated>
   <entry>
     <id>tag:ddukkit.com,2026:vf:zh-tw:workflow-pipeline</id>
     <title>一鍵多步驟檔案工作流 Pipeline — VaultFile (繁體中文)</title>
     <link rel="alternate" href="https://ddukkit.com/files/zh-tw/workflow-pipeline/" />
-    <updated>2027-01-02T02:54:41.033Z</updated>
+    <updated>2027-01-02T03:01:32.236Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>在瀏覽器本機一次串接轉檔→縮圖→精準 KB 壓縮→浮水印→清除 EXIF→批次改名→打包 ZIP。</summary>
   </entry>
@@ -19,7 +19,7 @@
     <id>tag:ddukkit.com,2026:vf:zh-tw:merge-pdf</id>
     <title>PDF 合併（免上傳本機執行） — VaultFile (繁體中文)</title>
     <link rel="alternate" href="https://ddukkit.com/files/zh-tw/merge-pdf/" />
-    <updated>2027-01-02T02:54:41.033Z</updated>
+    <updated>2027-01-02T03:01:32.236Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>將多份合約、帳單或掃描 PDF 在瀏覽器本機無縫合併成單一檔案，0 位元組上傳。</summary>
   </entry>
@@ -27,7 +27,7 @@
     <id>tag:ddukkit.com,2026:vf:zh-tw:compress-pdf</id>
     <title>PDF 目標容量壓縮（本機處理） — VaultFile (繁體中文)</title>
     <link rel="alternate" href="https://ddukkit.com/files/zh-tw/compress-pdf/" />
-    <updated>2027-01-02T02:54:41.033Z</updated>
+    <updated>2027-01-02T03:01:32.236Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>將大型 PDF 安全壓縮至政府表單、簽證或學校系統規定的容量上限（100KB–2MB）。</summary>
   </entry>
@@ -35,7 +35,7 @@
     <id>tag:ddukkit.com,2026:vf:zh-tw:pdf-to-jpg</id>
     <title>PDF 轉高解析度 JPG／PNG／WebP — VaultFile (繁體中文)</title>
     <link rel="alternate" href="https://ddukkit.com/files/zh-tw/pdf-to-jpg/" />
-    <updated>2027-01-02T02:54:41.033Z</updated>
+    <updated>2027-01-02T03:01:32.236Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>將 PDF 每一頁轉存為清晰的 150 或 300 DPI 圖片，單張或整包 ZIP 立即下載。</summary>
   </entry>
@@ -43,7 +43,7 @@
     <id>tag:ddukkit.com,2026:vf:zh-tw:invoice-pdf-generator</id>
     <title>免費接案 PDF 發票／請款單產生器 — VaultFile (繁體中文)</title>
     <link rel="alternate" href="https://ddukkit.com/files/zh-tw/invoice-pdf-generator/" />
-    <updated>2027-01-02T02:54:41.033Z</updated>
+    <updated>2027-01-02T03:01:32.236Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>免註冊在本機即時建立 USD、EUR、GBP、JPY 專業商務 PDF 請款單，自動計算稅額。</summary>
   </entry>
@@ -51,7 +51,7 @@
     <id>tag:ddukkit.com,2026:vf:zh-tw:remove-exif-metadata</id>
     <title>照片 EXIF 與 GPS 定位無損清除 — VaultFile (繁體中文)</title>
     <link rel="alternate" href="https://ddukkit.com/files/zh-tw/remove-exif-metadata/" />
-    <updated>2027-01-02T02:54:41.033Z</updated>
+    <updated>2027-01-02T03:01:32.236Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>先檢視照片洩漏的 GPS 座標、iPhone 機型與拍攝時間，再無損移除所有隱私中繼資料。</summary>
   </entry>
@@ -59,7 +59,7 @@
     <id>tag:ddukkit.com,2026:vf:zh-tw:heic-to-jpg</id>
     <title>iPhone HEIC 轉 JPG／WebP 批次工具 — VaultFile (繁體中文)</title>
     <link rel="alternate" href="https://ddukkit.com/files/zh-tw/heic-to-jpg/" />
-    <updated>2027-01-02T02:54:41.033Z</updated>
+    <updated>2027-01-02T03:01:32.236Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>將 Apple iPhone HEIC 照片在本機批次轉為全平台相容的 JPG 或高壓縮 WebP。</summary>
   </entry>
@@ -67,7 +67,7 @@
     <id>tag:ddukkit.com,2026:vf:zh-tw:compress-image</id>
     <title>智慧圖片壓縮（精準 KB 上限） — VaultFile (繁體中文)</title>
     <link rel="alternate" href="https://ddukkit.com/files/zh-tw/compress-image/" />
-    <updated>2027-01-02T02:54:41.033Z</updated>
+    <updated>2027-01-02T03:01:32.236Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>以二分搜尋演算法在維持清晰畫質的前提下，將照片精準壓至指定 KB 以下。</summary>
   </entry>
@@ -75,7 +75,7 @@
     <id>tag:ddukkit.com,2026:vf:zh-tw:video-to-gif-webp</id>
     <title>影片（MP4／WebM）轉動態 GIF — VaultFile (繁體中文)</title>
     <link rel="alternate" href="https://ddukkit.com/files/zh-tw/video-to-gif-webp/" />
-    <updated>2027-01-02T02:54:41.033Z</updated>
+    <updated>2027-01-02T03:01:32.236Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>純 JS 引擎於本機將螢幕錄影或產品展示轉為清晰循環 GIF89a，免等待 30MB WASM。</summary>
   </entry>
@@ -83,7 +83,7 @@
     <id>tag:ddukkit.com,2026:vf:zh-tw:audio-trimmer-converter</id>
     <title>音訊剪輯、音量正規化與轉 WAV — VaultFile (繁體中文)</title>
     <link rel="alternate" href="https://ddukkit.com/files/zh-tw/audio-trimmer-converter/" />
-    <updated>2027-01-02T02:54:41.033Z</updated>
+    <updated>2027-01-02T03:01:32.236Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>裁切 MP3/WAV/M4A 或影片音軌，套用音量標準化與淡入淡出並輸出 16-bit PCM WAV。</summary>
   </entry>
@@ -91,7 +91,7 @@
     <id>tag:ddukkit.com,2026:vf:zh-tw:zip-extractor-maker</id>
     <title>瀏覽器 ZIP 解壓縮與多檔打包 — VaultFile (繁體中文)</title>
     <link rel="alternate" href="https://ddukkit.com/files/zh-tw/zip-extractor-maker/" />
-    <updated>2027-01-02T02:54:41.033Z</updated>
+    <updated>2027-01-02T03:01:32.236Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>免安裝 WinRAR／7-Zip 直接在瀏覽器解開 ZIP，或將多個檔案安全打包為 .ZIP。</summary>
   </entry>
@@ -99,7 +99,7 @@
     <id>tag:ddukkit.com,2026:vf:zh-tw:pii-text-redactor</id>
     <title>ChatGPT／Claude 個資與 API 金鑰遮罩器 — VaultFile (繁體中文)</title>
     <link rel="alternate" href="https://ddukkit.com/files/zh-tw/pii-text-redactor/" />
-    <updated>2027-01-02T02:54:41.033Z</updated>
+    <updated>2027-01-02T03:01:32.236Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>貼給 AI 前於本機 1ms 自動將 Email、信用卡、歐盟 IBAN、電話與 AWS/OpenAI 金鑰替換為 [EMAIL_1]。</summary>
   </entry>
@@ -107,7 +107,7 @@
     <id>tag:ddukkit.com,2026:guide:zh-tw:compress-pdf-under-100kb-without-uploading</id>
     <title>免上傳伺服器：如何將護照與證件 PDF 精準壓縮至 100KB 以下</title>
     <link rel="alternate" href="https://ddukkit.com/files/zh-tw/guides/compress-pdf-under-100kb-without-uploading/" />
-    <updated>2027-01-02T02:54:41.033Z</updated>
+    <updated>2027-01-02T03:01:32.236Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>免上傳伺服器：如何將護照與證件 PDF 精準壓縮至 100KB 以下 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</summary>
   </entry>
@@ -115,7 +115,7 @@
     <id>tag:ddukkit.com,2026:guide:zh-tw:scrub-pii-ssn-api-keys-before-chatgpt</id>
     <title>貼上 ChatGPT／Claude 前自動遮罩個資、信用卡與 API 金鑰教學</title>
     <link rel="alternate" href="https://ddukkit.com/files/zh-tw/guides/scrub-pii-ssn-api-keys-before-chatgpt/" />
-    <updated>2027-01-02T02:54:41.033Z</updated>
+    <updated>2027-01-02T03:01:32.236Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>貼上 ChatGPT／Claude 前自動遮罩個資、信用卡與 API 金鑰教學 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</summary>
   </entry>
@@ -123,7 +123,7 @@
     <id>tag:ddukkit.com,2026:guide:zh-tw:permanent-pdf-redaction-flatten-security</id>
     <title>為什麼 PDF 只蓋黑框會洩密？永久點陣化遮蔽塗黑安全教學</title>
     <link rel="alternate" href="https://ddukkit.com/files/zh-tw/guides/permanent-pdf-redaction-flatten-security/" />
-    <updated>2027-01-02T02:54:41.033Z</updated>
+    <updated>2027-01-02T03:01:32.236Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>為什麼 PDF 只蓋黑框會洩密？永久點陣化遮蔽塗黑安全教學 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</summary>
   </entry>
@@ -131,7 +131,7 @@
     <id>tag:ddukkit.com,2026:guide:zh-tw:strip-iphone-gps-exif-metadata-photos</id>
     <title>iPhone 照片恐洩露住家 GPS 座標：無損檢查並一鍵移除 EXIF 教學</title>
     <link rel="alternate" href="https://ddukkit.com/files/zh-tw/guides/strip-iphone-gps-exif-metadata-photos/" />
-    <updated>2027-01-02T02:54:41.033Z</updated>
+    <updated>2027-01-02T03:01:32.236Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>iPhone 照片恐洩露住家 GPS 座標：無損檢查並一鍵移除 EXIF 教學 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</summary>
   </entry>
@@ -139,7 +139,7 @@
     <id>tag:ddukkit.com,2026:guide:zh-tw:convert-qbo-ofx-bank-statements-to-csv</id>
     <title>免上傳銀行帳單：本機將 OFX／QBO／QFX 轉換為 Excel 與會計 CSV</title>
     <link rel="alternate" href="https://ddukkit.com/files/zh-tw/guides/convert-qbo-ofx-bank-statements-to-csv/" />
-    <updated>2027-01-02T02:54:41.033Z</updated>
+    <updated>2027-01-02T03:01:32.236Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>免上傳銀行帳單：本機將 OFX／QBO／QFX 轉換為 Excel 與會計 CSV — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</summary>
   </entry>
@@ -147,7 +147,7 @@
     <id>tag:ddukkit.com,2026:guide:zh-tw:visual-compare-two-pdf-contracts-free</id>
     <title>免買 Adobe Acrobat Pro：免費本機比對兩份合約 PDF 視覺差異教學</title>
     <link rel="alternate" href="https://ddukkit.com/files/zh-tw/guides/visual-compare-two-pdf-contracts-free/" />
-    <updated>2027-01-02T02:54:41.033Z</updated>
+    <updated>2027-01-02T03:01:32.236Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>免買 Adobe Acrobat Pro：免費本機比對兩份合約 PDF 視覺差異教學 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</summary>
   </entry>
@@ -155,7 +155,7 @@
     <id>tag:ddukkit.com,2026:vs:zh-tw:ilovepdf</id>
     <title>VaultFile vs iLovePDF 比較 (2026) — 0 上傳免費本機替代方案</title>
     <link rel="alternate" href="https://ddukkit.com/files/zh-tw/vs/ilovepdf/" />
-    <updated>2027-01-02T02:54:41.033Z</updated>
+    <updated>2027-01-02T03:01:32.236Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>比較 VaultFile 與 iLovePDF：0 位元組雲端上傳、免註冊、無每日次數限制、無浮水印，支援 52 款本機 PDF 與圖片工具。</summary>
   </entry>
@@ -163,7 +163,7 @@
     <id>tag:ddukkit.com,2026:vs:zh-tw:smallpdf</id>
     <title>VaultFile vs Smallpdf 比較 (2026) — 0 上傳免費本機替代方案</title>
     <link rel="alternate" href="https://ddukkit.com/files/zh-tw/vs/smallpdf/" />
-    <updated>2027-01-02T02:54:41.033Z</updated>
+    <updated>2027-01-02T03:01:32.236Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>比較 VaultFile 與 Smallpdf：0 位元組雲端上傳、免註冊、無每日次數限制、無浮水印，支援 52 款本機 PDF 與圖片工具。</summary>
   </entry>
@@ -171,7 +171,7 @@
     <id>tag:ddukkit.com,2026:vs:zh-tw:adobe-acrobat</id>
     <title>VaultFile vs Adobe Acrobat Online 比較 (2026) — 0 上傳免費本機替代方案</title>
     <link rel="alternate" href="https://ddukkit.com/files/zh-tw/vs/adobe-acrobat/" />
-    <updated>2027-01-02T02:54:41.033Z</updated>
+    <updated>2027-01-02T03:01:32.236Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>比較 VaultFile 與 Adobe Acrobat Online：0 位元組雲端上傳、免註冊、無每日次數限制、無浮水印，支援 52 款本機 PDF 與圖片工具。</summary>
   </entry>
@@ -179,7 +179,7 @@
     <id>tag:ddukkit.com,2026:vs:zh-tw:ezpzfile</id>
     <title>VaultFile vs EZPZ File 比較 (2026) — 0 上傳免費本機替代方案</title>
     <link rel="alternate" href="https://ddukkit.com/files/zh-tw/vs/ezpzfile/" />
-    <updated>2027-01-02T02:54:41.033Z</updated>
+    <updated>2027-01-02T03:01:32.236Z</updated>
     <author><name>VaultFile by ddukkit</name></author>
     <summary>比較 VaultFile 與 EZPZ File：0 位元組雲端上傳、免註冊、無每日次數限制、無浮水印，支援 52 款本機 PDF 與圖片工具。</summary>
   </entry>

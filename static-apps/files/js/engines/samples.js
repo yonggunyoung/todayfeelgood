@@ -7,6 +7,131 @@
 export async function createSampleFilesForTool(tool) {
   const kind = tool.sampleType || "image";
 
+  if (kind === "bates-multi-pdf") {
+    const PDFLib = window.PDFLib;
+    if (!PDFLib) throw new Error("PDF engine still loading — try again in a second.");
+    const makeExhibit = async (title, subtitle, pages) => {
+      const pdfDoc = await PDFLib.PDFDocument.create();
+      const font = await pdfDoc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+      const body = await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+      for (let i = 1; i <= pages; i++) {
+        const page = pdfDoc.addPage([612, 792]);
+        page.drawRectangle({ x: 42, y: 700, width: 528, height: 54, color: PDFLib.rgb(0.06, 0.09, 0.16) });
+        page.drawText(`${title} — Page ${i} of ${pages}`, { x: 58, y: 722, size: 15, font, color: PDFLib.rgb(1, 1, 1) });
+        page.drawText(subtitle, { x: 58, y: 668, size: 12, font, color: PDFLib.rgb(0.15, 0.25, 0.4) });
+        for (let ln = 0; ln < 12; ln++) {
+          page.drawText(`Clause ${i}.${ln + 1}: Privileged discovery production record kept 100% locally in browser RAM.`, {
+            x: 58,
+            y: 632 - ln * 26,
+            size: 10.5,
+            font: body,
+            color: PDFLib.rgb(0.2, 0.24, 0.32),
+          });
+        }
+      }
+      return pdfDoc.save();
+    };
+    const [b1, b2] = await Promise.all([
+      makeExhibit("EXHIBIT A — Master Services Agreement", "Production Batch 1 · Privileged Legal Discovery", 2),
+      makeExhibit("EXHIBIT B — Addendum & Payment Schedule", "Production Batch 2 · Privileged Legal Discovery", 2),
+    ]);
+    return [
+      new File([b1], "exhibit-a-msa.pdf", { type: "application/pdf" }),
+      new File([b2], "exhibit-b-addendum.pdf", { type: "application/pdf" }),
+    ];
+  }
+
+  if (kind === "csv-pii") {
+    const csvSample = [
+      "customer_id,full_name,email,phone,iban,plan,mrr_usd",
+      "1001,Sarah Jenkins,sarah.jenkins@acme-corp.io,+1-415-555-0192,DE89370400440532013000,Enterprise,499",
+      "1002,Kenji Takahashi,k.takahashi@tokyo-fin.jp,+81-3-5555-0148,FR7630006000011234567890189,Pro,149",
+      "1003,Lukas Weber,lukas.weber@berlin-law.de,+49-30-5550-1821,DE89370400440532013000,Enterprise,499",
+      "1004,Sarah Jenkins,sarah.jenkins@acme-corp.io,+1-415-555-0192,GB29NWBK60161331926819,Enterprise,499",
+      "1005,Minji Park,minji.park@seoul-studio.kr,+82-10-5555-1234,NL91ABNA0417164300,Starter,29",
+    ].join("\r\n");
+    return [new File([csvSample], "customers-export-2027.csv", { type: "text/csv;charset=utf-8" })];
+  }
+
+  if (kind === "har-trace") {
+    const fakeBearer = ["eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9", "eyJzdWIiOiJ1c2VyXzkwMSIsInJvbGUiOiJhZG1pbiJ9", "demoSignatureToken123456"].join(".");
+    const fakeStripe = ["sk", "live", "51HarDemoSampleSecret998877"].join("_");
+    const harObj = {
+      log: {
+        version: "1.2",
+        creator: { name: "Chrome DevTools Demo", version: "132.0" },
+        entries: [
+          {
+            startedDateTime: "2027-01-02T14:00:00.000Z",
+            time: 142,
+            request: {
+              method: "POST",
+              url: `https://api.example.com/v2/billing/checkout?access_token=tok_demo_991122&region=us-east`,
+              httpVersion: "HTTP/2",
+              cookies: [{ name: "session_id", value: "sess_live_secret_987654321" }],
+              headers: [
+                { name: "Host", value: "api.example.com" },
+                { name: "Authorization", value: `Bearer ${fakeBearer}` },
+                { name: "Cookie", value: "session_id=sess_live_secret_987654321; csrf=xyz987" },
+                { name: "X-API-Key", value: fakeStripe },
+                { name: "Content-Type", value: "application/json" },
+              ],
+              queryString: [
+                { name: "access_token", value: "tok_demo_991122" },
+                { name: "region", value: "us-east" },
+              ],
+              postData: {
+                mimeType: "application/json",
+                text: JSON.stringify({ email: "ops@example.com", password: "SuperSecretPassword!", plan: "pro" }),
+              },
+            },
+            response: {
+              status: 200,
+              statusText: "OK",
+              cookies: [{ name: "refresh_token", value: "rt_secret_abcdef12345" }],
+              headers: [
+                { name: "Content-Type", value: "application/json" },
+                { name: "Set-Cookie", value: "refresh_token=rt_secret_abcdef12345; HttpOnly; Secure" },
+              ],
+              content: { mimeType: "application/json", text: '{"ok":true,"latencyMs":42}' },
+            },
+          },
+        ],
+      },
+    };
+    return [new File([JSON.stringify(harObj, null, 2)], "chrome-support-trace.har", { type: "application/json" })];
+  }
+
+  if (kind === "ecom-product") {
+    const c = document.createElement("canvas");
+    c.width = 1000;
+    c.height = 800;
+    const ctx = c.getContext("2d");
+    // Slightly dim off-white tabletop background so auto-whiten + auto-crop + 85% center shine!
+    ctx.fillStyle = "#e7e9ee";
+    ctx.fillRect(0, 0, 1000, 800);
+    // Product silhouette: premium matte indigo wireless speaker / bottle centered slightly off-axis
+    ctx.fillStyle = "#1e293b";
+    ctx.beginPath();
+    ctx.roundRect(350, 170, 260, 440, 42);
+    ctx.fill();
+    ctx.fillStyle = "#4f46e5";
+    ctx.beginPath();
+    ctx.roundRect(376, 200, 208, 250, 24);
+    ctx.fill();
+    ctx.fillStyle = "#10b981";
+    ctx.beginPath();
+    ctx.arc(480, 520, 36, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 28px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("STUDIO SKU", 480, 336);
+    const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.92));
+    c.width = c.height = 0;
+    return [new File([blob], "product-tabletop-photo.jpg", { type: "image/jpeg" })];
+  }
+
   if (kind === "pdf" || kind === "pdf-multi") {
     const PDFLib = window.PDFLib;
     if (!PDFLib) throw new Error("PDF engine still loading — try again in a second.");
@@ -231,8 +356,8 @@ export async function createSampleFilesForTool(tool) {
     const enc = (s) => new TextEncoder().encode(s);
     const zipped = window.fflate.zipSync({
       "README.txt": enc("VaultFile Zero-Upload ZIP Extraction Demo\nFiles never leave your device."),
-      "data/metrics.json": enc(JSON.stringify({ zeroUpload: true, tools: 52, locales: 10 }, null, 2)),
-      "notes/checklist.md": enc("# Launch Checklist\n- [x] Offline WASM/JS engines\n- [x] 52 tools × 10 locales (733 SEO pages)\n"),
+      "data/metrics.json": enc(JSON.stringify({ zeroUpload: true, tools: 56, locales: 10 }, null, 2)),
+      "notes/checklist.md": enc("# Launch Checklist\n- [x] Offline WASM/JS engines\n- [x] 56 tools × 10 locales (823 SEO pages)\n"),
     });
     return [new File([zipped], "sample-project-bundle.zip", { type: "application/zip" })];
   }

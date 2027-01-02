@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko" data-vf-locale="ko" data-vf-tool="" data-vf-subpath="guides/bates-numbering-pdf-offline-legal-discovery" data-vf-root="/files">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>유료 Adobe Acrobat 없이 소송·법무 증거 PDF에 연속 베이츠 번호(Bates Numbering) 오프라인 부여하기 | VaultFile Guide</title>
+  <meta name="description" content="변호사·법무팀·소송 대리인이 다수의 기밀 증거 PDF에 연속 베이츠 번호와 대외비 보호명령 문구를 서버 전송 0바이트로 일괄 부여하고 증거목록 CSV까지 자동 생성하는 실무 가이드." />
+  <link rel="canonical" href="https://ddukkit.com/files/ko/guides/bates-numbering-pdf-offline-legal-discovery/" />
+  <link rel="alternate" hreflang="en" href="https://ddukkit.com/files/guides/bates-numbering-pdf-offline-legal-discovery/" />
+  <link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/guides/bates-numbering-pdf-offline-legal-discovery/" />
+  <link rel="alternate" hreflang="ja" href="https://ddukkit.com/files/ja/guides/bates-numbering-pdf-offline-legal-discovery/" />
+  <link rel="alternate" hreflang="es" href="https://ddukkit.com/files/es/guides/bates-numbering-pdf-offline-legal-discovery/" />
+  <link rel="alternate" hreflang="de" href="https://ddukkit.com/files/de/guides/bates-numbering-pdf-offline-legal-discovery/" />
+  <link rel="alternate" hreflang="pt" href="https://ddukkit.com/files/pt/guides/bates-numbering-pdf-offline-legal-discovery/" />
+  <link rel="alternate" hreflang="it" href="https://ddukkit.com/files/it/guides/bates-numbering-pdf-offline-legal-discovery/" />
+  <link rel="alternate" hreflang="fr" href="https://ddukkit.com/files/fr/guides/bates-numbering-pdf-offline-legal-discovery/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://ddukkit.com/files/zh-tw/guides/bates-numbering-pdf-offline-legal-discovery/" />
+  <link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/guides/bates-numbering-pdf-offline-legal-discovery/" />
+  <link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/guides/bates-numbering-pdf-offline-legal-discovery/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="유료 Adobe Acrobat 없이 소송·법무 증거 PDF에 연속 베이츠 번호(Bates Numbering) 오프라인 부여하기" />
+  <meta property="og:description" content="변호사·법무팀·소송 대리인이 다수의 기밀 증거 PDF에 연속 베이츠 번호와 대외비 보호명령 문구를 서버 전송 0바이트로 일괄 부여하고 증거목록 CSV까지 자동 생성하는 실무 가이드." />
+  <meta property="og:url" content="https://ddukkit.com/files/ko/guides/bates-numbering-pdf-offline-legal-discovery/" />
+  <meta property="og:image" content="https://ddukkit.com/files/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../../css/styles.css?v=20270102v7" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"유료 Adobe Acrobat 없이 소송·법무 증거 PDF에 연속 베이츠 번호(Bates Numbering) 오프라인 부여하기","description":"변호사·법무팀·소송 대리인이 다수의 기밀 증거 PDF에 연속 베이츠 번호와 대외비 보호명령 문구를 서버 전송 0바이트로 일괄 부여하고 증거목록 CSV까지 자동 생성하는 실무 가이드.","inLanguage":"ko","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/ko/guides/bates-numbering-pdf-offline-legal-discovery/","datePublished":"2026-12-25","dateModified":"2026-12-31"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/ko/"},{"@type":"ListItem","position":2,"name":"실전 가이드","item":"https://ddukkit.com/files/ko/guides/"},{"@type":"ListItem","position":3,"name":"유료 Adobe Acrobat 없이 소송·법무 증거 PDF에 연속 베이츠 번호(Bates Numbering) 오프라인 부여하기","item":"https://ddukkit.com/files/ko/guides/bates-numbering-pdf-offline-legal-discovery/"}]}]</script>
+  <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
+  <script>
+    (function(){
+      var isToss=/TossApp|AppsInToss/i.test(navigator.userAgent||"")||location.search.indexOf("toss=1")>-1;
+      if (isToss) return;
+      var gs=document.createElement("script");gs.async=true;gs.src="https://www.googletagmanager.com/gtag/js?id=G-PL3FR4TCB9";document.head.appendChild(gs);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config","G-PL3FR4TCB9");
+      var proRaw=null;try{proRaw=localStorage.getItem("vf_pro_license_v1");}catch(e){}
+      if(!proRaw){var as=document.createElement("script");as.async=true;as.crossOrigin="anonymous";as.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9828999554814217";document.head.appendChild(as);}
+    })();
+  </script>
+</head>
+<body>
+  <div class="vf-ambient" aria-hidden="true"></div>
+  <div class="vf-container">
+  <nav class="vf-nav" aria-label="VaultFile Navigation">
+    <div class="vf-brand-group">
+      <a class="vf-hub-pill" href="/">← 뚝딱 홈</a>
+      <a class="vf-brand" href="/files/ko/">
+        <span class="vf-logo-shield" aria-hidden="true">🛡️</span>
+        <span>VaultFile</span>
+        <span class="vf-brand-sub">· 무업로드 로컬 파일금고</span>
+      </a>
+    </div>
+    <div class="vf-nav-right">
+      <button type="button" id="vf-telemetry-btn" class="vf-telemetry" aria-haspopup="dialog" title="Click to verify 100% Client-Side Sandbox — 0 File Bytes Sent Over Network">
+        <span class="vf-pulse" aria-hidden="true"></span>
+        <span>서버 업로드 0 B · 로컬 메모리</span>
+      </button>
+      <select id="vf-lang-select" class="vf-select-lang" aria-label="Language">
+        <option value="en" >🇺🇸 English</option><option value="ko" selected>🇰🇷 한국어</option><option value="ja" >🇯🇵 日本語</option><option value="es" >🇪🇸 Español</option><option value="de" >🇩🇪 Deutsch</option><option value="pt" >🇧🇷 Português</option><option value="it" >🇮🇹 Italiano</option><option value="fr" >🇫🇷 Français</option><option value="zh-tw" >🇹🇼 繁體中文</option><option value="pl" >🇵🇱 Polski</option>
+      </select>
+      <button type="button" id="vf-theme-toggle" class="vf-icon-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">🌗</button>
+      <button type="button" id="vf-open-pro" class="vf-pro-btn">⚡ 프로 패스</button>
+    </div>
+  </nav>
+    <main class="vf-workbench" style="max-width:860px;margin:24px auto 0;">
+      <div class="vf-breadcrumb">
+        <div>
+          <a href="/files/ko/">VaultFile</a> /
+          <a href="/files/ko/guides/">실전 가이드</a> /
+          <strong>Legal &amp; eDiscovery</strong>
+        </div>
+        <span>⏱️ 11 min read</span>
+      </div>
+      <article class="vf-tool-shell">
+        <span class="vf-card-badge">Legal &amp; eDiscovery</span>
+        <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">유료 Adobe Acrobat 없이 소송·법무 증거 PDF에 연속 베이츠 번호(Bates Numbering) 오프라인 부여하기</h1>
+        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">변호사·법무팀·소송 대리인이 다수의 기밀 증거 PDF에 연속 베이츠 번호와 대외비 보호명령 문구를 서버 전송 0바이트로 일괄 부여하고 증거목록 CSV까지 자동 생성하는 실무 가이드.</p>
+
+        <div class="vf-partner-card" style="margin-bottom:26px;background:var(--vf-emerald-bg);border-color:rgba(16,185,129,0.4);">
+          <div>
+            <span class="vf-partner-tag" style="color:var(--vf-emerald);">⚡ 추천 무료 로컬 도구</span>
+            <h4>⚖️ 법률·소송 PDF 베이츠 번호(Bates Numbering) 연속 스탬핑 + 증거목록 CSV</h4>
+            <p>법무·소송 증거 PDF 여러 건에 연속 베이츠 번호(CONF-000001~)와 대외비 문구를 서버 업로드 0바이트로 일괄 부여하고 증거 목록 CSV까지 자동 생성합니다.</p>
+          </div>
+          <a class="vf-dl-btn" href="/files/ko/bates-stamp-pdf/">도구 바로 실행 →</a>
+        </div>
+
+        <section style="margin-bottom:22px;">
+          <h2 style="font-size:20px;margin:0 0 8px;">소송 증거 PDF를 클라우드 변환 사이트에 올리면 안 되는 이유</h2>
+          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">의뢰인 기밀이 담긴 소송 증거와 준비서면 PDF를 외부 무료 웹 도구에 업로드하면 비밀유지 의무 위반 및 보호명령 침해 위험이 발생합니다.</p>
+        </section>
+        <section style="margin-bottom:22px;">
+          <h2 style="font-size:20px;margin:0 0 8px;">다중 PDF 연속 베이츠 스탬핑 + 증거목록 CSV 로컬 자동 생성</h2>
+          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">VaultFile은 브라우저 RAM 안에서 여러 PDF의 페이지 번호를 끊김 없이 이어 스탬핑하고 반대쪽 모서리에 대외비 문구와 증거목록 CSV까지 한 번에 생성합니다.</p>
+        </section>
+        <section style="margin-bottom:22px;">
+          <h2 style="font-size:20px;margin:0 0 8px;">10초 개발자도구 오프라인 검증법</h2>
+          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">도구 페이지를 연 뒤 F12 → Network → 오프라인(Offline)을 켜거나 비행기 모드로 전환해도 동일하게 변환이 완료됩니다. 서버 전송량은 정확히 0바이트입니다.</p>
+        </section>
+      </article>
+    </main>
+  <footer class="vf-footer">
+    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (56 Tools · 823 Pages).</div>
+    <div class="vf-footer-links">
+      <a href="/files/ko/">전체 56종 도구</a>
+      <a href="/files/ko/pro/"><strong>요금제 ($29)</strong></a>
+      <a href="/files/ko/vs/">타사 비교 (vs)</a>
+      <a href="/files/ko/guides/">실전 가이드</a>
+      <a href="/k/insta-font">인스타 폰트</a>
+      <a href="/k/kaomoji">카오모지</a>
+      <a href="/k/blank-text">공백 특수문자</a>
+      <a href="/files/global-hub/">Global Hub</a>
+      <a href="/files/mcp/">AI MCP Server</a>
+      <a href="/files/licenses/">Open Source & Security</a>
+      <a href="/files/llms.txt">LLMs.txt</a>
+      <a href="/files/sitemap.xml">Sitemap</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="mailto:contact@ddukkit.com">Enterprise & Partner</a>
+    </div>
+    <nav class="vf-lang-links" aria-label="Language editions">
+      <a href="/files/guides/bates-numbering-pdf-offline-legal-discovery/" hreflang="en">🇺🇸 English</a>
+      <a href="/files/ko/guides/bates-numbering-pdf-offline-legal-discovery/" hreflang="ko" class="is-current" aria-current="page">🇰🇷 한국어</a>
+      <a href="/files/ja/guides/bates-numbering-pdf-offline-legal-discovery/" hreflang="ja">🇯🇵 日本語</a>
+      <a href="/files/es/guides/bates-numbering-pdf-offline-legal-discovery/" hreflang="es">🇪🇸 Español</a>
+      <a href="/files/de/guides/bates-numbering-pdf-offline-legal-discovery/" hreflang="de">🇩🇪 Deutsch</a>
+      <a href="/files/pt/guides/bates-numbering-pdf-offline-legal-discovery/" hreflang="pt">🇧🇷 Português</a>
+      <a href="/files/it/guides/bates-numbering-pdf-offline-legal-discovery/" hreflang="it">🇮🇹 Italiano</a>
+      <a href="/files/fr/guides/bates-numbering-pdf-offline-legal-discovery/" hreflang="fr">🇫🇷 Français</a>
+      <a href="/files/zh-tw/guides/bates-numbering-pdf-offline-legal-discovery/" hreflang="zh-Hant">🇹🇼 繁體中文</a>
+      <a href="/files/pl/guides/bates-numbering-pdf-offline-legal-discovery/" hreflang="pl">🇵🇱 Polski</a>
+    </nav>
+  </footer>
+  </div>
+  <script type="module" src="../../../js/app.js?v=20270102v7"></script>
+</body>
+</html>

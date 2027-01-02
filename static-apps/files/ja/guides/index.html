@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>VaultFile 実践ガイド — サーバー送信0バイトPDF圧縮・AI個人情報マスク・EXIF削除</title>
-  <meta name="description" content="PDF100KB以下圧縮、ChatGPT前のPII自動マスク、iPhone写真GPS(EXIF)削除、銀行OFX/CSV変換を完全ローカルで完結させる12の実践ガイド。" />
+  <meta name="description" content="PDF100KB以下圧縮、法律ベイツ番号、GDPR CSV匿名化、HAR機密除去、Amazon商品画像規格化まで完全ローカルで完結させる16の実践ガイド。" />
   <link rel="canonical" href="https://ddukkit.com/files/ja/guides/" />
   <link rel="alternate" hreflang="en" href="https://ddukkit.com/files/guides/" />
   <link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/guides/" />
@@ -18,7 +18,7 @@
   <link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/guides/" />
   <link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/guides/" />
   <link rel="icon" href="../../icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../../css/styles.css?v=20270102v6" />
+  <link rel="stylesheet" href="../../css/styles.css?v=20270102v7" />
   <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
   <script>
     (function(){
@@ -57,7 +57,7 @@
     <header class="vf-hero">
       <div class="vf-hero-badge">📚 ゼロアップロード実践ガイド</div>
       <h1>外部送信ゼロの安全なファイル処理・実践ガイド</h1>
-      <p>PDF100KB以下圧縮、ChatGPT前のPII自動マスク、iPhone写真GPS(EXIF)削除、銀行OFX/CSV変換を完全ローカルで完結させる12の実践ガイド。</p>
+      <p>PDF100KB以下圧縮、法律ベイツ番号、GDPR CSV匿名化、HAR機密除去、Amazon商品画像規格化まで完全ローカルで完結させる16の実践ガイド。</p>
     </header>
     <main class="vf-grid">
       <a class="vf-card" href="/files/ja/guides/compress-pdf-under-100kb-without-uploading/">
@@ -180,11 +180,51 @@
           <p>ブラウザローカル処理 vs クラウド変換：企業セキュリティ・GDPR技術監査レポート — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</p>
         </div>
       </a>
+      <a class="vf-card" href="/files/ja/guides/bates-numbering-pdf-offline-legal-discovery/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Legal &amp; eDiscovery</span>
+            <span class="vf-count-pill">11 min</span>
+          </div>
+          <h3>有料Acrobat不要：法務・訴訟PDFにベイツ番号(Bates Numbering)をオフライン連番付与する方法</h3>
+          <p>有料Acrobat不要：法務・訴訟PDFにベイツ番号(Bates Numbering)をオフライン連番付与する方法 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/ja/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">GDPR &amp; Data Privacy</span>
+            <span class="vf-count-pill">11 min</span>
+          </div>
+          <h3>顧客・社員CSVの個人情報をGDPR/個人情報保護法準拠でオフライン匿名化・仮名加工する方法</h3>
+          <p>顧客・社員CSVの個人情報をGDPR/個人情報保護法準拠でオフライン匿名化・仮名加工する方法 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/ja/guides/sanitize-har-file-strip-cookies-tokens-offline/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">DevOps &amp; AppSec</span>
+            <span class="vf-count-pill">10 min</span>
+          </div>
+          <h3>サポート提出前にChrome .HARファイルと.envからCookie・認証トークン・JWTをローカル除去</h3>
+          <p>サポート提出前にChrome .HARファイルと.envからCookie・認証トークン・JWTをローカル除去 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/ja/guides/amazon-etsy-shopify-white-background-product-photos-batch/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">E-Commerce &amp; Sellers</span>
+            <span class="vf-count-pill">10 min</span>
+          </div>
+          <h3>Amazon 2000×2000純白(#FFFFFF)・Shopify WebP・Etsy商品画像規格と無料一括作成ガイド</h3>
+          <p>Amazon 2000×2000純白(#FFFFFF)・Shopify WebP・Etsy商品画像規格と無料一括作成ガイド — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</p>
+        </div>
+      </a>
     </main>
   <footer class="vf-footer">
-    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (52 Tools · 743 Pages).</div>
+    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (56 Tools · 823 Pages).</div>
     <div class="vf-footer-links">
-      <a href="/files/ja/">全52ツール</a>
+      <a href="/files/ja/">全56ツール</a>
       <a href="/files/ja/pro/"><strong>料金 ($29買い切り)</strong></a>
       <a href="/files/ja/vs/">他社比較 (vs)</a>
       <a href="/files/ja/guides/">実践ガイド</a>
@@ -214,6 +254,6 @@
     </nav>
   </footer>
   </div>
-  <script type="module" src="../../js/app.js?v=20270102v6"></script>
+  <script type="module" src="../../js/app.js?v=20270102v7"></script>
 </body>
 </html>

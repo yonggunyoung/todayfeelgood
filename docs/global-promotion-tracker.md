@@ -8,12 +8,12 @@
 
 | 채널 | 대상 URL / 수단 | 상태 | 비고 |
 | :--- | :--- | :--- | :--- |
-| **IndexNow (Bing·Yandex·Naver·DuckDuckGo)** | `node infra/scripts/ping-indexnow.mjs` (**전 페이지 783 URL** + 10개 국어 WebSub Atom RSS) | 배포 직후 자동 실행 (HTTP 200 / 204 확인) | 검증 키 `https://ddukkit.com/d4f8e2a91c6b40739e5a12c8b0f74e31.txt` (HTTP 200) |
+| **IndexNow (Bing·Yandex·Naver·DuckDuckGo)** | `node infra/scripts/ping-indexnow.mjs` (**전 페이지 863 URL** + 10개 국어 WebSub Atom RSS) | 배포 직후 자동 실행 (HTTP 200 / 204 확인) | 검증 키 `https://ddukkit.com/d4f8e2a91c6b40739e5a12c8b0f74e31.txt` (HTTP 200) |
 | **robots.txt 듀얼 사이트맵 + AI 크롤러 허용** | `https://ddukkit.com/robots.txt` → `/sitemap.xml` & `/files/sitemap.xml` | 자동 배포 반영 | GPTBot·OAI-SearchBot·PerplexityBot·ClaudeBot 허용 |
-| **10개 국어 전 도구(52×10)·컨트롤·Pro 모달·`/files/pro/` 100% 현지화 + 24편 장문 필러** | 10개 언어 52종 도구·컨트롤 라벨·Pro 결제 모달·`/files/{locale}/pro/`(3년 ROI 계산기)·60개 `vs/*` 전환 배너 + **24편 장문 권위 필러** (`EN 12 + KO 2 + JA 3 + DE 3 + FR 2 + ZH-TW 2`) | 2027-01-02 반영 (**743 SSG 페이지**) | 영어 절벽 0% · 중복도 81.4%→52.1% 감축 · 애드센스·해외 전환 극대화 |
-| **AI 답변엔진 GEO 매니페스트** | `https://ddukkit.com/files/llms.txt` | 자동 배포 반영 | 52종 도구 + `$29` 평생 요금제 + 24편 장문 필러 + 60 비교페이지 + MCP 서버 |
-| **Google Search Console** | `https://ddukkit.com/files/sitemap.xml` (743p) & `/sitemap.xml` 제출 완료 (2026-12-26) | `site:ddukkit.com/files/` **52종·`/ja/`·`/de/`·`/vs/`·`/mcp/` 구글 실색인 확인** | `/files/pro/`·`/fr/`·`/zh-tw/`·`/guides/` 신규 색인 가속 중 |
-| **Google AdSense & Gumroad Pro Pass** | `ca-pub-9828999554814217` (12-26 재심사 대기) + Gumroad `$29` 평생 패스 & `$199` 팀 10좌석 팩 라이브 | 실서버 `/api/vaultfile/verify-license` + 54/54 라이브 체크 | 토스 WebView·Pro 사용자 자동 광고 제외 |
+| **10개 국어 전 도구(56×10)·컨트롤·Pro 모달·`/files/pro/` 100% 현지화 + 31편 장문 필러** | 10개 언어 56종 도구(법률 베이츠 PDF·GDPR CSV 익명화·HAR/.env 세탁·아마존/쇼피파이 상품사진 스튜디오 포함)·`/files/{locale}/pro/`(3년 ROI 계산기)·60개 `vs/*` 전환 배너 + **31편 장문 권위 필러** (`EN 16 + KO 5 + JA 3 + DE 3 + FR 2 + ZH-TW 2`) | 2027-01-02 Wave 4 반영 (**823 SSG 페이지**) | 영어 절벽 0% · React Hydration 오류 0건 · 백틱 렌더링 0건 · 고단가 B2B/셀러 틈새 정조준 |
+| **AI 답변엔진 GEO 매니페스트** | `https://ddukkit.com/files/llms.txt` | 자동 배포 반영 | 56종 도구 + `$29` 평생 요금제 + 31편 장문 필러 + 60 비교페이지 + MCP 서버 |
+| **Google Search Console** | `https://ddukkit.com/files/sitemap.xml` (823p) & `/sitemap.xml` | `site:ddukkit.com/files/` **56종·`/ja/`·`/de/`·`/vs/`·`/mcp/` 구글 실색인 가속** | `/files/pro/`·Wave 4 4대 B2B/셀러 도구·`/guides/` 31편 필러 색인 확장 |
+| **Google AdSense & Gumroad Pro Pass** | `ca-pub-9828999554814217` (12-26 재심사 대기) + Gumroad `$29` 평생 패스 & `$199` 팀 10좌석 팩 라이브 | 실서버 `/api/vaultfile/verify-license` + 65/65 라이브 체크 | 토스 WebView·Pro 사용자 자동 광고 제외 |
 
 ---
 

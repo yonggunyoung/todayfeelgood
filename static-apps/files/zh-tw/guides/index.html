@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>VaultFile 實戰指南 — 免上傳 PDF 100KB 壓縮・AI 個資遮罩・去除照片 GPS 教學</title>
-  <meta name="description" content="12 篇實用教學：免上傳壓縮 PDF 至 100KB、貼進 ChatGPT 前自動遮罩個資、無損移除 iPhone 照片 GPS EXIF、銀行 OFX/QBO 轉 CSV 等完整步驟。" />
+  <meta name="description" content="16 篇實用教學：免上傳 PDF 100KB 壓縮、法律貝茲編號、GDPR CSV 去識別化、HAR 敏感資訊清除、Amazon 白底商品圖與本機離線安全實測。" />
   <link rel="canonical" href="https://ddukkit.com/files/zh-tw/guides/" />
   <link rel="alternate" hreflang="en" href="https://ddukkit.com/files/guides/" />
   <link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/guides/" />
@@ -18,7 +18,7 @@
   <link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/guides/" />
   <link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/guides/" />
   <link rel="icon" href="../../icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../../css/styles.css?v=20270102v6" />
+  <link rel="stylesheet" href="../../css/styles.css?v=20270102v7" />
   <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
   <script>
     (function(){
@@ -57,7 +57,7 @@
     <header class="vf-hero">
       <div class="vf-hero-badge">📚 免上傳本機實戰指南</div>
       <h1>100% 瀏覽器本機執行：安全檔案處理實戰指南</h1>
-      <p>12 篇實用教學：免上傳壓縮 PDF 至 100KB、貼進 ChatGPT 前自動遮罩個資、無損移除 iPhone 照片 GPS EXIF、銀行 OFX/QBO 轉 CSV 等完整步驟。</p>
+      <p>16 篇實用教學：免上傳 PDF 100KB 壓縮、法律貝茲編號、GDPR CSV 去識別化、HAR 敏感資訊清除、Amazon 白底商品圖與本機離線安全實測。</p>
     </header>
     <main class="vf-grid">
       <a class="vf-card" href="/files/zh-tw/guides/compress-pdf-under-100kb-without-uploading/">
@@ -180,11 +180,51 @@
           <p>瀏覽器本機運算 vs 雲端轉檔：企業資安、GDPR 與離線實測架構報告 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</p>
         </div>
       </a>
+      <a class="vf-card" href="/files/zh-tw/guides/bates-numbering-pdf-offline-legal-discovery/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Legal &amp; eDiscovery</span>
+            <span class="vf-count-pill">11 min</span>
+          </div>
+          <h3>免買 Adobe Acrobat：訴訟與法務 PDF 本機連續貝茲編號 (Bates Numbering) 實戰教學</h3>
+          <p>免買 Adobe Acrobat：訴訟與法務 PDF 本機連續貝茲編號 (Bates Numbering) 實戰教學 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/zh-tw/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">GDPR &amp; Data Privacy</span>
+            <span class="vf-count-pill">11 min</span>
+          </div>
+          <h3>免上傳伺服器：GDPR 與個資法 CSV／Excel 欄位去識別化與 SHA-256 假名化教學</h3>
+          <p>免上傳伺服器：GDPR 與個資法 CSV／Excel 欄位去識別化與 SHA-256 假名化教學 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/zh-tw/guides/sanitize-har-file-strip-cookies-tokens-offline/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">DevOps &amp; AppSec</span>
+            <span class="vf-count-pill">10 min</span>
+          </div>
+          <h3>提交技術支援前必看：本機清除 Chrome .HAR 與 .env 中的 Cookie、JWT 與 API 金鑰</h3>
+          <p>提交技術支援前必看：本機清除 Chrome .HAR 與 .env 中的 Cookie、JWT 與 API 金鑰 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/zh-tw/guides/amazon-etsy-shopify-white-background-product-photos-batch/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">E-Commerce &amp; Sellers</span>
+            <span class="vf-count-pill">10 min</span>
+          </div>
+          <h3>Amazon 2000×2000 純白底、Shopify WebP 與 Etsy 商品圖規範：免費本機批次教學</h3>
+          <p>Amazon 2000×2000 純白底、Shopify WebP 與 Etsy 商品圖規範：免費本機批次教學 — 開啟工具頁面後按下 F12 → Network → 勾選 Offline（或開啟飛航模式），檔案轉換依然能於瀏覽器 RAM 內毫秒完成，網路上傳量永遠為 0 位元組。</p>
+        </div>
+      </a>
     </main>
   <footer class="vf-footer">
-    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (52 Tools · 743 Pages).</div>
+    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (56 Tools · 823 Pages).</div>
     <div class="vf-footer-links">
-      <a href="/files/zh-tw/">全部 52 款工具</a>
+      <a href="/files/zh-tw/">全部 56 款工具</a>
       <a href="/files/zh-tw/pro/"><strong>定價 ($29)</strong></a>
       <a href="/files/zh-tw/vs/">競品比較 (vs)</a>
       <a href="/files/zh-tw/guides/">實戰指南</a>
@@ -214,6 +254,6 @@
     </nav>
   </footer>
   </div>
-  <script type="module" src="../../js/app.js?v=20270102v6"></script>
+  <script type="module" src="../../js/app.js?v=20270102v7"></script>
 </body>
 </html>

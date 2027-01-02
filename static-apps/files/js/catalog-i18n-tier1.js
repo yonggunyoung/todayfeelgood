@@ -1,5 +1,5 @@
 /**
- * Native SEO-optimized localization for all 52 VaultFile tools — Tier-1 Markets (ja, zh-tw, de, fr)
+ * Native SEO-optimized localization for all 56 VaultFile tools — Tier-1 Markets (ja, zh-tw, de, fr)
  * Format: [localizedName, localizedDesc]
  */
 
@@ -57,6 +57,10 @@ export const TOOL_I18N_TIER1 = {
     "text-code-diff-checker": ["オフライン文章・契約書・コードDiff比較", "契約条文・.env設定・SQL・コードの差分を行単位でローカル比較し色分けHTMLレポート出力。"],
     "word-byte-token-counter": ["文字数・UTF-8バイト数＆LLMトークン計算", "ES・記事の文字数（空白含む/除外）、正確なバイト数、読了時間、GPT/Claudeトークン数を即算出。"],
     "secret-password-key-generator": ["暗号強度パスワード・256bit鍵・UUID v7生成", "WebCrypto CSPRNGで安全なパスワード、.env用256bitシークレット鍵、RFC 9562 UUID v7をオフライン生成。"],
+    "bates-stamp-pdf": ["法務PDFベイツ番号（Bates Numbering）連続付与＆索引CSV", "複数の証拠・契約PDFへ連続ベイツ番号（CONF-000001〜）と極秘表記を送信0バイトで刻印し索引CSVを出力。"],
+    "csv-pii-anonymizer": ["GDPR・個人情報保護法対応 CSV/Excel列単位匿名化＆仮名加工", "顧客・社員CSVから氏名・メール・電話・口座列を自動検出しトークン・SHA-256・架空データへローカル変換。"],
+    "har-secret-sanitizer": ["HAR通信ログ・.envファイル機密自動クレンジング", "サポート提出前のChrome .HARや.envからCookie・Authorization・JWT・APIキーをブラウザRAM内で一括除去。"],
+    "ecommerce-product-photo-studio": ["Amazon・Shopify・楽天EC純白(#FFFFFF)商品写真一括スタジオ", "Amazon 2000×2000純白85%配置・Shopify 2048px WebP・Etsy規格へ自動白抜き・中央配置・影付け＆EXIF削除。"],
   },
   "zh-tw": {
     "workflow-pipeline": ["一鍵多步驟檔案工作流 Pipeline", "在瀏覽器本機一次串接轉檔→縮圖→精準 KB 壓縮→浮水印→清除 EXIF→批次改名→打包 ZIP。"],
@@ -111,6 +115,10 @@ export const TOOL_I18N_TIER1 = {
     "text-code-diff-checker": ["離線文字、合約與程式碼 Diff 比對器", "在瀏覽器記憶體逐行比對 NDA 條款、.env 設定、SQL 或程式碼，匯出彩色 HTML 差異報告。"],
     "word-byte-token-counter": ["字數、UTF-8 位元組與 LLM Token 計算器", "即時離線計算中英字數、精確 UTF-8 位元組、閱讀時間、關鍵字密度與 GPT/Claude Token 數。"],
     "secret-password-key-generator": ["高強度密碼、256-bit .env 金鑰與 UUID v7", "以硬體 WebCrypto CSPRNG 離線產生高熵密碼、Diceware 口令、256-bit API 金鑰與 UUID v7。"],
+    "bates-stamp-pdf": ["法務訴訟 PDF 貝茨編號（Bates Numbering）批次標記＋索引 CSV", "免付費買 Adobe，在瀏覽器本機為多份機密證據 PDF 連續加上貝茨編號與機密浮印，同步產生索引 CSV。"],
+    "csv-pii-anonymizer": ["個資法／GDPR CSV 與 Excel 欄位去識別化及假名化工具", "自動偵測客戶報表中的姓名、Email、電話與銀行帳號欄位，以一致代號、SHA-256 或測試假資料 0 上傳淨化。"],
+    "har-secret-sanitizer": ["HAR 網路封包與 .env 機密金鑰淨化器（清除 Cookie／JWT）", "寄送 Chrome .HAR 追蹤檔給 AWS／Cloudflare 客服前，於本機自動清除 Cookie、Authorization 與 API 金鑰。"],
+    "ecommerce-product-photo-studio": ["Amazon／Shopify／蝦皮純白底(#FFFFFF)商品圖批次合規工作室", "批次將商品照調整為 Amazon 2000×2000 純白 85% 構圖、Shopify 2048 WebP 或 Etsy 4:3，含自動補白與去 EXIF。"],
   },
   de: {
     "workflow-pipeline": ["1-Klick-Datei-Workflow-Pipeline", "Konvertieren → Skalieren → KB-Limit → Wasserzeichen → EXIF löschen → Umbenennen → ZIP in einem lokalen Durchlauf."],
@@ -165,6 +173,10 @@ export const TOOL_I18N_TIER1 = {
     "text-code-diff-checker": ["Offline Text-, Code- & Vertrags-Diff-Prüfer", "Zwei Versionen von Verträgen, .env-Dateien, SQL oder Code lokal zeilenweise vergleichen & HTML-Diff laden."],
     "word-byte-token-counter": ["Wörter-, Zeichen-, UTF-8-Byte- & LLM-Token-Zähler", "Zeichen, exakte UTF-8-Bytes, Wörter, Lesezeit, Keyword-Dichte und GPT/Claude-Tokens sofort offline zählen."],
     "secret-password-key-generator": ["Krypto-Passwort, 256-Bit-.env-Secret & UUID v7", "WebCrypto-CSPRNG-Passwörter mit Entropie, Diceware, 256-Bit-API-Keys und RFC-9562-UUID-v7 offline erzeugen."],
+    "bates-stamp-pdf": ["Rechtliche Bates-Nummerierung für PDFs (+ Beweis-Index CSV)", "Fortlaufende Bates-Nummern (CONF-000001) & Vertraulichkeitsvermerke ohne Adobe Acrobat DSGVO-konform lokal stempeln."],
+    "csv-pii-anonymizer": ["DSGVO CSV- & Excel-Spalten-Anonymisierer (SHA-256 & Mock)", "PII-Spalten (E-Mail, Name, IBAN, Telefon) in Kunden-CSVs per Token, gesalzenem SHA-256 oder Fake-Daten lokal maskieren."],
+    "har-secret-sanitizer": ["HAR-Netzwerkdatei & .env-Secret-Bereiniger (Cookies/JWT)", "Cookies, Authorization-Header, JWTs & Passwörter aus Chrome .HAR-Traces oder .env vor Support-Tickets lokal entfernen."],
+    "ecommerce-product-photo-studio": ["Amazon-, Shopify- & Etsy-Produktfoto Reinweiß-Studio (Stapel)", "Produktfotos lokal auf Amazon 2000×2000 #FFFFFF (85 %), Shopify 2048 WebP oder eBay 1600px inkl. Weißabgleich & Schatten."],
   },
   fr: {
     "workflow-pipeline": ["Pipeline Multi-Étapes en 1 Clic", "Enchaînez Convertir → Redimensionner → Limite Ko → Filigrane → Supprimer EXIF → Renommer → ZIP localement."],
@@ -219,5 +231,9 @@ export const TOOL_I18N_TIER1 = {
     "text-code-diff-checker": ["Comparateur Diff Texte, Code & Contrats hors ligne", "Comparez ligne par ligne contrats NDA, .env, SQL ou code dans le navigateur et exportez un rapport HTML."],
     "word-byte-token-counter": ["Compteur de mots, octets UTF-8 & tokens LLM", "Comptez mots, caractères, octets UTF-8 exacts, temps de lecture, mots-clés et tokens GPT/Claude hors ligne."],
     "secret-password-key-generator": ["Mots de passe crypto, clés .env 256-bit & UUID v7", "Générez via WebCrypto CSPRNG mots de passe, passphrases Diceware, secrets 256 bits et UUID v7 hors ligne."],
+    "bates-stamp-pdf": ["Numérotation Bates juridique sur PDF (+ Index CSV)", "Appliquez une numérotation Bates continue (CONF-000001) et mentions confidentielles sur vos pièces PDF 100 % en local."],
+    "csv-pii-anonymizer": ["Anonymiseur de colonnes CSV / Excel RGPD (SHA-256 & Mock)", "Détectez et pseudonymisez emails, noms, IBAN et téléphones dans vos fichiers CSV clients sans aucun envoi serveur."],
+    "har-secret-sanitizer": ["Nettoyeur de traces HAR & fichiers .env (Cookies / JWT)", "Supprimez en local cookies, en-têtes Authorization, JWT et mots de passe de vos captures .HAR avant envoi au support."],
+    "ecommerce-product-photo-studio": ["Studio Photo Produit Fond Blanc Amazon, Shopify & Etsy (Lot)", "Formatez vos photos produits en 2000×2000 #FFFFFF Amazon (85 %), Shopify 2048 WebP ou Etsy 4:3 avec ombre et zéro EXIF."],
   },
 };

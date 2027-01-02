@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>VaultFile 실전 가이드 — 무업로드 PDF·개인정보·이미지·회계·개발 파일 처리 완벽 정리</title>
-  <meta name="description" content="외부 서버 업로드 없이 브라우저에서 안전하게 PDF 100KB 압축, ChatGPT 개인정보 마스킹, 아이폰 GPS 삭제, 은행 QBO CSV 변환을 처리하는 12편의 실무 가이드." />
+  <meta name="description" content="외부 서버 업로드 없이 브라우저에서 안전하게 PDF 100KB 압축, 법률 베이츠 번호, GDPR CSV 익명화, HAR 쿠키 세탁, 아마존 상품 사진 규격화를 처리하는 16편의 실무 가이드." />
   <link rel="canonical" href="https://ddukkit.com/files/ko/guides/" />
   <link rel="alternate" hreflang="en" href="https://ddukkit.com/files/guides/" />
   <link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/guides/" />
@@ -18,7 +18,7 @@
   <link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/guides/" />
   <link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/guides/" />
   <link rel="icon" href="../../icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../../css/styles.css?v=20270102v6" />
+  <link rel="stylesheet" href="../../css/styles.css?v=20270102v7" />
   <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
   <script>
     (function(){
@@ -57,7 +57,7 @@
     <header class="vf-hero">
       <div class="vf-hero-badge">📚 실무 보안·최적화 가이드</div>
       <h1>안전한 파일 처리 실전 가이드</h1>
-      <p>외부 서버 업로드 없이 브라우저에서 안전하게 PDF 100KB 압축, ChatGPT 개인정보 마스킹, 아이폰 GPS 삭제, 은행 QBO CSV 변환을 처리하는 12편의 실무 가이드.</p>
+      <p>외부 서버 업로드 없이 브라우저에서 안전하게 PDF 100KB 압축, 법률 베이츠 번호, GDPR CSV 익명화, HAR 쿠키 세탁, 아마존 상품 사진 규격화를 처리하는 16편의 실무 가이드.</p>
     </header>
     <main class="vf-grid">
       <a class="vf-card" href="/files/ko/guides/compress-pdf-under-100kb-without-uploading/">
@@ -180,11 +180,51 @@
           <p>왜 글로벌 법률·의료·IT 기업들이 클라우드 파일 변환 사이트를 차단하고, 개발자도구 오프라인 검증이 가능한 로컬 브라우저 스튜디오로 전환하고 있는지 분석합니다.</p>
         </div>
       </a>
+      <a class="vf-card" href="/files/ko/guides/bates-numbering-pdf-offline-legal-discovery/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Legal &amp; eDiscovery</span>
+            <span class="vf-count-pill">11 min</span>
+          </div>
+          <h3>유료 Adobe Acrobat 없이 소송·법무 증거 PDF에 연속 베이츠 번호(Bates Numbering) 오프라인 부여하기</h3>
+          <p>변호사·법무팀·소송 대리인이 다수의 기밀 증거 PDF에 연속 베이츠 번호와 대외비 보호명령 문구를 서버 전송 0바이트로 일괄 부여하고 증거목록 CSV까지 자동 생성하는 실무 가이드.</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/ko/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">GDPR &amp; Data Privacy</span>
+            <span class="vf-count-pill">11 min</span>
+          </div>
+          <h3>고객·직원·환자 CSV·엑셀 개인정보(PII)를 GDPR·개인정보보호법 기준에 맞게 0바이트 로컬 익명화·가명처리하는 법</h3>
+          <p>ChatGPT·Claude 분석, 외주 BI, 테스트 DB 투입 전 엑셀 CSV에서 개인정보 열만 자동 탐지해 일관 토큰, 조인 가능한 SHA-256 해시, 가상 목업 데이터로 로컬 가명처리하는 가이드.</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/ko/guides/sanitize-har-file-strip-cookies-tokens-offline/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">DevOps &amp; AppSec</span>
+            <span class="vf-count-pill">10 min</span>
+          </div>
+          <h3>AWS·Cloudflare·Datadog 기술지원 제출 전 Chrome .HAR 네트워크 파일의 쿠키·Authorization·JWT 오프라인 세탁 가이드</h3>
+          <p>개발자도구에서 저장한 .HAR 파일과 .env 설정에서 실제 세션 쿠키·Bearer 토큰·JWT·비밀번호만 로컬에서 안전하게 제거하고 장애 분석용 HTTP 정보는 100% 유지하는 방법.</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/ko/guides/amazon-etsy-shopify-white-background-product-photos-batch/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">E-Commerce &amp; Sellers</span>
+            <span class="vf-count-pill">10 min</span>
+          </div>
+          <h3>아마존 2000×2000 순백(#FFFFFF)·쇼피파이 WebP·Etsy·스마트스토어 상품 사진 규격 완벽 정리 &amp; 무료 일괄 변환</h3>
+          <p>월 구독료 없이 아마존 85% 채움 순백 배경, 쇼피파이 초고속 WebP, Etsy 4:3, 스마트스토어 1000×1000 규격으로 상품 사진 수십~수백 장을 로컬 일괄 완성하는 셀러 가이드.</p>
+        </div>
+      </a>
     </main>
   <footer class="vf-footer">
-    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (52 Tools · 743 Pages).</div>
+    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (56 Tools · 823 Pages).</div>
     <div class="vf-footer-links">
-      <a href="/files/ko/">전체 52종 도구</a>
+      <a href="/files/ko/">전체 56종 도구</a>
       <a href="/files/ko/pro/"><strong>요금제 ($29)</strong></a>
       <a href="/files/ko/vs/">타사 비교 (vs)</a>
       <a href="/files/ko/guides/">실전 가이드</a>
@@ -214,6 +254,6 @@
     </nav>
   </footer>
   </div>
-  <script type="module" src="../../js/app.js?v=20270102v6"></script>
+  <script type="module" src="../../js/app.js?v=20270102v7"></script>
 </body>
 </html>

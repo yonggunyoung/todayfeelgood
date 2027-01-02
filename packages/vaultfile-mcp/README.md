@@ -1,15 +1,15 @@
 ﻿# 🛡️ VaultFile MCP (`vaultfile-mcp`)
 
-> **Zero-upload local privacy & file utility MCP Server for AI Coding Agents** — official open-source companion to **[VaultFile by ddukkit (https://ddukkit.com/files/)](https://ddukkit.com/files/)** (52 100% browser-executed file tools in 10 languages with 0 bytes uploaded).
+> **Zero-upload local privacy & file utility MCP Server for AI Coding Agents** — official open-source companion to **[VaultFile by ddukkit (https://ddukkit.com/files/)](https://ddukkit.com/files/)** (56 100% browser-executed file tools in 10 languages with 0 bytes uploaded).
 
-[![Live Web Studio](https://img.shields.io/badge/Live_Web_Tools-52_Zero--Upload_Tools-10b981?style=for-the-badge)](https://ddukkit.com/files/)
-[![10 Languages](https://img.shields.io/badge/Languages-10_Locales_743_Pages-4f46e5?style=for-the-badge)](https://ddukkit.com/files/global-hub/)
+[![Live Web Studio](https://img.shields.io/badge/Live_Web_Tools-56_Zero--Upload_Tools-10b981?style=for-the-badge)](https://ddukkit.com/files/)
+[![10 Languages](https://img.shields.io/badge/Languages-10_Locales_823_Pages-4f46e5?style=for-the-badge)](https://ddukkit.com/files/global-hub/)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0_npm_deps-0ea5e9?style=for-the-badge)](./package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-334155?style=for-the-badge)](./LICENSE)
 
 [![VaultFile MCP server](https://glama.ai/mcp/servers/yonggunyoung/vaultfile-mcp/badges/score.svg)](https://glama.ai/mcp/servers/yonggunyoung/vaultfile-mcp)
 
-> **🌐 Quick Language Launch**: [🇺🇸 English (52 Tools)](https://ddukkit.com/files/) · [🇯🇵 日本語 (52種・送信0バイト)](https://ddukkit.com/files/ja/) · [🇰🇷 한국어 (52종)](https://ddukkit.com/files/ko/) · [🇹🇼 繁體中文](https://ddukkit.com/files/zh-tw/) · [🇩🇪 Deutsch (DSGVO)](https://ddukkit.com/files/de/) · [🇫🇷 Français (RGPD)](https://ddukkit.com/files/fr/) · [⚡ Pricing & 3-Year ROI ($29 Lifetime / $199 Team)](https://ddukkit.com/files/pro/)
+> **🌐 Quick Language Launch**: [🇺🇸 English (56 Tools)](https://ddukkit.com/files/) · [🇯🇵 日本語 (56種・送信0バイト)](https://ddukkit.com/files/ja/) · [🇰🇷 한국어 (56종)](https://ddukkit.com/files/ko/) · [🇹🇼 繁體中文](https://ddukkit.com/files/zh-tw/) · [🇩🇪 Deutsch (DSGVO)](https://ddukkit.com/files/de/) · [🇫🇷 Français (RGPD)](https://ddukkit.com/files/fr/) · [⚡ Pricing & 3-Year ROI ($29 Lifetime / $199 Team)](https://ddukkit.com/files/pro/)
 
 ---
 
@@ -50,14 +50,14 @@ claude mcp add vaultfile -- npx -y --package=https://github.com/yonggunyoung/vau
 
 ---
 
-## 🌐 Visual Browser Companion — 52 Free Zero-Upload Tools in 10 Languages
+## 🌐 Visual Browser Companion — 56 Free Zero-Upload Tools in 10 Languages
 
-Need visual PDF diffing, exact 100KB PDF compression, lossless iPhone GPS/EXIF removal, pure-JS MP4→GIF89a, or 1-click multi-step pipelines? Every tool below runs **100% inside browser RAM (verifiable in Chrome DevTools Offline Mode)**:
+Need visual PDF diffing, legal Bates numbering, GDPR CSV anonymization, HAR/.env secret scrubbing, Amazon 2000×2000 pure-white product photos, or 1-click multi-step pipelines? Every tool below runs **100% inside browser RAM (verifiable in Chrome DevTools Offline Mode)**:
 
-- **PDF Studio**: [Compress PDF to 100KB](https://ddukkit.com/files/compress-pdf-to-100kb/), [Merge PDF](https://ddukkit.com/files/merge-pdf/), [Visual 2-PDF Contract Diff](https://ddukkit.com/files/pdf-compare-diff/), [Permanent Blackout PDF Redactor](https://ddukkit.com/files/redact-sanitize-pdf/), [Free PDF Invoice Generator](https://ddukkit.com/files/invoice-pdf-generator/)
-- **Privacy & Images**: [Lossless EXIF/GPS Scrubber](https://ddukkit.com/files/remove-exif-metadata/), [Edge-Aware Background Remover](https://ddukkit.com/files/bg-remover-chroma/), [HEIC to JPG/PNG](https://ddukkit.com/files/heic-to-jpg/), [US Visa & EU Passport Resizer](https://ddukkit.com/files/passport-photo-resizer/)
+- **Legal & PDF Studio**: [Legal Bates Numbering PDF Stamper](https://ddukkit.com/files/bates-stamp-pdf/), [Compress PDF to 100KB](https://ddukkit.com/files/compress-pdf-to-100kb/), [Merge PDF](https://ddukkit.com/files/merge-pdf/), [Visual 2-PDF Contract Diff](https://ddukkit.com/files/pdf-compare-diff/), [Permanent Blackout PDF Redactor](https://ddukkit.com/files/redact-sanitize-pdf/), [Free PDF Invoice Generator](https://ddukkit.com/files/invoice-pdf-generator/)
+- **GDPR, E-Com & Images**: [GDPR / HIPAA CSV PII Anonymizer](https://ddukkit.com/files/csv-pii-anonymizer/), [Amazon / Shopify / Etsy Pure-White Photo Studio](https://ddukkit.com/files/ecommerce-product-photo-studio/), [Lossless EXIF/GPS Scrubber](https://ddukkit.com/files/remove-exif-metadata/), [HEIC to JPG/PNG](https://ddukkit.com/files/heic-to-jpg/), [US Visa & EU Passport Resizer](https://ddukkit.com/files/passport-photo-resizer/)
+- **DevOps, Diff & Cryptography**: [Chrome .HAR & .env Secret Sanitizer](https://ddukkit.com/files/har-secret-sanitizer/), [Offline JSON/YAML & JWT Decoder](https://ddukkit.com/files/json-jwt-formatter/), [Text & Contract Visual Diff](https://ddukkit.com/files/text-code-diff-checker/), [Word/Byte & LLM Token Counter](https://ddukkit.com/files/word-byte-token-counter/), [WebCrypto 256-Bit Secret & UUID v7 Generator](https://ddukkit.com/files/secret-password-key-generator/)
 - **Media & Pipelines**: [Pure-JS Video to GIF89a](https://ddukkit.com/files/video-to-gif-webp/), [Audio Silence Cutter](https://ddukkit.com/files/audio-silence-remover-speed/), [1-Click Multi-Step Workflow Pipeline](https://ddukkit.com/files/workflow-pipeline/)
-- **Dev, Diff & Cryptography**: [Offline JSON/YAML & JWT Decoder](https://ddukkit.com/files/json-jwt-formatter/), [Text & Contract Visual Diff](https://ddukkit.com/files/text-code-diff-checker/), [Word/Byte & LLM Token Counter](https://ddukkit.com/files/word-byte-token-counter/), [WebCrypto 256-Bit Secret & UUID v7 Generator](https://ddukkit.com/files/secret-password-key-generator/)
 - **Zero-Upload Comparisons**: [VaultFile vs iLovePDF](https://ddukkit.com/files/vs/ilovepdf/) · [VaultFile vs Smallpdf](https://ddukkit.com/files/vs/smallpdf/) · [VaultFile vs Adobe Acrobat](https://ddukkit.com/files/vs/adobe-acrobat/) · [VaultFile vs TinyPNG](https://ddukkit.com/files/vs/tinypng/)
 
 ### 🌍 Native 10-Language Editions

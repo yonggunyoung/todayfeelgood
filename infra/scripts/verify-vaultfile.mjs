@@ -23,6 +23,7 @@ import {
   generateSecretsAndKeys,
 } from "../../static-apps/files/js/engines/dev-text-pro.js";
 import { parseBankStatementToCsv, redactPiiText } from "../../static-apps/files/js/engines/global-pro.js";
+import { anonymizeCsvPiiSpreadsheet, sanitizeHarAndEnvSecrets } from "../../static-apps/files/js/engines/niche-pro.js";
 import {
   convertMarkdownDocument,
   fixGarbledCsv,
@@ -67,6 +68,11 @@ assert.equal(jaImagePartner.href, "#pro-upgrade", "Image vertical post-conversio
 assert.ok(jaImagePartner.cta.includes("$29") && !jaImagePartner.cta.includes("Unlock"), "JA post-conversion card must be localized in Japanese");
 const dePdfPartner = getLocalizedPartner("pdf", "de");
 assert.ok(dePdfPartner.title.includes("500") && dePdfPartner.desc.includes("DSGVO"), "DE post-conversion card must be localized in German");
+for (const v of ["legal", "compliance", "devops", "ecom"]) {
+  assert.equal(getLocalizedPartner(v, "en").href, "#pro-upgrade", `Wave 4 vertical ${v} (en) must funnel to Pro Pass`);
+  assert.equal(getLocalizedPartner(v, "ja").href, "#pro-upgrade", `Wave 4 vertical ${v} (ja) must funnel to Pro Pass`);
+  assert.ok(!getLocalizedPartner(v, "ja").cta.includes("Unlock"), `Wave 4 vertical ${v} (ja) must not leak English CTA`);
+}
 assert.equal(localizeControlLabel("targetKB", "Target Max Size (KB)", "목표 최대 용량 (KB)", "ja"), "目標最大サイズ (KB)", "JA control label must localize");
 assert.equal(localizeControlLabel("accountingPreset", "Accounting CSV Format", "회계 CSV 포맷", "de"), "Buchhaltungs-CSV-Format", "DE control label must localize");
 for (const lc of Object.keys(LOCALES)) {
@@ -80,9 +86,9 @@ assert.deepEqual(parsePageRanges("", 4), [0, 1, 2, 3], "None/empty range default
 assert.deepEqual(parsePageRanges("999, -5, abc", 3), [0, 1, 2], "Tampered/out-of-bounds input falls back safely");
 assert.notDeepEqual(parsePageRanges("99-105", 5), [4], "Out-of-range 99-105 must never silently extract only page 5");
 
-// 3. SSG SEO Parity Audit across all 743 HTML pages (52 tools x 10 + 10 hubs + 10 pro pricing + 70 vs + 130 guides + mcp + licenses + global-hub)
-assert.equal(TOOLS.length, 52, "Expected exactly 52 tools in catalog");
-assert.equal(EDITORIAL_GUIDES.length, 12, "Expected 12 editorial SEO guides across 10 locales");
+// 3. SSG SEO Parity Audit across all 823 HTML pages (56 tools x 10 + 10 hubs + 10 pro pricing + 70 vs + 170 guides + mcp + licenses + global-hub)
+assert.equal(TOOLS.length, 56, "Expected exactly 56 tools in catalog");
+assert.equal(EDITORIAL_GUIDES.length, 16, "Expected 16 editorial SEO guides across 10 locales");
 const localeKeys = Object.keys(LOCALES);
 assert.equal(localeKeys.length, 10, "Expected 10 global locales (en, ko, ja, es, de, pt, it, fr, zh-tw, pl)");
 
@@ -126,6 +132,9 @@ for (const lc of localeKeys) {
     assert.ok(html.includes('aria-label="Guide and Comparison"'), `Tool ${t.slug} (${lc}) missing contextual Guide & Comparison strip`);
     assert.ok(html.includes('aria-label="Technical Specifications"'), `Tool ${t.slug} (${lc}) missing unique Technical Specifications section`);
     assert.ok(html.includes('yonggun6.gumroad.com/l/vaultfile-pro'), `Tool ${t.slug} (${lc}) missing Gumroad Pro Pass CTA`);
+    if (t.slug === "bates-stamp-pdf") {
+      assert.ok(html.includes("pdf-lib.min.js"), `Tool ${t.slug} (${lc}) must load pdf-lib.min.js`);
+    }
     if (lc !== "en") {
       const locPair = getToolLocalized(t, lc);
       assert.notEqual(locPair.name, t.nameEn, `Tool ${t.slug} (${lc}) fell back to English name`);
@@ -145,10 +154,10 @@ for (const lc of localeKeys) {
   const proVisible = proHtml.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<pre[\s\S]*?<\/pre>|<code[\s\S]*?<\/code>/g, "");
   assert.ok(!/`[^`]+`/.test(proVisible), `Pro pricing ${lc} contains raw Markdown backticks in visible HTML`);
   if (lc === "fr") {
-    assert.ok(proHtml.includes("1 utilisateur") && !proHtml.includes("All 52 local browser tools"), "FR /files/fr/pro/ must be 100% localized in French");
+    assert.ok(proHtml.includes("1 utilisateur") && !proHtml.includes("All 56 local browser tools"), "FR /files/fr/pro/ must be 100% localized in French");
   }
   if (lc === "zh-tw") {
-    assert.ok(proHtml.includes("1 人（個人") && !proHtml.includes("All 52 local browser tools"), "ZH-TW /files/zh-tw/pro/ must be 100% localized in Traditional Chinese");
+    assert.ok(proHtml.includes("1 人（個人") && !proHtml.includes("All 56 local browser tools"), "ZH-TW /files/zh-tw/pro/ must be 100% localized in Traditional Chinese");
   }
   assert.equal((proHtml.match(/rel="alternate" hreflang="/g) || []).length, 11, `Pro pricing ${lc} must have 11 hreflang alternates`);
   const proLd = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(proHtml);
@@ -191,7 +200,7 @@ for (const lc of localeKeys) {
   }
 }
 
-// 3b. Verify all 27 Flagship Longform Pillar Guides (12/12 EN + 5 KO + 3 JA + 3 DE + 2 FR + 2 ZH-TW) render deep content + HowTo + FAQPage JSON-LD + zero raw backticks
+// 3b. Verify all 31 Flagship Longform Pillar Guides (16/16 EN + 5 KO + 3 JA + 3 DE + 2 FR + 2 ZH-TW) render deep content + HowTo + FAQPage JSON-LD + zero raw backticks
 const REQUIRED_LONGFORM = [
   ["en", "compress-pdf-under-100kb-without-uploading"],
   ["ja", "compress-pdf-under-100kb-without-uploading"],
@@ -220,6 +229,10 @@ const REQUIRED_LONGFORM = [
   ["en", "mp4-screen-recording-to-animated-gif-offline"],
   ["en", "us-visa-eu-passport-photo-size-guide"],
   ["en", "client-side-browser-processing-gdpr-hipaa-audit"],
+  ["en", "bates-numbering-pdf-offline-legal-discovery"],
+  ["en", "anonymize-csv-excel-pii-gdpr-hipaa-offline"],
+  ["en", "sanitize-har-file-strip-cookies-tokens-offline"],
+  ["en", "amazon-etsy-shopify-white-background-product-photos-batch"],
 ];
 for (const [lc, slug] of REQUIRED_LONGFORM) {
   const prefix = LOCALES[lc].prefix.replace(/^\//, "");
@@ -311,6 +324,73 @@ assert.ok(mdHtml.includes("<pre><code>const a = 1;</code></pre>") && mdHtml.incl
 
 const yamlQuoteRes = await formatJsonYamlJwt({ mode: "json-to-yaml", rawInput: '{"flag":"true","zip":"01234"}' });
 assert.ok(yamlQuoteRes[0].previewText.includes('"true"') && yamlQuoteRes[0].previewText.includes('"01234"'), "JSON->YAML must quote boolean/numeric-like strings");
+
+// 4d. Wave 4 Niche B2B Engine Regression Suite (GDPR CSV PII Anonymizer + HAR 1.2 & .env Secret Sanitizer)
+const samplePiiCsv = [
+  "customer_id,full_name,email,phone,mrr",
+  "101,Sarah Jenkins,sarah@acme.io,+1-415-555-0192,499",
+  "102,Sarah Jenkins,sarah@acme.io,+1-415-555-0192,499",
+].join("\n");
+const csvShaOut = await anonymizeCsvPiiSpreadsheet([], {
+  rawCsv: samplePiiCsv,
+  maskMode: "sha256",
+  targetColumns: "auto",
+  saltKey: "unit-test-salt",
+  includeKeyMap: true,
+});
+assert.equal(csvShaOut.length, 2, "CSV PII Anonymizer must output both anonymized CSV and local Re-ID JSON");
+const csvShaText = await csvShaOut[0].blob.text();
+assert.ok(!csvShaText.includes("sarah@acme.io") && !csvShaText.includes("Sarah Jenkins"), "Anonymized CSV must strip raw email and name");
+const shaRows = csvShaText.replace(/^\uFEFF/, "").trim().split(/\r?\n/);
+assert.equal(shaRows[1].split(",")[2], shaRows[2].split(",")[2], "Salted SHA-256 pseudonym must remain deterministic across duplicate rows for SQL joins");
+const reidMap = JSON.parse(await csvShaOut[1].blob.text());
+assert.ok(Object.values(reidMap.mapping).includes("sarah@acme.io"), "Local Re-ID JSON must retain original email mapping");
+
+const csvDropOut = await anonymizeCsvPiiSpreadsheet([], { rawCsv: samplePiiCsv, maskMode: "drop", targetColumns: "auto", includeKeyMap: true });
+assert.equal(csvDropOut.length, 1, "Drop mode must not emit Re-ID JSON");
+const csvDropText = await csvDropOut[0].blob.text();
+assert.ok(csvDropText.includes("customer_id,mrr") && !csvDropText.includes("email"), "Drop mode must remove PII columns cleanly");
+
+const fakeHarStripe = ["sk", "live", "51HarSanitizerTest998877"].join("_");
+const fakeHarJwt = `${Buffer.from(JSON.stringify({ alg: "HS256", typ: "JWT" })).toString("base64url")}.${Buffer.from(JSON.stringify({ sub: "admin" })).toString("base64url")}.signature123`;
+const sampleHarObj = {
+  log: {
+    version: "1.2",
+    entries: [
+      {
+        request: {
+          method: "POST",
+          url: "https://api.example.com/v1/login?access_token=live_oauth_999&page=2",
+          headers: [
+            { name: "Authorization", value: `Bearer ${fakeHarJwt}` },
+            { name: "Cookie", value: "session_id=topsecret_cookie_123" },
+            { name: "Content-Type", value: "application/json" },
+          ],
+          cookies: [{ name: "session_id", value: "topsecret_cookie_123" }],
+          queryString: [
+            { name: "access_token", value: "live_oauth_999" },
+            { name: "page", value: "2" },
+          ],
+          postData: { text: JSON.stringify({ password: "MySecretPassword!", stripeKey: fakeHarStripe }) },
+        },
+        response: {
+          status: 200,
+          headers: [{ name: "Set-Cookie", value: "sid=fresh_cookie" }],
+          cookies: [{ name: "sid", value: "fresh_cookie" }],
+          content: { text: JSON.stringify({ ok: true, token: fakeHarJwt }) },
+        },
+      },
+    ],
+  },
+};
+const harOut = await sanitizeHarAndEnvSecrets([new File([JSON.stringify(sampleHarObj)], "support.har", { type: "application/json" })], { scrubPostData: true });
+const harCleanText = await harOut[0].blob.text();
+assert.ok(!harCleanText.includes("topsecret_cookie_123") && !harCleanText.includes("live_oauth_999") && !harCleanText.includes("MySecretPassword!") && !harCleanText.includes(fakeHarStripe) && !harCleanText.includes(fakeHarJwt), "HAR sanitizer must scrub cookies, OAuth query params, passwords, Stripe keys & JWTs");
+assert.ok(harCleanText.includes("page=2") && harCleanText.includes('"status": 200'), "HAR sanitizer must preserve non-sensitive query params and HTTP status diagnostics");
+
+const envCleanOut = await sanitizeHarAndEnvSecrets([new File(["NODE_ENV=production\nPORT=3000\nDATABASE_URL=postgres://user:pass@host/db\nAPI_SECRET=xyz987654321\n"], ".env", { type: "text/plain" })]);
+const envCleanText = await envCleanOut[0].blob.text();
+assert.ok(envCleanText.includes("NODE_ENV=production") && envCleanText.includes("PORT=3000") && envCleanText.includes("<REDACTED_DATABASE_URL>") && !envCleanText.includes("xyz987654321"), ".env sanitizer must keep safe operational vars and redact secrets");
 
 const mcpOut = execFileSync(process.execPath, [resolve(repoRoot, "packages", "vaultfile-mcp", "index.mjs")], {
   input:

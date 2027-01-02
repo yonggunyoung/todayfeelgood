@@ -15,8 +15,8 @@
  * 12. Bulk Regex File Renamer & Auto-ZIP Packager
  */
 
-import { decodeImageFile, replaceExt } from "./image-exif.js?v=20270102v6";
-import { generateQrCodeFiles } from "./data-dev.js?v=20270102v6";
+import { decodeImageFile, replaceExt } from "./image-exif.js?v=20270102v7";
+import { generateQrCodeFiles } from "./data-dev.js?v=20270102v7";
 
 /** 1. AI & ChatGPT PII / Secret Redactor */
 export async function redactPiiText(files, options = {}) {

@@ -1,7 +1,7 @@
 /**
  * VaultFile Editorial SEO Guides (/files/guides/ & /files/ko/guides/)
- * Matching & surpassing ezpzfile.com/column/ with 12 high-CPC, top-of-funnel global guides
- * in English and Korean (= 24 static HTML articles with Article + FAQPage + BreadcrumbList JSON-LD
+ * Matching & surpassing ezpzfile.com/column/ with 16 high-CPC, top-of-funnel global guides
+ * across 10 languages (= 170 static HTML articles with Article + FAQPage + BreadcrumbList JSON-LD
  * and direct tool conversion CTAs).
  */
 
@@ -224,6 +224,78 @@ export const EDITORIAL_GUIDES = [
     sectionsKo: [
       ["누구나 10초 만에 검증하는 비행기 모드(오프라인) 보안 테스트", "웹사이트의 '안전합니다'라는 문구만 믿지 마세요. VaultFile 페이지를 연 뒤 브라우저 개발자도구(F12 → Network)에서 오프라인(Offline) 모드를 켜고 파일을 변환해도 동일하게 동작하는 것을 직접 눈으로 확인할 수 있습니다."],
       ["서버 전송 0바이트가 주는 압도적 속도와 컴플라이언스", "대용량 업로드·다운로드 대기 시간이 완전히 사라져 처리 속도가 10배 이상 빨라지며, 사내 보안·GDPR·개인정보보호법 준수 부담이 근본적으로 해소됩니다."],
+    ],
+  },
+  {
+    slug: "bates-numbering-pdf-offline-legal-discovery",
+    toolSlug: "bates-stamp-pdf",
+    category: "Legal & eDiscovery",
+    readMin: 11,
+    titleEn: "How to Bates Number Legal PDFs Offline Without Adobe Acrobat Pro ($239/yr)",
+    titleKo: "유료 Adobe Acrobat 없이 소송·법무 증거 PDF에 연속 베이츠 번호(Bates Numbering) 오프라인 부여하기",
+    descEn: "Apply continuous Bates stamps (CONF-000001) and protective-order legends across multi-PDF court discovery sets strictly in browser RAM — plus auto-generated Bates Index CSV.",
+    descKo: "변호사·법무팀·소송 대리인이 다수의 기밀 증거 PDF에 연속 베이츠 번호와 대외비 보호명령 문구를 서버 전송 0바이트로 일괄 부여하고 증거목록 CSV까지 자동 생성하는 실무 가이드.",
+    sectionsEn: [
+      ["Why Uploading Privileged Court Exhibits to Cloud Bates Tools Is a Malpractice Risk", "Uploading attorney-client privileged discovery packets to ad-backed online PDF stampers risks waiving confidentiality and violating court protective orders."],
+      ["Continuous Multi-PDF Bates Numbering + Discovery Index CSV in Browser RAM", "VaultFile stamps sequential zero-padded Bates numbers across every page of multiple PDFs locally via pdf-lib and generates a matching UTF-8 BOM Bates Discovery Index CSV in milliseconds."],
+    ],
+    sectionsKo: [
+      ["소송 증거 PDF를 클라우드 변환 사이트에 올리면 안 되는 이유", "의뢰인 기밀이 담긴 소송 증거와 준비서면 PDF를 외부 무료 웹 도구에 업로드하면 비밀유지 의무 위반 및 보호명령 침해 위험이 발생합니다."],
+      ["다중 PDF 연속 베이츠 스탬핑 + 증거목록 CSV 로컬 자동 생성", "VaultFile은 브라우저 RAM 안에서 여러 PDF의 페이지 번호를 끊김 없이 이어 스탬핑하고 반대쪽 모서리에 대외비 문구와 증거목록 CSV까지 한 번에 생성합니다."],
+    ],
+  },
+  {
+    slug: "anonymize-csv-excel-pii-gdpr-hipaa-offline",
+    toolSlug: "csv-pii-anonymizer",
+    category: "GDPR & Data Privacy",
+    readMin: 11,
+    titleEn: "How to Anonymize & Pseudonymize Customer CSV / Excel Files for GDPR, HIPAA & AI Locally",
+    titleKo: "고객·직원·환자 CSV·엑셀 개인정보(PII)를 GDPR·개인정보보호법 기준에 맞게 0바이트 로컬 익명화·가명처리하는 법",
+    descEn: "Auto-detect email, name, phone, SSN, and IBAN columns in spreadsheets and apply consistent AI tokens, join-safe salted SHA-256 hashes, partial masks, or synthetic QA mocks offline.",
+    descKo: "ChatGPT·Claude 분석, 외주 BI, 테스트 DB 투입 전 엑셀 CSV에서 개인정보 열만 자동 탐지해 일관 토큰, 조인 가능한 SHA-256 해시, 가상 목업 데이터로 로컬 가명처리하는 가이드.",
+    sectionsEn: [
+      ["Pseudonymization vs. Anonymization Under GDPR Art. 4(5) & HIPAA Safe Harbor", "Choosing between consistent AI tokens, deterministic salted SHA-256 join keys, synthetic QA mocks, or irreversible column drops depends on whether your team needs cross-table joins or re-identification."],
+      ["Zero-Upload Column Detection + Strictly Local Re-ID Key Map", "VaultFile parses RFC 4180 CSVs locally in RAM, masks sensitive columns with 0 network transmission, and optionally downloads a local-only reid-key-map.local.json that never leaves your device."],
+    ],
+    sectionsKo: [
+      ["가명처리(SHA-256/토큰) vs 완전 익명화(열 삭제) 선택 기준", "AI 프롬프트 분석에는 일관 토큰([EMAIL_1]), 다중 테이블 SQL·BI 조인에는 솔트 SHA-256 해시, 스테이징 테스트에는 가상 목업 데이터가 최적입니다."],
+      ["서버 전송 0바이트 열 자동 탐지 및 로컬 전용 복원 매핑표", "VaultFile은 브라우저 RAM에서 개인정보 열을 자동 탐지해 가명처리된 엑셀 호환 CSV와 로컬 전용 매핑 JSON을 안전하게 분리 생성합니다."],
+    ],
+  },
+  {
+    slug: "sanitize-har-file-strip-cookies-tokens-offline",
+    toolSlug: "har-secret-sanitizer",
+    category: "DevOps & AppSec",
+    readMin: 10,
+    titleEn: "How to Sanitize a Chrome .HAR Network File & Strip Cookies, JWTs & Auth Tokens Offline",
+    titleKo: "AWS·Cloudflare·Datadog 기술지원 제출 전 Chrome .HAR 네트워크 파일의 쿠키·Authorization·JWT 오프라인 세탁 가이드",
+    descEn: "Every DevTools .HAR capture leaks active session cookies, Bearer tokens, and login passwords. Scrub credentials locally while keeping HTTP timings and status codes intact for support.",
+    descKo: "개발자도구에서 저장한 .HAR 파일과 .env 설정에서 실제 세션 쿠키·Bearer 토큰·JWT·비밀번호만 로컬에서 안전하게 제거하고 장애 분석용 HTTP 정보는 100% 유지하는 방법.",
+    sectionsEn: [
+      ["Why Raw .HAR Files Lead to Full Account Takeover in Support Tickets", "Chrome and Firefox .HAR files store complete Authorization headers, Cookie jars, Set-Cookie tokens, OAuth query params, and POST login JSON in plaintext."],
+      ["Structural HAR 1.2 Scrubbing + Safe .env.example Export", "VaultFile walks every request/response node locally to redact credentials while keeping exact status codes, URLs, and waterfall timings valid for Cloudflare, AWS, Datadog, and Zendesk support."],
+    ],
+    sectionsKo: [
+      ["원본 .HAR 파일 첨부 한 번으로 세션이 탈취되는 구조", "Chrome·Edge에서 내보낸 .HAR 파일에는 현재 로그인 세션 쿠키와 Authorization Bearer 토큰, POST 비밀번호가 평문 그대로 포함됩니다."],
+      ["HAR 1.2 구조 보존 세탁 + .env.example 안전한 자동 변환", "HTTP 상태코드와 응답 속도 워터폴은 100% 유지하면서 민감 헤더·쿠키·쿼리 파라미터·JWT만 [REDACTED]로 치환해 기술지원 팀에 안심하고 전달할 수 있습니다."],
+    ],
+  },
+  {
+    slug: "amazon-etsy-shopify-white-background-product-photos-batch",
+    toolSlug: "ecommerce-product-photo-studio",
+    category: "E-Commerce & Sellers",
+    readMin: 10,
+    titleEn: "Amazon 2000×2000 #FFFFFF, Shopify WebP & Etsy Product Photo Specs: Free Batch Guide",
+    titleKo: "아마존 2000×2000 순백(#FFFFFF)·쇼피파이 WebP·Etsy·스마트스토어 상품 사진 규격 완벽 정리 & 무료 일괄 변환",
+    descEn: "Avoid Amazon main-image suppressions and $144/yr Photoroom subscriptions. Batch-whiten tabletop backgrounds, auto-frame to 85% fill, add subtle shadows, and export SKU-named photos locally.",
+    descKo: "월 구독료 없이 아마존 85% 채움 순백 배경, 쇼피파이 초고속 WebP, Etsy 4:3, 스마트스토어 1000×1000 규격으로 상품 사진 수십~수백 장을 로컬 일괄 완성하는 셀러 가이드.",
+    sectionsEn: [
+      ["Exact Technical Rules That Trigger Amazon & Marketplace Image Rejections", "Amazon Seller Central suppresses listings whose main image falls below 1600px zoom threshold, uses off-white RGB(248,248,248) instead of pure #FFFFFF, or leaves too much empty margin below 85% fill."],
+      ["1-Click Pure-White Flood-Fill, Tight Bounding-Box 85% Framing & SKU Batching", "VaultFile neutralizes off-white studio backgrounds, centers the tight product bounding box to 85% frame fill, adds a natural contact shadow, strips camera EXIF, and outputs SKU-named JPG/WebP locally."],
+    ],
+    sectionsKo: [
+      ["아마존·글로벌 마켓플레이스 대표이미지 심사 거절의 3대 원인", "2000px 미만 저해상도, 미세하게 누런 회색 배경(#F8F8F8), 상품 비율이 85%에 못 미치는 과도한 여백은 대표이미지 노출 제한의 직접적인 원인입니다."],
+      ["순백 보정·85% 자동 중앙 정렬·접촉 그림자·SKU 파일명 원클릭 로컬 배치", "VaultFile 상품 사진 스튜디오는 미공개 신상품 사진을 외부 AI 서버에 올리지 않고 브라우저 RAM에서 마켓별 공식 규격으로 일괄 출력합니다."],
     ],
   },
 ];

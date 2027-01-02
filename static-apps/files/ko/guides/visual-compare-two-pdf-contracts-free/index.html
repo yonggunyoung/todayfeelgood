@@ -24,7 +24,7 @@
   <meta property="og:image" content="https://ddukkit.com/files/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="../../../icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../../../css/styles.css?v=20270102v6" />
+  <link rel="stylesheet" href="../../../css/styles.css?v=20270102v7" />
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"임대차·프리랜서·용역 계약서 수정본 2개 PDF를 외부 서버에 올리지 않고 1초 만에 빨간색으로 비교하는 법","description":"거래처가 '오타만 고쳤다'며 보내온 수정본 PDF 계약서, 눈으로 읽다 보면 금액 숫자 0 하나나 위약금 조항 변경을 놓치기 쉽습니다. VaultFile 픽셀 Diff 엔진으로 브라우저 RAM에서 0바이트로 2개 PDF 차이를 즉시 적발하는 실전 가이드.","inLanguage":"ko","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/ko/guides/visual-compare-two-pdf-contracts-free/","datePublished":"2026-12-25","dateModified":"2027-01-02"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/ko/"},{"@type":"ListItem","position":2,"name":"실전 가이드","item":"https://ddukkit.com/files/ko/guides/"},{"@type":"ListItem","position":3,"name":"임대차·프리랜서·용역 계약서 수정본 2개 PDF를 외부 서버에 올리지 않고 1초 만에 빨간색으로 비교하는 법","item":"https://ddukkit.com/files/ko/guides/visual-compare-two-pdf-contracts-free/"}]},{"@context":"https://schema.org","@type":"HowTo","name":"계약서 PDF 원본·수정본 2개를 서버 전송 없이 10초 만에 비교하는 5단계","description":"거래처가 '오타만 고쳤다'며 보내온 수정본 PDF 계약서, 눈으로 읽다 보면 금액 숫자 0 하나나 위약금 조항 변경을 놓치기 쉽습니다. VaultFile 픽셀 Diff 엔진으로 브라우저 RAM에서 0바이트로 2개 PDF 차이를 즉시 적발하는 실전 가이드.","step":[{"@type":"HowToStep","position":1,"text":"브라우저에서 VaultFile「계약서 PDF 2파일 시각 Diff 비교」도구를 엽니다 (가입·설치 불필요)."},{"@type":"HowToStep","position":2,"text":"먼저 원본 계약서(Rev A)와 수정본 계약서(Rev B) 2개 PDF를 함께 드롭하거나 1개씩 차례대로 추가합니다."},{"@type":"HowToStep","position":3,"text":"비교할 페이지 번호(기본 1페이지)를 지정하면 1~2초 만에 브라우저 RAM에서 픽셀 비교가 완료됩니다."},{"@type":"HowToStep","position":4,"text":"결과 영역의 인라인 미리보기에서 빨간색으로 표시된 변경 영역과 변경 픽셀 비율(%)을 즉시 확인합니다."},{"@type":"HowToStep","position":5,"text":"좌/우 2분할 Diff 리포트 PNG를 다운로드해 사내 검토 공유나 수정 요청 근거 자료로 활용합니다."}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"회사 기밀 NDA 계약서 2개를 넣어도 외부 서버에 기록이 안 남나요?","acceptedAnswer":{"@type":"Answer","text":"네. 두 파일 모두 브라우저 탭 내부 메모리에서만 렌더링·비교되므로 서버로 단 1바이트도 전송되지 않으며, 인터넷을 끊은 오프라인 상태에서도 똑같이 작동합니다."}},{"@type":"Question","name":"원본과 수정본이 서로 다른 폴더에 있는데 한 번에 선택이 안 됩니다.","acceptedAnswer":{"@type":"Answer","text":"1번째 PDF만 먼저 선택하거나 드롭하시면 대기열에 안전하게 보관됩니다. 그 상태에서 2번째 PDF를 이어서 선택·드롭하시면 즉시 비교가 실행됩니다."}},{"@type":"Question","name":"이미지 스캔본 PDF 계약서나 인감 도장 위치 변경도 잡아내나요?","acceptedAnswer":{"@type":"Answer","text":"네. 텍스트 추출이 아닌 픽셀 RGB 차분 비교 방식이므로 스캔본 PDF의 숫자 수정, 서명·도장 유무, 표 선 변경까지 모두 빨간색으로 잡아냅니다."}},{"@type":"Question","name":"텍스트 파일이나 소스코드, 긴 계약 조항 텍스트만 비교할 수도 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. VaultFile「오프라인 텍스트·코드 Diff 비교기」에 두 텍스트를 붙여넣으면 추가(+)·삭제(-) 줄을 즉시 시각화하고 .diff 패치와 HTML 리포트를 로컬 생성합니다."}},{"@type":"Question","name":"비교 후 수정이 승인된 계약서에 서명이나 워터마크도 바로 넣을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네.「PDF 전자서명·워터마크」도구는 한글 유니코드(대외비, 한글 성명)까지 깨짐 없이 로컬로 스탬핑하며, 민감정보를 가려야 하면「PDF 드래그 영구 마스킹」으로 바로 이어서 처리할 수 있습니다."}}]}]</script>
   <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
   <script>
@@ -199,9 +199,9 @@
       </article>
     </main>
   <footer class="vf-footer">
-    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (52 Tools · 743 Pages).</div>
+    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (56 Tools · 823 Pages).</div>
     <div class="vf-footer-links">
-      <a href="/files/ko/">전체 52종 도구</a>
+      <a href="/files/ko/">전체 56종 도구</a>
       <a href="/files/ko/pro/"><strong>요금제 ($29)</strong></a>
       <a href="/files/ko/vs/">타사 비교 (vs)</a>
       <a href="/files/ko/guides/">실전 가이드</a>
@@ -231,6 +231,6 @@
     </nav>
   </footer>
   </div>
-  <script type="module" src="../../../js/app.js?v=20270102v6"></script>
+  <script type="module" src="../../../js/app.js?v=20270102v7"></script>
 </body>
 </html>

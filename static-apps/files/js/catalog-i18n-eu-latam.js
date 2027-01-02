@@ -1,5 +1,5 @@
 /**
- * Native SEO-optimized localization for all 52 VaultFile tools — EU & LATAM Markets (it, pl, es, pt)
+ * Native SEO-optimized localization for all 56 VaultFile tools — EU & LATAM Markets (it, pl, es, pt)
  * Format: [localizedName, localizedDesc]
  */
 
@@ -57,6 +57,10 @@ export const TOOL_I18N_EU_LATAM = {
     "text-code-diff-checker": ["Confronto Diff Testo, Codice e Contratti Offline", "Confronta riga per riga contratti NDA, .env, SQL o codice nella RAM del browser ed esporta report HTML."],
     "word-byte-token-counter": ["Contatore Parole, Byte UTF-8 e Token LLM", "Conta caratteri, byte UTF-8 esatti, parole, tempo di lettura, densità keyword e token GPT/Claude offline."],
     "secret-password-key-generator": ["Password Crittografiche, Chiavi .env 256-bit e UUID v7", "Genera con WebCrypto CSPRNG password sicure, passphrase Diceware, secret 256-bit e UUID v7 offline."],
+    "bates-stamp-pdf": ["Numerazione Bates Legale su PDF (+ Indice CSV)", "Applica numeri Bates sequenziali (CONF-000001) e diciture riservate su più PDF legali 100% in locale senza Adobe."],
+    "csv-pii-anonymizer": ["Anonimizzatore Colonne CSV / Excel GDPR (SHA-256 e Mock)", "Rileva e pseudonimizza email, nomi, IBAN e telefoni nei fogli CSV clienti con token coerenti o SHA-256 senza upload."],
+    "har-secret-sanitizer": ["Pulitore File HAR di Rete e Segreti .env (Cookie / JWT)", "Rimuovi cookie, header Authorization, JWT e password dai file .HAR di Chrome prima di inviarli al supporto tecnico."],
+    "ecommerce-product-photo-studio": ["Studio Foto Prodotto Sfondo Bianco Amazon, Shopify ed Etsy", "Adatta in blocco foto prodotto ad Amazon 2000×2000 #FFFFFF (85%), Shopify 2048 WebP o eBay con ombra e zero EXIF."],
   },
   pl: {
     "workflow-pipeline": ["Wielostopniowy Pipeline Plików 1-Klik", "Połącz Konwersję → Skalowanie → Limit KB → Znak wodny → Usuń EXIF → Zmiana nazw → ZIP lokalnie."],
@@ -111,6 +115,10 @@ export const TOOL_I18N_EU_LATAM = {
     "text-code-diff-checker": ["Offline Porównywarka Diff Tekstu, Kodu i Umów", "Porównuj wersje umów NDA, .env, SQL lub kodu linia po linii w RAM przeglądarki i eksportuj raport HTML."],
     "word-byte-token-counter": ["Licznik Słów, Znaków, Bajtów UTF-8 i Tokenów LLM", "Policz znaki, dokładne bajty UTF-8, słowa, czas czytania, gęstość słów kluczowych i tokeny GPT/Claude offline."],
     "secret-password-key-generator": ["Kryptograficzne Hasła, Klucze .env 256-bit i UUID v7", "Generuj przez WebCrypto CSPRNG hasła z entropią, Diceware, sekrety 256-bit i pakiety UUID v7 offline."],
+    "bates-stamp-pdf": ["Prawna Numeracja Bates dla Plików PDF (+ Indeks CSV)", "Nadawaj ciągłe numery Bates (CONF-000001) i klauzule poufności na dowodach PDF 100% lokalnie bez Adobe Acrobat."],
+    "csv-pii-anonymizer": ["Anonimizator Kolumn CSV / Excel RODO (SHA-256 i Dane Testowe)", "Wykrywaj i pseudonimizuj e-maile, nazwiska, IBAN i telefony w plikach CSV klientów bez wysyłania danych na serwer."],
+    "har-secret-sanitizer": ["Czyszczenie Plików HAR i Sekretów .env (Cookie / JWT)", "Usuwaj lokalnie ciasteczka, nagłówki Authorization, tokeny JWT i hasła z logów .HAR Chrome przed wysłaniem do wsparcia."],
+    "ecommerce-product-photo-studio": ["Studio Zdjęć Produktowych Białe Tło Amazon, Shopify i Allegro", "Formatuj zbiorczo zdjęcia do Amazon 2000×2000 #FFFFFF (85%), Shopify 2048 WebP lub eBay z wybielaniem tła i bez EXIF."],
   },
   es: {
     "workflow-pipeline": ["Flujo de Archivos en Cadena (1 Clic)", "Encadena Convertir → Redimensionar → Límite KB → Marca de agua → Borrar EXIF → Renombrar → ZIP en local."],
@@ -165,6 +173,10 @@ export const TOOL_I18N_EU_LATAM = {
     "text-code-diff-checker": ["Comparador Diff de Texto, Código y Contratos Offline", "Compara contratos NDA, .env, SQL o código línea por línea en tu navegador y exporta reporte HTML."],
     "word-byte-token-counter": ["Contador de Palabras, Bytes UTF-8 y Tokens LLM", "Cuenta caracteres, bytes UTF-8 exactos, palabras, tiempo de lectura, densidad y tokens GPT/Claude offline."],
     "secret-password-key-generator": ["Contraseñas Cripto, Claves .env 256-bit y UUID v7", "Genera con WebCrypto CSPRNG contraseñas seguras, Diceware, secretos API 256-bit y lotes UUID v7 offline."],
+    "bates-stamp-pdf": ["Numeración Legal Bates para PDFs (+ Índice CSV)", "Estampa números Bates consecutivos (CONF-000001) y leyendas confidenciales en varios PDFs 100% local sin Adobe."],
+    "csv-pii-anonymizer": ["Anonimizador de Columnas CSV y Excel (GDPR / SHA-256 / Mock)", "Detecta y seudonimiza emails, nombres, IBAN y teléfonos en hojas CSV de clientes sin subir archivos a la nube."],
+    "har-secret-sanitizer": ["Limpiador de Archivos HAR y Secretos .env (Cookies / JWT)", "Elimina cookies, cabeceras Authorization, JWT y contraseñas de capturas .HAR de Chrome antes de enviarlas a soporte."],
+    "ecommerce-product-photo-studio": ["Estudio Foto Producto Fondo Blanco Amazon, Shopify y Etsy", "Formatea por lotes fotos a Amazon 2000×2000 #FFFFFF (85%), Shopify 2048 WebP o Etsy 4:3 con blanqueado, sombra y sin EXIF."],
   },
   pt: {
     "workflow-pipeline": ["Fluxo de Arquivos em Cadeia (1 Clique)", "Encadeie Converter → Redimensionar → Limite KB → Marca d'água → Remover EXIF → Renomear → ZIP localmente."],
@@ -219,5 +231,9 @@ export const TOOL_I18N_EU_LATAM = {
     "text-code-diff-checker": ["Comparador Diff de Texto, Código e Contratos Offline", "Compare versões de contratos NDA, .env, SQL ou código linha por linha no navegador e exporte HTML."],
     "word-byte-token-counter": ["Contador de Palavras, Bytes UTF-8 e Tokens LLM", "Conte caracteres, bytes UTF-8 exatos, palavras, tempo de leitura, densidade e tokens GPT/Claude offline."],
     "secret-password-key-generator": ["Senhas Cripto, Chaves .env 256-bit e UUID v7", "Gere com WebCrypto CSPRNG senhas seguras, Diceware, secrets API 256-bit e lotes UUID v7 offline."],
+    "bates-stamp-pdf": ["Numeração Jurídica Bates em PDFs (+ Índice CSV)", "Aplique números Bates sequenciais (CONF-000001) e avisos confidenciais em vários PDFs 100% local sem Adobe Acrobat."],
+    "csv-pii-anonymizer": ["Anonimizador de Colunas CSV e Excel LGPD (SHA-256 / Mock)", "Detecte e pseudonimize e-mails, nomes, telefones e contas em planilhas CSV de clientes com 0 bytes enviados."],
+    "har-secret-sanitizer": ["Limpador de Arquivos HAR e Segredos .env (Cookies / JWT)", "Remova cookies, cabeçalhos Authorization, JWTs e senhas de capturas .HAR do Chrome localmente antes de enviar ao suporte."],
+    "ecommerce-product-photo-studio": ["Estúdio Foto Produto Fundo Branco Amazon, Shopify e Mercado", "Padronize fotos em lote para Amazon 2000×2000 #FFFFFF (85%), Shopify 2048 WebP ou Etsy com sombra suave e sem EXIF."],
   },
 };

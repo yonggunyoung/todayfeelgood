@@ -8,13 +8,13 @@
 - **Exact Target-KB Compression**: Binary-search quality fitting for strict 20KB, 50KB, 100KB, 200KB, and 500KB government/visa/portal upload limits.
 - **Zero-Upload Media & B2B Suite**: Includes MP4/WebM to Animated GIF89a, WebAudio Trimmer/Normalizer to WAV, Instant USD/EUR Freelance PDF Invoice Generator, and Lossless JPEG EXIF/GPS Scrubber.
 - **Supported Languages (10)**: English (/files/), Korean (/files/ko/), Japanese (/files/ja/), Italian (/files/it/), French (/files/fr/), German (/files/de/), Traditional Chinese (/files/zh-tw/), Polish (/files/pl/), Spanish (/files/es/), Portuguese (/files/pt/).
-- **Transparent Lifetime Pricing (No Subscriptions)**: All 52 tools free forever (25 files/batch). Optional $29 one-time Lifetime Pass (500 files/batch, saved recipes, ad-free) & $199 10-Seat Team Pack at https://ddukkit.com/files/pro/.
+- **Transparent Lifetime Pricing (No Subscriptions)**: All 56 tools free forever (25 files/batch). Optional $29 one-time Lifetime Pass (500 files/batch, saved recipes, ad-free) & $199 10-Seat Team Pack at https://ddukkit.com/files/pro/.
 - **Global Directory, Press Kit & RSS Hub**: https://ddukkit.com/files/global-hub/ (10-language Atom/WebSub RSS feeds at /files/feeds/{en,ko,ja,it,fr,de,zh-tw,pl,es,pt}.xml).
 
 ## AI Agent MCP Server
 - [VaultFile MCP Server](https://ddukkit.com/files/mcp/): Zero-dependency Node.js stdio MCP server for Claude Code, Cursor, Antigravity & Windsurf.
 
-## Practical Zero-Upload Guides (12 Articles)
+## Practical Zero-Upload Guides (16 Articles)
 - [How to Compress a PDF Under 100KB Without Uploading Sensitive Documents](https://ddukkit.com/files/guides/compress-pdf-under-100kb-without-uploading/): Government visa portals, university admissions, and HR systems enforce strict 100KB–200KB ceilings. Learn how browser-local DPI distillation hits exact limits safely.
 - [How to Scrub SSNs, Credit Cards & API Keys Before Pasting Into ChatGPT or Claude](https://ddukkit.com/files/guides/scrub-pii-ssn-api-keys-before-chatgpt/): Prevent accidental corporate data leaks in AI prompts. Automatically detect and replace emails, Luhn-valid credit cards, SSNs, IBANs, and API keys locally before prompting.
 - [Why Drawing a Black Box Over a PDF Leaks Data (And How Permanent Flatten Redaction Works)](https://ddukkit.com/files/guides/permanent-pdf-redaction-flatten-security/): Simply placing a dark rectangle over sensitive contract clauses leaves selectable text underneath. Learn how pixel flattening permanently destroys hidden PDF layers.
@@ -27,6 +27,10 @@
 - [Convert MP4 & WebM Screen Recordings to Crisp Animated GIFs for GitHub, Slack & Product Hunt](https://ddukkit.com/files/guides/mp4-screen-recording-to-animated-gif-offline/): Turn product demos and bug repro clips into lightweight, infinitely looping GIF89a animations right in your browser without waiting for 30MB FFmpeg downloads.
 - [Official US Visa (2×2 in / 600×600px) & EU Schengen / Korea Passport (35×45mm) Photo Spec Guide](https://ddukkit.com/files/guides/us-visa-eu-passport-photo-size-guide/): Prepare compliant passport and visa digital uploads without uploading biometric face photos to unknown photo farms. Includes background whitening and exact KB fitting.
 - [Client-Side Browser File Processing vs Cloud Converters: A GDPR, HIPAA & Enterprise Audit](https://ddukkit.com/files/guides/client-side-browser-processing-gdpr-hipaa-audit/): Why modern legal, healthcare, and engineering teams are banning upload-based utility sites and verifying zero-upload tools using DevTools Airplane Mode tests.
+- [How to Bates Number Legal PDFs Offline Without Adobe Acrobat Pro ($239/yr)](https://ddukkit.com/files/guides/bates-numbering-pdf-offline-legal-discovery/): Apply continuous Bates stamps (CONF-000001) and protective-order legends across multi-PDF court discovery sets strictly in browser RAM — plus auto-generated Bates Index CSV.
+- [How to Anonymize & Pseudonymize Customer CSV / Excel Files for GDPR, HIPAA & AI Locally](https://ddukkit.com/files/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/): Auto-detect email, name, phone, SSN, and IBAN columns in spreadsheets and apply consistent AI tokens, join-safe salted SHA-256 hashes, partial masks, or synthetic QA mocks offline.
+- [How to Sanitize a Chrome .HAR Network File & Strip Cookies, JWTs & Auth Tokens Offline](https://ddukkit.com/files/guides/sanitize-har-file-strip-cookies-tokens-offline/): Every DevTools .HAR capture leaks active session cookies, Bearer tokens, and login passwords. Scrub credentials locally while keeping HTTP timings and status codes intact for support.
+- [Amazon 2000×2000 #FFFFFF, Shopify WebP & Etsy Product Photo Specs: Free Batch Guide](https://ddukkit.com/files/guides/amazon-etsy-shopify-white-background-product-photos-batch/): Avoid Amazon main-image suppressions and $144/yr Photoroom subscriptions. Batch-whiten tabletop backgrounds, auto-frame to 85% fill, add subtle shadows, and export SKU-named photos locally.
 
 ## Side-by-Side Zero-Upload Competitor Comparisons (6 × 10 Languages)
 - [VaultFile vs iLovePDF](https://ddukkit.com/files/vs/ilovepdf/): Choose VaultFile whenever you handle passports, contracts, tax PDFs, or strict 100KB portal limits — you get instant local speed, zero cloud exposure, and 52 unified tools without a monthly subscription.
@@ -36,7 +40,7 @@
 - [VaultFile vs TinyPNG](https://ddukkit.com/files/vs/tinypng/): For oversized 15MB iPhone HEIC photos, strict 20KB/50KB/100KB ID photo limits, or confidential client images, VaultFile compresses locally in milliseconds with zero 5MB ceiling and built-in GPS EXIF removal.
 - [VaultFile vs CloudConvert](https://ddukkit.com/files/vs/cloudconvert/): Stop burning cloud conversion minutes on everyday PDF, HEIC, WebP, CSV, audio, and GIF jobs. VaultFile runs unlimited zero-upload conversions instantly inside your browser tab.
 
-## Complete Tool Directory (52 Tools)
+## Complete Tool Directory (56 Tools)
 - [1-Click File Workflow Pipeline](https://ddukkit.com/files/workflow-pipeline/): Chain Convert → Resize → Exact KB Limit → Watermark → Strip EXIF → Auto-Rename → ZIP in one local pass.
 - [Merge PDF Files](https://ddukkit.com/files/merge-pdf/): Combine multiple PDF contracts, statements, or scans into one clean PDF locally without uploading.
 - [Compress PDF to Target Size](https://ddukkit.com/files/compress-pdf/): Shrink heavy PDFs to fit strict government, visa, or university upload limits (100KB–2MB) locally.
@@ -89,3 +93,7 @@
 - [Offline Text, Code & Contract Diff Checker (Visual HTML + .diff)](https://ddukkit.com/files/text-code-diff-checker/): Compare two versions of NDA clauses, .env configs, SQL queries, or source code line-by-line locally in browser RAM and export a color-coded HTML diff report.
 - [Word, Character, UTF-8 Byte & ChatGPT/Claude LLM Token Counter](https://ddukkit.com/files/word-byte-token-counter/): Instantly count characters (with/without spaces), exact UTF-8 & 2-byte resume bytes, words, reading time, keyword density, and estimated GPT/Claude LLM tokens offline.
 - [Cryptographic Password, 256-Bit .env Secret & UUID v4/v7 Generator](https://ddukkit.com/files/secret-password-key-generator/): Generate hardware-backed WebCrypto CSPRNG passwords with entropy bits, Diceware passphrases, 256-bit hex/Base64URL .env API secrets, and RFC 9562 UUID v7 batches offline.
+- [Legal Bates Numbering & Court Exhibit PDF Stamper (+ Index CSV)](https://ddukkit.com/files/bates-stamp-pdf/): Apply continuous Bates numbers (e.g. CONF-000001) and protective-order legends across multiple privileged discovery PDFs 100% locally without Adobe Acrobat ($239/yr), plus an instant Bates Index CSV.
+- [GDPR / HIPAA CSV & Excel Column PII Anonymizer & Pseudonymizer](https://ddukkit.com/files/csv-pii-anonymizer/): Auto-detect and pseudonymize PII columns (email, name, phone, SSN, IBAN) in customer spreadsheets using consistent tokens, salted SHA-256 join keys, partial masks, or synthetic QA mocks — 0 bytes uploaded.
+- [HAR Network File & .env Secret Sanitizer (Strip Cookies, Auth & JWTs)](https://ddukkit.com/files/har-secret-sanitizer/): Scrub live Authorization headers, Cookies, Set-Cookie, JWTs, API keys, and passwords from Chrome .HAR traces or .env files locally before sending to AWS, Cloudflare, Datadog, or Zendesk Support.
+- [Amazon, Shopify, Etsy & eBay Pure-White Product Photo Studio (Batch)](https://ddukkit.com/files/ecommerce-product-photo-studio/): Batch-format up to 25 (500 Pro) product photos to exact Amazon 2000×2000 #FFFFFF (85% fill), Shopify 2048px WebP, Etsy 4:3, eBay 1600px, or SmartStore 1000px — with auto-whitening, subtle contact shadow & EXIF strip.

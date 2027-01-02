@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-vf-locale="en" data-vf-tool="" data-vf-subpath="guides/anonymize-csv-excel-pii-gdpr-hipaa-offline" data-vf-root="/files">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anonymize CSV &amp; Excel PII Offline for GDPR, HIPAA &amp; AI (2027 Guide)</title>
+  <meta name="description" content="Automatically detect email, name, phone, SSN, and IBAN columns in spreadsheets and transform them with consistent AI tokens, salted SHA-256 join keys, or synthetic QA mocks inside browser RAM with 0 bytes uploaded." />
+  <link rel="canonical" href="https://ddukkit.com/files/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
+  <link rel="alternate" hreflang="en" href="https://ddukkit.com/files/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
+  <link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
+  <link rel="alternate" hreflang="ja" href="https://ddukkit.com/files/ja/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
+  <link rel="alternate" hreflang="es" href="https://ddukkit.com/files/es/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
+  <link rel="alternate" hreflang="de" href="https://ddukkit.com/files/de/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
+  <link rel="alternate" hreflang="pt" href="https://ddukkit.com/files/pt/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
+  <link rel="alternate" hreflang="it" href="https://ddukkit.com/files/it/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
+  <link rel="alternate" hreflang="fr" href="https://ddukkit.com/files/fr/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://ddukkit.com/files/zh-tw/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
+  <link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
+  <link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Anonymize &amp; Pseudonymize Customer CSV / Excel Files for GDPR, HIPAA &amp; AI Locally" />
+  <meta property="og:description" content="Automatically detect email, name, phone, SSN, and IBAN columns in spreadsheets and transform them with consistent AI tokens, salted SHA-256 join keys, or synthetic QA mocks inside browser RAM with 0 bytes uploaded." />
+  <meta property="og:url" content="https://ddukkit.com/files/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" />
+  <meta property="og:image" content="https://ddukkit.com/files/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../css/styles.css?v=20270102v7" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"How to Anonymize & Pseudonymize Customer CSV / Excel Files for GDPR, HIPAA & AI Locally","description":"Automatically detect email, name, phone, SSN, and IBAN columns in spreadsheets and transform them with consistent AI tokens, salted SHA-256 join keys, or synthetic QA mocks inside browser RAM with 0 bytes uploaded.","inLanguage":"en","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/","datePublished":"2026-12-25","dateModified":"2027-01-02"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://ddukkit.com/files/guides/"},{"@type":"ListItem","position":3,"name":"How to Anonymize & Pseudonymize Customer CSV / Excel Files for GDPR, HIPAA & AI Locally","item":"https://ddukkit.com/files/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/"}]},{"@context":"https://schema.org","@type":"HowTo","name":"How to Anonymize a Customer CSV File Offline in 6 Steps","description":"Automatically detect email, name, phone, SSN, and IBAN columns in spreadsheets and transform them with consistent AI tokens, salted SHA-256 join keys, or synthetic QA mocks inside browser RAM with 0 bytes uploaded.","step":[{"@type":"HowToStep","position":1,"text":"Open VaultFile's GDPR / HIPAA CSV PII Anonymizer in your browser (0 bytes uploaded; verifiable in Airplane Mode)."},{"@type":"HowToStep","position":2,"text":"Select your Anonymization Method: Consistent Tokens (for AI), Salted SHA-256 (for SQL/BI joins), Partial Mask, Synthetic Mock, or Drop Columns."},{"@type":"HowToStep","position":3,"text":"Leave Target Columns set to auto for automatic header + content PII detection, or type explicit comma-separated column names (for example email, phone, iban)."},{"@type":"HowToStep","position":4,"text":"If using Salted SHA-256, enter a private project salt string; toggle Export Local Re-ID Key Map (.json) on or off depending on whether you need local re-identification."},{"@type":"HowToStep","position":5,"text":"Drop your .CSV or .TSV file (or paste CSV rows directly into the text box and click Run Now)."},{"@type":"HowToStep","position":6,"text":"Inspect the detected PII columns and row preview, download the clean UTF-8 BOM anonymized CSV, and store any local Re-ID JSON separately inside internal storage."}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this tool work with European semicolon-delimited Excel CSVs and Korean/Japanese headers?","acceptedAnswer":{"@type":"Answer","text":"Yes. The built-in RFC 4180 parser auto-detects comma, semicolon, and tab delimiters, recognizes multilingual PII column headers, and writes a UTF-8 BOM header so Excel opens international text cleanly."}},{"@type":"Question","name":"How does Salted SHA-256 maintain joins across two separate spreadsheets?","acceptedAnswer":{"@type":"Answer","text":"As long as you enter the exact same Secret Salt for both spreadsheets, identical emails or customer identifiers produce identical SHA-256 pseudonyms via WebCrypto SubtleCrypto, letting you join tables safely without exposing real PII."}},{"@type":"Question","name":"Can I reverse the tokens back to real customer names after ChatGPT finishes analysis?","acceptedAnswer":{"@type":"Answer","text":"Yes — keep Export Local Re-ID Key Map (.json) checked. The JSON stays exclusively on your computer and maps every [EMAIL_1] or hashed token back to the original value."}},{"@type":"Question","name":"What if I want to anonymize an .xlsx Excel workbook?","acceptedAnswer":{"@type":"Answer","text":"Save the worksheet as CSV UTF-8 in Excel or Google Sheets (takes 2 seconds), run it through VaultFile completely locally, and open the resulting UTF-8 BOM anonymized CSV directly back in Excel."}},{"@type":"Question","name":"Is there a row limit or account signup requirement?","acceptedAnswer":{"@type":"Answer","text":"No account or signup is needed. Everything runs in your device's browser RAM, handling tens of thousands of spreadsheet rows in milliseconds."}}]}]</script>
+  <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
+  <script>
+    (function(){
+      var isToss=/TossApp|AppsInToss/i.test(navigator.userAgent||"")||location.search.indexOf("toss=1")>-1;
+      if (isToss) return;
+      var gs=document.createElement("script");gs.async=true;gs.src="https://www.googletagmanager.com/gtag/js?id=G-PL3FR4TCB9";document.head.appendChild(gs);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config","G-PL3FR4TCB9");
+      var proRaw=null;try{proRaw=localStorage.getItem("vf_pro_license_v1");}catch(e){}
+      if(!proRaw){var as=document.createElement("script");as.async=true;as.crossOrigin="anonymous";as.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9828999554814217";document.head.appendChild(as);}
+    })();
+  </script>
+</head>
+<body>
+  <div class="vf-ambient" aria-hidden="true"></div>
+  <div class="vf-container">
+  <nav class="vf-nav" aria-label="VaultFile Navigation">
+    <div class="vf-brand-group">
+      <a class="vf-hub-pill" href="/en">← ddukkit Hub</a>
+      <a class="vf-brand" href="/files/">
+        <span class="vf-logo-shield" aria-hidden="true">🛡️</span>
+        <span>VaultFile</span>
+        <span class="vf-brand-sub">· Zero-Upload File Studio</span>
+      </a>
+    </div>
+    <div class="vf-nav-right">
+      <button type="button" id="vf-telemetry-btn" class="vf-telemetry" aria-haspopup="dialog" title="Click to verify 100% Client-Side Sandbox — 0 File Bytes Sent Over Network">
+        <span class="vf-pulse" aria-hidden="true"></span>
+        <span>0 B Uploaded · Local RAM</span>
+      </button>
+      <select id="vf-lang-select" class="vf-select-lang" aria-label="Language">
+        <option value="en" selected>🇺🇸 English</option><option value="ko" >🇰🇷 한국어</option><option value="ja" >🇯🇵 日本語</option><option value="es" >🇪🇸 Español</option><option value="de" >🇩🇪 Deutsch</option><option value="pt" >🇧🇷 Português</option><option value="it" >🇮🇹 Italiano</option><option value="fr" >🇫🇷 Français</option><option value="zh-tw" >🇹🇼 繁體中文</option><option value="pl" >🇵🇱 Polski</option>
+      </select>
+      <button type="button" id="vf-theme-toggle" class="vf-icon-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">🌗</button>
+      <button type="button" id="vf-open-pro" class="vf-pro-btn">⚡ PRO PASS</button>
+    </div>
+  </nav>
+    <main class="vf-workbench" style="max-width:860px;margin:24px auto 0;">
+      <div class="vf-breadcrumb">
+        <div>
+          <a href="/files/">VaultFile</a> /
+          <a href="/files/guides/">Guides</a> /
+          <strong>GDPR &amp; Data Privacy</strong>
+        </div>
+        <span>⏱️ 11 min read</span>
+      </div>
+      <article class="vf-tool-shell">
+        <span class="vf-card-badge">GDPR &amp; Data Privacy</span>
+        <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">How to Anonymize &amp; Pseudonymize Customer CSV / Excel Files for GDPR, HIPAA &amp; AI Locally</h1>
+        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">Automatically detect email, name, phone, SSN, and IBAN columns in spreadsheets and transform them with consistent AI tokens, salted SHA-256 join keys, or synthetic QA mocks inside browser RAM with 0 bytes uploaded.</p>
+
+        <div class="vf-partner-card" style="margin-bottom:26px;background:var(--vf-emerald-bg);border-color:rgba(16,185,129,0.4);">
+          <div>
+            <span class="vf-partner-tag" style="color:var(--vf-emerald);">⚡ TRY THIS ZERO-UPLOAD TOOL NOW</span>
+            <h4>🧪 GDPR / HIPAA CSV &amp; Excel PII Anonymizer (0-Byte Local)</h4>
+            <p>Column-aware CSV pseudonymization &amp; anonymization (Consistent Tokens, Salted SHA-256, Partial Mask, Synthetic QA Mocks, Column Drop) + local-only Re-ID Key Map JSON.</p>
+          </div>
+          <a class="vf-dl-btn" href="https://ddukkit.com/files/csv-pii-anonymizer/">Open Tool Free →</a>
+        </div>
+
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">Why Uploading Customer Spreadsheets to Online CSV Maskers Violates GDPR &amp; HIPAA</h2>
+          <p class="vf-guide-p">Data analysts, RevOps managers, healthcare coordinators, and software engineers routinely need to share real spreadsheet distributions with external AI assistants (ChatGPT, Claude, Gemini), third-party BI consultants, or staging QA environments. The problem is that raw CRM exports, payroll sheets, and EHR extracts pack direct identifiers—full names, personal emails, mobile phone numbers, Social Security Numbers, IBAN bank accounts, and dates of birth—right alongside the non-sensitive revenue or cohort metrics you actually want analyzed.</p>
+          <p class="vf-guide-p">Using an online server-side CSV anonymizer creates an immediate compliance contradiction: to hide personal data from Vendor B, you first upload the unredacted spreadsheet to Unknown Website A. Under GDPR Article 28, transmitting identifiable EU resident records to a third-party processor without a signed Data Processing Agreement (DPA) is an unauthorized disclosure. Under HIPAA, uploading Protected Health Information (PHI) to a cloud utility lacking a Business Associate Agreement (BAA) triggers breach-notification risk.</p>
+          <h3 class="vf-guide-h3">Zero-Upload Browser Execution Removes Third-Party Processor Exposure</h3>
+          <p class="vf-guide-p">Because VaultFile executes its RFC 4180 CSV parser, PII column classifier, and WebCrypto SubtleCrypto SHA-256 engine strictly inside local browser tab RAM, zero customer rows ever cross a network socket. Your compliance team does not need to negotiate a DPA or BAA because no third-party server ever receives, caches, or processes a single byte of spreadsheet data.</p>
+          <h3 class="vf-guide-h3">Header + Content Auto-Detection Catches Unlabeled PII Columns</h3>
+          <p class="vf-guide-p">Real-world exports often arrive with cryptic column headers like col_3, field_a, or user_ref. VaultFile combines multilingual header matching (English, Korean, Japanese, European naming variants across email, phone, name, SSN, IBAN, card, address, IP, and DOB) with value-level content sniffing across sample rows so unlabeled email, SSN, or IBAN columns are caught automatically—while still allowing explicit manual column lists whenever you want strict deterministic control.</p>
+        </section>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">Choosing the Right Mode: Pseudonymization vs. Irreversible Anonymization</h2>
+          <p class="vf-guide-p">GDPR Article 4(5) distinguishes pseudonymization (replacing direct identifiers with reversible tokens or keyed hashes kept separate from the dataset) from true irreversible anonymization. Picking the wrong mode either breaks downstream analytics or leaves re-identification risk behind.</p>
+          <h3 class="vf-guide-h3">1. Consistent Entity Tokens ([EMAIL_1], [NAME_1]) — Best for ChatGPT &amp; Claude Analysis</h3>
+          <p class="vf-guide-p">If customer Sarah Jenkins appears on row 1 and row 47, replacing both occurrences with [NAME_1] and [EMAIL_1] lets LLMs calculate repeat purchase frequency, churn cohorts, and funnel drop-off accurately without ever seeing real personal identities.</p>
+          <h3 class="vf-guide-h3">2. Salted SHA-256 Pseudonyms — Best for Multi-Table SQL &amp; BI Joins</h3>
+          <p class="vf-guide-p">When joining an orders.csv file with a support_tickets.csv file inside Snowflake, BigQuery, or Power BI, plain sequential tokens will not match across separate files. VaultFile's WebCrypto Salted SHA-256 mode hashes each PII value together with your private project salt so sarah@acme.io always maps to the exact same email_a9f3c1... pseudonym across every CSV—preserving relational join integrity while shielding raw emails.</p>
+          <h3 class="vf-guide-h3">3. Partial Masks, Synthetic QA Mocks &amp; Irreversible Column Drop</h3>
+          <p class="vf-guide-p">Use Partial Mask (sa***@a***.io, ****0192) for human support audits where last-4 confirmation helps; use Synthetic Realistic Mock Data (alex.mercer1@example.test, +1-555-0101) to seed staging databases and automated test fixtures without breaking email/phone regex validators; or choose Drop PII Columns Completely when exporting truly anonymized public research datasets.</p>
+        </section>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">CSV Anonymization Methods: Compliance &amp; Analytics Utility Matrix</h2>
+          <p class="vf-guide-p">Match your transformation mode to the exact audience receiving the output CSV and always store any generated reid-key-map.local.json inside encrypted internal storage—never in the same folder or prompt as the sanitized CSV.</p>
+          <div class="vf-vs-table-wrap vf-guide-table-wrap">
+            <table class="vf-vs-table">
+              <thead><tr><th>Mode</th><th>Example Output</th><th>Preserves Joins / Counts?</th><th>Reversible Locally?</th><th>Ideal Use Case</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Consistent Tokens</strong></td><td class="is-vf">[EMAIL_1] / [NAME_1]</td><td>Yes (within single file)</td><td>Yes (via local Re-ID JSON)</td><td>Pasting CRM/HR tables into ChatGPT or Claude</td></tr>
+                <tr><td><strong>Salted SHA-256</strong></td><td class="is-vf">email_4f9b2c1a8e0d</td><td>Yes (across multiple CSVs)</td><td>Only via local Re-ID JSON</td><td>Multi-table SQL, BigQuery, Snowflake, Power BI</td></tr>
+                <tr><td><strong>Partial Mask</strong></td><td class="is-vf">sa***@a***.io / ****0192</td><td>Low (collisions possible)</td><td>Via local Re-ID JSON</td><td>Internal QA checks &amp; helpdesk screenshots</td></tr>
+                <tr><td><strong>Synthetic Mock</strong></td><td class="is-vf">alex.mercer1@example.test</td><td>Yes (within single file)</td><td>Via local Re-ID JSON</td><td>Staging DB seeding &amp; frontend schema tests</td></tr>
+                <tr><td><strong>Drop PII Columns</strong></td><td class="is-vf">(Column removed cleanly)</td><td>Non-PII columns intact</td><td>No (irreversible)</td><td>Public open datasets &amp; strict GDPR minimization</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">GDPR Art. 4(5) &amp; HIPAA Safe Harbor Spreadsheet Sanitization Checklist</h2>
+          <p class="vf-guide-p">Before sharing any anonymized spreadsheet outside your core security perimeter, complete these five quick checks.</p>
+          <ul class="vf-guide-list">
+            <li>Export from Excel to CSV first, then process offline: VaultFile handles comma, semicolon (EU Excel), and tab delimiters automatically and outputs Excel-safe UTF-8 BOM CSV so Korean, Japanese, and European accents never break.</li>
+            <li>Keep the Re-ID Key Map strictly local: if you enable reid-key-map.local.json so you can restore original names after AI analysis, move that JSON file into an encrypted internal vault before attaching the anonymized CSV anywhere.</li>
+            <li>Rotate your SHA-256 secret salt per project: use a fresh, high-entropy salt string (generate one offline with VaultFile's Cryptographic Key Generator) for each external vendor engagement to prevent cross-vendor linkage.</li>
+            <li>Inspect free-text notes columns: if your CSV has a free-form comments or notes column where reps typed phone numbers or SSNs inside sentences, pass the output through VaultFile's Free-Text PII &amp; Secret Scrubber as a second pass.</li>
+            <li>Check k-anonymity on quasi-identifiers: even after stripping names and emails, rare combinations of exact ZIP code + exact birth date + job title can still single out individuals under HIPAA Safe Harbor—drop or generalize quasi-identifier columns when publishing externally.</li>
+          </ul>
+        </section>
+        <section class="vf-guide-section vf-guide-callout">
+          <h2 class="vf-guide-h2">⚡ How to Anonymize a Customer CSV File Offline in 6 Steps</h2>
+          <ol class="vf-steps-list">
+            <li>Open VaultFile's GDPR / HIPAA CSV PII Anonymizer in your browser (0 bytes uploaded; verifiable in Airplane Mode).</li>
+            <li>Select your Anonymization Method: Consistent Tokens (for AI), Salted SHA-256 (for SQL/BI joins), Partial Mask, Synthetic Mock, or Drop Columns.</li>
+            <li>Leave Target Columns set to auto for automatic header + content PII detection, or type explicit comma-separated column names (for example email, phone, iban).</li>
+            <li>If using Salted SHA-256, enter a private project salt string; toggle Export Local Re-ID Key Map (.json) on or off depending on whether you need local re-identification.</li>
+            <li>Drop your .CSV or .TSV file (or paste CSV rows directly into the text box and click Run Now).</li>
+            <li>Inspect the detected PII columns and row preview, download the clean UTF-8 BOM anonymized CSV, and store any local Re-ID JSON separately inside internal storage.</li>
+          </ol>
+        </section>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">❓ Frequently Asked Questions (Offline CSV &amp; Excel PII Anonymization)</h2>
+          <details class="vf-faq-item" open>
+            <summary>Does this tool work with European semicolon-delimited Excel CSVs and Korean/Japanese headers?</summary>
+            <p>Yes. The built-in RFC 4180 parser auto-detects comma, semicolon, and tab delimiters, recognizes multilingual PII column headers, and writes a UTF-8 BOM header so Excel opens international text cleanly.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>How does Salted SHA-256 maintain joins across two separate spreadsheets?</summary>
+            <p>As long as you enter the exact same Secret Salt for both spreadsheets, identical emails or customer identifiers produce identical SHA-256 pseudonyms via WebCrypto SubtleCrypto, letting you join tables safely without exposing real PII.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>Can I reverse the tokens back to real customer names after ChatGPT finishes analysis?</summary>
+            <p>Yes — keep Export Local Re-ID Key Map (.json) checked. The JSON stays exclusively on your computer and maps every [EMAIL_1] or hashed token back to the original value.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>What if I want to anonymize an .xlsx Excel workbook?</summary>
+            <p>Save the worksheet as CSV UTF-8 in Excel or Google Sheets (takes 2 seconds), run it through VaultFile completely locally, and open the resulting UTF-8 BOM anonymized CSV directly back in Excel.</p>
+          </details>
+          <details class="vf-faq-item" >
+            <summary>Is there a row limit or account signup requirement?</summary>
+            <p>No account or signup is needed. Everything runs in your device's browser RAM, handling tens of thousands of spreadsheet rows in milliseconds.</p>
+          </details>
+        </section>
+        <section class="vf-guide-section">
+          <h2 class="vf-guide-h2">🛡️ Related GDPR, Data Cleaning &amp; AI Privacy Tools on VaultFile</h2>
+          <div class="vf-grid">
+            <a class="vf-card" href="https://ddukkit.com/files/csv-pii-anonymizer/">
+              <div>
+                <h3>GDPR / HIPAA CSV PII Anonymizer</h3>
+                <p>Column-aware CSV anonymization with tokens, SHA-256, mocks &amp; Re-ID JSON.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/pii-text-redactor/">
+              <div>
+                <h3>AI Prompt Free-Text PII Scrubber</h3>
+                <p>Scrub SSNs, credit cards, IBANs, emails &amp; API keys from prose and logs.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/csv-encoding-fixer/">
+              <div>
+                <h3>CSV Encoding Fixer &amp; Deduplicator</h3>
+                <p>Repair EUC-KR / Shift-JIS / Win-1252 garbled Excel CSVs locally.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/har-secret-sanitizer/">
+              <div>
+                <h3>HAR Network &amp; .env Secret Sanitizer</h3>
+                <p>Strip live session cookies, Bearer headers &amp; JWTs from support traces.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/secret-password-key-generator/">
+              <div>
+                <h3>Cryptographic 256-Bit Salt &amp; Key Gen</h3>
+                <p>Generate high-entropy WebCrypto project salts for SHA-256 pseudonymization.</p>
+              </div>
+            </a>
+            <a class="vf-card" href="https://ddukkit.com/files/pro/">
+              <div>
+                <h3>VaultFile Team Compliance Pack ($199)</h3>
+                <p>10 lifetime seats + GDPR 0-byte local architecture compliance documentation.</p>
+              </div>
+            </a>
+          </div>
+        </section>
+        <section class="vf-guide-section vf-guide-refs">
+          <h2 class="vf-guide-h2">📚 Authoritative Data Protection &amp; Standards References</h2>
+          <ul class="vf-guide-list">
+            <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">EUR-Lex — GDPR Article 4(5) Definition of Pseudonymisation &amp; Recital 26 ↗</a></li>
+            <li><a href="https://www.hhs.gov/hipaa/for-professionals/privacy/special-topics/de-identification/index.html" target="_blank" rel="noopener">U.S. HHS — Guidance Regarding Methods for De-identification of Protected Health Information (HIPAA) ↗</a></li>
+            <li><a href="https://datatracker.ietf.org/doc/html/rfc4180" target="_blank" rel="noopener">IETF RFC 4180 — Common Format and MIME Type for Comma-Separated Values (CSV) Files ↗</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest" target="_blank" rel="noopener">MDN Web Docs — Web Crypto API SubtleCrypto.digest (SHA-256) ↗</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+  <footer class="vf-footer">
+    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (56 Tools · 823 Pages).</div>
+    <div class="vf-footer-links">
+      <a href="/files/">All 56 Tools</a>
+      <a href="/files/pro/"><strong>Pricing ($29)</strong></a>
+      <a href="/files/vs/">Comparisons (vs)</a>
+      <a href="/files/guides/">Guides</a>
+      <a href="/k/fancy-text-en">Fancy Fonts</a>
+      <a href="/k/kaomoji-en">Kaomoji</a>
+      <a href="/k/invisible-text-en">Invisible Text</a>
+      <a href="/files/global-hub/">Global Hub</a>
+      <a href="/files/mcp/">AI MCP Server</a>
+      <a href="/files/licenses/">Open Source & Security</a>
+      <a href="/files/llms.txt">LLMs.txt</a>
+      <a href="/files/sitemap.xml">Sitemap</a>
+      <a href="/en/privacy">Privacy</a>
+      <a href="/en/terms">Terms</a>
+      <a href="mailto:contact@ddukkit.com">Enterprise & Partner</a>
+    </div>
+    <nav class="vf-lang-links" aria-label="Language editions">
+      <a href="/files/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" hreflang="en" class="is-current" aria-current="page">🇺🇸 English</a>
+      <a href="/files/ko/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" hreflang="ko">🇰🇷 한국어</a>
+      <a href="/files/ja/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" hreflang="ja">🇯🇵 日本語</a>
+      <a href="/files/es/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" hreflang="es">🇪🇸 Español</a>
+      <a href="/files/de/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" hreflang="de">🇩🇪 Deutsch</a>
+      <a href="/files/pt/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" hreflang="pt">🇧🇷 Português</a>
+      <a href="/files/it/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" hreflang="it">🇮🇹 Italiano</a>
+      <a href="/files/fr/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" hreflang="fr">🇫🇷 Français</a>
+      <a href="/files/zh-tw/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" hreflang="zh-Hant">🇹🇼 繁體中文</a>
+      <a href="/files/pl/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/" hreflang="pl">🇵🇱 Polski</a>
+    </nav>
+  </footer>
+  </div>
+  <script type="module" src="../../js/app.js?v=20270102v7"></script>
+</body>
+</html>

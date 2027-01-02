@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>VaultFile Practical Guides — Zero-Upload PDF, AI Privacy, EXIF, Bank OFX &amp; Dev Speed</title>
-  <meta name="description" content="12 deep practical guides on compressing PDFs under 100KB, scrubbing PII before ChatGPT, permanent PDF redaction, bank QBO/OFX conversion, and local browser security." />
+  <meta name="description" content="16 deep practical guides on compressing PDFs under 100KB, Bates legal stamping, GDPR CSV anonymization, HAR secret scrubbing, Amazon product photos, and local browser security." />
   <link rel="canonical" href="https://ddukkit.com/files/guides/" />
   <link rel="alternate" hreflang="en" href="https://ddukkit.com/files/guides/" />
   <link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/guides/" />
@@ -18,7 +18,7 @@
   <link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/guides/" />
   <link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/guides/" />
   <link rel="icon" href="../icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../css/styles.css?v=20270102v6" />
+  <link rel="stylesheet" href="../css/styles.css?v=20270102v7" />
   <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
   <script>
     (function(){
@@ -57,7 +57,7 @@
     <header class="vf-hero">
       <div class="vf-hero-badge">📚 ZERO-UPLOAD PLAYBOOKS</div>
       <h1>Practical Zero-Upload File &amp; Privacy Guides</h1>
-      <p>12 deep practical guides on compressing PDFs under 100KB, scrubbing PII before ChatGPT, permanent PDF redaction, bank QBO/OFX conversion, and local browser security.</p>
+      <p>16 deep practical guides on compressing PDFs under 100KB, Bates legal stamping, GDPR CSV anonymization, HAR secret scrubbing, Amazon product photos, and local browser security.</p>
     </header>
     <main class="vf-grid">
       <a class="vf-card" href="/files/guides/compress-pdf-under-100kb-without-uploading/">
@@ -180,11 +180,51 @@
           <p>How security engineers, DPOs, and IT teams can independently verify zero-upload claims in 10 seconds using Chrome DevTools Offline Mode. Deep dive into browser sandboxing, WebCrypto/Canvas/pdf-lib local execution, GDPR Article 28 DPA avoidance, and MIT `vaultfile-mcp` local stdio auditing.</p>
         </div>
       </a>
+      <a class="vf-card" href="/files/guides/bates-numbering-pdf-offline-legal-discovery/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">Legal &amp; eDiscovery</span>
+            <span class="vf-count-pill">11 min</span>
+          </div>
+          <h3>How to Bates Number Legal PDFs Offline Without Adobe Acrobat Pro ($239/yr)</h3>
+          <p>Apply continuous zero-padded Bates numbers (CONF-000001) and protective-order legends across multiple privileged discovery PDFs inside browser RAM with 0 bytes uploaded and an automatic Bates Index CSV.</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/guides/anonymize-csv-excel-pii-gdpr-hipaa-offline/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">GDPR &amp; Data Privacy</span>
+            <span class="vf-count-pill">11 min</span>
+          </div>
+          <h3>How to Anonymize &amp; Pseudonymize Customer CSV / Excel Files for GDPR, HIPAA &amp; AI Locally</h3>
+          <p>Automatically detect email, name, phone, SSN, and IBAN columns in spreadsheets and transform them with consistent AI tokens, salted SHA-256 join keys, or synthetic QA mocks inside browser RAM with 0 bytes uploaded.</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/guides/sanitize-har-file-strip-cookies-tokens-offline/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">DevOps &amp; AppSec</span>
+            <span class="vf-count-pill">10 min</span>
+          </div>
+          <h3>How to Sanitize a Chrome .HAR Network File &amp; Strip Cookies, JWTs &amp; Auth Tokens Offline</h3>
+          <p>Chrome and Firefox .HAR exports contain live session cookies, Authorization Bearer tokens, and login passwords. Scrub secrets locally in browser RAM before sending traces to AWS, Cloudflare, Datadog, or Zendesk Support.</p>
+        </div>
+      </a>
+      <a class="vf-card" href="/files/guides/amazon-etsy-shopify-white-background-product-photos-batch/">
+        <div>
+          <div class="vf-card-top">
+            <span class="vf-card-badge">E-Commerce &amp; Sellers</span>
+            <span class="vf-count-pill">10 min</span>
+          </div>
+          <h3>Amazon 2000×2000 #FFFFFF, Shopify WebP &amp; Etsy Product Photo Specs: Free Batch Guide</h3>
+          <p>Stop paying $144/yr for Photoroom or Canva just to prepare compliant marketplace photos. Auto-whiten backgrounds to pure #FFFFFF, center to 85% fill, add subtle contact shadows, strip EXIF, and batch-export SKU files locally.</p>
+        </div>
+      </a>
     </main>
   <footer class="vf-footer">
-    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (52 Tools · 743 Pages).</div>
+    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (56 Tools · 823 Pages).</div>
     <div class="vf-footer-links">
-      <a href="/files/">All 52 Tools</a>
+      <a href="/files/">All 56 Tools</a>
       <a href="/files/pro/"><strong>Pricing ($29)</strong></a>
       <a href="/files/vs/">Comparisons (vs)</a>
       <a href="/files/guides/">Guides</a>
@@ -214,6 +254,6 @@
     </nav>
   </footer>
   </div>
-  <script type="module" src="../js/app.js?v=20270102v6"></script>
+  <script type="module" src="../js/app.js?v=20270102v7"></script>
 </body>
 </html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja" data-vf-locale="ja" data-vf-tool="" data-vf-subpath="guides/sanitize-har-file-strip-cookies-tokens-offline" data-vf-root="/files">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>サポート提出前にChrome .HARファイルと.envからCookie・認証トークン・JWTをローカル除去 | VaultFile Guide</title>
+  <meta name="description" content="サポート提出前にChrome .HARファイルと.envからCookie・認証トークン・JWTをローカル除去 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。" />
+  <link rel="canonical" href="https://ddukkit.com/files/ja/guides/sanitize-har-file-strip-cookies-tokens-offline/" />
+  <link rel="alternate" hreflang="en" href="https://ddukkit.com/files/guides/sanitize-har-file-strip-cookies-tokens-offline/" />
+  <link rel="alternate" hreflang="ko" href="https://ddukkit.com/files/ko/guides/sanitize-har-file-strip-cookies-tokens-offline/" />
+  <link rel="alternate" hreflang="ja" href="https://ddukkit.com/files/ja/guides/sanitize-har-file-strip-cookies-tokens-offline/" />
+  <link rel="alternate" hreflang="es" href="https://ddukkit.com/files/es/guides/sanitize-har-file-strip-cookies-tokens-offline/" />
+  <link rel="alternate" hreflang="de" href="https://ddukkit.com/files/de/guides/sanitize-har-file-strip-cookies-tokens-offline/" />
+  <link rel="alternate" hreflang="pt" href="https://ddukkit.com/files/pt/guides/sanitize-har-file-strip-cookies-tokens-offline/" />
+  <link rel="alternate" hreflang="it" href="https://ddukkit.com/files/it/guides/sanitize-har-file-strip-cookies-tokens-offline/" />
+  <link rel="alternate" hreflang="fr" href="https://ddukkit.com/files/fr/guides/sanitize-har-file-strip-cookies-tokens-offline/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://ddukkit.com/files/zh-tw/guides/sanitize-har-file-strip-cookies-tokens-offline/" />
+  <link rel="alternate" hreflang="pl" href="https://ddukkit.com/files/pl/guides/sanitize-har-file-strip-cookies-tokens-offline/" />
+  <link rel="alternate" hreflang="x-default" href="https://ddukkit.com/files/guides/sanitize-har-file-strip-cookies-tokens-offline/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="サポート提出前にChrome .HARファイルと.envからCookie・認証トークン・JWTをローカル除去" />
+  <meta property="og:description" content="サポート提出前にChrome .HARファイルと.envからCookie・認証トークン・JWTをローカル除去 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。" />
+  <meta property="og:url" content="https://ddukkit.com/files/ja/guides/sanitize-har-file-strip-cookies-tokens-offline/" />
+  <meta property="og:image" content="https://ddukkit.com/files/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../../css/styles.css?v=20270102v7" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"サポート提出前にChrome .HARファイルと.envからCookie・認証トークン・JWTをローカル除去","description":"サポート提出前にChrome .HARファイルと.envからCookie・認証トークン・JWTをローカル除去 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。","inLanguage":"ja","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/ja/guides/sanitize-har-file-strip-cookies-tokens-offline/","datePublished":"2026-12-25","dateModified":"2026-12-31"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/ja/"},{"@type":"ListItem","position":2,"name":"実践ガイド","item":"https://ddukkit.com/files/ja/guides/"},{"@type":"ListItem","position":3,"name":"サポート提出前にChrome .HARファイルと.envからCookie・認証トークン・JWTをローカル除去","item":"https://ddukkit.com/files/ja/guides/sanitize-har-file-strip-cookies-tokens-offline/"}]}]</script>
+  <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
+  <script>
+    (function(){
+      var isToss=/TossApp|AppsInToss/i.test(navigator.userAgent||"")||location.search.indexOf("toss=1")>-1;
+      if (isToss) return;
+      var gs=document.createElement("script");gs.async=true;gs.src="https://www.googletagmanager.com/gtag/js?id=G-PL3FR4TCB9";document.head.appendChild(gs);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config","G-PL3FR4TCB9");
+      var proRaw=null;try{proRaw=localStorage.getItem("vf_pro_license_v1");}catch(e){}
+      if(!proRaw){var as=document.createElement("script");as.async=true;as.crossOrigin="anonymous";as.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9828999554814217";document.head.appendChild(as);}
+    })();
+  </script>
+</head>
+<body>
+  <div class="vf-ambient" aria-hidden="true"></div>
+  <div class="vf-container">
+  <nav class="vf-nav" aria-label="VaultFile Navigation">
+    <div class="vf-brand-group">
+      <a class="vf-hub-pill" href="/en">← ddukkit ホーム</a>
+      <a class="vf-brand" href="/files/ja/">
+        <span class="vf-logo-shield" aria-hidden="true">🛡️</span>
+        <span>VaultFile</span>
+        <span class="vf-brand-sub">· ゼロアップロード・ファイル工房</span>
+      </a>
+    </div>
+    <div class="vf-nav-right">
+      <button type="button" id="vf-telemetry-btn" class="vf-telemetry" aria-haspopup="dialog" title="Click to verify 100% Client-Side Sandbox — 0 File Bytes Sent Over Network">
+        <span class="vf-pulse" aria-hidden="true"></span>
+        <span>送信 0 B · ローカル実行</span>
+      </button>
+      <select id="vf-lang-select" class="vf-select-lang" aria-label="Language">
+        <option value="en" >🇺🇸 English</option><option value="ko" >🇰🇷 한국어</option><option value="ja" selected>🇯🇵 日本語</option><option value="es" >🇪🇸 Español</option><option value="de" >🇩🇪 Deutsch</option><option value="pt" >🇧🇷 Português</option><option value="it" >🇮🇹 Italiano</option><option value="fr" >🇫🇷 Français</option><option value="zh-tw" >🇹🇼 繁體中文</option><option value="pl" >🇵🇱 Polski</option>
+      </select>
+      <button type="button" id="vf-theme-toggle" class="vf-icon-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">🌗</button>
+      <button type="button" id="vf-open-pro" class="vf-pro-btn">⚡ PRO</button>
+    </div>
+  </nav>
+    <main class="vf-workbench" style="max-width:860px;margin:24px auto 0;">
+      <div class="vf-breadcrumb">
+        <div>
+          <a href="/files/ja/">VaultFile</a> /
+          <a href="/files/ja/guides/">実践ガイド</a> /
+          <strong>DevOps &amp; AppSec</strong>
+        </div>
+        <span>⏱️ 10 min read</span>
+      </div>
+      <article class="vf-tool-shell">
+        <span class="vf-card-badge">DevOps &amp; AppSec</span>
+        <h1 style="margin:12px 0 12px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;">サポート提出前にChrome .HARファイルと.envからCookie・認証トークン・JWTをローカル除去</h1>
+        <p style="font-size:16px;color:var(--vf-ink-soft);margin-bottom:24px;">サポート提出前にChrome .HARファイルと.envからCookie・認証トークン・JWTをローカル除去 — Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</p>
+
+        <div class="vf-partner-card" style="margin-bottom:26px;background:var(--vf-emerald-bg);border-color:rgba(16,185,129,0.4);">
+          <div>
+            <span class="vf-partner-tag" style="color:var(--vf-emerald);">⚡ 今すぐ使える無料ローカルツール</span>
+            <h4>🧼 HAR通信ログ・.envファイル機密自動クレンジング</h4>
+            <p>サポート提出前のChrome .HARや.envからCookie・Authorization・JWT・APIキーをブラウザRAM内で一括除去。</p>
+          </div>
+          <a class="vf-dl-btn" href="/files/ja/har-secret-sanitizer/">無料でツールを開く →</a>
+        </div>
+
+        <section style="margin-bottom:22px;">
+          <h2 style="font-size:20px;margin:0 0 8px;">10秒で確認できるオフライン動作テスト</h2>
+          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">Chrome DevTools（F12 → Network → Offline）または機内モードを有効にした状態でも、すべての処理が端末内メモリで正常完了します（サーバー送信0バイト）。</p>
+        </section>
+        <section style="margin-bottom:22px;">
+          <h2 style="font-size:20px;margin:0 0 8px;">Why Raw .HAR Files Lead to Full Account Takeover in Support Tickets</h2>
+          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">Chrome and Firefox .HAR files store complete Authorization headers, Cookie jars, Set-Cookie tokens, OAuth query params, and POST login JSON in plaintext.</p>
+        </section>
+        <section style="margin-bottom:22px;">
+          <h2 style="font-size:20px;margin:0 0 8px;">Structural HAR 1.2 Scrubbing + Safe .env.example Export</h2>
+          <p style="font-size:15px;line-height:1.72;color:var(--vf-ink-soft);margin:0;">VaultFile walks every request/response node locally to redact credentials while keeping exact status codes, URLs, and waterfall timings valid for Cloudflare, AWS, Datadog, and Zendesk support.</p>
+        </section>
+      </article>
+    </main>
+  <footer class="vf-footer">
+    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (56 Tools · 823 Pages).</div>
+    <div class="vf-footer-links">
+      <a href="/files/ja/">全56ツール</a>
+      <a href="/files/ja/pro/"><strong>料金 ($29買い切り)</strong></a>
+      <a href="/files/ja/vs/">他社比較 (vs)</a>
+      <a href="/files/ja/guides/">実践ガイド</a>
+      <a href="/k/fancy-text-en">Fancy Fonts</a>
+      <a href="/k/kaomoji-en">Kaomoji</a>
+      <a href="/k/invisible-text-en">Invisible Text</a>
+      <a href="/files/global-hub/">Global Hub</a>
+      <a href="/files/mcp/">AI MCP Server</a>
+      <a href="/files/licenses/">Open Source & Security</a>
+      <a href="/files/llms.txt">LLMs.txt</a>
+      <a href="/files/sitemap.xml">Sitemap</a>
+      <a href="/en/privacy">Privacy</a>
+      <a href="/en/terms">Terms</a>
+      <a href="mailto:contact@ddukkit.com">Enterprise & Partner</a>
+    </div>
+    <nav class="vf-lang-links" aria-label="Language editions">
+      <a href="/files/guides/sanitize-har-file-strip-cookies-tokens-offline/" hreflang="en">🇺🇸 English</a>
+      <a href="/files/ko/guides/sanitize-har-file-strip-cookies-tokens-offline/" hreflang="ko">🇰🇷 한국어</a>
+      <a href="/files/ja/guides/sanitize-har-file-strip-cookies-tokens-offline/" hreflang="ja" class="is-current" aria-current="page">🇯🇵 日本語</a>
+      <a href="/files/es/guides/sanitize-har-file-strip-cookies-tokens-offline/" hreflang="es">🇪🇸 Español</a>
+      <a href="/files/de/guides/sanitize-har-file-strip-cookies-tokens-offline/" hreflang="de">🇩🇪 Deutsch</a>
+      <a href="/files/pt/guides/sanitize-har-file-strip-cookies-tokens-offline/" hreflang="pt">🇧🇷 Português</a>
+      <a href="/files/it/guides/sanitize-har-file-strip-cookies-tokens-offline/" hreflang="it">🇮🇹 Italiano</a>
+      <a href="/files/fr/guides/sanitize-har-file-strip-cookies-tokens-offline/" hreflang="fr">🇫🇷 Français</a>
+      <a href="/files/zh-tw/guides/sanitize-har-file-strip-cookies-tokens-offline/" hreflang="zh-Hant">🇹🇼 繁體中文</a>
+      <a href="/files/pl/guides/sanitize-har-file-strip-cookies-tokens-offline/" hreflang="pl">🇵🇱 Polski</a>
+    </nav>
+  </footer>
+  </div>
+  <script type="module" src="../../../js/app.js?v=20270102v7"></script>
+</body>
+</html>

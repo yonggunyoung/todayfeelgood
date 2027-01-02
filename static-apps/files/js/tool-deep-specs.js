@@ -1,6 +1,6 @@
 /**
  * VaultFile Per-Tool Unique Technical Architecture, Specs & Domain FAQs (AdSense E-E-A-T & Anti-Boilerplate Engine)
- * Eliminates cross-page template duplication across all 520 tool pages by supplying engine-authentic
+ * Eliminates cross-page template duplication across all 560 tool pages by supplying engine-authentic
  * specifications, real byte-level processing explanations, use-case scenarios, and 2 tool-specific FAQs.
  */
 
@@ -626,6 +626,70 @@ const ENGINE_SPECS = {
       { q: "생성된 256-bit API 키나 비밀번호가 서버로 전송되나요?", a: "절대 전송되지 않습니다. 와이파이를 끈 완전 오프라인 상태에서도 로컬 WebCrypto로 즉시 생성됩니다." },
     ],
   },
+  "bates-stamp": {
+    engine: "pdf-lib Multi-Document Continuous Bates Vector Stamper + UTF-8 BOM Discovery Index CSV",
+    formats: "Multiple Legal .pdf Exhibits → Continuous Bates-Stamped .pdf Files + bates-discovery-index.csv",
+    bestForEn: "US/UK/EU litigators, paralegals, compliance officers, and pro se litigants applying continuous Bates numbers (CONF-000001) and protective-order legends across discovery bundles without paying $239/yr for Adobe Acrobat Pro.",
+    bestForKo: "법무법인·사내 법무팀·소송 대리인이 다수의 증거 PDF에 연속 베이츠 번호(CONF-000001~)와 대외비 보호명령 문구를 서버 유출 없이 일괄 부여하고 증거목록 CSV를 생성할 때.",
+    deepEn: "Applies continuous zero-padded Bates identifiers across multiple PDFs in one deterministic local pass, automatically carrying the sequential counter across document boundaries (e.g., Exhibit A 000001–000014, Exhibit B 000015–000032) and placing an optional protective-order legend in the opposite corner on a crisp white backing box. Non-Latin prefixes (Korean/Japanese/Chinese) render seamlessly via high-DPI Canvas stamps, and a court-ready Bates Discovery Index CSV downloads automatically alongside your stamped PDFs.",
+    deepKo: "여러 PDF 문서를 한 번에 처리하면서 문서 경계를 넘어 연속 번호(예: 증거A 000001~000014, 증거B 000015~000032)를 자동으로 이어 붙이고, 반대쪽 모서리에 대외비·보호명령 문구를 흰 배경 박스 위에 선명하게 배치합니다. 한글·일본어 접두어도 고해상도 캔버스 스탬프로 깨짐 없이 지원하며 증거목록 CSV까지 함께 생성됩니다.",
+    faqEn: [
+      { q: "Does Bates numbering continue automatically across multiple PDF files?", a: "Yes. Drop multiple discovery PDFs in order and VaultFile increments the Bates counter continuously across every page of every document, outputting a matching Bates Discovery Index CSV log." },
+      { q: "Can I Bates stamp privileged attorney-client documents without violating confidentiality?", a: "Yes — VaultFile executes 100% locally in browser RAM with 0 bytes uploaded, even with Airplane Mode enabled, eliminating third-party cloud waiver risks." },
+    ],
+    faqKo: [
+      { q: "PDF 여러 개를 넣으면 번호가 다음 파일로 자연스럽게 이어지나요?", a: "네. 여러 증거 PDF를 한 번에 넣으면 첫 문서 마지막 페이지 다음 번호부터 두 번째 문서가 자동 연속 부여되며, 파일별 시작·끝 번호가 기록된 증거목록 CSV가 함께 생성됩니다." },
+      { q: "소송 기밀 증거 PDF를 외부 서버에 올리지 않고 베이츠 번호를 매길 수 있나요?", a: "네. 서버 전송 0바이트 브라우저 RAM 로컬 실행이므로 비행기 모드에서도 안전하게 소송 증거를 처리할 수 있습니다." },
+    ],
+  },
+  "csv-pii-anonymizer": {
+    engine: "RFC 4180 Column-Aware CSV Parser + WebCrypto Salted SHA-256 Pseudonymizer & Local Re-ID JSON",
+    formats: ".csv / .tsv / Pasted Tables → Anonymized Excel UTF-8 BOM .csv + Local-Only Re-ID Map .json",
+    bestForEn: "Data analysts, DPOs, healthcare teams, and SaaS engineers anonymizing customer CRM, HR payroll, or patient CSV exports before sharing with ChatGPT/Claude, BI vendors, or staging databases under GDPR Art. 4(5) & HIPAA Safe Harbor.",
+    bestForKo: "데이터 분석가·개인정보보호 담당자·개발팀이 고객 CRM·인사·환자 CSV를 AI(ChatGPT/Claude)·외주사·테스트 DB에 넘기기 전 GDPR/개인정보보호법 기준에 맞게 열 단위로 가명·익명처리할 때.",
+    deepEn: "Automatically detects sensitive PII headers (email, name, phone, SSN, IBAN, credit card, address, IP, DOB) and sniffs row values even when headers are unlabeled. Supports five compliance-grade transformations locally in browser RAM: consistent entity tokens ([EMAIL_1]) for AI prompts, deterministic salted SHA-256 hashes for cross-table SQL/BI joins, partial readability masks, realistic synthetic QA mock values, or irreversible column dropping — plus an optional strictly local Re-ID key map JSON.",
+    deepKo: "열 이름(email, name, phone, 주민번호, 계좌 등)과 실제 셀 패턴을 자동 감지해 ① AI 분석용 일관 토큰([EMAIL_1]), ② SQL/BI 테이블 조인이 유지되는 솔트 SHA-256 가명 해시, ③ 부분 마스킹, ④ QA용 가상 목업 데이터, ⑤ 열 완전 삭제 5가지 모드를 0바이트 로컬에서 실행하며 필요 시 로컬 복원 매핑 JSON을 함께 생성합니다.",
+    faqEn: [
+      { q: "How do I preserve customer join relationships across multiple CSVs without exposing real emails?", a: "Choose Salted SHA-256 Pseudonym mode and use the same private salt key across all CSVs. Identical emails deterministically hash to the exact same token so SQL and BI joins stay intact with zero PII exposed." },
+      { q: "Does the Re-Identification Key Map JSON get uploaded anywhere?", a: "Never. Both the anonymized CSV and the optional reid-key-map.local.json are generated purely in browser memory and never leave your machine." },
+    ],
+    faqKo: [
+      { q: "여러 CSV 파일 간 고객 ID 연결(JOIN)을 유지하면서 이메일을 가명처리하려면?", a: "솔트 SHA-256 가명처리 모드에서 동일한 비밀 솔트 키를 지정하면 같은 이메일이 항상 같은 해시로 변환되어 실제 개인정보 없이도 SQL·BI 조인이 완벽히 유지됩니다." },
+      { q: "함께 생성되는 복원 매핑표(.json)는 외부로 전송되지 않나요?", a: "네. 익명화 CSV와 로컬 복원 키 매핑 JSON 모두 브라우저 RAM에서만 생성되며 외부 서버로 단 1바이트도 전송되지 않습니다." },
+    ],
+  },
+  "har-sanitizer": {
+    engine: "HAR 1.2 Structural AST Scrubber + .env / JWT / Bearer / Cookie Secret Redactor",
+    formats: "Chrome / Firefox / Edge .har Network Captures & .env / .yaml Configs → Sanitized .har / .env.example",
+    bestForEn: "DevOps, SRE, security engineers, and support teams stripping live session cookies, Authorization Bearer headers, JWTs, OAuth tokens, and API keys from .HAR captures before sending tickets to Cloudflare, AWS, Datadog, Okta, or Zendesk.",
+    bestForKo: "개발자·인프라·보안팀이 AWS·Cloudflare·Datadog·고객지원 티켓에 Chrome .HAR 네트워크 로그나 .env 파일을 첨부하기 전 세션 쿠키·Authorization·JWT·API 시크릿만 로컬에서 안전하게 제거할 때.",
+    deepEn: "Browser DevTools .HAR exports routinely capture active session cookies, Authorization headers, Set-Cookie tokens, OAuth query params, and plaintext login passwords — making them a prime credential-hijack vector when attached to vendor support tickets. VaultFile walks the entire HAR 1.2 JSON tree locally in RAM, redacting sensitive request/response headers, wiping cookie arrays, sanitizing sensitive URL query params, and scrubbing embedded JWTs/API keys while preserving exact HTTP status codes, timings, and waterfall diagnostics.",
+    deepKo: "브라우저 개발자도구로 저장한 .HAR 파일에는 현재 로그인 세션 쿠키, Authorization 헤더, OAuth 쿼리 토큰, 비밀번호 POST 본문이 그대로 담겨 있어 외부 기술지원에 그대로 보내면 계정 탈취 위험이 큽니다. VaultFile은 HTTP 상태코드와 타이밍 분석 정보는 100% 보존하면서 민감 헤더·쿠키·쿼리 파라미터·JWT·API 키만 브라우저 RAM에서 정밀 세탁합니다.",
+    faqEn: [
+      { q: "Will Cloudflare, AWS, or Datadog Support still be able to debug my sanitized .HAR file?", a: "Yes. Every HTTP entry, URL path, status code, timing waterfall, and non-sensitive diagnostic header remains completely valid HAR 1.2 JSON — only credentials, cookies, and secret tokens are replaced with [REDACTED]." },
+      { q: "Can I also generate a safe .env.example from my production .env file?", a: "Yes — drop or paste a .env file and non-secret keys like NODE_ENV or PORT stay intact while DATABASE_URL, API keys, secrets, and passwords become clean placeholders." },
+    ],
+    faqKo: [
+      { q: "세탁된 .HAR 파일을 Cloudflare·AWS·Datadog 지원팀에 보내도 장애 분석이 되나요?", a: "네. 모든 HTTP 요청 경로, 상태 코드, 타이밍 워터폴, 일반 진단 헤더는 유효한 HAR 1.2 규격 그대로 유지되고 인증 쿠키·토큰·비밀번호만 [REDACTED]로 치환됩니다." },
+      { q: "운영용 .env 파일에서 안전한 .env.example 템플릿을 만드는 용도로도 쓸 수 있나요?", a: "네. NODE_ENV·PORT 같은 일반 설정은 유지하면서 DATABASE_URL·SECRET·API_KEY·PASSWORD 값만 자동으로 마스킹해 .env.example로 출력합니다." },
+    ],
+  },
+  "ecom-photo": {
+    engine: "Border Flood-Fill Pure-White (#FFFFFF) Canvas Whitener + Tight BBox 85% Marketplace Auto-Framer",
+    formats: "Batch Product Photos (JPG, PNG, WebP, HEIC) → Amazon 2000×2000, Shopify 2048 WebP, Etsy 4:3, eBay 1600, SmartStore 1000",
+    bestForEn: "Amazon FBA sellers, Shopify merchants, Etsy shops, eBay resellers, and Naver SmartStore operators preparing strict pure-white (#FFFFFF) 85%-fill catalog photos in bulk without $144/yr Photoroom or Canva subscriptions.",
+    bestForKo: "아마존 FBA·쇼피파이·Etsy·eBay·네이버 스마트스토어 셀러가 월 구독료 없이 상품 사진 수십 장을 순백(#FFFFFF)·85% 중앙 채움·자연 그림자·SKU 파일명 규격으로 일괄 완성할 때.",
+    deepEn: "Automates every technical requirement that causes Amazon Seller Central and marketplace main-image rejections: performs border-seeded flood-fill background whitening to neutralize gray/cream studio tabletops to pure #FFFFFF (RGB 255,255,255), calculates the tight opaque product bounding box to scale and center the item to the exact 85% frame rule, optionally renders a soft grounded contact shadow, strips camera EXIF/GPS metadata, and exports SKU-numbered JPG or fast-loading WebP files in one local batch.",
+    deepKo: "아마존·스마트스토어 대표이미지 심사 거절의 주원인인 미색·회색 배경과 여백 불균형을 한 번에 해결합니다. 외곽 시드 플러드필 보정으로 배경을 순백(#FFFFFF) 처리한 뒤 상품 실제 외곽 박스(Bounding Box)를 계산해 정확히 85% 비율로 중앙 배치하고, 부드러운 접촉 그림자·EXIF 제거·SKU 순번 파일명까지 로컬에서 일괄 출력합니다.",
+    faqEn: [
+      { q: "Does this meet Amazon's Main Image 2000×2000 pure-white #FFFFFF and 85% fill guidelines?", a: "Yes — the Amazon preset outputs 2000×2000px sRGB JPG on strict #FFFFFF (RGB 255,255,255) background with automatic bounding-box centering calibrated to 85% fill so Zoom activates automatically." },
+      { q: "Can I format 25 to 500 SKU photos at once without uploading unreleased product lines?", a: "Yes — drop up to 25 product shots free (or 500 with VaultFile Pro) and download SKU-named files or a single ZIP archive completely locally." },
+    ],
+    faqKo: [
+      { q: "아마존 대표 이미지(2000×2000 · 순백 #FFFFFF · 85% 채움) 규격을 충족하나요?", a: "네. 아마존 프리셋은 확대(Zoom) 기능이 활성화되는 2000×2000px 순백(#FFFFFF) 배경에 상품 외곽을 자동 감지해 85% 비율로 중앙 정렬합니다." },
+      { q: "미공개 신상품 사진을 외부 AI 사이트에 올리지 않고 대량 작업할 수 있나요?", a: "네. 무료 25장(Pro 500장)까지 브라우저 RAM에서만 처리되어 신상품 디자인 유출 걱정 없이 SKU 파일명으로 일괄 저장됩니다." },
+    ],
+  },
 };
 
 const PRIVACY_VALUES = {
@@ -702,6 +766,10 @@ const ENGINE_TO_SPEC_KEY = {
   "text-code-diff": "text-code-diff",
   "word-byte-token": "word-byte-token",
   "secret-key-gen": "secret-key-gen",
+  "bates-stamp": "bates-stamp",
+  "csv-pii-anonymizer": "csv-pii-anonymizer",
+  "har-sanitizer": "har-sanitizer",
+  "ecom-photo": "ecom-photo",
 };
 
 const NATIVE_ENGINE_FAQ = {

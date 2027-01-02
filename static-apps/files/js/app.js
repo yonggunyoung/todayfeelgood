@@ -4,9 +4,9 @@
  * live 0-Byte Upload telemetry verification, Command-K search, and 3-engine monetization.
  */
 
-import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20270102v6";
-import { getToolLocalized } from "./catalog-i18n.js?v=20270102v6";
-import { localizeControlLabel, PRO_MODAL_TIERS_I18N } from "./controls-i18n.js?v=20270102v6";
+import { CATEGORIES, LOCALES, TOOLS, buildToolSeoContent } from "./catalog.js?v=20270102v7";
+import { getToolLocalized } from "./catalog-i18n.js?v=20270102v7";
+import { localizeControlLabel, PRO_MODAL_TIERS_I18N } from "./controls-i18n.js?v=20270102v7";
 import {
   MONETIZE_CONFIG,
   deactivateProLicense,
@@ -18,8 +18,8 @@ import {
   saveWorkflowRecipe,
   trackEvent,
   verifyAndActivateGumroadLicense,
-} from "./monetize-config.js?v=20270102v6";
-import { compressImageToTargetKB, inspectImageExif, stripJpegSegmentsLossless, transformImage } from "./engines/image-exif.js?v=20270102v6";
+} from "./monetize-config.js?v=20270102v7";
+import { compressImageToTargetKB, inspectImageExif, stripJpegSegmentsLossless, transformImage } from "./engines/image-exif.js?v=20270102v7";
 import {
   compressPdfToTarget,
   generateInvoicePdf,
@@ -30,8 +30,8 @@ import {
   rotateReorderPdf,
   signWatermarkPdf,
   splitPdfFile,
-} from "./engines/pdf-studio.js?v=20270102v6";
-import { extractVideoFrames, processAudioFile, videoToAnimatedGif } from "./engines/media-studio.js?v=20270102v6";
+} from "./engines/pdf-studio.js?v=20270102v7";
+import { extractVideoFrames, processAudioFile, videoToAnimatedGif } from "./engines/media-studio.js?v=20270102v7";
 import {
   computeFileChecksums,
   convertMarkdownDocument,
@@ -40,9 +40,9 @@ import {
   generateQrCodeFiles,
   processBase64File,
   processZipArchive,
-} from "./engines/data-dev.js?v=20270102v6";
-import { runWorkflowPipeline } from "./engines/pipeline.js?v=20270102v6";
-import { createSampleFilesForTool } from "./engines/samples.js?v=20270102v6";
+} from "./engines/data-dev.js?v=20270102v7";
+import { runWorkflowPipeline } from "./engines/pipeline.js?v=20270102v7";
+import { createSampleFilesForTool } from "./engines/samples.js?v=20270102v7";
 import {
   bulkRenameAndZipFiles,
   compareTwoPdfsVisual,
@@ -56,13 +56,19 @@ import {
   redactPiiText,
   removeBackgroundChroma,
   trimAudioSilenceAndSpeed,
-} from "./engines/global-pro.js?v=20270102v6";
+} from "./engines/global-pro.js?v=20270102v7";
 import {
   analyzeWordByteTokens,
   diffTwoTexts,
   formatJsonYamlJwt,
   generateSecretsAndKeys,
-} from "./engines/dev-text-pro.js?v=20270102v6";
+} from "./engines/dev-text-pro.js?v=20270102v7";
+import {
+  anonymizeCsvPiiSpreadsheet,
+  batesStampPdfFiles,
+  formatEcommerceProductPhotos,
+  sanitizeHarAndEnvSecrets,
+} from "./engines/niche-pro.js?v=20270102v7";
 
 const state = {
   locale: document.documentElement.dataset.vfLocale || "en",
@@ -516,6 +522,14 @@ async function executeToolEngine(tool, files, opts) {
       return analyzeWordByteTokens(opts);
     case "secret-key-gen":
       return generateSecretsAndKeys(opts);
+    case "bates-stamp":
+      return batesStampPdfFiles(files, opts);
+    case "csv-pii-anonymizer":
+      return anonymizeCsvPiiSpreadsheet(files, opts);
+    case "har-sanitizer":
+      return sanitizeHarAndEnvSecrets(files, opts);
+    case "ecom-photo":
+      return formatEcommerceProductPhotos(files, opts);
     default:
       throw new Error(`Unknown engine: ${tool.engine}`);
   }
@@ -1201,7 +1215,7 @@ function renderDynamicMount() {
     }
   });
   document.getElementById("vf-copy-badge-btn")?.addEventListener("click", async () => {
-    const md = `[![Zero-Upload VaultFile 52 Tools](https://img.shields.io/badge/Zero--Upload-VaultFile_52_Tools-10b981)](https://ddukkit.com/files/)`;
+    const md = `[![Zero-Upload VaultFile 56 Tools](https://img.shields.io/badge/Zero--Upload-VaultFile_56_Tools-10b981)](https://ddukkit.com/files/)`;
     try {
       await navigator.clipboard.writeText(md);
       trackEvent("viral_share_copy", { tool_slug: tool.slug, type: "md_badge" });
@@ -1596,7 +1610,7 @@ function renderFullPageClientSwitch() {
 const PRO_MODAL_COPY = {
   en: {
     h2: "Unlock 500-File Bulk Pipelines & Ad-Free Studio",
-    sub: "All 52 zero-upload tools stay free forever (up to 25 files/batch). Buy once on Gumroad ($29 Lifetime) for 500-file bulk automation and an ad-free studio.",
+    sub: "All 56 zero-upload tools stay free forever (up to 25 files/batch). Buy once on Gumroad ($29 Lifetime) for 500-file bulk automation and an ad-free studio.",
     monthlyBtn: "Team / Monthly Inquiry",
     lifetimeBtn: "Buy Lifetime Pass ($29) ↗",
     keyLabel: "Activate Gumroad License Key (1 Seat per Purchase)",
@@ -1608,7 +1622,7 @@ const PRO_MODAL_COPY = {
   },
   ko: {
     h2: "500개 대량 자동화 & 무광고 프로 워크벤치",
-    sub: "기본 52종 무업로드 로컬 도구는 가입 없이 평생 무료(배치 25개)입니다. Gumroad 1회 결제($29 평생 패스)로 500개 일괄 파이프라인과 무광고 모드를 잠금 해제하세요.",
+    sub: "기본 56종 무업로드 로컬 도구는 가입 없이 평생 무료(배치 25개)입니다. Gumroad 1회 결제($29 평생 패스)로 500개 일괄 파이프라인과 무광고 모드를 잠금 해제하세요.",
     monthlyBtn: "팀·월간 도입 문의",
     lifetimeBtn: "Gumroad 평생 패스 구매 ($29) ↗",
     keyLabel: "Gumroad 라이선스 키 인증 (1건당 1좌석)",
@@ -1620,7 +1634,7 @@ const PRO_MODAL_COPY = {
   },
   ja: {
     h2: "500件一括処理＆広告なしプロ版ワークベンチ",
-    sub: "全52種のローカルツールは登録不要で永久無料（1回25件まで）。Gumroad買い切り($29)で500件一括処理と広告非表示を解除できます。",
+    sub: "全56種のローカルツールは登録不要で永久無料（1回25件まで）。Gumroad買い切り($29)で500件一括処理と広告非表示を解除できます。",
     monthlyBtn: "チーム・月額のお問い合わせ",
     lifetimeBtn: "Gumroadで買い切り購入 ($29) ↗",
     keyLabel: "Gumroadライセンスキー認証（1購入1シート）",
@@ -1632,7 +1646,7 @@ const PRO_MODAL_COPY = {
   },
   "zh-tw": {
     h2: "解鎖 500 檔批次流程與無廣告專業版",
-    sub: "全部 52 款免上傳本機工具永久免費（單次 25 檔）。透過 Gumroad 一次買斷 ($29) 即可解鎖 500 檔批次自動化與純淨無廣告介面。",
+    sub: "全部 56 款免上傳本機工具永久免費（單次 25 檔）。透過 Gumroad 一次買斷 ($29) 即可解鎖 500 檔批次自動化與純淨無廣告介面。",
     monthlyBtn: "團隊／月付方案洽詢",
     lifetimeBtn: "前往 Gumroad 購買終身版 ($29) ↗",
     keyLabel: "輸入 Gumroad 授權金鑰（每組 1 席位）",
@@ -1644,7 +1658,7 @@ const PRO_MODAL_COPY = {
   },
   de: {
     h2: "500-Dateien-Stapelverarbeitung & Werbefreies Studio",
-    sub: "Alle 52 lokalen DSGVO-Tools bleiben dauerhaft kostenlos (bis 25 Dateien/Stapel). Einmalig über Gumroad ($29) für 500 Dateien & werbefreies Arbeiten.",
+    sub: "Alle 56 lokalen DSGVO-Tools bleiben dauerhaft kostenlos (bis 25 Dateien/Stapel). Einmalig über Gumroad ($29) für 500 Dateien & werbefreies Arbeiten.",
     monthlyBtn: "Team / Monats-Anfrage",
     lifetimeBtn: "Lifetime-Pass kaufen ($29) ↗",
     keyLabel: "Gumroad-Lizenzschlüssel aktivieren (1 Platz)",
@@ -1656,7 +1670,7 @@ const PRO_MODAL_COPY = {
   },
   fr: {
     h2: "Débloquez 500 fichiers par lot et le mode sans publicité",
-    sub: "Les 52 outils locaux RGPD restent gratuits à vie (25 fichiers/lot). Passez au pass à vie sur Gumroad ($29) pour 500 fichiers/lot et zéro pub.",
+    sub: "Les 56 outils locaux RGPD restent gratuits à vie (25 fichiers/lot). Passez au pass à vie sur Gumroad ($29) pour 500 fichiers/lot et zéro pub.",
     monthlyBtn: "Demande Équipe / Mensuel",
     lifetimeBtn: "Acheter Pass à vie ($29) ↗",
     keyLabel: "Activer votre clé de licence Gumroad (1 poste)",
@@ -1668,7 +1682,7 @@ const PRO_MODAL_COPY = {
   },
   it: {
     h2: "Sblocca 500 file in blocco e modalità senza pubblicità",
-    sub: "Tutti i 52 strumenti locali restano gratuiti per sempre (25 file/lotto). Passa a Pro su Gumroad ($29 una tantum) per lotti da 500 file senza pubblicità.",
+    sub: "Tutti i 56 strumenti locali restano gratuiti per sempre (25 file/lotto). Passa a Pro su Gumroad ($29 una tantum) per lotti da 500 file senza pubblicità.",
     monthlyBtn: "Richiesta Team / Mensile",
     lifetimeBtn: "Acquista Pass a Vita ($29) ↗",
     keyLabel: "Attiva chiave di licenza Gumroad (1 postazione)",
@@ -1680,7 +1694,7 @@ const PRO_MODAL_COPY = {
   },
   pl: {
     h2: "Odblokuj partie 500 plików i tryb bez reklam",
-    sub: "Wszystkie 52 lokalne narzędzia RODO są darmowe na zawsze (do 25 plików). Wykup raz na Gumroad ($29) i przetwarzaj 500 plików bez reklam.",
+    sub: "Wszystkie 56 lokalnych narzędzi RODO są darmowe na zawsze (do 25 plików). Wykup raz na Gumroad ($29) i przetwarzaj 500 plików bez reklam.",
     monthlyBtn: "Zapytanie Zespołowe",
     lifetimeBtn: "Kup Licencję Dożywotnią ($29) ↗",
     keyLabel: "Aktywuj klucz licencyjny Gumroad (1 stanowisko)",
@@ -1692,7 +1706,7 @@ const PRO_MODAL_COPY = {
   },
   es: {
     h2: "Desbloquea lotes de 500 archivos y estudio sin anuncios",
-    sub: "Las 52 herramientas locales son gratis para siempre (hasta 25 archivos). Compra una vez en Gumroad ($29) para 500 archivos por lote sin anuncios.",
+    sub: "Las 56 herramientas locales son gratis para siempre (hasta 25 archivos). Compra una vez en Gumroad ($29) para 500 archivos por lote sin anuncios.",
     monthlyBtn: "Consulta Equipo / Mensual",
     lifetimeBtn: "Comprar Pase Vitalicio ($29) ↗",
     keyLabel: "Activar clave de licencia Gumroad (1 puesto)",
@@ -1704,7 +1718,7 @@ const PRO_MODAL_COPY = {
   },
   pt: {
     h2: "Desbloqueie lotes de 500 arquivos e modo sem anúncios",
-    sub: "Todas as 52 ferramentas locais são grátis para sempre (até 25 arquivos). Pague uma vez no Gumroad ($29) para 500 arquivos por lote sem anúncios.",
+    sub: "Todas as 56 ferramentas locais são grátis para sempre (até 25 arquivos). Pague uma vez no Gumroad ($29) para 500 arquivos por lote sem anúncios.",
     monthlyBtn: "Consulta Equipe / Mensal",
     lifetimeBtn: "Comprar Passe Vitalício ($29) ↗",
     keyLabel: "Ativar chave de licença Gumroad (1 assento)",
@@ -1932,12 +1946,12 @@ function openZeroUploadProofModal() {
             ? "🛡️ 外部上傳 0 位元組 — 本機沙盒驗證"
             : "🛡️ Zero-Upload Local Sandbox Verification";
   const subtitle = isKo
-    ? "VaultFile의 52종 도구는 모두 현재 브라우저 메모리(RAM) 안에서 직접 실행됩니다. 민감한 파일이 외부 서버로 전송될 수 있는 업로드 엔드포인트 자체가 존재하지 않습니다."
+    ? "VaultFile의 56종 도구는 모두 현재 브라우저 메모리(RAM) 안에서 직접 실행됩니다. 민감한 파일이 외부 서버로 전송될 수 있는 업로드 엔드포인트 자체가 존재하지 않습니다."
     : state.locale === "ja"
-      ? "VaultFileの全52ツールはすべてブラウザRAM内で完結し、ファイルを送信する外部アップロードAPI自体が存在しません。"
+      ? "VaultFileの全56ツールはすべてブラウザRAM内で完結し、ファイルを送信する外部アップロードAPI自体が存在しません。"
       : state.locale === "de"
-        ? "Alle 52 VaultFile-Tools laufen direkt im Browser-RAM — es existiert kein Upload-Endpunkt für Benutzerdateien."
-        : "All 52 VaultFile tools execute strictly inside your browser RAM — there is no backend file-upload endpoint anywhere in this app.";
+        ? "Alle 56 VaultFile-Tools laufen direkt im Browser-RAM — es existiert kein Upload-Endpunkt für Benutzerdateien."
+        : "All 56 VaultFile tools execute strictly inside your browser RAM — there is no backend file-upload endpoint anywhere in this app.";
   const steps = isKo
     ? [
         "개발자 도구(F12) → Network(네트워크) 탭을 엽니다.",

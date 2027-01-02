@@ -24,7 +24,7 @@
   <meta property="og:image" content="https://ddukkit.com/files/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="../../../icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../../../css/styles.css?v=20270102v6" />
+  <link rel="stylesheet" href="../../../css/styles.css?v=20270102v7" />
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"在將工作紀錄、客戶名單或程式碼貼進 ChatGPT／Claude 前，如何 0 上傳本機自動遮罩個資與 API 金鑰？","description":"零成本防堵企業影子 AI（Shadow AI）機密外洩！深入解析為何一致代號 [EMAIL_1] 比單純星號 **** 更能維持 AI 分析精準度、Luhn 與 ISO 13616 Mod-97 防誤判機制，以及整合 Glama A 級評等開源本機 MCP 伺服器 vaultfile-mcp 的完整流程。","inLanguage":"zh-Hant","author":{"@type":"Organization","name":"VaultFile by ddukkit","url":"https://ddukkit.com"},"publisher":{"@type":"Organization","name":"ddukkit","url":"https://ddukkit.com"},"mainEntityOfPage":"https://ddukkit.com/files/zh-tw/guides/scrub-pii-ssn-api-keys-before-chatgpt/","datePublished":"2026-12-25","dateModified":"2027-01-02"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VaultFile","item":"https://ddukkit.com/files/zh-tw/"},{"@type":"ListItem","position":2,"name":"實戰指南","item":"https://ddukkit.com/files/zh-tw/guides/"},{"@type":"ListItem","position":3,"name":"在將工作紀錄、客戶名單或程式碼貼進 ChatGPT／Claude 前，如何 0 上傳本機自動遮罩個資與 API 金鑰？","item":"https://ddukkit.com/files/zh-tw/guides/scrub-pii-ssn-api-keys-before-chatgpt/"}]},{"@context":"https://schema.org","@type":"HowTo","name":"10 秒完成 ChatGPT／Claude 貼文前本機個資遮罩的 5 步驟","description":"零成本防堵企業影子 AI（Shadow AI）機密外洩！深入解析為何一致代號 [EMAIL_1] 比單純星號 **** 更能維持 AI 分析精準度、Luhn 與 ISO 13616 Mod-97 防誤判機制，以及整合 Glama A 級評等開源本機 MCP 伺服器 vaultfile-mcp 的完整流程。","step":[{"@type":"HowToStep","position":1,"text":"開啟 VaultFile「AI 提示詞個資與金鑰遮罩器」（支援 F12 離線模式驗證 0 上傳）。"},{"@type":"HowToStep","position":2,"text":"將機密郵件、客戶紀錄或系統 Log 直接貼進輸入框，或拖放 .txt／.log／.csv 檔案。"},{"@type":"HowToStep","position":3,"text":"若要交給 AI 除錯分析，請選擇「一致代號（[EMAIL_1]、[API_KEY_1]）」模式；若要對外公開則可選實心黑條。"},{"@type":"HowToStep","position":4,"text":"立即查看系統回報的偵測總數（Email、信用卡、IBAN、電話、雲端 API 金鑰）確認無遺漏。"},{"@type":"HowToStep","position":5,"text":"按下「📋 Copy」一鍵複製完整脫敏文字，安心貼到 ChatGPT 或 Claude 開始提問。"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"你們偵測個資時，會不會反而把我的文字送到另一個雲端 AI 模型？","acceptedAnswer":{"@type":"Answer","text":"絕對不會。本工具 100% 採用本機 JavaScript 規則引擎搭配 Luhn 與 Mod-97 數學演算法，全程在您的裝置 RAM 中於 1 毫秒內完成，網路請求為 0。"}},{"@type":"Question","name":"在 Claude Code 或 Cursor 使用 vaultfile-mcp 的 redact_pii 會覆蓋我的原始檔案嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。vaultfile-mcp 採嚴格唯讀設計，讀取指定 filePath 後僅回傳脫敏後的 redactedText，絕不修改或破壞原檔。"}},{"@type":"Question","name":"如果不小心已經把正式環境的 API Key 貼進 ChatGPT 怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"請立刻前往對應平台後台註銷（Revoke）該金鑰，接著使用 VaultFile「WebCrypto 256-bit 金鑰產生器」在本機離線生成安全新金鑰替換。"}},{"@type":"Question","name":"PDF 合約裡的機密段落也能徹底塗黑，讓對方無法複製底層文字嗎？","acceptedAnswer":{"@type":"Answer","text":"可以！使用 VaultFile「PDF 互動拖曳永久塗黑平坦化」工具，直接拉出黑框並將整頁燒錄為不可逆像素，底層文字會完全消失。"}},{"@type":"Question","name":"團隊需要無廣告介面與 500 檔批次處理，有沒有免月費的買斷方案？","acceptedAnswer":{"@type":"Answer","text":"有的。VaultFile Pro 終身通行證一次買斷 $29（10 席團隊合規包 $199 附正式發票），完全無需每月重複扣款。"}}]}]</script>
   <meta name="google-adsense-account" content="ca-pub-9828999554814217" />
   <script>
@@ -204,9 +204,9 @@
       </article>
     </main>
   <footer class="vf-footer">
-    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (52 Tools · 743 Pages).</div>
+    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (56 Tools · 823 Pages).</div>
     <div class="vf-footer-links">
-      <a href="/files/zh-tw/">全部 52 款工具</a>
+      <a href="/files/zh-tw/">全部 56 款工具</a>
       <a href="/files/zh-tw/pro/"><strong>定價 ($29)</strong></a>
       <a href="/files/zh-tw/vs/">競品比較 (vs)</a>
       <a href="/files/zh-tw/guides/">實戰指南</a>
@@ -236,6 +236,6 @@
     </nav>
   </footer>
   </div>
-  <script type="module" src="../../../js/app.js?v=20270102v6"></script>
+  <script type="module" src="../../../js/app.js?v=20270102v7"></script>
 </body>
 </html>

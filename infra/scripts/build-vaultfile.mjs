@@ -24,8 +24,8 @@ const repoRoot = resolve(__dirname, "..", "..");
 const outRoot = resolve(repoRoot, "static-apps", "files");
 const SITE_ORIGIN = "https://ddukkit.com";
 const APP_BASE = "/files";
-const ASSET_VER = "20270102v6";
-const HUB_VER = "20270102v6";
+const ASSET_VER = "20270102v7";
+const HUB_VER = "20270102v7";
 const MCP_REPO = "https://github.com/yonggunyoung/vaultfile-mcp";
 const MCP_REVISION = "c37611d458a496fa6a062aba2762122fa07dfe5a";
 const MCP_ARGS = ["-y", `--package=${MCP_REPO}/archive/${MCP_REVISION}.tar.gz`, "vaultfile-mcp"];
@@ -119,7 +119,7 @@ function renderSharedFooter(loc, subPath = "") {
     return `<a href="${href}" hreflang="${item.hreflang}"${curAttr}>${item.flag} ${esc(item.label)}</a>`;
   }).join("\n      ");
   return `  <footer class="vf-footer">
-    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (${TOOLS.length} Tools · 743 Pages).</div>
+    <div>© 2027 <strong>VaultFile by ddukkit</strong> · 100% Browser-Executed Zero-Upload File Studio (${TOOLS.length} Tools · 823 Pages).</div>
     <div class="vf-footer-links">
       <a href="${pagePath(loc.code)}">${esc(loc.allTools)}</a>
       <a href="${proHref}"><strong>${esc(proLabel)}</strong></a>
@@ -429,7 +429,7 @@ function renderToolPage(localeCode, tool) {
   const adUnitHtml = adSlotId
     ? `\n      <aside class="vf-ad-slot" aria-label="Advertisement">\n        <ins class="adsbygoogle" style="display:block" data-ad-client="${MONETIZE_CONFIG.adsenseClient}" data-ad-slot="${esc(adSlotId)}" data-ad-format="auto" data-full-width-responsive="true"></ins>\n        <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>\n      </aside>`
     : "";
-  const needsPdf = ["merge-pdf", "compress-pdf", "split-pdf", "pdf-to-jpg", "images-to-pdf", "sign-watermark-pdf", "redact-sanitize-pdf", "rotate-reorder-pdf", "invoice-pdf", "markdown-export", "checksum", "pdf-compare", "pdf-redact-visual"].includes(tool.engine);
+  const needsPdf = ["merge-pdf", "compress-pdf", "split-pdf", "pdf-to-jpg", "images-to-pdf", "sign-watermark-pdf", "redact-sanitize-pdf", "rotate-reorder-pdf", "invoice-pdf", "markdown-export", "checksum", "pdf-compare", "pdf-redact-visual", "bates-stamp"].includes(tool.engine);
 
   return `<!DOCTYPE html>
 <html lang="${loc.hreflang}" data-vf-locale="${loc.code}" data-vf-tool="${tool.slug}" data-vf-root="${APP_BASE}">
@@ -1104,7 +1104,7 @@ function buildLlmsTxt() {
     `- **Exact Target-KB Compression**: Binary-search quality fitting for strict 20KB, 50KB, 100KB, 200KB, and 500KB government/visa/portal upload limits.`,
     `- **Zero-Upload Media & B2B Suite**: Includes MP4/WebM to Animated GIF89a, WebAudio Trimmer/Normalizer to WAV, Instant USD/EUR Freelance PDF Invoice Generator, and Lossless JPEG EXIF/GPS Scrubber.`,
     `- **Supported Languages (10)**: English (/files/), Korean (/files/ko/), Japanese (/files/ja/), Italian (/files/it/), French (/files/fr/), German (/files/de/), Traditional Chinese (/files/zh-tw/), Polish (/files/pl/), Spanish (/files/es/), Portuguese (/files/pt/).`,
-    `- **Transparent Lifetime Pricing (No Subscriptions)**: All 52 tools free forever (25 files/batch). Optional $29 one-time Lifetime Pass (500 files/batch, saved recipes, ad-free) & $199 10-Seat Team Pack at ${SITE_ORIGIN}${APP_BASE}/pro/.`,
+    `- **Transparent Lifetime Pricing (No Subscriptions)**: All ${TOOLS.length} tools free forever (25 files/batch). Optional $29 one-time Lifetime Pass (500 files/batch, saved recipes, ad-free) & $199 10-Seat Team Pack at ${SITE_ORIGIN}${APP_BASE}/pro/.`,
     `- **Global Directory, Press Kit & RSS Hub**: ${SITE_ORIGIN}${APP_BASE}/global-hub/ (10-language Atom/WebSub RSS feeds at /files/feeds/{en,ko,ja,it,fr,de,zh-tw,pl,es,pt}.xml).`,
     ``,
     `## AI Agent MCP Server`,
@@ -1576,7 +1576,7 @@ function renderProPricingPage(localeCode) {
       url: canonical,
       inLanguage: loc.hreflang,
       offers: [
-        { "@type": "Offer", name: "Free Forever (52 Tools)", price: "0", priceCurrency: "USD" },
+        { "@type": "Offer", name: `Free Forever (${TOOLS.length} Tools)`, price: "0", priceCurrency: "USD" },
         { "@type": "Offer", name: "VaultFile Pro Lifetime Pass", price: "29", priceCurrency: "USD", url: MONETIZE_CONFIG.pricing.checkoutUrlLifetime },
         { "@type": "Offer", name: "VaultFile Team Pack (10 Lifetime Seats)", price: "199", priceCurrency: "USD" },
       ],
@@ -1745,16 +1745,16 @@ function renderGlobalHubPage() {
   const loc = LOCALES.en;
   const canonical = `${SITE_ORIGIN}${APP_BASE}/global-hub/`;
   const regions = [
-    { flag: "🇺🇸", name: "US & Global (English)", badge: "Tier-1 Hub · GEO/AEO", toolUrl: "/files/", feedUrl: "/files/feeds/en.xml", desc: "52 zero-upload browser tools, 12 practical guides & open-source vaultfile-mcp server." },
-    { flag: "🇯🇵", name: "Japan (日本語)", badge: "AI 2.0% · Zero-Leak", toolUrl: "/files/ja/", feedUrl: "/files/feeds/ja.xml", desc: "サーバー送信0バイト・登録不要の無料PDF圧縮・文字数/トークン・EXIF削除・PIIマスク52種。" },
-    { flag: "🇹🇼", name: "Taiwan / HK (繁體中文)", badge: "Free Tool Hub", toolUrl: "/files/zh-tw/", feedUrl: "/files/feeds/zh-tw.xml", desc: "免註冊免上傳、瀏覽器本機執行的 52 款免費 PDF・圖片・字數・Diff・JWT・個資遮罩工具。" },
-    { flag: "🇩🇪", name: "Germany / DACH (Deutsch)", badge: "DSGVO 100% Lokal", toolUrl: "/files/de/", feedUrl: "/files/feeds/de.xml", desc: "52 DSGVO-konforme Browser-Tools (PDF, Diff, JWT, EXIF & Bank-CSV) ohne Server-Upload." },
-    { flag: "🇫🇷", name: "France (Français)", badge: "RGPD 0 Octet", toolUrl: "/files/fr/", feedUrl: "/files/feeds/fr.xml", desc: "52 outils PDF, images, Diff, JWT, EXIF et confidentialité IA 100% locaux conformes RGPD." },
-    { flag: "🇮🇹", name: "Italy (Italiano)", badge: "GDPR Locale", toolUrl: "/files/it/", feedUrl: "/files/feeds/it.xml", desc: "52 strumenti PDF, immagini, Diff, JWT e privacy 100% nel browser senza caricare file online." },
-    { flag: "🇵🇱", name: "Poland (Polski)", badge: "RODO Lokalnie", toolUrl: "/files/pl/", feedUrl: "/files/feeds/pl.xml", desc: "52 darmowe narzędzia PDF, Diff, JWT, EXIF i konwersji działające lokalnie zgodnie z RODO." },
-    { flag: "🇪🇸", name: "Spain & LATAM (Español)", badge: "Sin Subidas", toolUrl: "/files/es/", feedUrl: "/files/feeds/es.xml", desc: "52 herramientas privadas de PDF, Diff, JWT, EXIF, facturas y GIF sin subir archivos a la nube." },
-    { flag: "🇧🇷", name: "Brazil (Português)", badge: "0 Bytes Enviados", toolUrl: "/files/pt/", feedUrl: "/files/feeds/pt.xml", desc: "52 ferramentas gratuitas de PDF, imagens, Diff, JWT, EXIF e áudio rodando direto no navegador." },
-    { flag: "🇰🇷", name: "Korea (한국어)", badge: "뚝딱 파일금고", toolUrl: "/files/ko/", feedUrl: "/files/feeds/ko.xml", desc: "서버 전송 0바이트 52종 파일 스튜디오(743페이지) · 글자수/Diff/JWT · 폰트·특수문자·카오모지 통합 허브." },
+    { flag: "🇺🇸", name: "US & Global (English)", badge: "Tier-1 Hub · GEO/AEO", toolUrl: "/files/", feedUrl: "/files/feeds/en.xml", desc: "56 zero-upload browser tools (incl. Legal Bates PDF, GDPR CSV Anonymizer, HAR Sanitizer & Amazon Photo Studio), 16 guides & open-source vaultfile-mcp." },
+    { flag: "🇯🇵", name: "Japan (日本語)", badge: "AI 2.0% · Zero-Leak", toolUrl: "/files/ja/", feedUrl: "/files/feeds/ja.xml", desc: "サーバー送信0バイト・登録不要の無料PDF圧縮・ベイツ番号・CSV匿名化・HAR除去・Amazon商品画像など56種。" },
+    { flag: "🇹🇼", name: "Taiwan / HK (繁體中文)", badge: "Free Tool Hub", toolUrl: "/files/zh-tw/", feedUrl: "/files/feeds/zh-tw.xml", desc: "免註冊免上傳、瀏覽器本機執行的 56 款免費 PDF・貝茲編號・CSV 去識別化・HAR 清理・Amazon 白底商品圖工具。" },
+    { flag: "🇩🇪", name: "Germany / DACH (Deutsch)", badge: "DSGVO 100% Lokal", toolUrl: "/files/de/", feedUrl: "/files/feeds/de.xml", desc: "56 DSGVO-konforme Browser-Tools (PDF, Bates-Nummerierung, CSV-Anonymisierung, HAR-Bereinigung & Bank-CSV) ohne Upload." },
+    { flag: "🇫🇷", name: "France (Français)", badge: "RGPD 0 Octet", toolUrl: "/files/fr/", feedUrl: "/files/feeds/fr.xml", desc: "56 outils PDF, Bates juridique, anonymisation CSV RGPD, nettoyage HAR/.env et photos Amazon 100% locaux." },
+    { flag: "🇮🇹", name: "Italy (Italiano)", badge: "GDPR Locale", toolUrl: "/files/it/", feedUrl: "/files/feeds/it.xml", desc: "56 strumenti PDF, Bates, anonimizzazione CSV GDPR, pulizia HAR/.env e foto Amazon 100% nel browser senza upload." },
+    { flag: "🇵🇱", name: "Poland (Polski)", badge: "RODO Lokalnie", toolUrl: "/files/pl/", feedUrl: "/files/feeds/pl.xml", desc: "56 darmowych narzędzi PDF, Bates, anonimizacji CSV RODO, czyszczenia HAR/.env i zdjęć Amazon działających lokalnie." },
+    { flag: "🇪🇸", name: "Spain & LATAM (Español)", badge: "Sin Subidas", toolUrl: "/files/es/", feedUrl: "/files/feeds/es.xml", desc: "56 herramientas privadas de PDF, Bates legal, anonimización CSV RGPD, limpieza HAR/.env y fotos Amazon sin subir nada." },
+    { flag: "🇧🇷", name: "Brazil (Português)", badge: "0 Bytes Enviados", toolUrl: "/files/pt/", feedUrl: "/files/feeds/pt.xml", desc: "56 ferramentas gratuitas de PDF, Bates, anonimização CSV LGPD, limpeza HAR/.env e fotos Amazon direto no navegador." },
+    { flag: "🇰🇷", name: "Korea (한국어)", badge: "뚝딱 파일금고", toolUrl: "/files/ko/", feedUrl: "/files/feeds/ko.xml", desc: "서버 전송 0바이트 56종 파일 스튜디오(823페이지) · 법률 베이츠·CSV 익명화·HAR 세탁·아마존/스마트스토어 상품사진 통합 허브." },
   ];
 
   const ld = [
@@ -1763,7 +1763,7 @@ function renderGlobalHubPage() {
       "@type": "CollectionPage",
       name: "VaultFile by ddukkit — 10-Language Global Directory & Press Kit",
       url: canonical,
-      description: "Official 10-language directory, press review kit, and WebSub Atom feeds for VaultFile's 52 zero-upload browser tools (743 SSG pages) and open-source vaultfile-mcp server.",
+      description: "Official 10-language directory, press review kit, and WebSub Atom feeds for VaultFile's 56 zero-upload browser tools (823 SSG pages) and open-source vaultfile-mcp server.",
     },
     {
       "@context": "https://schema.org",
@@ -1781,8 +1781,8 @@ function renderGlobalHubPage() {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>VaultFile 10-Language Global Hub &amp; Press Kit — Zero-Upload 52 File Tools | ddukkit</title>
-  <meta name="description" content="Official 10-language directory, reviewer press kit, zero-upload verification steps, and WebSub Atom feeds for VaultFile (52 zero-upload browser file tools, 743 pages + open-source MCP server)." />
+  <title>VaultFile 10-Language Global Hub &amp; Press Kit — Zero-Upload 56 File Tools | ddukkit</title>
+  <meta name="description" content="Official 10-language directory, reviewer press kit, zero-upload verification steps, and WebSub Atom feeds for VaultFile (56 zero-upload browser file tools, 823 pages + open-source MCP server)." />
   <link rel="canonical" href="${canonical}" />
   ${LOCALE_KEYS.map((lc) => `<link rel="alternate" type="application/atom+xml" title="${esc(LOCALES[lc].label)} Feed" href="${SITE_ORIGIN}${APP_BASE}/feeds/${lc}.xml" />`).join("\n  ")}
   <link rel="icon" href="../icon.svg" type="image/svg+xml" />
@@ -1794,7 +1794,7 @@ function renderGlobalHubPage() {
 ${renderSharedNav(loc, "..")}
   <main class="vf-shell">
     <section class="vf-hero">
-      <div class="vf-badge">🌍 10 LANGUAGES · ${TOOLS.length} TOOLS · 743 SSG PAGES · PRESS &amp; REVIEWER KIT</div>
+      <div class="vf-badge">🌍 10 LANGUAGES · ${TOOLS.length} TOOLS · 823 SSG PAGES · PRESS &amp; REVIEWER KIT</div>
       <h1>VaultFile Global Hub &amp; Reviewer Press Kit</h1>
       <p>${TOOLS.length} browser-local file tools where <strong>0 bytes ever leave the user's device</strong> — verifiable in Chrome DevTools Offline Mode. Explore all 10 native language editions, localized guides, comparisons, Atom/WebSub feeds, and reviewer assets below.</p>
     </section>
@@ -1816,7 +1816,7 @@ ${renderSharedNav(loc, "..")}
       <p style="margin-top:8px;">Writing a review for <strong>GIGAZINE, Free.com.tw, Korben, Caschys Blog, Ghacks, Navigaweb, Dobreprogramy, Genbeta, Product Hunt, or Show HN</strong>? Every claim below is independently verifiable in under 30 seconds:</p>
       <ul style="margin-top:10px;padding-left:20px;line-height:1.8;">
         <li><strong>0-Byte Upload Proof:</strong> Open any tool (e.g., <a href="/files/pii-text-redactor/">AI PII Scrubber</a> or <a href="/files/compress-pdf-to-100kb/">Compress PDF to 100KB</a>), open DevTools → Network → check <em>Offline</em>, then click <em>⚡ Try Instant Sample</em>. Everything still completes locally in RAM.</li>
-        <li><strong>Flagship Tools Rarely Found Free Offline:</strong> Visual 2-PDF Contract Diff (<code>/files/pdf-compare-diff/</code>), ChatGPT/Claude Prompt PII &amp; API Key Scrubber (<code>/files/pii-text-redactor/</code>), Bank OFX/QBO → QuickBooks CSV (<code>/files/bank-statement-csv-cleaner/</code>), Lossless iPhone GPS EXIF Scrubber (<code>/files/remove-exif-metadata/</code>), MP4 → Pure-JS GIF89a (<code>/files/video-to-gif-webp/</code>), 1-Click Multi-Step Workflow Pipeline (<code>/files/workflow-pipeline/</code>).</li>
+        <li><strong>Flagship Tools Rarely Found Free Offline:</strong> Legal Bates Numbering PDF Stamper + Discovery Index CSV (<code>/files/bates-stamp-pdf/</code>), GDPR/HIPAA CSV PII Anonymizer with Salted SHA-256 (<code>/files/csv-pii-anonymizer/</code>), Chrome .HAR &amp; .env Secret Sanitizer (<code>/files/har-secret-sanitizer/</code>), Amazon 2000×2000 #FFFFFF &amp; Shopify WebP Product Photo Studio (<code>/files/ecommerce-product-photo-studio/</code>), Visual 2-PDF Contract Diff (<code>/files/pdf-compare-diff/</code>), ChatGPT/Claude Prompt PII Scrubber (<code>/files/pii-text-redactor/</code>), Bank OFX/QBO → QuickBooks CSV (<code>/files/bank-statement-csv-cleaner/</code>), Lossless iPhone GPS EXIF Scrubber (<code>/files/remove-exif-metadata/</code>).</li>
         <li><strong>Open-Source MCP Server for AI Agents:</strong> <code>${esc(MCP_COMMAND)}</code> (<a href="https://github.com/yonggunyoung/vaultfile-mcp" target="_blank" rel="noopener noreferrer">GitHub MIT Repo</a> · <a href="https://glama.ai/mcp/servers/yonggunyoung/vaultfile-mcp" target="_blank" rel="noopener noreferrer">Glama MCP</a> · <a href="/files/mcp/">MCP Docs</a>).</li>
         <li><strong>Official Visual Assets:</strong> <a href="https://ddukkit.com/files/og.png">1200×630 OG Banner PNG</a> · <a href="https://ddukkit.com/files/icon-512.png">512×512 App Icon PNG</a> · <a href="https://ddukkit.com/files/llms.txt">llms.txt (AI Search Manifest)</a> · Press Contact: <a href="mailto:${MONETIZE_CONFIG.contactEmail}">${MONETIZE_CONFIG.contactEmail}</a>.</li>
       </ul>
@@ -1857,7 +1857,7 @@ function buildAll() {
   const manifest = {
     name: "VaultFile — Zero-Upload File Studio",
     short_name: "VaultFile",
-    description: "52 private browser-based PDF, Image, EXIF, Audio, GIF, Diff, JWT & Crypto tools that never upload your files.",
+    description: "56 private browser-based PDF, Bates, GDPR CSV, HAR/.env, E-Com Photo, EXIF, Audio, GIF, Diff, JWT & Crypto tools that never upload your files.",
     id: "/files/",
     start_url: "/files/",
     scope: "/files/",
